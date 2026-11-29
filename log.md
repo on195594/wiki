@@ -2,6 +2,10 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-11-27] governance | 清理主题目录重复计数硬编码并补齐共享知识架构双一等公民路由线索
+
+- 在 `_meta/topic-index.md` 移除 [[okf-for-hermes-wiki-governance-assessment]] 摘要中的冗余 `138 篇` 计数硬编码（统一以目录头部 `Indexed pages` 为唯一事实源，原查询页 `2026-11-25` 历史核验快照保持不变）；在 [[hermes-knowledge-architecture]] 补充 `shared-knowledge-architecture`、`共享知识架构`、`双一等公民` 路由别名、人机双入口导航与 [[agent-shared-wiki-index]] 双向 `related` 声明（保持 `verified_at` 不变）。
+
 ## [2026-11-27] governance | 退役 Flutter 实体页与版本演进子页
 
 - 核对 [Flutter SwiftPM 指南](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)、[CocoaPods Trunk 只读计划](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)及 [Flutter 发布说明](https://docs.flutter.dev/release/release-notes)后，决定停止在 Wiki 维护框架版本、插件兼容与包管理器切换镜像。现行事实直接查官方文档；本批不保存复核后的页面快照。原有页面见提交 `8fc75f578e5f04cf77cd6af64297151a38749bad` 的 [Flutter 实体页](https://github.com/on195594/wiki/blob/8fc75f578e5f04cf77cd6af64297151a38749bad/entities/flutter.md)与[版本演进子页](https://github.com/on195594/wiki/blob/8fc75f578e5f04cf77cd6af64297151a38749bad/concepts/flutter-version-evolution-and-platform-boundaries.md)。

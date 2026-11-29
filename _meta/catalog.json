@@ -2496,7 +2496,7 @@
       "path": "concepts/hermes-knowledge-architecture.md",
       "type": "concept",
       "title": "Human and AI Agent Shared Knowledge Architecture",
-      "description": "定义 AI Agent 长期知识系统的总体架构、层间关系、Wiki 与原始搜索的适用边界及分层规则导航。",
+      "description": "定义人类与 AI Agent 双一等公民共享知识系统的总体架构、双入口导航、层间边界及 Wiki 与原始搜索的适用范围。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2507,12 +2507,15 @@
       ],
       "aliases": [
         "knowledge-architecture",
-        "agent-knowledge-architecture"
+        "agent-knowledge-architecture",
+        "shared-knowledge-architecture",
+        "共享知识架构",
+        "双一等公民"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relations": {
         "related": [
           "hermes-knowledge-freshness-and-claim-evidence",
@@ -2522,7 +2525,8 @@
           "agent-experience-consolidation-loops",
           "hermes-memory-skills-wiki-boundaries",
           "wiki-ingestion-workflow",
-          "hermes-retrieval-priority-and-answer-path"
+          "hermes-retrieval-priority-and-answer-path",
+          "agent-shared-wiki-index"
         ]
       }
     },

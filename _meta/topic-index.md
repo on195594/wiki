@@ -94,7 +94,7 @@ status: current
 - [Agent Skill Provider Governance Boundary](../concepts/agent-skill-provider-governance-boundary.md) — Agent Skill Provider 治理边界：形式化多源组合算子（`Aggregate / Deduplicate / Filter`）与命名空间遮蔽防御，结合 Saltzer–Schroeder 最小权限/完全中介原则与 Confused Deputy（ScopeGate 逐次参数值授权）分离静态暴露门控与动态执行授权
 - [AI Agent Active-Surface Lifecycle Governance](../concepts/hermes-active-surface-lifecycle-governance.md) — AI Agent 活跃面的生命周期治理：结合上下文房租（Context Rent）、CL-Bench 预设规则负增益实证（`-0.234`）与模型代际补丁衰减公式（$\Delta U(r_j \mid M_{t+1})$），从基线、校准、晋升推进到事件触发的重基线与退役，含 `Q_amort / ρ_comp / E_res / ΔU_reb` 诊断矩阵，不把体积比或效用示意式作为自动退役授权
 - [AI Agent Context Layer Operating Rules](../concepts/hermes-context-layer-operating-rules.md) — AI Agent 上下文装配规则：结合 MemGPT 主存/外存分页模型与 `B_ctx / U_blk / R_probe` 参数契约，管理小型默认注入层、按需检索、历史压缩、长任务 project state 和隔离 handoff
-- [Human and AI Agent Shared Knowledge Architecture](../concepts/hermes-knowledge-architecture.md) — 人类与 AI Agent 共享知识架构与导航：结合 Sleep-Time Compute 离线重组织、编译摊销盈亏平衡方程（$Q^*$）、“博尔赫斯地图陷阱”压缩率边界（$\rho_{\text{comp}} < 1$）、纯检索六类结构失效与冲突感知对象组织运行时知识栈与 Wiki 文件层
+- [Human and AI Agent Shared Knowledge Architecture](../concepts/hermes-knowledge-architecture.md) — 人类与 AI Agent 双一等公民共享知识架构与双入口导航：结合 Sleep-Time Compute 离线重组织、编译摊销盈亏平衡方程（$Q^*$）、“博尔赫斯地图陷阱”压缩率边界（$\rho_{\text{comp}} < 1$）、纯检索六类结构失效与冲突感知对象组织运行时知识栈与 Wiki 文件层
 - [Shared Wiki Operating Flow](../concepts/hermes-knowledge-base-operating-flow.md) — 共享知识库端到端操作流：公开准入、读写提案与提交门禁分离（Proposal vs. Commit）、离线二阶段断链/偏差对账、检索门禁与授权回写
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合 ACT-R 基础水平激活幂律衰减（$B_i = \ln \sum t_j^{-d}$）与借鉴 Bjork 存储/检索强度区分的工程路由矩阵界定什么适合留在 memory，什么应进入 wiki、skill、项目状态或 session；用双时态区分事实变化与事后勘误
 - [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 人类与 Agent 检索路径：区分单源查找与跨源推理，结合排序前时间窗过滤（Pre-Ranking $t_{\text{as\_of}}$ Filter）、词法—语义倒数排名融合（RRF）、Adaptive-RAG 复杂度分流与类型化边对数度阻尼（$w_{\text{step}}$）按 `locate` → `expand` 及 Freshness Gate 核验出入边与来源证据
@@ -151,7 +151,7 @@ status: current
 ## Queries
 - [Agent Architecture Primary-Paper Map](../queries/agent-architecture-primary-paper-map.md) — Agent 架构一手论文地图：按设计问题映射 2022–2023 第一代原语（ReAct、Toolformer、Generative Agents、Voyager、AutoGen）与 2024–2026 第二代生产原语（CodeAct、Sleep-time Compute、CaMeL/Progent、$\tau^2$-Bench、SkillsBench、COLT）的机制和定量边界
 - [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 56 条软件工程法则的全量问题导向入口：按真实工程场景与 AI Agent 五维系统工程映射检索适用法则、形式化模型边界（Amdahl / Gustafson / PACELC / RFC 9413 / Brooks / LoD / LSP / Lindy）、跨类别张力和来源记录
-- [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — OKF v0.2/v0.3 规范与技能演进评估、采纳边界、全库 138 篇正式页知识对象增强现状、本地 catalog 与字段对照及企业 Catalog 规模化触发条件；不替代现有 Markdown wiki 架构
+- [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — OKF v0.2/v0.3 规范与技能演进评估、采纳边界、全库正式页知识对象增强现状、本地 catalog 与字段对照及企业 Catalog 规模化触发条件；不替代现有 Markdown wiki 架构
 - [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — Q1–Q8 检索基线、Q5/Q8 公开证据与评分纠正及同评分函数度阻尼消融协议（`relations_damped`）；区分覆盖、引用支持与事实核验，自由检索端到端与度阻尼消融仍为待执行（NOT_RUN）
 - [AI Agent Layer Routing Edge Cases](../queries/hermes-layer-routing-edge-cases.md) — AI Agent 路由边界案例：结合正交职责分量与 `B_act / P_skill / G_promo` 门禁裁决 10 类易混淆场景，区分可选接入、执行契约与公开操作指南
 - [AI Agent Layer Routing Sample Cases](../queries/hermes-layer-routing-sample-cases.md) — AI Agent 路由样例：按职责和授权选择载体，环境记忆不替代当前核验

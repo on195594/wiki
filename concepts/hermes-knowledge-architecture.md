@@ -1,13 +1,13 @@
 ---
 title: Human and AI Agent Shared Knowledge Architecture
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-27
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
 sources: [repository:SCHEMA.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
 status: stable
-description: 定义 AI Agent 长期知识系统的总体架构、层间关系、Wiki 与原始搜索的适用边界及分层规则导航。
-aliases: [knowledge-architecture, agent-knowledge-architecture]
+description: 定义人类与 AI Agent 双一等公民共享知识系统的总体架构、双入口导航、层间边界及 Wiki 与原始搜索的适用范围。
+aliases: [knowledge-architecture, agent-knowledge-architecture, shared-knowledge-architecture, 共享知识架构, 双一等公民]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -16,7 +16,7 @@ verified_at: 2026-11-02
 # Human and AI Agent Shared Knowledge Architecture
 
 ## Summary
-本页定义人类与 AI Agent 共用的知识架构：人类负责阅读、判断和编辑，Agent 在授权范围内检索、综合与维护；二者共享同一份正式知识与证据。
+本页定义人类与 AI Agent 双一等公民共用的知识架构：人类负责阅读、判断和编辑，Agent 在授权范围内检索、综合与维护；二者同为一等读者与受授权贡献者，共享同一份正式正文、来源与修订历史，但知识内容不授予执行权限。
 其中，`wiki` 是正式知识资产层；`memory`、`skills`、`sessions`、`tools/MCP` 分别承担不同职责，共同组成可持续积累、可检索、可回写的知识闭环。Wiki 是按需构建的知识表示，不替代原始搜索；是否值得编译，应按跨源综合需求与未来复用价值判断，证据与限制见下文。
 
 ## Architecture at a glance
@@ -31,6 +31,7 @@ verified_at: 2026-11-02
 
 本页维护总体结构和层间关系；具体规则按问题进入对应页面：
 
+- 人类与 AI Agent 分别从哪里接入共享知识库：人类从 [Wiki 任务导航](../index.md) 与 [主题目录](../_meta/topic-index.md) 按任务与分类浏览；AI Agent 从 [[agent-shared-wiki-index|Agent Shared Wiki Index]] 按需检索与只读接入
 - 内容属于 memory、skill、wiki 还是 session：[[hermes-memory-skills-wiki-boundaries|AI Agent Memory Skills Wiki Boundaries]]
 - 一个需求如何组合内容、方法、触发、外部能力和运行状态：[[hermes-layer-routing-decision-checklist|AI Agent Layer Routing Decision Checklist]]
 - 哪些材料进入当前上下文、如何压缩历史、长任务状态如何推进：[[hermes-context-layer-operating-rules|AI Agent Context Layer Operating Rules]]
@@ -198,4 +199,4 @@ $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T
 
 ## Relations
 
-- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-layer-routing-decision-checklist]], [[hermes-context-layer-operating-rules]], [[progressive-knowledge-system-growth]], [[agent-experience-consolidation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[wiki-ingestion-workflow]], [[hermes-retrieval-priority-and-answer-path]]
+- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-layer-routing-decision-checklist]], [[hermes-context-layer-operating-rules]], [[progressive-knowledge-system-growth]], [[agent-experience-consolidation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[wiki-ingestion-workflow]], [[hermes-retrieval-priority-and-answer-path]], [[agent-shared-wiki-index]]
