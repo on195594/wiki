@@ -1,7 +1,7 @@
 ---
 title: Agent 工具与跨边界互操作范式对照
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-11-29
 type: comparison
 tags: [agent, mcp, tool, skills, comparison, orchestration, architecture, decision]
 sources:
@@ -39,7 +39,7 @@ volatility: medium
 verified_at: 2026-11-25
 review_by: 2027-03-25
 description: 横向比较 CLI/Bash、Agent Skills、扁平与分层网关无状态 MCP、Code Mode / PTC 沙箱编排及 A2A v1.0.1 跨代理协议的上下文经济学、实证可靠性与安全边界，沉淀六参数选型裁决矩阵。
-aliases: [cli-skills-mcp-a2a-comparison, agent-interoperability-paradigms]
+aliases: [cli-skills-mcp-a2a-comparison, agent-interoperability-paradigms, 工具互操作范式对照, Agent工具与协议选型]
 ---
 
 # Agent 工具与跨边界互操作范式对照

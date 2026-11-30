@@ -1,7 +1,7 @@
 ---
 title: Agent 部署前结构回归与工具轨迹调试
 created: 2026-11-04
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, mcp, evaluation, validation, debugging, harness, workflow, monitoring]
 sources:
@@ -31,8 +31,8 @@ sources:
   - https://arxiv.org/html/2607.18754v1
   - https://arxiv.org/html/2601.06112v1
 status: stable
-description: 定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定与 MCP 带外追踪契约（T_otel）、部署前确定性零出站回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。
-aliases: [agent-pre-deploy-regression, tool-call-trace-debugging]
+description: 定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定与 MCP 带外追踪及零敏感载荷契约、部署前确定性零出站回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。
+aliases: [agent-pre-deploy-regression, tool-call-trace-debugging, 部署前结构回归, 工具调用轨迹调试]
 volatility: medium
 verified_at: 2026-11-04
 review_by: 2027-03-02

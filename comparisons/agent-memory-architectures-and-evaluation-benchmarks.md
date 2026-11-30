@@ -1,13 +1,13 @@
 ---
 title: Agent 记忆写入范式与长期评测基准对照
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-11-29
 type: comparison
 tags: [agent, memory, comparison, evaluation, architecture, governance]
 sources: [https://arxiv.org/abs/2504.19413, https://arxiv.org/html/2502.12110v11, https://arxiv.org/html/2501.13956v1, https://wal.sh/research/2026-agent-memory-systems/, https://arxiv.org/html/2609.25054v1, https://arxiv.org/html/2410.10813v1, https://arxiv.org/abs/2605.12493, https://arxiv.org/html/2602.16313v1, https://arxiv.org/abs/2507.05257, https://arxiv.org/pdf/2610.09193, https://arxiv.org/abs/2610.30698]
 status: stable
 description: 比较五类 Agent 记忆写入与状态演化范式（CRUD、原地演化、双时态图、离线巩固与类型化溯源图 MoM/P-Mem），并对照 LongMemEval v1/V2、MemoryArena、MemoryAgentBench 审计陷阱与控制面治理状态损坏评测。
-aliases: [agent-memory-architectures-comparison, agent-memory-evaluation-benchmarks]
+aliases: [agent-memory-architectures-comparison, agent-memory-evaluation-benchmarks, Agent记忆架构对照, 记忆评测基准对照]
 volatility: medium
 verified_at: 2026-11-20
 review_by: 2027-03-20

@@ -1,7 +1,7 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
@@ -22,8 +22,8 @@ sources:
   - https://arxiv.org/pdf/2605.30152
   - https://arxiv.org/html/2611.05731v1
 status: stable
-description: 用真实问题、可衡量结果和 Lee & See 三维信任边界约束 AI Agent 项目设计，结合 Horvitz 混合主动期望效用、任务边界中断成本与 2025–2026 主动式 Agent 基准校准打断门禁（含 I_iso / M_ctx / T_tax / G_human / U_interrupt 裁决矩阵）。
-aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs]
+description: 用真实问题、可衡量结果和 Lee & See 三维信任边界约束 AI Agent 项目设计，结合 Horvitz 混合主动期望效用、任务边界中断成本与 2025–2026 主动式 Agent 基准校准打断门禁及并发隔离、上下文交接、端云脱敏、人类担责与主动打断效用五维裁决矩阵。
+aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs, 人类结果优先设计原则, 主动式Agent打断门禁]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

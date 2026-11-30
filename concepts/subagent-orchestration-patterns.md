@@ -1,7 +1,7 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
@@ -26,7 +26,7 @@ status: stable
 volatility: medium
 review_by: 2027-03-02
 description: 分类 subagent 编排中的 inline、fan-out、pool、team 及跨边界 A2A v1.0.1 不透明代理协作模式，结合单 Agent 基线、角色上下文交接、Bernstein 并发不交条件与 A2ABreak 委托隔离门禁。
-aliases: [subagent-patterns]
+aliases: [subagent-patterns, 子代理编排模式, 并发分片与跨边界委托模式]
 verified_at: 2026-11-02
 ---
 

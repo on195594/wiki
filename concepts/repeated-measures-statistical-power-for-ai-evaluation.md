@@ -1,13 +1,13 @@
 ---
 title: 少样本 AI 评测中的重复任务、伪重复与统计功效
 created: 2026-08-09
-updated: 2026-11-23
+updated: 2026-11-29
 type: concept
 tags: [agent, evaluation, validation, research]
-sources: [raw/articles/towardsdatascience-statistical-power-more-problems-2026-08-04.md, https://en.wikipedia.org/wiki/Pseudoreplication, https://en.wikipedia.org/wiki/Design_effect, https://acs.ist.psu.edu/papers/clark73.pdf, https://arxiv.org/abs/2411.00640]
+sources: [raw/articles/towardsdatascience-statistical-power-more-problems-2026-08-04.md, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf, https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf, https://acs.ist.psu.edu/papers/clark73.pdf, https://arxiv.org/abs/2411.00640]
 status: stable
 description: 结合 Hurlbert 伪重复、Kish 设计效应（DEFF）、Clark 语言固定效应谬误（min F'）与 Miller 聚类标准误，区分参与主体数、任务数与有效独立样本量。
-aliases: [repeated-measures-power, pseudo-replication-in-ai-evaluation]
+aliases: [repeated-measures-power, pseudo-replication-in-ai-evaluation, AI评测伪重复与统计功效, 设计效应与聚类有效样本量]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -34,9 +34,9 @@ verified_at: 2026-11-02
 
 ### 伪重复、设计效应（DEFF）与有效样本量渐近上限
 
-Stuart H. Hurlbert（1984, *Ecological Monographs* 54(2): 187–211, *Pseudoreplication and the Design of Ecological Field Experiments*, [Pseudoreplication](https://en.wikipedia.org/wiki/Pseudoreplication)）将把同一实验单元内的多次子抽样或重复测量误作独立处理复制的统计错误定义为**伪重复（Pseudoreplication）**，并区分为简单伪重复（每条件仅一个独立单元）、牺牲性伪重复（将多单元数据混池并按单元内方差检验处理效应）、时间伪重复（同一单元随时间的自相关测量）与隐式伪重复（仅在单单元内部估计置信区间）。
+Stuart H. Hurlbert（1984, *Ecological Monographs* 54(2): 187–211, *Pseudoreplication and the Design of Ecological Field Experiments*, [Hurlbert 1984 原文 PDF](https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf)）将把同一实验单元内的多次子抽样或重复测量误作独立处理复制的统计错误定义为**伪重复（Pseudoreplication）**，并区分为简单伪重复（每条件仅一个独立单元）、牺牲性伪重复（将多单元数据混池并按单元内方差检验处理效应）、时间伪重复（同一单元随时间的自相关测量）与隐式伪重复（仅在单单元内部估计置信区间）。
 
-结合 Leslie Kish（1965, *Survey Sampling*, [Design effect](https://en.wikipedia.org/wiki/Design_effect)）的聚类抽样理论，设有 $N$ 个独立实验单元（如独立被试、独立模型配置或互不重叠的任务簇），每个单元产生 $m$ 次重复或同模板观测，单元内观测的**组内相关系数（Intraclass Correlation Coefficient, ICC）**为 $\rho = \frac{\sigma_{\text{between}}^2}{\sigma_{\text{between}}^2 + \sigma_{\text{within}}^2} \in [0, 1]$。此时样本均值方差相对于同等规模简单随机抽样（SRS）的膨胀倍数即**设计效应（Design Effect, $\text{DEFF}$）**：
+结合 Leslie Kish（1965, *Survey Sampling*；1995, *Journal of Official Statistics* 11(1): 55–77, [*Methods for Design Effects* PDF](https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf)）的聚类抽样理论，设有 $N$ 个独立实验单元（如独立被试、独立模型配置或互不重叠的任务簇），每个单元产生 $m$ 次重复或同模板观测，单元内观测的**组内相关系数（Intraclass Correlation Coefficient, ICC）**为 $\rho = \frac{\sigma_{\text{between}}^2}{\sigma_{\text{between}}^2 + \sigma_{\text{within}}^2} \in [0, 1]$。此时样本均值方差相对于同等规模简单随机抽样（SRS）的膨胀倍数即**设计效应（Design Effect, $\text{DEFF}$）**：
 
 $$\text{DEFF} = 1 + (m - 1)\rho, \quad \text{Deft} = \sqrt{\text{DEFF}}$$
 

@@ -1,7 +1,7 @@
 ---
 title: Stateful Agent Environments and Grounded Verification
 created: 2026-08-03
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, browser, evaluation, verification, workflow, research, linux]
 sources: [raw/articles/microsoft-research-echoverse-computer-use-agent-environments-2026-07-30.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, https://arxiv.org/abs/2406.12045, https://arxiv.org/html/2406.12045v1, https://arxiv.org/abs/2506.07982, https://github.com/amazon-agi/tau2-bench-verified, https://arxiv.org/abs/2507.02825]
@@ -9,7 +9,7 @@ status: stable
 volatility: medium
 review_by: 2027-03-02
 description: 用 environment + tasks + verifier 评估有状态 Agent 的行为保真、工作流深度与权威结果校验，涵盖 τ/τ²-Bench 单双控终态比对、ABC 终态校验三准则及四类失败归因。
-aliases: [grounded-agent-environment]
+aliases: [grounded-agent-environment, 有状态Agent环境与权威终态验证, 环境任务与验证器三元评测]
 verified_at: 2026-11-02
 ---
 

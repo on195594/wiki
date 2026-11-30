@@ -1,13 +1,13 @@
 ---
 title: Wiki Lint and Health Check Standards
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, debugging]
 sources: [repository:SCHEMA.md, repository:_meta/wiki-health-check-runbook.md, repository:_meta/scripts/wiki_maintain.py, repository:_meta/scripts/wiki_health_check.py, repository:_meta/scripts/wiki_tag_audit.py, repository:_meta/scripts/wiki_catalog.py, repository:_meta/scripts/wiki_public_content_check.py]
 status: stable
 description: 定义 AI Agent wiki 健康检查要回答的问题、自动检查与人工审查的分工、严重性原则和通过标准；具体检查码与命令见 runbook 和脚本。
-aliases: [wiki-health-check, wiki-lint-standards, agent-wiki-lint-and-health-check-standards]
+aliases: [wiki-health-check, wiki-lint-standards, agent-wiki-lint-and-health-check-standards, Wiki健康检查与Lint规范, 知识库自动门禁与人工审查标准]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

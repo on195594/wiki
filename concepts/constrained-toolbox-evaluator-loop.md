@@ -1,7 +1,7 @@
 ---
 title: Constrained Toolbox Evaluator Loop
 created: 2026-05-22
-updated: 2026-11-11
+updated: 2026-11-29
 type: concept
 tags: [agent, multi-agent, evaluation, workflow, structured-output, governance]
 sources: [raw/articles/nvidia-financial-signal-discovery-multi-agent-2026-05-21.md, https://people.csail.mit.edu/asolar/papers/thesis.pdf, https://www.kroening.com/papers/cav2018-synthesis.pdf, https://www.cis.upenn.edu/~alur/SyGuS13.pdf]
@@ -9,7 +9,7 @@ status: stable
 description: 结合语法制导综合（SyGuS）与反例制导归纳综合（CEGIS）形式化受限工具箱配合客观 evaluator 的多 Agent 闭环，控制高风险任务的错误扩散与多重检验过拟合。
 volatility: medium
 review_by: 2027-03-02
-aliases: [constrained-toolbox-loop, toolbox-evaluator-loop]
+aliases: [constrained-toolbox-loop, toolbox-evaluator-loop, 受限工具箱评估闭环, 客观评估器防扩散回路]
 verified_at: 2026-11-02
 ---
 

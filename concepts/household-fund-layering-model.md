@@ -1,7 +1,7 @@
 ---
 title: Household Fund Layering Model
 created: 2026-04-21
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [investment, lifeos, operating-model]
 sources:
@@ -19,7 +19,7 @@ sources:
   - https://blog.iese.edu/jestrada/files/2019/07/BucketApproach.pdf
 status: stable
 description: 提供家庭财务与教育目标资金的参数化分层、三桶期限匹配、序列回报风险（SORR）现金拖累边界及人力资本贝塔耦合模板。
-aliases: [personal-finance-and-education-fund-model]
+aliases: [personal-finance-and-education-fund-model, 家庭资金三桶分层模型, 教育金与序列回报风险匹配]
 volatility: low
 ---
 

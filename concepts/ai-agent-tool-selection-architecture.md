@@ -1,7 +1,7 @@
 ---
 title: AI Agent Tool Selection Architecture
 created: 2026-07-11
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, mcp, tool, context-engineering, evaluation, workflow]
 sources:
@@ -23,7 +23,7 @@ sources:
   - comparisons/agent-tool-and-interoperability-paradigms.md
 status: stable
 description: 区分资源发现、工具可用性、候选集缩减、逐步选择与失败回退，形式化四阶条件概率漏斗、前缀缓存折算损益、生产者—消费者集合完备召回与三代工具调用演进边界。
-aliases: [agent-tool-selection, tool-routing-for-ai-agents]
+aliases: [agent-tool-selection, tool-routing-for-ai-agents, Agent工具选择架构, 多工具候选路由漏斗]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

@@ -1,7 +1,7 @@
 ---
 title: Agent Self-Validation Loops
 created: 2026-05-06
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, ai-coding, validation, claude-code, mcp, browser, workflow]
 sources:
@@ -23,7 +23,7 @@ sources:
   - https://arxiv.org/html/2501.12862v1
 status: stable
 description: 定义让 Agent 通过可观察反馈实现、运行、比较和修正结果的自我验证闭环，区分咨询性 Skill 与确定性 Hook 护栏、防篡改进程外判分门禁、增量变异测试及独立验证子代理。
-aliases: [self-validation-loop]
+aliases: [self-validation-loop, Agent自我验证闭环, 防篡改执行验证回路]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

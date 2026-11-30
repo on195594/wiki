@@ -1,13 +1,13 @@
 ---
 title: AI Agent Active-Surface Lifecycle Governance
 created: 2026-08-01
-updated: 2026-11-19
+updated: 2026-11-29
 type: concept
 tags: [agent, governance, workflow, context-engineering, lifecycle]
 sources: [raw/articles/xda-claude-md-anthropic-engineers-2026-07-31.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, concepts/system-governance-operating-model.md, concepts/hermes-context-layer-operating-rules.md, concepts/agent-failure-closed-loop-evaluation.md]
 status: stable
 description: 定义 AI Agent 活跃治理面的基线、校准、晋升、验证、运行、重基线与退役生命周期，避免规则和自动化只增不减。
-aliases: [active-surface-lifecycle, agent-active-surface-lifecycle-governance]
+aliases: [active-surface-lifecycle, agent-active-surface-lifecycle-governance, 活跃治理面生命周期, 常驻规则重基线与退役]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

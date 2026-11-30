@@ -1,13 +1,13 @@
 ---
 title: AI Agent Context Engineering Design Priorities
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, workflow, decision]
-sources: [raw/articles/tds-rag-isnt-enough-context-engineering-2026-04-14.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, https://arxiv.org/abs/2307.03172, https://en.wikipedia.org/wiki/Information_bottleneck_method, https://arxiv.org/abs/2610.28577, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus]
+sources: [raw/articles/tds-rag-isnt-enough-context-engineering-2026-04-14.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, https://arxiv.org/abs/2307.03172, https://arxiv.org/abs/physics/0004057, https://arxiv.org/abs/2610.28577, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus]
 status: stable
 description: 定义 AI Agent 上下文工程的预算控制、排序、压缩和历史衰减优先级。
-aliases: [agent-context-engineering-design-priorities]
+aliases: [agent-context-engineering-design-priorities, 上下文工程设计优先级, 预算排序压缩与历史衰减]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -130,7 +130,7 @@ AI Agent 的 context engineering 应遵循 4 条规则：
 
 ## 参数化上下文预算与总成本评估模型（`B_ctx / U_blk / C_total / R_probe`）
 
-**[推论]** 为将上述四级优先级转化为可审计的工程契约，可结合长上下文位置退化实验（[Liu et al., TACL 2024](https://arxiv.org/abs/2307.03172)）、信息瓶颈原理（[Tishby et al. 1999](https://en.wikipedia.org/wiki/Information_bottleneck_method)）与总成本校准原则（[[github-copilot-cost-efficient-coding-2026-09-02]]），定义四个可选参数化治理变量（具体配额由目标项目与模型实验标定，不预设全局硬编码默认值）：
+**[推论]** 为将上述四级优先级转化为可审计的工程契约，可结合长上下文位置退化实验（[Liu et al., TACL 2024](https://arxiv.org/abs/2307.03172)）、信息瓶颈原理（[Tishby, Pereira & Bialek, 1999, arXiv:physics/0004057](https://arxiv.org/abs/physics/0004057)）与总成本校准原则（[[github-copilot-cost-efficient-coding-2026-09-02]]），定义四个可选参数化治理变量（具体配额由目标项目与模型实验标定，不预设全局硬编码默认值）：
 
 | 参数符号 | 名称与定义 | 形式化关系与装配约束 | 越界信号与治理动作 |
 | :--- | :--- | :--- | :--- |

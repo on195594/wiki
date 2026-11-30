@@ -1,13 +1,13 @@
 ---
 title: 价格隐含预期分析（反向估值）
 created: 2026-11-14
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [investment, research]
 sources: [https://www.expectationsinvesting.com/about, https://www.expectationsinvesting.com/tutorials, https://www.expectationsinvesting.com/online-tutorial-8]
 status: stable
 description: 公司分析方法卡：从当前股价反推它隐含的经营预期（反向估值），再判断这些预期被上修或下修的可能。
-aliases: [反向估值, 价格隐含预期]
+aliases: [反向估值, 价格隐含预期, expectations-investing, reverse-dcf-expectations]
 volatility: low
 verified_at: 2026-11-14
 review_by: 2027-11-14

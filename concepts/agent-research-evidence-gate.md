@@ -2,12 +2,12 @@
 title: Agent Research Evidence Gate
 type: concept
 created: 2026-05-22
-updated: 2026-11-24
+updated: 2026-11-29
 tags: [agent, multi-agent, evaluation, workflow, research, governance]
 sources: [raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, https://arxiv.org/html/2401.15884v2, https://arxiv.org/abs/2310.11511, https://arxiv.org/html/2409.12941v3, https://arxiv.org/html/2503.09516v2, https://arxiv.org/html/2505.17005v1, https://arxiv.org/html/2504.03160v4, https://arxiv.org/html/2504.12516v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2602.19127v2, https://arxiv.org/html/2606.29718v3, https://arxiv.org/html/2609.10901v1, https://arxiv.org/html/2611.20034v1]
 status: stable
-description: 结合 CRAG 三路纠偏、Self-RAG 批判维度、2025–2026 RL 搜索损失掩码与 LiveLedger / FoldAgent 过程停止门控，定义研究型 Agent 综合前的证据闸门及 I_ident / G_evid / F_rt / V_cov / L_ledger 裁决矩阵。
-aliases: [evidence-gated-research]
+description: 结合 CRAG 三路纠偏、Self-RAG 批判维度、2025–2026 RL 搜索损失掩码与 LiveLedger / FoldAgent 过程停止门控，定义研究型 Agent 综合前的证据闸门及槽位可识别度、证据裕度、往返保真、验证覆盖与原子引文账本五维裁决矩阵。
+aliases: [evidence-gated-research, 研究证据闸门, 综合前证据门禁]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

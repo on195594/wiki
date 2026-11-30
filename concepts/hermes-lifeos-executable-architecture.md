@@ -1,13 +1,13 @@
 ---
 title: AI Agent LifeOS Executable Architecture
 created: 2026-04-21
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, lifeos, architecture, workflow, governance, model-profiles]
 sources: [concepts/companyos-to-lifeos-filesystem-philosophy.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-memory-skills-wiki-boundaries.md, docs:https://hermes-agent.nousresearch.com/docs, https://www.infraculture.org/2020-09-10-text-notes-architecture-of-complexity/, https://pages.gseis.ucla.edu/faculty/agre/simon.html, https://9p.io/sys/doc/names.html]
 status: stable
 description: 结合 Simon 近可分解系统（快慢时间尺度解耦与稳定中间形态）与进程级命名空间隔离思想，定义 AI Agent LifeOS 将知识、记忆、技能、工具、调度和隔离环境组织为可执行系统的参考架构。
-aliases: [lifeos-executable-architecture, agent-lifeos-executable-architecture]
+aliases: [lifeos-executable-architecture, agent-lifeos-executable-architecture, LifeOS可执行参考架构, 快慢时间尺度解耦架构]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

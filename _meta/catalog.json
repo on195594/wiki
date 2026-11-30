@@ -19,12 +19,14 @@
       ],
       "aliases": [
         "agent-memory-architectures-comparison",
-        "agent-memory-evaluation-benchmarks"
+        "agent-memory-evaluation-benchmarks",
+        "Agent记忆架构对照",
+        "记忆评测基准对照"
       ],
       "volatility": "medium",
       "review_by": "2027-03-20",
       "verified_at": "2026-11-20",
-      "updated": "2026-11-20",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-experience-consolidation-loops",
@@ -58,12 +60,14 @@
       ],
       "aliases": [
         "cli-skills-mcp-a2a-comparison",
-        "agent-interoperability-paradigms"
+        "agent-interoperability-paradigms",
+        "工具互操作范式对照",
+        "Agent工具与协议选型"
       ],
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "mcp-stateless-architecture-and-authorization-boundaries",
@@ -95,12 +99,14 @@
         "research"
       ],
       "aliases": [
-        "ewd667-vs-ai-programming"
+        "ewd667-vs-ai-programming",
+        "EWD667与AI编程对比",
+        "自然语言编程批判对照"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "dijkstra-ai-programming-formalization"
@@ -116,7 +122,7 @@
       "path": "comparisons/hermes-vs-google-sre-agentic-incident-response.md",
       "type": "comparison",
       "title": "Agent 事故响应接入：职责与安全边界",
-      "description": "结合 2025–2026 有状态 SRE 实证基准断崖、基础设施 MCP 真实漏洞（I_log）、事务性不退化回退（R_undo）与持续浸泡门禁（G_soak），评估任意 Agent 接入生产事故响应的职责与安全边界。",
+      "description": "结合 2025–2026 有状态 SRE 实证基准断崖、基础设施 MCP 日志污点隔离与真实漏洞、事务性不退化回退及持续流量浸泡门禁，评估任意 Agent 接入生产事故响应的职责与安全边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -130,12 +136,14 @@
       ],
       "aliases": [
         "agent-incident-response-adoption",
-        "sre-agent-benchmarks-and-safety"
+        "sre-agent-benchmarks-and-safety",
+        "SRE智能体安全边界",
+        "事故响应准入评估"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "google-sre-gemini-cli-incident-response",
@@ -171,12 +179,14 @@
         "position-sizing"
       ],
       "aliases": [
-        "leontraveller-vs-ordinary-investor"
+        "leontraveller-vs-ordinary-investor",
+        "趋势交易与长期配置对比",
+        "双投资体系对照"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "leontraveller-trading-and-investment-system",
@@ -205,12 +215,14 @@
       ],
       "aliases": [
         "agent-autonomy-ladder",
-        "agent-autonomy-ladder-for-agent-workflows"
+        "agent-autonomy-ladder-for-agent-workflows",
+        "Agent自主度阶梯",
+        "工作流分级授权"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns",
@@ -247,12 +259,14 @@
       ],
       "aliases": [
         "closed-loop-learning",
-        "goal-engineering"
+        "goal-engineering",
+        "纠错到规则晋升",
+        "智能体闭环学习"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-19",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-experience-consolidation-loops"
@@ -285,12 +299,14 @@
         "workflow"
       ],
       "aliases": [
-        "context-engineering-for-agents"
+        "context-engineering-for-agents",
+        "Agent上下文工程",
+        "智能体上下文装配"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer",
@@ -324,12 +340,14 @@
       ],
       "aliases": [
         "agent-context-history-state",
-        "bounded-context-processing"
+        "bounded-context-processing",
+        "上下文历史与状态裁剪",
+        "有界上下文加工"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -352,7 +370,7 @@
       "path": "concepts/agent-context-prompt-tools-and-examples.md",
       "type": "concept",
       "title": "Agent Context — System Prompt, Tools and Examples",
-      "description": "说明 Agent 静态上下文面的设计：system prompt 作为操作简报（受静态配额 B_sys 约束）、窄工具面与四阶工具选择概率漏斗、可见不等于可用的级联，以及以行为为主的示例。",
+      "description": "说明 Agent 静态上下文面的设计：system prompt 作为受静态预算配额约束的操作简报、窄工具面与四阶工具选择概率漏斗、可见不等于可用的级联，以及以行为为主的示例。",
       "status": "stable",
       "tags": [
         "agent",
@@ -362,12 +380,14 @@
       ],
       "aliases": [
         "static-agent-context",
-        "prompt-tools-and-examples"
+        "prompt-tools-and-examples",
+        "Agent静态上下文",
+        "系统提示词与工具示例"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -402,12 +422,14 @@
         "devops"
       ],
       "aliases": [
-        "agent-lifecycle"
+        "agent-lifecycle",
+        "Agent开发生命周期",
+        "智能体工程生命周期"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -445,12 +467,14 @@
       ],
       "aliases": [
         "rubric-calibration",
-        "evaluator-calibration"
+        "evaluator-calibration",
+        "评测评分尺校准",
+        "Agent裁判校准"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -482,12 +506,14 @@
       "aliases": [
         "agent-execution-sandboxing",
         "browser-agent-isolation",
-        "agent-sandbox-isolation"
+        "agent-sandbox-isolation",
+        "执行沙箱与浏览器隔离",
+        "Agent沙箱安全边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-24",
       "verified_at": "2026-11-24",
-      "updated": "2026-11-24",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-security-architecture-and-prompt-injection-defense"
@@ -520,12 +546,14 @@
       ],
       "aliases": [
         "experience-consolidation-loop",
-        "agent-experience-consolidation"
+        "agent-experience-consolidation",
+        "经验固化闭环",
+        "Agent离线记忆巩固"
       ],
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -564,12 +592,14 @@
         "workflow"
       ],
       "aliases": [
-        "failure-loop-evaluation"
+        "failure-loop-evaluation",
+        "失败防回归闭环",
+        "故障闭环评测"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-23",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -588,7 +618,7 @@
       "path": "concepts/agent-harness-search-regularization.md",
       "type": "concept",
       "title": "Agent Harness 搜索正则化",
-      "description": "区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 ABC 防污染留出集、N_eff 有效样本量与 Goodhart 代理失真约束避免演化基准过拟合。",
+      "description": "区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 ABC 防污染留出集、聚类有效样本量与 Goodhart 代理失真约束避免演化基准过拟合。",
       "status": "stable",
       "tags": [
         "agent",
@@ -599,12 +629,14 @@
       ],
       "aliases": [
         "rrsi",
-        "harness-search-regularization"
+        "harness-search-regularization",
+        "Harness演化防过拟合",
+        "候选搜索正则化"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-23",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -638,12 +670,14 @@
       ],
       "aliases": [
         "agent-knowledge-evolution",
-        "meta-skills-evolution"
+        "meta-skills-evolution",
+        "Agent知识演化与元技能",
+        "元技能与外部记忆演化"
       ],
       "volatility": "medium",
       "review_by": "2027-02-18",
       "verified_at": "2026-11-18",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-experience-consolidation-loops"
@@ -669,12 +703,14 @@
       ],
       "aliases": [
         "agent-memory-pipeline",
-        "memory-reflection-planning"
+        "memory-reflection-planning",
+        "记忆反思规划流水线",
+        "生成式智能体记忆管线"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-20",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -697,7 +733,7 @@
       "path": "concepts/agent-orchestration-production-tradeoffs.md",
       "type": "concept",
       "title": "Agent Orchestration Production Tradeoffs",
-      "description": "比较生产级 Agent 编排拓扑在成本、延迟、控制和准确性之间的取舍，结合任务与拓扑的基准对照、错误放大量和选型经验规则，以及 pass^k / c_err / T_pivot / C_coord 裁决矩阵。",
+      "description": "比较生产级 Agent 编排拓扑在成本、延迟、控制和准确性之间的取舍，结合任务与拓扑的基准对照、错误放大量和选型经验规则，以及多轮连续成功率、错误相关性、不可逆枢轴事务与协调成本四维裁决矩阵。",
       "status": "stable",
       "tags": [
         "agent",
@@ -709,12 +745,14 @@
         "governance"
       ],
       "aliases": [
-        "agent-orchestration-tradeoffs"
+        "agent-orchestration-tradeoffs",
+        "Agent编排生产取舍",
+        "多智能体拓扑权衡"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -741,7 +779,7 @@
       "path": "concepts/agent-pre-deploy-regression-and-trace-debugging.md",
       "type": "concept",
       "title": "Agent 部署前结构回归与工具轨迹调试",
-      "description": "定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定与 MCP 带外追踪契约（T_otel）、部署前确定性零出站回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。",
+      "description": "定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定与 MCP 带外追踪及零敏感载荷契约、部署前确定性零出站回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -755,12 +793,14 @@
       ],
       "aliases": [
         "agent-pre-deploy-regression",
-        "tool-call-trace-debugging"
+        "tool-call-trace-debugging",
+        "部署前结构回归",
+        "工具调用轨迹调试"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-04",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -790,7 +830,7 @@
       "path": "concepts/agent-production-harness-and-cloud-runtime-boundaries.md",
       "type": "concept",
       "title": "Agent 生产级 Harness 与云端运行时边界",
-      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放与图超步检查点对照、跨版本钉扎与静默语义损坏防御、五窗口幂等对账恢复（D_replay / I_idem），以及 Agent-as-Code 的 PR 控制面。",
+      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放与图超步检查点对照、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。",
       "status": "stable",
       "tags": [
         "agent",
@@ -805,12 +845,14 @@
       "aliases": [
         "production-agent-harness",
         "cloud-agent-runtime-boundaries",
-        "harness-execution-boundary"
+        "harness-execution-boundary",
+        "生产级Harness边界",
+        "云端长程运行时恢复"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "agent-development-lifecycle"
@@ -839,7 +881,7 @@
       "path": "concepts/agent-research-evidence-gate.md",
       "type": "concept",
       "title": "Agent Research Evidence Gate",
-      "description": "结合 CRAG 三路纠偏、Self-RAG 批判维度、2025–2026 RL 搜索损失掩码与 LiveLedger / FoldAgent 过程停止门控，定义研究型 Agent 综合前的证据闸门及 I_ident / G_evid / F_rt / V_cov / L_ledger 裁决矩阵。",
+      "description": "结合 CRAG 三路纠偏、Self-RAG 批判维度、2025–2026 RL 搜索损失掩码与 LiveLedger / FoldAgent 过程停止门控，定义研究型 Agent 综合前的证据闸门及槽位可识别度、证据裕度、往返保真、验证覆盖与原子引文账本五维裁决矩阵。",
       "status": "stable",
       "tags": [
         "agent",
@@ -850,12 +892,14 @@
         "governance"
       ],
       "aliases": [
-        "evidence-gated-research"
+        "evidence-gated-research",
+        "研究证据闸门",
+        "综合前证据门禁"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-24",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -893,12 +937,14 @@
       ],
       "aliases": [
         "agent-resource-routing",
-        "model-routing-optimization"
+        "model-routing-optimization",
+        "Agent资源优化与模型路由",
+        "推理预算与缓存经济学"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-orchestration-production-tradeoffs",
@@ -933,12 +979,14 @@
       "aliases": [
         "agent-security-architecture",
         "prompt-injection-defense",
-        "lethal-trifecta"
+        "lethal-trifecta",
+        "Agent安全架构与抗提示注入",
+        "智能体致命三角防御"
       ],
       "volatility": "medium",
       "review_by": "2027-03-19",
       "verified_at": "2026-11-19",
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "agent-skill-provider-governance-boundary",
@@ -977,12 +1025,14 @@
         "workflow"
       ],
       "aliases": [
-        "self-validation-loop"
+        "self-validation-loop",
+        "Agent自我验证闭环",
+        "防篡改执行验证回路"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -1020,12 +1070,14 @@
       ],
       "aliases": [
         "skill-governance",
-        "reversible-skill-state"
+        "reversible-skill-state",
+        "Skill治理与可逆状态",
+        "程序性技能晋升门禁"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-experience-consolidation-loops"
@@ -1057,12 +1109,14 @@
       ],
       "aliases": [
         "skill-provider-boundary",
-        "agent-skill-provider"
+        "agent-skill-provider",
+        "Skill统一供给治理边界",
+        "困惑副手参数授权"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-skill-refactoring-methodology"
@@ -1095,12 +1149,14 @@
       ],
       "aliases": [
         "agentic-content-pipeline",
-        "content-pipeline-design-patterns"
+        "content-pipeline-design-patterns",
+        "Agent内容生产流水线",
+        "智能体内容工程模式"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
@@ -1138,12 +1194,14 @@
       "aliases": [
         "agentic-graphrag",
         "hierarchical-graphrag",
-        "multi-hop-graph-retrieval"
+        "multi-hop-graph-retrieval",
+        "图增强检索选型",
+        "多跳GraphRAG边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-24",
       "verified_at": "2026-11-24",
-      "updated": "2026-11-24",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "llm-context-engineering-layer"
@@ -1164,7 +1222,7 @@
       "path": "concepts/agentic-programming-system-engineering.md",
       "type": "concept",
       "title": "Agentic Programming as System Engineering",
-      "description": "定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由 D_replay / I_idem / T_otel / C_cancel / S_strict 五参数运行时契约。",
+      "description": "定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由持久化重放、预落盘幂等对账、带外语义追踪、取消清理背压与递归严格解析五项运行时契约。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1176,12 +1234,14 @@
         "debugging"
       ],
       "aliases": [
-        "agentic-programming"
+        "agentic-programming",
+        "智能体编程系统工程",
+        "确定性宿主与随机算子分层"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-context-engineering",
@@ -1219,12 +1279,14 @@
         "ai-coding"
       ],
       "aliases": [
-        "document-fidelity-risk"
+        "document-fidelity-risk",
+        "多轮文档保真风险",
+        "Agent文档静默改写防御"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-16",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -1246,7 +1308,7 @@
       "path": "concepts/ai-agent-human-outcome-design-principle.md",
       "type": "concept",
       "title": "AI Agent Human Outcome Design Principle",
-      "description": "用真实问题、可衡量结果和 Lee & See 三维信任边界约束 AI Agent 项目设计，结合 Horvitz 混合主动期望效用、任务边界中断成本与 2025–2026 主动式 Agent 基准校准打断门禁（含 I_iso / M_ctx / T_tax / G_human / U_interrupt 裁决矩阵）。",
+      "description": "用真实问题、可衡量结果和 Lee & See 三维信任边界约束 AI Agent 项目设计，结合 Horvitz 混合主动期望效用、任务边界中断成本与 2025–2026 主动式 Agent 基准校准打断门禁及并发隔离、上下文交接、端云脱敏、人类担责与主动打断效用五维裁决矩阵。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1258,12 +1320,14 @@
       ],
       "aliases": [
         "human-outcome-first-ai-agent-design",
-        "ai-automation-human-needs"
+        "ai-automation-human-needs",
+        "人类结果优先设计原则",
+        "主动式Agent打断门禁"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agentic-programming-system-engineering",
@@ -1301,12 +1365,14 @@
       ],
       "aliases": [
         "agent-tool-selection",
-        "tool-routing-for-ai-agents"
+        "tool-routing-for-ai-agents",
+        "Agent工具选择架构",
+        "多工具候选路由漏斗"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -1347,12 +1413,14 @@
         "ai-scaffolding-vs-substitution",
         "cognitive-offloading-with-ai",
         "accomplishment-hallucination",
-        "cognitive-surrender"
+        "cognitive-surrender",
+        "AI认知替代与技能形成",
+        "自动化讽刺与认知投降"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "ai-assumption-challenger-before-execution",
@@ -1375,7 +1443,7 @@
       "path": "concepts/ai-assumption-challenger-before-execution.md",
       "type": "concept",
       "title": "AI Assumption Challenger Before Execution",
-      "description": "结合事前验尸前瞻性后见之明原典、2024–2026 多轮迎合退化与权重纠缠实证及新会话隔离架构（C_challenge），在复杂方案执行前实施去人称化假设挑战与反迎合压力测试。",
+      "description": "结合事前验尸前瞻性后见之明原典、2024–2026 多轮迎合退化与权重纠缠实证及新会话隔离挑战契约，在复杂方案执行前实施第三人称去人称化假设挑战与反迎合压力测试。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1388,12 +1456,14 @@
       "aliases": [
         "ai-assumption-challenger",
         "pre-execution-red-team",
-        "claude-creative-sounding-board"
+        "claude-creative-sounding-board",
+        "执行前假设挑战",
+        "事前验尸与反迎合测试"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -1429,12 +1499,14 @@
         "ai-code-review-governance",
         "code-review-convergence",
         "agentic-code-review",
-        "orchestration-tax"
+        "orchestration-tax",
+        "AI代码审查治理与收敛",
+        "代码审查容量与追溯边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -1468,12 +1540,14 @@
         "governance"
       ],
       "aliases": [
-        "coding-agent-workflow-types"
+        "coding-agent-workflow-types",
+        "AI编程协作工作流类型",
+        "编码智能体四种交互模式"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order",
@@ -1504,12 +1578,14 @@
       ],
       "aliases": [
         "coding-context-budget",
-        "context-budget-management"
+        "context-budget-management",
+        "编码助手上下文预算管理",
+        "工具中间载荷隔离"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "llm-context-engineering-layer",
@@ -1548,12 +1624,14 @@
       "aliases": [
         "ai-delegation-patterns",
         "local-cloud-llm-delegation-patterns",
-        "pm-agent-delegation-patterns"
+        "pm-agent-delegation-patterns",
+        "端云混合任务委派模式",
+        "Agent任务包与交叉审查"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-autonomy-ladder-for-hermes-workflows"
@@ -1620,12 +1698,14 @@
       ],
       "aliases": [
         "chat-agent-session-routing",
-        "chat-to-agent-routing"
+        "chat-to-agent-routing",
+        "聊天到Agent会话路由",
+        "消息通道容器键隔离"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-16",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
@@ -1654,12 +1734,14 @@
         "cron"
       ],
       "aliases": [
-        "claude-code-tips"
+        "claude-code-tips",
+        "Claude-Code实用工作流技巧",
+        "终端编码代理实操要点"
       ],
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-11-11",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "ai-coding-assistant-context-budget-management",
@@ -1691,12 +1773,14 @@
         "tool"
       ],
       "aliases": [
-        "codex-workflow-layering"
+        "codex-workflow-layering",
+        "Codex工作流分层职责",
+        "AGENTS与技能配置分层"
       ],
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-11-19",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-ai-workflow-formalization-principles",
@@ -1786,12 +1870,14 @@
       ],
       "aliases": [
         "周期股低PE",
-        "利润正常化"
+        "利润正常化",
+        "earnings-normalization",
+        "cyclical-low-pe-trap"
       ],
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -1817,12 +1903,14 @@
       "aliases": [
         "利润现金转化",
         "应计质量",
-        "盈利现金含量"
+        "盈利现金含量",
+        "accrual-earnings-quality",
+        "profit-cash-conversion"
       ],
       "volatility": "low",
       "review_by": "2027-11-15",
       "verified_at": "2026-11-15",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "company-analysis-decision-map",
@@ -1847,12 +1935,14 @@
       "aliases": [
         "现金流估值口径",
         "自由现金流",
-        "所有者盈余"
+        "所有者盈余",
+        "fcf-valuation-basis",
+        "owner-earnings-and-fcf"
       ],
       "volatility": "low",
       "review_by": "2027-11-15",
       "verified_at": "2026-11-15",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -1879,12 +1969,14 @@
       ],
       "aliases": [
         "增长与再投资",
-        "投入资本回报率"
+        "投入资本回报率",
+        "roic-and-reinvestment-rate",
+        "intangible-adjusted-roic"
       ],
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion"
@@ -1909,12 +2001,14 @@
       ],
       "aliases": [
         "反向估值",
-        "价格隐含预期"
+        "价格隐含预期",
+        "expectations-investing",
+        "reverse-dcf-expectations"
       ],
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "free-cash-flow-and-valuation-basis",
@@ -1943,12 +2037,14 @@
       ],
       "aliases": [
         "companyos-to-lifeos",
-        "filesystem-philosophy"
+        "filesystem-philosophy",
+        "文件系统即状态哲学",
+        "CompanyOS到LifeOS治理"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -1977,12 +2073,14 @@
       ],
       "aliases": [
         "constrained-toolbox-loop",
-        "toolbox-evaluator-loop"
+        "toolbox-evaluator-loop",
+        "受限工具箱评估闭环",
+        "客观评估器防扩散回路"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-11",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-orchestration-production-tradeoffs",
@@ -2046,12 +2144,14 @@
         "typed-boundary"
       ],
       "aliases": [
-        "deterministic-llm-boundary"
+        "deterministic-llm-boundary",
+        "确定性分析与LLM推理边界",
+        "概率语义分类与确定性聚合"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -2083,12 +2183,14 @@
         "note"
       ],
       "aliases": [
-        "dijkstra-ai-programming"
+        "dijkstra-ai-programming",
+        "Dijkstra形式化编程启发",
+        "AI编程规格化与验证边界"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "dijkstra-ewd667-vs-ai-programming-article",
@@ -2177,12 +2279,14 @@
       ],
       "aliases": [
         "family-education-model",
-        "education-operating-model"
+        "education-operating-model",
+        "家庭教育运行模型",
+        "教育自主胜任与工作记忆边界"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-15",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -2248,12 +2352,14 @@
       ],
       "aliases": [
         "aca-optimizer-case",
-        "andean-condor-algorithm"
+        "andean-condor-algorithm",
+        "ACA优化器评估预算解析",
+        "固定预算种群参数核对"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": "2026-11-04",
-      "updated": "2026-11-05",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "production-ai-agent-evaluation-framework"
@@ -2267,7 +2373,7 @@
       "path": "concepts/google-sre-gemini-cli-incident-response.md",
       "type": "concept",
       "title": "Google SRE Gemini CLI Incident Response Pattern",
-      "description": "结合 Google SRE 错误预算燃烧率、MTTM 延迟分解、云故障变更致因实证、遥测算子下推（Q_push）与人机协同自动化惊奇防御，定义受控 Agent 接入生产事故响应的工程模式。",
+      "description": "结合 Google SRE 错误预算燃烧率、MTTM 延迟分解、云故障变更致因实证、确定性遥测算子下推与人机协同自动化惊奇防御，定义受控 Agent 接入生产事故响应的工程模式。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2280,12 +2386,14 @@
       ],
       "aliases": [
         "gemini-cli-incident-response",
-        "sre-agentic-incident-response"
+        "sre-agentic-incident-response",
+        "Google-SRE受控事故响应模式",
+        "错误预算燃烧率与先止血模式"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-autonomy-ladder-for-hermes-workflows",
@@ -2319,12 +2427,14 @@
       ],
       "aliases": [
         "active-surface-lifecycle",
-        "agent-active-surface-lifecycle-governance"
+        "agent-active-surface-lifecycle-governance",
+        "活跃治理面生命周期",
+        "常驻规则重基线与退役"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-19",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "system-governance-operating-model"
@@ -2361,12 +2471,14 @@
         "decision"
       ],
       "aliases": [
-        "agent-workflow-layering-and-adoption-order"
+        "agent-workflow-layering-and-adoption-order",
+        "Agent工作流分层与落地顺序",
+        "程序化工具编排采用边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -2400,12 +2512,14 @@
         "governance"
       ],
       "aliases": [
-        "agent-ai-workflow-formalization-principles"
+        "agent-ai-workflow-formalization-principles",
+        "AI工作流形式化原则",
+        "自然语言意图收敛与可回滚边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "dijkstra-ai-programming-formalization"
@@ -2439,12 +2553,14 @@
         "decision"
       ],
       "aliases": [
-        "agent-context-engineering-design-priorities"
+        "agent-context-engineering-design-priorities",
+        "上下文工程设计优先级",
+        "预算排序压缩与历史衰减"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer"
@@ -2460,7 +2576,7 @@
       "path": "concepts/hermes-context-layer-operating-rules.md",
       "type": "concept",
       "title": "AI Agent Context Layer Operating Rules",
-      "description": "定义 AI Agent context layer 在检索、压缩、路由和执行前装配中的操作规则，结合 MemGPT 虚拟上下文分层与参数化预算/探针契约（B_ctx / U_blk / R_probe）。",
+      "description": "定义 AI Agent context layer 在检索、压缩、路由和执行前装配中的操作规则，结合 MemGPT 虚拟上下文分层与分层预算配额、片段边际价值密度及关键事实保留探针契约。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2473,12 +2589,14 @@
       ],
       "aliases": [
         "context-layer-rules",
-        "agent-context-layer-operating-rules"
+        "agent-context-layer-operating-rules",
+        "上下文层装配操作规则",
+        "虚拟上下文分页与事实保留"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-context-engineering-design-priorities",
@@ -2544,12 +2662,14 @@
       ],
       "aliases": [
         "knowledge-base-operating-flow",
-        "agent-knowledge-base-operating-flow"
+        "agent-knowledge-base-operating-flow",
+        "共享知识库端到端运行流程",
+        "知识摄取编译与回写闭环"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2580,12 +2700,14 @@
         "knowledge-freshness",
         "claim-evidence",
         "stale-knowledge",
-        "agent-knowledge-freshness-and-claim-evidence"
+        "agent-knowledge-freshness-and-claim-evidence",
+        "知识新鲜度与证据绑定",
+        "两步证据导航与引用支持度"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-19",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture",
@@ -2612,7 +2734,7 @@
       "path": "concepts/hermes-layer-routing-decision-checklist.md",
       "type": "concept",
       "title": "AI Agent Layer Routing Decision Checklist",
-      "description": "以内容归属、执行方法、触发方式、外部能力和运行状态五个正交职责维度及晋升门禁（B_act / P_skill / G_promo）判断 AI Agent 层间路由。",
+      "description": "以内容归属、执行方法、触发方式、外部能力和运行状态五个正交职责维度，结合跨会话激活频率、技能执行增益与晋升净效用门禁判断 AI Agent 层间路由。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2625,12 +2747,14 @@
       ],
       "aliases": [
         "layer-routing-checklist",
-        "agent-layer-routing-decision-checklist"
+        "agent-layer-routing-decision-checklist",
+        "Agent五维层间路由清单",
+        "知识记忆技能与工具分层判据"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
@@ -2660,12 +2784,14 @@
       ],
       "aliases": [
         "lifeos-executable-architecture",
-        "agent-lifeos-executable-architecture"
+        "agent-lifeos-executable-architecture",
+        "LifeOS可执行参考架构",
+        "快慢时间尺度解耦架构"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "companyos-to-lifeos-filesystem-philosophy",
@@ -2695,12 +2821,14 @@
       ],
       "aliases": [
         "lifeos-layer-boundary",
-        "agent-lifeos-layer-boundary-contract"
+        "agent-lifeos-layer-boundary-contract",
+        "LifeOS七层边界契约",
+        "保护域与层间升降级规则"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-15",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-lifeos-executable-architecture",
@@ -2731,12 +2859,14 @@
       ],
       "aliases": [
         "memory-governance",
-        "agent-memory-governance-notes"
+        "agent-memory-governance-notes",
+        "Agent记忆治理要点",
+        "记忆幂律衰减与双时态路由"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-20",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -2767,12 +2897,14 @@
       "aliases": [
         "layer-boundaries",
         "memory-skill-wiki-boundaries",
-        "agent-memory-skills-wiki-boundaries"
+        "agent-memory-skills-wiki-boundaries",
+        "记忆技能与Wiki归属边界",
+        "情景语义与程序记忆分层"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -2804,12 +2936,14 @@
       "aliases": [
         "model-specific-harness",
         "harness-profiles",
-        "agent-model-specific-harness-profiles"
+        "agent-model-specific-harness-profiles",
+        "分模型Harness适配配置",
+        "模型特性与验证叠加层"
       ],
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-agent-workflow-layering-and-adoption-order",
@@ -2828,7 +2962,7 @@
       "path": "concepts/hermes-python-engineering-capability-checklist.md",
       "type": "concept",
       "title": "AI Agent Python Engineering Capability Checklist",
-      "description": "列出 AI Agent 执行 Python 工程任务时的流式输入、边沿与电平触发取消清理、队列内存背压（C_cancel）、Pydantic v2 递归严格解析与判别联合（S_strict）、Python 3.14–3.15 自由线程 GIL 门禁及按变更压力选择最小设计边界。",
+      "description": "列出 AI Agent 执行 Python 工程任务时的流式输入、边沿与电平触发屏蔽取消清理、有界队列内存背压、Pydantic v2 递归严格解析与判别联合分派、Python 3.14–3.15 自由线程 GIL 门禁及按变更压力选择最小设计边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2843,12 +2977,14 @@
         "typed-boundary"
       ],
       "aliases": [
-        "agent-python-engineering-capability-checklist"
+        "agent-python-engineering-capability-checklist",
+        "Python工程能力检查清单",
+        "异步取消背压与严格类型清单"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -2887,12 +3023,14 @@
       "aliases": [
         "retrieval-priority",
         "answer-path",
-        "agent-retrieval-priority-and-answer-path"
+        "agent-retrieval-priority-and-answer-path",
+        "检索优先级与回答路径",
+        "新鲜度门禁与度阻尼扩展"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2924,12 +3062,14 @@
       ],
       "aliases": [
         "skill-refactoring",
-        "agent-skill-refactoring-methodology"
+        "agent-skill-refactoring-methodology",
+        "Agent技能重构方法论",
+        "渐进式披露与状态分离重构"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-14",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -2959,12 +3099,14 @@
       "aliases": [
         "wiki-health-check",
         "wiki-lint-standards",
-        "agent-wiki-lint-and-health-check-standards"
+        "agent-wiki-lint-and-health-check-standards",
+        "Wiki健康检查与Lint规范",
+        "知识库自动门禁与人工审查标准"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-wiki-page-writing-standards"
@@ -2994,12 +3136,14 @@
       "aliases": [
         "page-writing-standards",
         "wiki-writing-standards",
-        "agent-wiki-page-writing-standards"
+        "agent-wiki-page-writing-standards",
+        "Wiki正式页写作规范",
+        "知识页结构与关系声明标准"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -3026,12 +3170,14 @@
         "operating-model"
       ],
       "aliases": [
-        "personal-finance-and-education-fund-model"
+        "personal-finance-and-education-fund-model",
+        "家庭资金三桶分层模型",
+        "教育金与序列回报风险匹配"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -3054,7 +3200,7 @@
       "path": "concepts/human-machine-scientific-discovery-verification-scarcity.md",
       "type": "concept",
       "title": "Human-Machine Scientific Discovery and Verification Scarcity",
-      "description": "区分 de Bruijn 准则与 LCF 架构，结合 Flyspeck 形式化规约边界与 Rosenthal 抽屉问题（File Drawer Problem），以分层验证、范围化负面结果和人类评审约束机器候选丰沛时代的知识准入。",
+      "description": "区分 de Bruijn 准则与 LCF 架构，结合 Flyspeck 形式化规约边界、Rosenthal 抽屉问题和 EVA 的计算指标与功能实测案例，以分层验证、范围化负面结果和人类评审约束科学知识准入。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3067,12 +3213,14 @@
       "aliases": [
         "verification-scarcity",
         "abundant-experiments-scarce-review",
-        "human-machine-mathematical-discovery"
+        "human-machine-mathematical-discovery",
+        "人机科学发现与验证稀缺",
+        "候选丰沛时代的分层验证准入"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-12",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-self-validation-loops"
@@ -3090,7 +3238,7 @@
       "path": "concepts/investment-risk-control-framework.md",
       "type": "concept",
       "title": "Investment Risk Control Framework",
-      "description": "汇总可参数化的长期配置、主动交易、名义敞口与同驱动簇门禁（G_max / R_cluster）、回撤恢复双曲方程、杠杆 ETF 二次方方差损耗边界与行为纪律运行规则。",
+      "description": "汇总可参数化的长期配置、主动交易、总名义敞口与同驱动簇风险上限门禁、回撤恢复双曲方程、杠杆 ETF 二次方方差损耗边界与行为纪律运行规则。",
       "status": "stable",
       "tags": [
         "investment",
@@ -3099,12 +3247,14 @@
       ],
       "aliases": [
         "investment-operating-rules",
-        "personal-investment-operating-rules"
+        "personal-investment-operating-rules",
+        "投资风险控制框架",
+        "核心进攻双层风控规则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "household-fund-layering-model",
@@ -3137,12 +3287,14 @@
         "risk-control"
       ],
       "aliases": [
-        "leontraveller-investment-system"
+        "leontraveller-investment-system",
+        "趋势跟踪主动交易体系",
+        "顺势止损与控回撤交易纪律"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "money-as-tool-and-investment-vs-consumption-framework"
@@ -3172,12 +3324,14 @@
       ],
       "aliases": [
         "life-operating-system",
-        "lifeos-framework"
+        "lifeos-framework",
+        "LifeOS个人操作系统总览",
+        "跨域参数耦合与治理模板"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-15",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "companyos-to-lifeos-filesystem-philosophy",
@@ -3208,12 +3362,14 @@
         "context-engineering"
       ],
       "aliases": [
-        "context-engineering-layer"
+        "context-engineering-layer",
+        "LLM上下文工程层",
+        "上下文化分块重排与保真裁剪"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "llm-engineering-knowledge-map"
@@ -3243,12 +3399,14 @@
         "deployment"
       ],
       "aliases": [
-        "llm-knowledge-map"
+        "llm-knowledge-map",
+        "LLM工程知识地图",
+        "大模型系统能力导航图"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "llm-context-engineering-layer",
@@ -3276,12 +3434,14 @@
         "architecture"
       ],
       "aliases": [
-        "summary-identification"
+        "summary-identification",
+        "摘要前置证据识别步骤",
+        "部分识别边界与诚实留白"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "llm-engineering-knowledge-map"
@@ -3313,12 +3473,14 @@
         "networking"
       ],
       "aliases": [
-        "local-first-sync-recoverable-transactions"
+        "local-first-sync-recoverable-transactions",
+        "本地优先确认镜像同步",
+        "Outbox待提交事务与冲突策略"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-16",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agent-development-lifecycle"
@@ -3335,7 +3497,7 @@
       "path": "concepts/loop-engineering-hermes-agent-workflow.md",
       "type": "concept",
       "title": "Loop Engineering for AI Agent Workflows",
-      "description": "定义 AI Agent 工作流中计划、执行、验证和修正的 loop engineering 方法，含离散控制 Lyapunov 变体收敛判据与 L_auto / E_first / V_loop / ρ_rev 参数化裁决矩阵。",
+      "description": "定义 AI Agent 工作流中计划、执行、验证和修正的 loop engineering 方法，含离散控制 Lyapunov 变体收敛判据及阶段自主度、首次编辑经济性、循环势函数熔断与人类审查队列利用率四维裁决矩阵。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3348,12 +3510,14 @@
       ],
       "aliases": [
         "loop-engineering",
-        "loop-engineering-agent-workflow"
+        "loop-engineering-agent-workflow",
+        "Agent工作流循环工程",
+        "有界修复循环与不动点熔断"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -3391,12 +3555,14 @@
       "aliases": [
         "mcp-stateless-architecture",
         "mcp-authorization-boundaries",
-        "model-context-protocol-2026"
+        "model-context-protocol-2026",
+        "无状态MCP架构与授权边界",
+        "MCP令牌隔离与安全规范"
       ],
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
@@ -3427,12 +3593,14 @@
       ],
       "aliases": [
         "money-as-tool",
-        "investment-vs-consumption"
+        "investment-vs-consumption",
+        "金钱工具观与投消区分框架",
+        "现金缓冲与自我投资评估"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "ordinary-investor-investment-system",
@@ -3458,12 +3626,14 @@
       ],
       "aliases": [
         "multiagent-systemic-failures",
-        "correlated-agent-failures"
+        "correlated-agent-failures",
+        "多智能体同错共振与失效",
+        "群体协同系统性风险"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -3492,12 +3662,14 @@
         "note"
       ],
       "aliases": [
-        "ordinary-investor-system"
+        "ordinary-investor-system",
+        "普通投资者长期配置体系",
+        "恒定混合再平衡与制度化投资"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "money-as-tool-and-investment-vs-consumption-framework"
@@ -3532,12 +3704,14 @@
       ],
       "aliases": [
         "personal-growth-model",
-        "growth-operating-model"
+        "growth-operating-model",
+        "个人成长运行模型",
+        "刻意练习边界与双环复盘"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-15",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -3568,12 +3742,14 @@
       ],
       "aliases": [
         "agent-production-baselines",
-        "llm-latency-cost-baselines"
+        "llm-latency-cost-baselines",
+        "生产Agent延迟与成本基线",
+        "非劣效检验与摊销成本观测"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -3593,7 +3769,7 @@
       "path": "concepts/production-ai-agent-evaluation-framework.md",
       "type": "concept",
       "title": "Production AI Agent Evaluation Framework",
-      "description": "定义生产级 AI Agent 的检索、生成、行为与运营四层评估框架，含轨迹与任务结果关联及 N_eff / J_judge / Δ_NI / C_amort 参数化评估与发布门禁裁决矩阵；工具轨迹六步调试与结构回归探针见子页。",
+      "description": "定义生产级 AI Agent 的检索、生成、行为与运营四层评估框架，含轨迹与任务结果关联及有效独立样本量、裁判偏差校准、非劣效边界与全周期摊销成本四维发布门禁；工具轨迹六步调试与结构回归探针见子页。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3604,12 +3780,14 @@
         "workflow"
       ],
       "aliases": [
-        "agent-evaluation-framework"
+        "agent-evaluation-framework",
+        "生产级AI-Agent四层评估框架",
+        "检索生成行为与运营评估门禁"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "llm-engineering-knowledge-map",
@@ -3653,12 +3831,14 @@
       ],
       "aliases": [
         "progressive-vault-growth",
-        "incremental-knowledge-growth"
+        "incremental-knowledge-growth",
+        "知识系统渐进式生长原则",
+        "卡片盒自底向上演化"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -3688,12 +3868,14 @@
       ],
       "aliases": [
         "public-info-monitoring",
-        "monitoring-automation-methodology"
+        "monitoring-automation-methodology",
+        "公开信息只读监控方法论",
+        "变点检测与低基率告警降噪"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "agent-development-lifecycle",
@@ -3724,12 +3906,14 @@
       ],
       "aliases": [
         "repeated-measures-power",
-        "pseudo-replication-in-ai-evaluation"
+        "pseudo-replication-in-ai-evaluation",
+        "AI评测伪重复与统计功效",
+        "设计效应与聚类有效样本量"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-23",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -3749,7 +3933,7 @@
       "path": "concepts/repository-level-code-intelligence-layer.md",
       "type": "concept",
       "title": "Repository-Level Code Intelligence Layer",
-      "description": "定义仓库级代码智能层：区分词法、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP），对比图引导/SBFL/结构分块定位范式，结合版本共变耦合（ROSE）与 AGENTS.md 正反实证及 R_loc / P_sym / H_ctx / C_co 参数化门禁装配低噪音上下文。",
+      "description": "定义仓库级代码智能层：区分词法、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP），对比图引导、SBFL 与结构分块定位范式，结合版本共变耦合（ROSE）、AGENTS.md 正反实证及定位成本、符号精度、常驻净效用与共变影响半径四维门禁装配低噪音上下文。",
       "status": "stable",
       "tags": [
         "ai-coding",
@@ -3760,12 +3944,14 @@
         "project"
       ],
       "aliases": [
-        "repo-code-intelligence"
+        "repo-code-intelligence",
+        "仓库级代码智能层",
+        "语法AST与编译器语义索引图谱"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "ai-coding-assistant-context-budget-management",
@@ -3797,12 +3983,14 @@
       ],
       "aliases": [
         "se-laws-architecture",
-        "architecture-engineering-laws"
+        "architecture-engineering-laws",
+        "软件工程架构法则",
+        "分布式权衡与隐式接口法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3823,12 +4011,14 @@
       ],
       "aliases": [
         "se-laws-decisions",
-        "decision-engineering-laws"
+        "decision-engineering-laws",
+        "软件工程决策与认知偏差法则",
+        "证伪思维与奥卡姆剃刀法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3849,12 +4039,14 @@
       ],
       "aliases": [
         "se-laws-design",
-        "design-engineering-laws"
+        "design-engineering-laws",
+        "软件工程设计法则",
+        "知识重复与耦合控制法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3875,12 +4067,14 @@
       ],
       "aliases": [
         "se-laws-planning",
-        "planning-engineering-laws"
+        "planning-engineering-laws",
+        "软件工程规划与估算法则",
+        "代理指标失真与优化时机法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3901,12 +4095,14 @@
       ],
       "aliases": [
         "se-laws-quality",
-        "quality-engineering-laws"
+        "quality-engineering-laws",
+        "软件工程质量与演化法则",
+        "破窗效应与技术债维护法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3928,12 +4124,14 @@
       ],
       "aliases": [
         "se-laws-scale",
-        "scale-engineering-laws"
+        "scale-engineering-laws",
+        "软件工程规模与加速法则",
+        "串行瓶颈与规模化扩展法则"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3954,12 +4152,14 @@
       ],
       "aliases": [
         "se-laws-teams",
-        "team-engineering-laws"
+        "team-engineering-laws",
+        "软件工程团队与组织法则",
+        "沟通开销与康威定律地图"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -3983,12 +4183,14 @@
         "linux"
       ],
       "aliases": [
-        "grounded-agent-environment"
+        "grounded-agent-environment",
+        "有状态Agent环境与权威终态验证",
+        "环境任务与验证器三元评测"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -4022,12 +4224,14 @@
         "governance"
       ],
       "aliases": [
-        "subagent-patterns"
+        "subagent-patterns",
+        "子代理编排模式",
+        "并发分片与跨边界委托模式"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
@@ -4065,12 +4269,14 @@
       ],
       "aliases": [
         "system-governance-model",
-        "lifeos-governance-model"
+        "lifeos-governance-model",
+        "系统治理运行模型",
+        "分层边界与长期维护治理"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-12",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -4102,12 +4308,14 @@
         "governance"
       ],
       "aliases": [
-        "typed-agent-boundaries"
+        "typed-agent-boundaries",
+        "类型化AI-Agent边界",
+        "强类型契约与受限解码边界"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "dijkstra-ai-programming-formalization",
@@ -4144,12 +4352,14 @@
       ],
       "aliases": [
         "wiki-ingestion",
-        "knowledge-ingestion"
+        "knowledge-ingestion",
+        "Wiki外部材料入库流程",
+        "公开准入审查与编译归档"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -4178,12 +4388,14 @@
       ],
       "aliases": [
         "work-career-model",
-        "career-operating-model"
+        "career-operating-model",
+        "工作与职业运行模型",
+        "人力资本分层与探索利用平衡"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -4211,12 +4423,14 @@
       ],
       "aliases": [
         "nimbus-framework",
-        "cloudflare-nimbus"
+        "cloudflare-nimbus",
+        "Nimbus文档框架",
+        "Agent可读文档站点方案"
       ],
       "volatility": "high",
       "review_by": "2027-01-30",
       "verified_at": "2026-11-06",
-      "updated": "2026-11-10",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-retrieval-priority-and-answer-path"
@@ -4241,12 +4455,14 @@
       ],
       "aliases": [
         "shared-agent-context",
-        "cross-agent-wiki-index"
+        "cross-agent-wiki-index",
+        "Agent共享Wiki检索入口",
+        "跨客户端知识库只读路由"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules"
@@ -4279,12 +4495,14 @@
       ],
       "aliases": [
         "agent-primary-paper-map",
-        "agent-architecture-paper-map"
+        "agent-architecture-paper-map",
+        "Agent架构一手论文地图",
+        "智能体奠基论文与生产原语索引"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "agentic-programming-system-engineering"
@@ -4312,7 +4530,7 @@
       "path": "queries/combining-two-investment-frameworks.md",
       "type": "query",
       "title": "Combining Two Investment Frameworks",
-      "description": "回答如何基于行为投资组合理论（BPT-MA）与参数化风控门禁（L / δ vs 1R / G_max / R_cluster / R_open / D_max）同时使用长期配置与主动交易框架而不混仓混规则。",
+      "description": "回答如何基于多账户行为投资组合理论（BPT-MA）及流动性安全垫、重平衡带宽与单笔风险单位、名义敞口、同驱动簇、在途总风险及回撤熔断门禁，同时使用长期配置与主动交易框架而不混仓混规则。",
       "status": "stable",
       "tags": [
         "investment",
@@ -4321,12 +4539,14 @@
         "lifeos"
       ],
       "aliases": [
-        "how-i-should-use-these-two-investment-frameworks"
+        "how-i-should-use-these-two-investment-frameworks",
+        "长期配置与主动交易双框架协同",
+        "核心仓与进攻仓分层分工"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "ordinary-investor-investment-system",
@@ -4404,12 +4624,14 @@
       "aliases": [
         "agent-experience-capability-assessment",
         "hermes-dreaming-assessment",
-        "hermes-experience-consolidation-snapshot"
+        "hermes-experience-consolidation-snapshot",
+        "经验固化能力通用评估",
+        "离线记忆巩固历史快照"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "agent-experience-consolidation-loops",
@@ -4428,7 +4650,7 @@
       "path": "queries/hermes-layer-routing-edge-cases.md",
       "type": "query",
       "title": "AI Agent Layer Routing Edge Cases",
-      "description": "沉淀 AI Agent layer routing 中容易混淆的 10 类边界案例，并结合正交职责分量与晋升门禁（B_act / P_skill / G_promo）给出裁决规则。",
+      "description": "沉淀 AI Agent layer routing 中容易混淆的 10 类边界案例，并结合五个正交职责分量与跨会话激活频率、技能执行增益及晋升净效用门禁给出裁决规则。",
       "status": "stable",
       "tags": [
         "agent",
@@ -4440,12 +4662,14 @@
       ],
       "aliases": [
         "layer-routing-edge-cases",
-        "agent-layer-routing-edge-cases"
+        "agent-layer-routing-edge-cases",
+        "Agent层间路由十大边界案例",
+        "跨层易混场景职责裁决"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-layer-routing-decision-checklist",
@@ -4472,12 +4696,14 @@
       ],
       "aliases": [
         "layer-routing-samples",
-        "agent-layer-routing-sample-cases"
+        "agent-layer-routing-sample-cases",
+        "Agent层间路由典型样例",
+        "五层职责归类校准示例"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "hermes-layer-routing-decision-checklist",
@@ -4501,12 +4727,14 @@
       "aliases": [
         "wiki-freshness-migration-principles",
         "wiki-freshness-plan",
-        "claim-evidence-workflow"
+        "claim-evidence-workflow",
+        "知识新鲜度改造历史方案",
+        "证据绑定与局部复查演进记录"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-12",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-freshness-and-claim-evidence"
@@ -4538,12 +4766,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-use-agent-for-ai-coding-with-typed-boundaries"
+        "how-i-should-use-agent-for-ai-coding-with-typed-boundaries",
+        "类型化边界反熵AI编程实践",
+        "受控沙箱与单意图清理工作流"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "typed-ai-agent-boundaries",
@@ -4576,12 +4806,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-decide-between-doing-nothing-and-taking-action"
+        "how-i-should-decide-between-doing-nothing-and-taking-action",
+        "条件化等待与行动偏误裁决",
+        "交易换手摩擦与静默边界"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "pre-trade-risk-checklist",
@@ -4612,12 +4844,14 @@
         "risk-control"
       ],
       "aliases": [
-        "how-i-should-review-a-losing-position"
+        "how-i-should-review-a-losing-position",
+        "亏损仓位复盘与处置效应鉴别",
+        "正常波动与结构失效区分方法"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "pre-trade-risk-checklist",
@@ -4646,12 +4880,14 @@
         "governance"
       ],
       "aliases": [
-        "how-i-should-keep-my-trading-system-small-and-executable"
+        "how-i-should-keep-my-trading-system-small-and-executable",
+        "精简可执行交易系统规则控制",
+        "快省启发式与防规则膨胀"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "trading-lessons-to-hard-rules",
@@ -4685,12 +4921,14 @@
         "open-knowledge-format",
         "knowledge-object",
         "llm-wiki",
-        "okf-for-agent-wiki-governance-assessment"
+        "okf-for-agent-wiki-governance-assessment",
+        "OKF开放知识格式治理评估",
+        "机器可读知识库增强边界"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-26",
+      "updated": "2026-11-29",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -4723,12 +4961,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-scale-into-and-out-of-a-position"
+        "how-i-should-scale-into-and-out-of-a-position",
+        "顺势分批进出仓与风险合并",
+        "加减仓与情绪摊平鉴别"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "pre-trade-risk-checklist",
@@ -4757,12 +4997,14 @@
         "risk-control"
       ],
       "aliases": [
-        "how-i-should-size-a-position"
+        "how-i-should-size-a-position",
+        "基于风险预算的单笔仓位核算",
+        "固定比例风险与分数凯利定仓"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "investment-risk-control-framework",
@@ -4791,12 +5033,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-build-a-post-trade-review-loop"
+        "how-i-should-build-a-post-trade-review-loop",
+        "盘后交易复盘闭环构建",
+        "过程合规与R倍数分布复盘"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "pre-trade-risk-checklist",
@@ -4819,7 +5063,7 @@
       "path": "queries/pre-trade-risk-checklist.md",
       "type": "query",
       "title": "Investment Pre-Trade Risk Checklist",
-      "description": "提供下单前快速检查清单与参数化风险门禁（1R / G_max / R_cluster / R_open / D_max / δ），用于拦截情绪单、越权单和无退出计划交易。",
+      "description": "提供下单前快速检查清单与单笔风险单位、总名义敞口、同驱动簇风险、在途总风险、最大回撤熔断及核心仓重平衡带宽门禁，用于拦截情绪单、越权单和无退出计划交易。",
       "status": "stable",
       "tags": [
         "investment",
@@ -4829,12 +5073,14 @@
       ],
       "aliases": [
         "pre-trade-checklist",
-        "my-investment-pre-trade-checklist"
+        "my-investment-pre-trade-checklist",
+        "下单前风险快速检查清单",
+        "交易前参数化风控拦截表"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "investment-risk-control-framework",
@@ -4864,12 +5110,14 @@
         "debugging"
       ],
       "aliases": [
-        "how-i-should-detect-repeat-mistakes-in-my-trading"
+        "how-i-should-detect-repeat-mistakes-in-my-trading",
+        "重复交易错误识别与防假阳性",
+        "过程违背与合规亏损分离"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "post-trade-review-loop",
@@ -4900,12 +5148,14 @@
       ],
       "aliases": [
         "se-laws-decision-map",
-        "software-laws-index"
+        "software-laws-index",
+        "软件工程法则问题决策地图",
+        "56条工程经验法则检索入口"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-10",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "software-engineering-laws-architecture",
@@ -4981,12 +5231,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-convert-trading-lessons-into-hard-rules"
+        "how-i-should-convert-trading-lessons-into-hard-rules",
+        "交易教训升级硬规则判据",
+        "执行意图结构与规则修剪"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "repeat-mistake-detection-in-trading",
@@ -5009,7 +5261,7 @@
       "path": "queries/when-not-to-trade.md",
       "type": "query",
       "title": "When Not to Trade",
-      "description": "回答哪些情境下默认不交易、不加仓或先暂停决策，结合个人投资者过度交易损耗实证与参数化熔断红线（D_max / R_open / R_cluster / G_max / δ / 1R）。",
+      "description": "回答哪些情境下默认不交易、不加仓或先暂停决策，结合个人投资者过度交易损耗实证与回撤熔断、在途总风险、同驱动簇、总名义敞口、重平衡带宽及最小批量风险预算红线。",
       "status": "stable",
       "tags": [
         "investment",
@@ -5018,12 +5270,14 @@
         "decision"
       ],
       "aliases": [
-        "when-i-should-not-trade"
+        "when-i-should-not-trade",
+        "默认停手与禁止交易情境",
+        "过度交易损耗与熔断停手红线"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "pre-trade-risk-checklist",
@@ -5042,7 +5296,7 @@
       "path": "queries/wiki-cross-source-evidence-navigation-benchmark.md",
       "type": "query",
       "title": "Wiki 跨源证据导航离线评测方案与拓扑基线",
-      "description": "保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正及同评分函数度阻尼消融协议（relations_damped），区分候选召回、引用支持、事实核验和仍未执行的自由检索端到端评测。",
+      "description": "保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正及同评分函数对数度阻尼类型化展开消融协议，区分候选召回、引用支持、事实核验和仍未执行的自由检索端到端评测。",
       "status": "stable",
       "tags": [
         "agent",
@@ -5055,12 +5309,14 @@
       "aliases": [
         "cross-source-evidence-benchmark",
         "evidence-navigation-benchmark",
-        "wiki-evidence-navigation-eval"
+        "wiki-evidence-navigation-eval",
+        "跨源证据导航评测基线",
+        "双入口拓扑可达与度阻尼消融"
       ],
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-06",
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-knowledge-freshness-and-claim-evidence",
@@ -5116,12 +5372,14 @@
         "workflow"
       ],
       "aliases": [
-        "how-i-should-handle-a-winning-position"
+        "how-i-should-handle-a-winning-position",
+        "盈利仓位保护与移动止损管理",
+        "过早止盈与赌场钱效应防御"
       ],
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-29",
       "relations": {
         "depends_on": [
           "position-sizing-method",

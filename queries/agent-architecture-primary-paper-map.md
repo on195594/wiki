@@ -1,7 +1,7 @@
 ---
 title: Agent Architecture Primary-Paper Map
 created: 2026-08-15
-updated: 2026-11-26
+updated: 2026-11-29
 type: query
 tags: [agent, research, architecture, decision]
 sources:
@@ -23,7 +23,7 @@ sources:
   - https://arxiv.org/html/2610.41905v1
 status: stable
 description: 按 Agent 设计问题检索第一代架构奠基论文（ReAct、Toolformer、Generative Agents、Voyager、AutoGen）与 2024–2026 第二代生产原语（CodeAct、Sleep-time Compute、CaMeL/Progent、τ²-Bench、SkillsBench、COLT）的机制与定量边界。
-aliases: [agent-primary-paper-map, agent-architecture-paper-map]
+aliases: [agent-primary-paper-map, agent-architecture-paper-map, Agent架构一手论文地图, 智能体奠基论文与生产原语索引]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

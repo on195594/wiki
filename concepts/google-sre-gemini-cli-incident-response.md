@@ -1,7 +1,7 @@
 ---
 title: Google SRE Gemini CLI Incident Response Pattern
 created: 2026-04-16
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, mcp, workflow, tool, research, devops, monitoring]
 sources:
@@ -37,8 +37,8 @@ sources:
 status: stable
 volatility: medium
 review_by: 2027-03-02
-description: 结合 Google SRE 错误预算燃烧率、MTTM 延迟分解、云故障变更致因实证、遥测算子下推（Q_push）与人机协同自动化惊奇防御，定义受控 Agent 接入生产事故响应的工程模式。
-aliases: [gemini-cli-incident-response, sre-agentic-incident-response]
+description: 结合 Google SRE 错误预算燃烧率、MTTM 延迟分解、云故障变更致因实证、确定性遥测算子下推与人机协同自动化惊奇防御，定义受控 Agent 接入生产事故响应的工程模式。
+aliases: [gemini-cli-incident-response, sre-agentic-incident-response, Google-SRE受控事故响应模式, 错误预算燃烧率与先止血模式]
 verified_at: 2026-11-02
 ---
 

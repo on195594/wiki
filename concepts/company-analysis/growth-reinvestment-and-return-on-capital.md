@@ -1,7 +1,7 @@
 ---
 title: 增长、再投资与资本回报
 created: 2026-11-14
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [investment, research]
 sources:
@@ -19,7 +19,7 @@ sources:
   - docs:https://zenodo.org/records/20650537
 status: stable
 description: 公司分析方法卡：增长需要多少再投资、资本回报是否高于资本成本，以及 ROIC 的口径、研发与非研发 SG&A 组织资本调整、后租赁并表时代跨准则校准与“可持续增长悖论”实证边界。
-aliases: [增长与再投资, 投入资本回报率]
+aliases: [增长与再投资, 投入资本回报率, roic-and-reinvestment-rate, intangible-adjusted-roic]
 volatility: low
 verified_at: 2026-11-14
 review_by: 2027-11-14

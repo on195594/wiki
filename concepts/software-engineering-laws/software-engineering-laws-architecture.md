@@ -1,14 +1,14 @@
 ---
 title: Software Engineering Laws — Architecture
 created: 2026-08-10
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [research, architecture, decision, networking]
-sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/cap-theorem.md, raw/articles/laws-of-software-engineering/fallacies-of-distributed-computing.md, raw/articles/laws-of-software-engineering/galls-law.md, raw/articles/laws-of-software-engineering/hyrums-law.md, raw/articles/laws-of-software-engineering/law-of-leaky-abstractions.md, raw/articles/laws-of-software-engineering/law-of-unintended-consequences.md, raw/articles/laws-of-software-engineering/second-system-effect.md, raw/articles/laws-of-software-engineering/teslers-law.md, raw/articles/laws-of-software-engineering/zawinskis-law.md, docs:https://en.wikipedia.org/wiki/PACELC_theorem, docs:https://www.hyrumslaw.com/, docs:https://devblogs.microsoft.com/dotnet/ai-cross-platform-decision-matrix/]
+sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/cap-theorem.md, raw/articles/laws-of-software-engineering/fallacies-of-distributed-computing.md, raw/articles/laws-of-software-engineering/galls-law.md, raw/articles/laws-of-software-engineering/hyrums-law.md, raw/articles/laws-of-software-engineering/law-of-leaky-abstractions.md, raw/articles/laws-of-software-engineering/law-of-unintended-consequences.md, raw/articles/laws-of-software-engineering/second-system-effect.md, raw/articles/laws-of-software-engineering/teslers-law.md, raw/articles/laws-of-software-engineering/zawinskis-law.md, docs:https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k, docs:https://www.hyrumslaw.com/, docs:https://devblogs.microsoft.com/dotnet/ai-cross-platform-decision-matrix/]
 status: stable
 description: 用于检索分布式权衡（CAP 与 PACELC）、复杂性演化、隐式接口兼容边界（Hyrum's Law）、抽象泄漏与架构范围控制的软件工程经验法则，含跨平台 UI 选型的维护成本试验。
 volatility: low
-aliases: [se-laws-architecture, architecture-engineering-laws]
+aliases: [se-laws-architecture, architecture-engineering-laws, 软件工程架构法则, 分布式权衡与隐式接口法则]
 ---
 
 # Software Engineering Laws — Architecture
@@ -33,8 +33,8 @@ aliases: [se-laws-architecture, architecture-engineering-laws]
 - **原陈述**：A distributed system can guarantee only two of: consistency, availability, and partition tolerance.
 - **核心机制**：分布式系统无法同时保证一致性、可用性与分区容错；在网络健康时三者可以同时表现良好，但实际不可避免的分区会迫使系统在一致性与可用性之间取舍：要么拒绝部分请求以维持节点一致，要么继续响应并接受数据暂时不一致。
 - **适用与评审问题**：[综合] 系统发生网络分区时选择一致性还是可用性？哪些请求会失败，哪些数据可能暂时陈旧，这一行为是否被明确设计和验证？
-- **误用与限制**：不能将其误读为系统在所有时刻只能拥有三者中的两个；来源把它称为设计起点，并明确指出它没有覆盖全部设计空间。Daniel Abadi（2010 年提出、2012 年发表，2018 年由 Wojciech Golab 给出形式化证明）进一步提出 **PACELC 定理**（[PACELC Theorem](https://en.wikipedia.org/wiki/PACELC_theorem)）补齐常态运行空间：若发生网络分区（**P**artition），系统须在可用性（**A**vailability）与一致性（**C**onsistency）间取舍；否则（**E**lse，即无分区的正常复制运行态），系统仍须在延迟（**L**atency）与一致性（**C**onsistency）间取舍（例如 `PA/EL` 的 Dynamo 风格系统，或 `PC/EC` 的 Spanner/VoltDB 强一致系统）。
-- **来源**：[[cap-theorem]]；[canonical](https://lawsofsoftwareengineering.com/laws/cap-theorem/)；[PACELC Theorem (Wikipedia)](https://en.wikipedia.org/wiki/PACELC_theorem)
+- **误用与限制**：不能将其误读为系统在所有时刻只能拥有三者中的两个；来源把它称为设计起点，并明确指出它没有覆盖全部设计空间。Daniel J. Abadi（2010 年提出；2012，*IEEE Computer* 45(2): 37–42，[*Consistency Tradeoffs in Modern Distributed Database System Design*](https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k)，付费墙摘要；2018 年由 Wojciech Golab 给出形式化证明）进一步提出 **PACELC 定理**补齐常态运行空间：若发生网络分区（**P**artition），系统须在可用性（**A**vailability）与一致性（**C**onsistency）间取舍；否则（**E**lse，即无分区的正常复制运行态），系统仍须在延迟（**L**atency）与一致性（**C**onsistency）间取舍（例如 `PA/EL` 的 Dynamo 风格系统，或 `PC/EC` 的 Spanner/VoltDB 强一致系统）。
+- **来源**：[[cap-theorem]]；[canonical](https://lawsofsoftwareengineering.com/laws/cap-theorem/)；[Abadi (2012, IEEE Computer): PACELC](https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k)
 
 ### Fallacies of Distributed Computing
 
@@ -110,12 +110,12 @@ aliases: [se-laws-architecture, architecture-engineering-laws]
 
 ## 类别内关系
 
-- [综合] **分布式约束链**：网络并不理想的事实要求设计故障、延迟与拓扑变化；发生分区时，CAP 进一步聚焦一致性与可用性的选择。`supporting_ids: [lse-fallacies-of-distributed-computing, lse-cap-theorem]`
-- [综合] **演化优先与重写膨胀**：Gall's Law 支持从已验证的简单核心演化，Second-System Effect 则警示成功后的继任系统集中吸收未经验证的复杂性；来源也将二者声明为相关。`supporting_ids: [lse-galls-law, lse-second-system-effect]`
-- [综合] **可观察行为与抽象边界**：抽象泄漏会让底层行为暴露给使用者，使用规模扩大后，这些可观察细节可能变成实际依赖；两条来源互相声明相关。`supporting_ids: [lse-law-of-leaky-abstractions, lse-hyrums-law]`
-- [综合] **变更风险链**：消费者对非正式行为的依赖，是复杂系统变更产生意外回归的一种来源；来源将两条法则声明为相关。`supporting_ids: [lse-hyrums-law, lse-law-of-unintended-consequences]`
-- [综合] **范围与复杂性累积**：持续功能扩张会推动产品膨胀，继任系统若一次性吸收这些诉求，更容易形成过度设计；来源将两条法则声明为相关。`supporting_ids: [lse-zawinskis-law, lse-second-system-effect]`
-- [综合] **复杂性的去向**：抽象可以隐藏和转移复杂性，却无法保证底层细节永不暴露；因此既要选择合适的复杂性承担层，也要保留诊断泄漏的能力。`supporting_ids: [lse-teslers-law, lse-law-of-leaky-abstractions]`
+- [综合] **分布式约束链**：网络并不理想的事实（[[fallacies-of-distributed-computing|Fallacies of Distributed Computing]]）要求设计故障、延迟与拓扑变化；发生分区时，[[cap-theorem|CAP Theorem]] 进一步聚焦一致性与可用性的选择。
+- [综合] **演化优先与重写膨胀**：[[galls-law|Gall's Law]] 支持从已验证的简单核心演化，[[second-system-effect|Second-System Effect]] 则警示成功后的继任系统集中吸收未经验证的复杂性；来源也将二者声明为相关。
+- [综合] **可观察行为与抽象边界**：抽象泄漏（[[law-of-leaky-abstractions|The Law of Leaky Abstractions]]）会让底层行为暴露给使用者，使用规模扩大后，这些可观察细节可能按 [[hyrums-law|Hyrum's Law]] 变成实际依赖；两条来源互相声明相关。
+- [综合] **变更风险链**：消费者对非正式行为的依赖（[[hyrums-law|Hyrum's Law]]），是复杂系统变更产生意外回归（[[law-of-unintended-consequences|Law of Unintended Consequences]]）的一种来源；来源将两条法则声明为相关。
+- [综合] **范围与复杂性累积**：持续功能扩张（[[zawinskis-law|Zawinski's Law]]）会推动产品膨胀，继任系统若一次性吸收这些诉求，更容易触发 [[second-system-effect|Second-System Effect]]；来源将两条法则声明为相关。
+- [综合] **复杂性的去向**：按 [[teslers-law|Tesler's Law]] 与 [[law-of-leaky-abstractions|The Law of Leaky Abstractions]]，抽象可以隐藏和转移复杂性，却无法保证底层细节永不暴露；因此既要选择合适的复杂性承担层，也要保留诊断泄漏的能力。
 
 ## 使用方法
 

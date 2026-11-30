@@ -1,7 +1,7 @@
 ---
 title: MCP 无状态架构与授权安全边界
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, mcp, tool, architecture, governance, risk-control, verification]
 sources:
@@ -29,7 +29,7 @@ volatility: medium
 verified_at: 2026-11-25
 review_by: 2027-03-25
 description: 定义 MCP 2026-07-28 无状态逐请求架构、server/discover 双时代探测、MRTR 交互、不可信工具注解原则与 OAuth 2.1（RFC 9728 / 8707 / 9207 / CIMD、严禁令牌透传与状态句柄主体绑定）安全边界。
-aliases: [mcp-stateless-architecture, mcp-authorization-boundaries, model-context-protocol-2026]
+aliases: [mcp-stateless-architecture, mcp-authorization-boundaries, model-context-protocol-2026, 无状态MCP架构与授权边界, MCP令牌隔离与安全规范]
 ---
 
 # MCP 无状态架构与授权安全边界

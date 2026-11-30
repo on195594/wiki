@@ -1,7 +1,7 @@
 ---
 title: Trend-Following Trading System (Summary of Leontraveller Public Notes)
 created: 2026-04-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [investment, trading, workflow, risk-control]
 sources:
@@ -17,7 +17,7 @@ sources:
   - https://buildingarks.files.wordpress.com/2014/06/dynamics-of-leveraged-etfs-bgi-2009.pdf
 status: stable
 description: 整理 Leontraveller 主动交易和投资系统中的仓位、纪律、风控和复盘规则，结合 52 周高点锚定动量、未实现资本利得悬顶、Kaminski & Lo (2014) 止损停止溢价有效域与杠杆 ETF 方差损耗说明其理论边界。
-aliases: [leontraveller-investment-system]
+aliases: [leontraveller-investment-system, 趋势跟踪主动交易体系, 顺势止损与控回撤交易纪律]
 volatility: low
 ---
 

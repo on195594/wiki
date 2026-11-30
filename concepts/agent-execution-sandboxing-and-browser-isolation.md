@@ -1,7 +1,7 @@
 ---
 title: Agent Execution Sandboxing and Browser Isolation
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 type: concept
 tags: [agent, architecture, governance, risk-control, browser, linux, deployment, verification]
 sources: [https://builder.aws.com/content/3ADDWTtyI2gevtzY9d2vzULAxzS/secure-agent-sandboxes-on-eks, https://docs.docker.com/reference/cli/docker/checkpoint/, https://gvisor.dev/docs/user_guide/checkpoint_restore/, https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md, https://arxiv.org/abs/2506.02456, https://arxiv.org/html/2512.12594v2, concepts/agent-security-architecture-and-prompt-injection-defense.md, concepts/agent-production-harness-and-cloud-runtime-boundaries.md]
@@ -10,7 +10,7 @@ volatility: medium
 verified_at: 2026-11-24
 review_by: 2027-03-24
 description: 定义 AI Agent 代码执行隔离谱系（容器 / gVisor / Kata-Firecracker microVM、沙箱状态恢复、出口授权与代理层凭据注入）及浏览器/GUI Agent 视觉注入防御与 HTTP 语义沙箱边界。
-aliases: [agent-execution-sandboxing, browser-agent-isolation, agent-sandbox-isolation]
+aliases: [agent-execution-sandboxing, browser-agent-isolation, agent-sandbox-isolation, 执行沙箱与浏览器隔离, Agent沙箱安全边界]
 ---
 
 # Agent Execution Sandboxing and Browser Isolation

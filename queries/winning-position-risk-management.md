@@ -1,7 +1,7 @@
 ---
 title: Managing a Winning Position
 created: 2026-04-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: query
 tags: [investment, trading, position-sizing, workflow]
 sources:
@@ -19,7 +19,7 @@ sources:
   - https://business.columbia.edu/sites/default/files-efs/pubfiles/1154/thaler_and_johnson.pdf
 status: stable
 description: 回答盈利仓位如何检查过早止盈与赌场钱效应（House-Money Effect）等行为倾向，用结构移动止损与 R 倍数规则平衡利润保护与趋势延续。
-aliases: [how-i-should-handle-a-winning-position]
+aliases: [how-i-should-handle-a-winning-position, 盈利仓位保护与移动止损管理, 过早止盈与赌场钱效应防御]
 volatility: low
 ---
 

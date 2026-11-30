@@ -1,7 +1,7 @@
 ---
 title: Agent Knowledge Evolution and Meta-Skills
 created: 2026-10-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent]
 sources:
@@ -9,7 +9,7 @@ sources:
   - raw/articles/microsoft-research-evolib-evolving-knowledge-2026-07-30.md
   - raw/articles/xudong-han-self-evolving-agent-alloomi-2026-08-13.md
   - docs:https://alloomi.ai/reports/sea.pdf
-  - https://en.wikipedia.org/wiki/Catastrophic_interference
+  - https://experts.illinois.edu/en/publications/catastrophic-interference-in-connectionist-networks-the-sequentia/
   - https://www.pnas.org/doi/10.1073/pnas.1611835114
   - https://arxiv.org/abs/1612.00796
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4588064/
@@ -21,7 +21,7 @@ description: 说明经验进入持久层后的演化与元技能：结合稳定�
 volatility: medium
 verified_at: 2026-11-18
 review_by: 2027-02-18
-aliases: [agent-knowledge-evolution, meta-skills-evolution]
+aliases: [agent-knowledge-evolution, meta-skills-evolution, Agent知识演化与元技能, 元技能与外部记忆演化]
 ---
 
 # Agent Knowledge Evolution and Meta-Skills
@@ -55,7 +55,7 @@ experience → extract skill/insight → retrieve similar knowledge
 
 ### 理论根基：稳定性—可塑性困境（Stability–Plasticity Dilemma）与 EWC 正则化边界
 
-上述“外部非参数化知识复用 vs. 模型权重后训练”的工程分野，在持续学习（Continual Learning）理论中源于 Stephen Grossberg（1982）提出的**稳定性—可塑性困境（Stability–Plasticity Dilemma）**以及 Michael McCloskey 与 Neal J. Cohen（1989，*Psychology of Learning and Motivation*，见 [Catastrophic interference](https://en.wikipedia.org/wiki/Catastrophic_interference)）揭示的**灾难性干扰/遗忘（Catastrophic Forgetting）**：当神经网络在新任务分布 $B$ 上沿梯度方向更新共享权重 $\theta$ 时，会系统性偏离旧任务 $A$ 的最优参数流形 $\theta_A^*$，导致已掌握能力突然崩塌。
+上述“外部非参数化知识复用 vs. 模型权重后训练”的工程分野，在持续学习（Continual Learning）理论中源于 Stephen Grossberg（1982）提出的**稳定性—可塑性困境（Stability–Plasticity Dilemma）**以及 Michael McCloskey 与 Neal J. Cohen（1989，*Psychology of Learning and Motivation* 24: 109–165，[UIUC 官方书目与摘要记录](https://experts.illinois.edu/en/publications/catastrophic-interference-in-connectionist-networks-the-sequentia/)，DOI `10.1016/S0079-7421(08)60536-8`，全文受付费墙限制）揭示的**灾难性干扰/遗忘（Catastrophic Forgetting）**：当神经网络在新任务分布 $B$ 上沿梯度方向更新共享权重 $\theta$ 时，会系统性偏离旧任务 $A$ 的最优参数流形 $\theta_A^*$，导致已掌握能力突然崩塌。
 
 为在参数空间缓解灾难性遗忘，James Kirkpatrick 等（2017，*PNAS*，*Overcoming catastrophic forgetting in neural networks*，[PNAS 10.1073/pnas.1611835114](https://www.pnas.org/doi/10.1073/pnas.1611835114)，[arXiv:1612.00796](https://arxiv.org/abs/1612.00796)）从贝叶斯后验 $\log p(\theta \mid \mathcal{D}_A, \mathcal{D}_B) = \log p(\mathcal{D}_B \mid \theta) + \log p(\theta \mid \mathcal{D}_A) - \text{const}$ 出发，用拉普拉斯近似将旧任务后验建模为以 $\theta_A^*$ 为均值、以 Fisher 信息矩阵对角元 $F_i = \mathbb{E}\!\left[\left(\frac{\partial \log p(\mathcal{D}_A \mid \theta)}{\partial \theta_i}\right)^2\right]_{\theta=\theta_A^*}$ 为精度的二次型，给出**弹性权重巩固（Elastic Weight Consolidation, EWC）**损失函数：
 
@@ -117,7 +117,7 @@ Builder 在开发集上构建环境并观察执行反馈；测试前冻结经验
 
 ## 核验范围与限制
 
-- `2026-11-25` 对照仓库 `raw/` 快照及在线一级来源复核了 EvoLib、灾难性干扰（McCloskey & Cohen 1989）、EWC（Kirkpatrick et al. 2017 PNAS / `arXiv:1612.00796`）、记忆再巩固（`PMC4588064`）、`arXiv:2604.27707v2`（2026-08-05 条件性分离定理）与 `arXiv:2609.38143v2`（2026-10-01，95 + 292 测试任务及 `65.31%` 宏平均结果）。
+- `2026-11-25` 对照仓库 `raw/` 快照及在线一级来源复核了 EvoLib、灾难性干扰（McCloskey & Cohen 1989，按 UIUC 官方书目与摘要记录核对）、EWC（Kirkpatrick et al. 2017 PNAS / `arXiv:1612.00796`）、记忆再巩固（`PMC4588064`）、`arXiv:2604.27707v2`（2026-08-05 条件性分离定理）与 `arXiv:2609.38143v2`（2026-10-01，95 + 292 测试任务及 `65.31%` 宏平均结果）。
 - Alloomi 技术报告 `https://alloomi.ai/reports/sea.pdf` 在 `2026-11-25` 自动网页抓取中受限未重读，保留其局部 `[!volatile]` 块在 `2026-11-18` 已完成的报告表 10 / 附录 A.1 核验记录与 `2027-02-18` 复核窗口；本页页面级 `verified_at` 与 `review_by` 按全页最早有效核验边界取 `2026-11-18` 与 `2027-02-18`。
 
 ## Relations

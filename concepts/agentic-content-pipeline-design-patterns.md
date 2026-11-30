@@ -1,7 +1,7 @@
 ---
 title: Agentic Content Pipeline Design Patterns
 created: 2026-04-30
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, claude-code, workflow, skills, content-engineering, mcp]
 sources: [raw/articles/ahrefs-content-engineering-claude-code-2026-04-28.md, docs:https://www.langchain.com/blog/design-agent, docs:https://github.com/langchain-ai/design-agent, docs:https://github.com/anthropics/skills/tree/main/skills/skill-creator]
@@ -9,7 +9,7 @@ status: stable
 volatility: medium
 review_by: 2027-03-02
 description: 总结用 skill files、数据源、中间产物和人工审核构建 Agent 内容流水线的模式。
-aliases: [agentic-content-pipeline, content-pipeline-design-patterns]
+aliases: [agentic-content-pipeline, content-pipeline-design-patterns, Agent内容生产流水线, 智能体内容工程模式]
 verified_at: 2026-11-02
 ---
 

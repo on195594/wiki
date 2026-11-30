@@ -1,14 +1,25 @@
 ---
 title: Software Engineering Laws — Teams
 created: 2026-08-10
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [research, architecture, decision]
-sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/brooks-law.md, raw/articles/laws-of-software-engineering/bus-factor.md, raw/articles/laws-of-software-engineering/conways-law.md, raw/articles/laws-of-software-engineering/dilbert-principle.md, raw/articles/laws-of-software-engineering/dunbars-number.md, raw/articles/laws-of-software-engineering/peter-principle.md, raw/articles/laws-of-software-engineering/prices-law.md, raw/articles/laws-of-software-engineering/putts-law.md, raw/articles/laws-of-software-engineering/ringelmann-effect.md, docs:https://en.wikipedia.org/wiki/Brooks%27s_law]
+sources:
+  - raw/articles/laws-of-software-engineering/index.md
+  - raw/articles/laws-of-software-engineering/brooks-law.md
+  - raw/articles/laws-of-software-engineering/bus-factor.md
+  - raw/articles/laws-of-software-engineering/conways-law.md
+  - raw/articles/laws-of-software-engineering/dilbert-principle.md
+  - raw/articles/laws-of-software-engineering/dunbars-number.md
+  - raw/articles/laws-of-software-engineering/peter-principle.md
+  - raw/articles/laws-of-software-engineering/prices-law.md
+  - raw/articles/laws-of-software-engineering/putts-law.md
+  - raw/articles/laws-of-software-engineering/ringelmann-effect.md
+  - docs:https://www.pearson.com/en-us/subject-catalog/p/Brooks-Mythical-Man-Month-The-Essays-on-Software-Engineering-Anniversary-Edition-2nd-Edition/P200000000149?view=educator
 status: stable
 description: 用于检索和评审团队规模、两两沟通通道二次方增长（Brooks's Law）、知识分布、组织结构、晋升机制与协作成本相关的软件工程经验法则。
 volatility: low
-aliases: [se-laws-teams, team-engineering-laws]
+aliases: [se-laws-teams, team-engineering-laws, 软件工程团队与组织法则, 沟通开销与康威定律地图]
 ---
 
 # Software Engineering Laws — Teams
@@ -30,12 +41,12 @@ aliases: [se-laws-teams, team-engineering-laws]
 
 - **ID**：lse-brooks-law
 - **原陈述**：Adding manpower to a late software project makes it later.
-- **核心机制**：软件工作不能被完全线性拆分。Fred Brooks 在《人月神话》（*The Mythical Man-Month*，1975）中将延期增员失效归结为三项结构性因素（[Brooks's Law](https://en.wikipedia.org/wiki/Brooks%27s_law)）：新成员的爬坡培训时间（ramp-up time）、任务受顺序依赖约束而有限的可分割性（limited divisibility），以及随人数 $n$ 呈二次方增长的两两沟通通道数：
+- **核心机制**：软件工作不能被完全线性拆分。Frederick P. Brooks Jr. 在《人月神话》（*The Mythical Man-Month*，1975 / 1995 20 周年纪念版，[Pearson 官方书目页](https://www.pearson.com/en-us/subject-catalog/p/Brooks-Mythical-Man-Month-The-Essays-on-Software-Engineering-Anniversary-Edition-2nd-Edition/P200000000149?view=educator)）中将延期增员失效归结为三项结构性因素：新成员的爬坡培训时间（ramp-up time）、任务受顺序依赖约束而有限的可分割性（limited divisibility），以及随人数 $n$ 呈二次方增长的两两沟通通道数：
   $$C(n) = \frac{n(n - 1)}{2}$$
   例如 5 人团队存在 $10$ 条成对沟通路径，扩充至 10 人时增至 $45$ 条，扩充至 50 人时则达 $1{,}225$ 条。向已延期项目加入新人会立即占用原核心成员的时间用于培训、沟通和集成，短期内净产出反而下降。来源建议优先重新评估范围或时间，而非假定增员能够立即追回进度。
 - **适用与评审问题**：[综合] 当前延期是否主要受人员数量限制？新人达到有效产出前需要哪些培训与协调投入，这些投入会占用哪些关键成员？是否应先调整范围、时间或工作安排？[推论] 在多智能体编排（[[llm-engineering-knowledge-map]]）中，无约束的全连接多 Agent 交互同样面临 $\frac{n(n - 1)}{2}$ 的上下文同步与协调损耗；通过主从协调拓扑、窄任务边界与状态隔离可抑制成对通信膨胀。
 - **误用与限制**：该法则并不声称增员永远无效，而是指出把增员作为延期项目的即时补救通常适得其反；具体影响取决于上手成本、任务可分割性和沟通负担。
-- **来源**：[[brooks-law]]；[canonical URL](https://lawsofsoftwareengineering.com/laws/brooks-law/)；[Brooks's Law (Wikipedia)](https://en.wikipedia.org/wiki/Brooks%27s_law)
+- **来源**：[[brooks-law]]；[canonical URL](https://lawsofsoftwareengineering.com/laws/brooks-law/)；[Brooks (1975/1995): The Mythical Man-Month (Pearson)](https://www.pearson.com/en-us/subject-catalog/p/Brooks-Mythical-Man-Month-The-Essays-on-Software-Engineering-Anniversary-Edition-2nd-Edition/P200000000149?view=educator)
 
 ### Bus Factor
 
@@ -111,11 +122,11 @@ aliases: [se-laws-teams, team-engineering-laws]
 
 ## 类别内关系
 
-- [综合] 延期项目增员与团队扩张都可能增加沟通和协调成本，使产出无法按人数线性增长。`supporting_ids: [lse-brooks-law, lse-ringelmann-effect]`
-- [综合] Dunbar's Number 描述关系规模的认知边界，Ringelmann Effect 描述群体扩大后的人均投入与协调损耗，Conway's Law 则说明形成的沟通结构可能进一步映射为系统边界。`supporting_ids: [lse-dunbars-number, lse-ringelmann-effect, lse-conways-law]`
-- [综合] Bus Factor 与 Price's Law 都提示关键贡献或知识可能集中于少数成员；前者聚焦人员流失造成的连续性风险，后者聚焦贡献分布及关键成员流失或过载的影响。`supporting_ids: [lse-bus-factor, lse-prices-law]`
-- [综合] Peter Principle、Dilbert Principle 与 Putt's Law 从不同机制描述技术组织中的岗位错配：按旧岗位成绩晋升、用晋升回避绩效处理，以及管理权与技术理解之间的分离。`supporting_ids: [lse-peter-principle, lse-dilbert-principle, lse-putts-law]`
-- [综合] Brooks's Law、Bus Factor、Conway's Law、Dunbar's Number 与 Ringelmann Effect 的来源均声明了类别内关联，可共同用于检查增员、知识分布、沟通边界和团队规模之间的相互影响。`supporting_ids: [lse-brooks-law, lse-bus-factor, lse-conways-law, lse-dunbars-number, lse-ringelmann-effect]`
+- [综合] 延期项目增员（[[brooks-law|Brooks's Law]]）与团队扩张（[[ringelmann-effect|The Ringelmann Effect]]）都可能增加沟通和协调成本，使产出无法按人数线性增长。
+- [综合] [[dunbars-number|Dunbar's Number]] 描述关系规模的认知边界，[[ringelmann-effect|Ringelmann Effect]] 描述群体扩大后的人均投入与协调损耗，[[conways-law|Conway's Law]] 则说明形成的沟通结构可能进一步映射为系统边界。
+- [综合] [[bus-factor|Bus Factor]] 与 [[prices-law|Price's Law]] 都提示关键贡献或知识可能集中于少数成员；前者聚焦人员流失造成的连续性风险，后者聚焦贡献分布及关键成员流失或过载的影响。
+- [综合] [[peter-principle|Peter Principle]]、[[dilbert-principle|Dilbert Principle]] 与 [[putts-law|Putt's Law]] 从不同机制描述技术组织中的岗位错配：按旧岗位成绩晋升、用晋升回避绩效处理，以及管理权与技术理解之间的分离。
+- [综合] [[brooks-law|Brooks's Law]]、[[bus-factor|Bus Factor]]、[[conways-law|Conway's Law]]、[[dunbars-number|Dunbar's Number]] 与 [[ringelmann-effect|Ringelmann Effect]] 的来源均声明了类别内关联，可共同用于检查增员、知识分布、沟通边界和团队规模之间的相互影响。
 
 ## 使用方法
 

@@ -1,7 +1,7 @@
 ---
 title: ACA 源码：有效参数与评估预算
 created: 2026-11-04
-updated: 2026-11-05
+updated: 2026-11-29
 type: concept
 tags: [optimization, evaluation, research, validation]
 sources:
@@ -9,7 +9,7 @@ sources:
   - docs:https://github.com/JQSakaJoo/Population-optimization-algorithms-MQL5/blob/2a8fb7522a76cc8afd215ec631258512a96b2bc2/MQL5/Scripts/Testing%20AOs/Simple%20use%20of%20population%20optimization%20algorithms.mq5
 status: stable
 description: 依据固定 GitHub 提交解析 ACA 的参数校验、移动算子和调用示例，说明如何核对生效种群、实际评估预算与坐标尺度。
-aliases: [aca-optimizer-case, andean-condor-algorithm]
+aliases: [aca-optimizer-case, andean-condor-algorithm, ACA优化器评估预算解析, 固定预算种群参数核对]
 volatility: low
 verified_at: 2026-11-04
 ---

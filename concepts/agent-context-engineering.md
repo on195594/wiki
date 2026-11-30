@@ -1,13 +1,13 @@
 ---
 title: Agent Context Engineering
 created: 2026-05-20
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, context-engineering, workflow]
-sources: [raw/articles/machinelearningmastery-prompt-engineering-agentic-ai-2026-05-19.md, raw/articles/machinelearningmastery-effective-context-engineering-ai-agents-2026-04-28.md, raw/articles/machinelearningmastery-context-vs-memory-engineering-agentic-ai-systems-2026-07-03.md, raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md, raw/articles/towardsdatascience-context-engineering-data-scientists-2026-08-30.md, concepts/llm-context-engineering-layer.md, concepts/hermes-context-engineering-design-priorities.md, https://arxiv.org/abs/2307.03172, https://aclanthology.org/2024.tacl-1.9/, https://arxiv.org/abs/physics/0004057, https://en.wikipedia.org/wiki/Information_bottleneck_method]
+sources: [raw/articles/machinelearningmastery-prompt-engineering-agentic-ai-2026-05-19.md, raw/articles/machinelearningmastery-effective-context-engineering-ai-agents-2026-04-28.md, raw/articles/machinelearningmastery-context-vs-memory-engineering-agentic-ai-systems-2026-07-03.md, raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md, raw/articles/towardsdatascience-context-engineering-data-scientists-2026-08-30.md, concepts/llm-context-engineering-layer.md, concepts/hermes-context-engineering-design-priorities.md, https://arxiv.org/abs/2307.03172, https://aclanthology.org/2024.tacl-1.9/, https://arxiv.org/abs/physics/0004057, docs:http://papers.neurips.cc/paper/2223-extracting-relevant-structures-with-side-information.pdf]
 status: stable
 description: 定义 Agent 执行过程中的上下文装配总原则：最小可见信息、上下文腐败与即时加载防御、上下文与记忆工程边界、出处债务；静态上下文面与历史/状态加工见两个子页。
-aliases: [context-engineering-for-agents]
+aliases: [context-engineering-for-agents, Agent上下文工程, 智能体上下文装配]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -44,7 +44,7 @@ Context rot 不是单纯 token 不够，而是上下文质量随长度和噪音�
 
 从信息论与实证评测视角看，上下文退化受两类基础机制约束：
 - **长上下文位置退化（Lost in the Middle）**：Nelson F. Liu 等（2023/2024，*Transactions of the Association for Computational Linguistics*，[arXiv:2307.03172](https://arxiv.org/abs/2307.03172)、[ACL Anthology 2024.tacl-1.9](https://aclanthology.org/2024.tacl-1.9/)）在多文档问答与键值检索对照实验中证明，语言模型对长输入上下文的利用呈现显著的 **U 型序列位置效应（U-shaped serial-position curve）**——当关键证据位于输入上下文的最开端（首因效应，primacy）或最末尾（近因效应，recency）时准确率最高，而一旦关键信息被埋在长上下文中间段，即使对显式宣称支持长窗口的模型，准确率也会显著劣化；同时，开放域问答中阅读器（reader）的准确率远在检索器召回率（retriever recall）饱和前就已见顶甚至回落。
-- **信息瓶颈与带边信息率失真权衡（Information Bottleneck with Side Information）**：Naftali Tishby、Fernando C. Pereira 与 William Bialek（1999，*37th Annual Allerton Conference*，pp. 368–377；[arXiv:physics/0004057](https://arxiv.org/abs/physics/0004057)、[Information bottleneck method](https://en.wikipedia.org/wiki/Information_bottleneck_method)）及其带边信息扩展（Chechik & Tishby，*NeurIPS* 2002）将压缩表示为在原始输入 $X$、压缩后上下文表示 $T$、目标有效决策变量 $Y^{+}$ 与无关干扰变量 $Y^{-}$ 之间的泛函极小化：
+- **信息瓶颈与带边信息率失真权衡（Information Bottleneck with Side Information）**：Naftali Tishby、Fernando C. Pereira 与 William Bialek（1999，*37th Annual Allerton Conference*，pp. 368–377；[arXiv:physics/0004057](https://arxiv.org/abs/physics/0004057)）及其带边信息扩展（Chechik & Tishby，2002，*NeurIPS* 15，[*Extracting Relevant Structures with Side Information* PDF](http://papers.neurips.cc/paper/2223-extracting-relevant-structures-with-side-information.pdf)）将压缩表示为在原始输入 $X$、压缩后上下文表示 $T$、目标有效决策变量 $Y^{+}$ 与无关干扰变量 $Y^{-}$ 之间的泛函极小化：
   $$\min_{p(t\mid x)}\; I(X; T) - \beta^{+} I(T; Y^{+}) + \beta^{-} I(T; Y^{-})$$
   **[推论]** 映射到 Agent 上下文装配：$X$ 为全量候选材料（完整对话历史、仓库源码、工具输出日志、外部检索切片），$T$ 为本轮实际送入模型窗口的上下文，$Y^{+}$ 为下一步正确动作与验收判断，$Y^{-}$ 为已关闭分支、过期报错或无关噪音。上下文工程的目标不是最大化 $I(X; T)$（塞入更多原文），而是在压缩输入复杂度 $I(X; T)$ 并抑制干扰互信息 $I(T; Y^{-})$ 的同时，最大化对下一步决策的充分性 $I(T; Y^{+})$。上述实证与信息论公式用于解释为什么需要即时加载与首尾排布，不直接规定固定 Token 截断阈值。
 

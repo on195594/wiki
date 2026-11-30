@@ -1,13 +1,13 @@
 ---
 title: LLM Summary Identification Step
 created: 2026-05-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [llm, workflow, validation, risk-control, architecture]
 sources: [raw/articles/towardsdatascience-llm-summarizers-identification-step-2026-05-10.md, https://www.cemmap.ac.uk/wp-content/legacy/forms/manskipaper.pdf, https://theeffectbook.net/ch-PartialIdentification.html, https://arxiv.org/abs/1705.08500]
 status: stable
 description: 结合 Manski 部分识别边界、Geifman & El-Yaniv 选择性预测风险—覆盖权衡与保守审查约束，说明摘要任务前识别文档证据边界与诚实留白的必要步骤。
-aliases: [summary-identification]
+aliases: [summary-identification, 摘要前置证据识别步骤, 部分识别边界与诚实留白]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

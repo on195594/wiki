@@ -1,13 +1,13 @@
 ---
 title: Agentic GraphRAG：架构选型与适用边界
 created: 2026-11-19
-updated: 2026-11-24
+updated: 2026-11-29
 type: concept
 tags: [agent, architecture, knowledge-base, context-engineering, memory, evaluation, research]
 sources: [docs:https://towardsdatascience.com/a-practitioners-guide-to-6-agentic-graphrag-patterns/, docs:https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663, concepts/hermes-knowledge-freshness-and-claim-evidence.md, queries/wiki-cross-source-evidence-navigation-benchmark.md, https://arxiv.org/html/2404.16130v2, https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/, https://www.microsoft.com/en-us/research/story/the-evolution-of-graphrag-advancing-systems-and-evaluation-together/, https://arxiv.org/html/2410.05779v3, https://arxiv.org/html/2401.18059v1, https://arxiv.org/html/2405.14831v1, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2506.05690v3, https://arxiv.org/html/2506.02404v2, https://arxiv.org/html/2502.11371v3, https://arxiv.org/abs/2510.10114, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2601.02744v3, https://arxiv.org/html/2604.09666v1]
 status: stable
 description: 按证据缺口选择扁平混合检索、纵向下钻或有界多跳图遍历，对照五类 GraphRAG 索引演进、任务交叉边界与枢纽爆炸抑制机制，并界定历史运行记录的构图边界。
-aliases: [agentic-graphrag, hierarchical-graphrag, multi-hop-graph-retrieval]
+aliases: [agentic-graphrag, hierarchical-graphrag, multi-hop-graph-retrieval, 图增强检索选型, 多跳GraphRAG边界]
 volatility: medium
 verified_at: 2026-11-24
 review_by: 2027-03-24

@@ -1,7 +1,7 @@
 ---
 title: 盈利质量与现金转化
 created: 2026-11-14
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [investment, research]
 sources:
@@ -22,7 +22,7 @@ sources:
   - docs:https://zenodo.org/records/20650537
 status: stable
 description: 公司分析方法卡：基于 Sloan (1996) 应计持续性、Dechow–Dichev (2002) 营运资本应计模型与反向保理/费用自然属性拆解新规（IAS 7.44H / ASU 2022-04 / DISE / IFRS 18），同口径解释利润与经营现金流差异。
-aliases: [利润现金转化, 应计质量, 盈利现金含量]
+aliases: [利润现金转化, 应计质量, 盈利现金含量, accrual-earnings-quality, profit-cash-conversion]
 volatility: low
 review_by: 2027-11-15
 verified_at: 2026-11-15

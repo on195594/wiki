@@ -1,7 +1,7 @@
 ---
 title: Typed AI Agent Boundaries
 created: 2026-05-01
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, ai-coding, typed-boundary, structured-output, pydantic, governance]
 sources:
@@ -22,7 +22,7 @@ sources:
   - https://arxiv.org/html/2510.20270v1
 status: stable
 description: 说明通过 typed input/output、FSM 约束解码、规格冲突的显式返回类型、窄工具面、强类型沙箱能力绑定（Code Mode Bindings）、显式依赖注入和属性测试降低 AI Agent 不确定性的边界设计。
-aliases: [typed-agent-boundaries]
+aliases: [typed-agent-boundaries, 类型化AI-Agent边界, 强类型契约与受限解码边界]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

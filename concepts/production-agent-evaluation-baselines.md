@@ -1,13 +1,13 @@
 ---
 title: Production Agent Evaluation Baselines
 created: 2026-07-31
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, evaluation, validation, monitoring, optimization]
-sources: [raw/articles/towardsdatascience-production-ai-agent-evaluation-harness-2026-05-13.md, raw/articles/kdnuggets-llm-latency-inference-cost-2026-07-18.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, repository:_meta/catalog.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, https://en.wikipedia.org/wiki/Equivalence_test, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://arxiv.org/abs/2610.34817, docs:https://code.claude.com/docs/en/prompt-caching]
+sources: [raw/articles/towardsdatascience-production-ai-agent-evaluation-harness-2026-05-13.md, raw/articles/kdnuggets-llm-latency-inference-cost-2026-07-18.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, repository:_meta/catalog.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, https://pubmed.ncbi.nlm.nih.gov/3450848/, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://arxiv.org/abs/2610.34817, docs:https://code.claude.com/docs/en/prompt-caching]
 status: stable
 description: 定义生产 Agent 的延迟、成本、调用与缓存观测基线，结合 TOST 非劣效检验、重尾分布均值—中位数偏离与知识编译摊销公式约束外部经验阈值。
-aliases: [agent-production-baselines, llm-latency-cost-baselines]
+aliases: [agent-production-baselines, llm-latency-cost-baselines, 生产Agent延迟与成本基线, 非劣效检验与摊销成本观测]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -63,7 +63,7 @@ verified_at: 2026-11-02
 
 `[推论]` 为把上述“非显著不等于等价”与“中位数不等于总预算”转化为可复验的统计与财务核算边界，可采用以下三项形式化判据：
 
-1. **双单侧检验（TOST）与非劣效门禁（Schuirmann 1987 / Lakens 2017）**：在传统零假设显著性检验（NHST, $H_0: \Delta = \mu_{\text{router}} - \mu_{\text{base}} = 0$）中，$p > \alpha$ 只说明当前样本不足以排除零差异（尤其当样本量 $N$ 较小或存在聚类方差膨胀时，见 [[repeated-measures-statistical-power-for-ai-evaluation]]），不能证明新模型路由或上下文压缩策略“没有显著退化”。依据 Donald J. Schuirmann（1987, *Journal of Pharmacokinetics and Biopharmaceutics* 15(6): 657–680, [Equivalence test](https://en.wikipedia.org/wiki/Equivalence_test)）与 Daniel Lakens（2017, *Social Psychological and Personality Science* 8(4): 355–362, [PMC5502906](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/)）的 **TOST（Two One-Sided Tests）** 框架，声称质量**非劣效（Non-inferiority）**前必须先验指定业务可容忍的最大质量退化边界 $\delta_{\text{NI}} > 0$，将原假设反转为劣效假设 $H_{01}: \mu_{\text{router}} - \mu_{\text{base}} \le -\delta_{\text{NI}}$，备择假设设为 $H_{11}: \mu_{\text{router}} - \mu_{\text{base}} > -\delta_{\text{NI}}$（若声明双向等效，则同时检验上界 $H_{02}: \mu_{\text{router}} - \mu_{\text{base}} \ge +\delta_{\text{eq}}$）：
+1. **双单侧检验（TOST）与非劣效门禁（Schuirmann 1987 / Lakens 2017）**：在传统零假设显著性检验（NHST, $H_0: \Delta = \mu_{\text{router}} - \mu_{\text{base}} = 0$）中，$p > \alpha$ 只说明当前样本不足以排除零差异（尤其当样本量 $N$ 较小或存在聚类方差膨胀时，见 [[repeated-measures-statistical-power-for-ai-evaluation]]），不能证明新模型路由或上下文压缩策略“没有显著退化”。依据 Donald J. Schuirmann（1987, *Journal of Pharmacokinetics and Biopharmaceutics* 15(6): 657–680, [*A Comparison of the Two One-Sided Tests Procedure and the Power Approach*，PubMed 3450848](https://pubmed.ncbi.nlm.nih.gov/3450848/)，按公开摘要与 Lakens 2017 全文核对）与 Daniel Lakens（2017, *Social Psychological and Personality Science* 8(4): 355–362, [PMC5502906](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/)）的 **TOST（Two One-Sided Tests）** 框架，声称质量**非劣效（Non-inferiority）**前必须先验指定业务可容忍的最大质量退化边界 $\delta_{\text{NI}} > 0$，将原假设反转为劣效假设 $H_{01}: \mu_{\text{router}} - \mu_{\text{base}} \le -\delta_{\text{NI}}$，备择假设设为 $H_{11}: \mu_{\text{router}} - \mu_{\text{base}} > -\delta_{\text{NI}}$（若声明双向等效，则同时检验上界 $H_{02}: \mu_{\text{router}} - \mu_{\text{base}} \ge +\delta_{\text{eq}}$）：
    $$t_{L} = \frac{(\hat{\mu}_{\text{router}} - \hat{\mu}_{\text{base}}) + \delta_{\text{NI}}}{\text{SE}(\hat{\Delta})} > t_{1-\alpha,\,df} \iff L_{1 - 2\alpha}(\Delta) > -\delta_{\text{NI}}$$
    只有当配对差值 $\Delta$ 的 $(1 - 2\alpha)$ 置信区间下限 $L_{1 - 2\alpha}(\Delta)$ 严格位于 $-\delta_{\text{NI}}$ 右侧时，才成立统计非劣效；若置信区间横跨 $-\delta_{\text{NI}}$ 与 $0$，结论必须记为“证据不充分（Inconclusive）”。
 2. **右偏重尾分布下的中位数与算术均值总预算缺口**：在包含工具重试、错误恢复与困难任务升级的 Agent 生产链路中，单次会话成本与延迟 $C$ 通常呈强右偏长尾分布。以对数正态分布 $\ln C \sim \mathcal{N}(\mu, \sigma^2)$ 为解析参照，其中位数为 $\text{Median}(C) = e^{\mu}$，而决定总账单的算术均值为：

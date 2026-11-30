@@ -1,7 +1,7 @@
 ---
 title: Agentic Programming as System Engineering
 created: 2026-05-21
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, ai-coding, architecture, tool, context-engineering, governance, debugging]
 sources:
@@ -20,8 +20,8 @@ sources:
   - https://arxiv.org/html/2611.23353v2
   - https://github.com/open-telemetry/semantic-conventions-genai
 status: stable
-description: 定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由 D_replay / I_idem / T_otel / C_cancel / S_strict 五参数运行时契约。
-aliases: [agentic-programming]
+description: 定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由持久化重放、预落盘幂等对账、带外语义追踪、取消清理背压与递归严格解析五项运行时契约。
+aliases: [agentic-programming, 智能体编程系统工程, 确定性宿主与随机算子分层]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

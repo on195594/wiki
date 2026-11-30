@@ -1,13 +1,13 @@
 ---
 title: Production AI Agent Evaluation Framework
 created: 2026-05-15
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, evaluation, validation, monitoring, harness, workflow]
 sources: [raw/articles/towardsdatascience-production-ai-agent-evaluation-harness-2026-05-13.md, raw/articles/machinelearningmastery-tool-selection-ai-agents-2026-07-06.md, raw/articles/kdnuggets-llm-latency-inference-cost-2026-07-18.md, raw/articles/langchain-similarweb-long-form-agent-report-evaluation-2026-07-29.md, raw/articles/towardsdatascience-tool-calling-agent-debugging-2026-08-06.md, raw/articles/medium-kritnandan-prompt-engineering-ai-product-2026-08-09.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/rrsi-harness-search-regularization-2026-09.md, raw/articles/motherduck-jev-analytics-use-cases-2026-10-06.md, raw/articles/nature-rag-multi-agent-structural-health-monitoring-2026-10-15.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, concepts/agent-evaluation-rubric-calibration.md, docs:https://www.langchain.com/blog/the-agent-lake]
 status: stable
-description: 定义生产级 AI Agent 的检索、生成、行为与运营四层评估框架，含轨迹与任务结果关联及 N_eff / J_judge / Δ_NI / C_amort 参数化评估与发布门禁裁决矩阵；工具轨迹六步调试与结构回归探针见子页。
-aliases: [agent-evaluation-framework]
+description: 定义生产级 AI Agent 的检索、生成、行为与运营四层评估框架，含轨迹与任务结果关联及有效独立样本量、裁判偏差校准、非劣效边界与全周期摊销成本四维发布门禁；工具轨迹六步调试与结构回归探针见子页。
+aliases: [agent-evaluation-framework, 生产级AI-Agent四层评估框架, 检索生成行为与运营评估门禁]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

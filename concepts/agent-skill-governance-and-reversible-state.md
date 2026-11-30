@@ -1,7 +1,7 @@
 ---
 title: Agent Skill Governance and Reversible Skill State
 created: 2026-10-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, lifecycle]
 sources:
@@ -20,7 +20,7 @@ status: stable
 description: 说明如何把 Skill 作为受治理的程序性资产：结合 ACT-R 知识编译、扇出效应、SkillsBench 模块粒度与自生成负迁移实证形式化使用漏斗与晋升门禁、可回滚状态分离及演化评估边界。
 volatility: medium
 review_by: 2027-03-02
-aliases: [skill-governance, reversible-skill-state]
+aliases: [skill-governance, reversible-skill-state, Skill治理与可逆状态, 程序性技能晋升门禁]
 verified_at: 2026-11-02
 ---
 

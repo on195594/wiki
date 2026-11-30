@@ -1,15 +1,15 @@
 ---
 title: Agent Context — System Prompt, Tools and Examples
 created: 2026-10-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources: [raw/articles/machinelearningmastery-prompt-engineering-agentic-ai-2026-05-19.md, raw/articles/machinelearningmastery-tool-selection-ai-agents-2026-07-06.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/towardsdatascience-context-engineering-data-scientists-2026-08-30.md, raw/articles/langchain-paid-media-agent-2026-09-13.md, docs:https://impeccable.style/docs/, concepts/ai-agent-tool-selection-architecture.md, concepts/hermes-context-engineering-design-priorities.md]
 status: stable
-description: 说明 Agent 静态上下文面的设计：system prompt 作为操作简报（受静态配额 B_sys 约束）、窄工具面与四阶工具选择概率漏斗、可见不等于可用的级联，以及以行为为主的示例。
+description: 说明 Agent 静态上下文面的设计：system prompt 作为受静态预算配额约束的操作简报、窄工具面与四阶工具选择概率漏斗、可见不等于可用的级联，以及以行为为主的示例。
 volatility: medium
 review_by: 2027-03-02
-aliases: [static-agent-context, prompt-tools-and-examples]
+aliases: [static-agent-context, prompt-tools-and-examples, Agent静态上下文, 系统提示词与工具示例]
 verified_at: 2026-11-02
 ---
 

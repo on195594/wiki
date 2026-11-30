@@ -1,14 +1,14 @@
 ---
 title: Software Engineering Laws — Planning
 created: 2026-08-10
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [research, architecture, decision]
-sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/gilbs-law.md, raw/articles/laws-of-software-engineering/goodharts-law.md, raw/articles/laws-of-software-engineering/hofstadters-law.md, raw/articles/laws-of-software-engineering/ninety-ninety-rule.md, raw/articles/laws-of-software-engineering/parkinsons-law.md, raw/articles/laws-of-software-engineering/premature-optimization.md, docs:https://en.wikipedia.org/wiki/Goodhart%27s_law]
+sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/gilbs-law.md, raw/articles/laws-of-software-engineering/goodharts-law.md, raw/articles/laws-of-software-engineering/hofstadters-law.md, raw/articles/laws-of-software-engineering/ninety-ninety-rule.md, raw/articles/laws-of-software-engineering/parkinsons-law.md, raw/articles/laws-of-software-engineering/premature-optimization.md, docs:https://www.rba.gov.au/publications/rdp/1990/9013/conference-volumes.html, docs:https://gwern.net/doc/statistics/decision/1997-strathern.pdf, docs:https://www.cambridge.org/core/journals/european-review/article/improving-ratings-audit-in-the-british-university-system/FC2EE640C0C44E3DB87C29FB666E9AAB]
 status: stable
 description: 用于检索软件工程规划中关于度量与代理指标失真（Gilb / Goodhart）、估算、期限、收尾成本与优化时机的经验法则。
 volatility: low
-aliases: [se-laws-planning, planning-engineering-laws]
+aliases: [se-laws-planning, planning-engineering-laws, 软件工程规划与估算法则, 代理指标失真与优化时机法则]
 ---
 
 # Software Engineering Laws — Planning
@@ -39,10 +39,10 @@ aliases: [se-laws-planning, planning-engineering-laws]
 
 - **ID**：lse-goodharts-law
 - **原陈述**：When a measure becomes a target, it ceases to be a good measure.
-- **核心机制**：指标通常只是生产力、质量等目标的代理。该定律源自经济学家 Charles Goodhart（1975）对英国货币政策统计规律的论述——“任何观察到的统计规律，一旦被施加政策控制压力，往往就会失效”，后由人类学家 Marilyn Strathern（1997）浓缩为通行的“当度量变成目标，它就不再是好度量”（[Goodhart's Law](https://en.wikipedia.org/wiki/Goodhart%27s_law)）。一旦代理指标成为考核目标，执行者会直接优化指标本身，即使这种优化损害原始意图；例如以关闭工单数为目标，可能诱发拆分或过早关闭工单。
+- **核心机制**：指标通常只是生产力、质量等目标的代理。该定律源自经济学家 Charles A. E. Goodhart（1975，*Problems of Monetary Management: The U.K. Experience*，收录于澳大利亚储备银行 [RBA RDP 9013 会议文献目录](https://www.rba.gov.au/publications/rdp/1990/9013/conference-volumes.html)）对英国货币政策统计规律的论述——“任何观察到的统计规律，一旦被施加政策控制压力，往往就会失效”，后由人类学家 Marilyn Strathern（1997，*European Review* 5(3): 305–321，[*'Improving ratings': audit in the British University system* 全文 PDF](https://gwern.net/doc/statistics/decision/1997-strathern.pdf)、[Cambridge Core 官方记录](https://www.cambridge.org/core/journals/european-review/article/improving-ratings-audit-in-the-british-university-system/FC2EE640C0C44E3DB87C29FB666E9AAB)）浓缩为通行的“当度量变成目标，它就不再是好度量”。一旦代理指标成为考核目标，执行者会直接优化指标本身，即使这种优化损害原始意图；例如以关闭工单数为目标，可能诱发拆分或过早关闭工单。
 - **适用与评审问题**：[综合] 当前指标是在辅助观察，还是已经成为需要被直接完成的目标？团队是否结合多个指标、业务上下文与定性判断，检查数字改善是否对应真实结果改善？[推论] 在 LLM 与 Agent 评测体系（[[llm-engineering-knowledge-map]]）中，把单一基准分数或局部代理指标直接作为迭代目标，同样会诱发针对评分器偏好或固定题库的过拟合（Reward Hacking / Rubric Gaming），需结合保留集、噪声鲁棒性与定性复核加以约束。
 - **误用与限制**：该法则并不否定度量本身；来源明确认为指标仍可用于洞察，但不宜脱离上下文或被单独用于驱动行为。来源未系统给出反例。
-- **来源**：[[goodharts-law]]；[canonical URL](https://lawsofsoftwareengineering.com/laws/goodharts-law/)；[Goodhart's Law (Wikipedia)](https://en.wikipedia.org/wiki/Goodhart%27s_law)
+- **来源**：[[goodharts-law]]；[canonical URL](https://lawsofsoftwareengineering.com/laws/goodharts-law/)；[Goodhart (1975, RBA RDP 9013)](https://www.rba.gov.au/publications/rdp/1990/9013/conference-volumes.html)；[Strathern (1997, European Review) PDF](https://gwern.net/doc/statistics/decision/1997-strathern.pdf)
 
 ### Hofstadter's Law
 
@@ -82,11 +82,11 @@ aliases: [se-laws-planning, planning-engineering-laws]
 
 ## 类别内关系
 
-- [综合] Gilb's Law 鼓励建立可迭代的度量，Goodhart's Law 则约束指标被直接目标化；二者共同支持“先获得反馈，再持续检查代理指标是否扭曲行为”的度量策略。`supporting_ids: [lse-gilbs-law, lse-goodharts-law]`
-- [综合] Hofstadter's Law 提醒规划者为未知因素保留空间，Parkinson's Law 提醒过宽空间可能被工作消耗；二者共同要求期限既考虑不确定性，也保持明确和现实。`supporting_ids: [lse-hofstadters-law, lse-parkinsons-law]`
-- [综合] The Ninety-Ninety Rule 将 Hofstadter's Law 的估算偏差具体化到项目尾部，指出“基本可用”之后的集成、边界情况和修复仍需显著投入。`supporting_ids: [lse-hofstadters-law, lse-ninety-ninety-rule]`
-- [综合] The Ninety-Ninety Rule 与 Parkinson's Law 都影响时间安排：前者要求为收尾保留真实工作量，后者要求这些时间有清晰边界，避免被非必要工作填满。`supporting_ids: [lse-ninety-ninety-rule, lse-parkinsons-law]`
-- [综合] Premature Optimization 与 Hofstadter's Law 的来源关系提示：未经测量的提前优化既增加复杂度，也可能成为估算中未被正确识别的额外工作。`supporting_ids: [lse-premature-optimization, lse-hofstadters-law]`
+- [综合] [[gilbs-law|Gilb's Law]] 鼓励建立可迭代的度量，[[goodharts-law|Goodhart's Law]] 则约束指标被直接目标化；二者共同支持“先获得反馈，再持续检查代理指标是否扭曲行为”的度量策略。
+- [综合] [[hofstadters-law|Hofstadter's Law]] 提醒规划者为未知因素保留空间，[[parkinsons-law|Parkinson's Law]] 提醒过宽空间可能被工作消耗；二者共同要求期限既考虑不确定性，也保持明确和现实。
+- [综合] [[ninety-ninety-rule|The Ninety-Ninety Rule]] 将 [[hofstadters-law|Hofstadter's Law]] 的估算偏差具体化到项目尾部，指出“基本可用”之后的集成、边界情况和修复仍需显著投入。
+- [综合] [[ninety-ninety-rule|The Ninety-Ninety Rule]] 与 [[parkinsons-law|Parkinson's Law]] 都影响时间安排：前者要求为收尾保留真实工作量，后者要求这些时间有清晰边界，避免被非必要工作填满。
+- [综合] [[premature-optimization|Premature Optimization]] 与 [[hofstadters-law|Hofstadter's Law]] 的来源关系提示：未经测量的提前优化既增加复杂度，也可能成为估算中未被正确识别的额外工作。
 
 ## 使用方法
 

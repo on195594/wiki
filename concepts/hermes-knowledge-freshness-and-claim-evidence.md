@@ -1,13 +1,13 @@
 ---
 title: Wiki 知识新鲜度与断言证据绑定
 created: 2026-08-26
-updated: 2026-11-19
+updated: 2026-11-29
 type: concept
 tags: [agent, knowledge-base, memory, verification, architecture, workflow]
 sources: [raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, repository:_meta/catalog.json, concepts/hermes-knowledge-architecture.md, concepts/hermes-memory-skills-wiki-boundaries.md, https://arxiv.org/abs/2305.14251, https://arxiv.org/abs/2305.14627]
 status: stable
 description: 定义 AI Agent Wiki 的知识新鲜度、断言级来源绑定，结合 FActScore 原子事实精度、ALCE 引用召回/精度与多轮 Jaccard 稳定性规范 locate/expand 两步证据导航。
-aliases: [knowledge-freshness, claim-evidence, stale-knowledge, agent-knowledge-freshness-and-claim-evidence]
+aliases: [knowledge-freshness, claim-evidence, stale-knowledge, agent-knowledge-freshness-and-claim-evidence, 知识新鲜度与证据绑定, 两步证据导航与引用支持度]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

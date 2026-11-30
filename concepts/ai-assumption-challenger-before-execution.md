@@ -1,7 +1,7 @@
 ---
 title: AI Assumption Challenger Before Execution
 created: 2026-06-21
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, workflow, ai-coding, content-engineering, orchestration, governance]
 sources:
@@ -22,8 +22,8 @@ sources:
   - https://arxiv.org/html/2610.28325v1
   - https://aclanthology.org/2026.emnlp-main.1860.pdf
 status: stable
-description: 结合事前验尸前瞻性后见之明原典、2024–2026 多轮迎合退化与权重纠缠实证及新会话隔离架构（C_challenge），在复杂方案执行前实施去人称化假设挑战与反迎合压力测试。
-aliases: [ai-assumption-challenger, pre-execution-red-team, claude-creative-sounding-board]
+description: 结合事前验尸前瞻性后见之明原典、2024–2026 多轮迎合退化与权重纠缠实证及新会话隔离挑战契约，在复杂方案执行前实施第三人称去人称化假设挑战与反迎合压力测试。
+aliases: [ai-assumption-challenger, pre-execution-red-team, claude-creative-sounding-board, 执行前假设挑战, 事前验尸与反迎合测试]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

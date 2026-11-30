@@ -1,14 +1,14 @@
 ---
 title: AI Agent Model-Specific Harness Profiles
 created: 2026-04-30
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [agent, hermes, harness, model-profiles, skills, context-engineering, verification]
 sources: [docs:https://docs.langchain.com/oss/python/deepagents/profiles, docs:https://hermes-agent.nousresearch.com/docs, docs:https://code.claude.com/docs/en/prompt-caching, raw/articles/langchain-tuning-deep-agents-different-models-2026-04-29.md, raw/articles/google-antigravity-custom-agents-2026-08-12.md, concepts/hermes-agent-workflow-layering-and-adoption-order.md, concepts/hermes-context-layer-operating-rules.md]
 status: stable
 volatility: high
 description: 定义 AI Agent 针对不同模型配置 harness profile 的适配原则和验证路径。
-aliases: [model-specific-harness, harness-profiles, agent-model-specific-harness-profiles]
+aliases: [model-specific-harness, harness-profiles, agent-model-specific-harness-profiles, 分模型Harness适配配置, 模型特性与验证叠加层]
 verified_at: 2026-11-10
 review_by: 2027-02-10
 ---

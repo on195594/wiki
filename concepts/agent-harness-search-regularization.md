@@ -1,15 +1,15 @@
 ---
 title: Agent Harness 搜索正则化
 created: 2026-09-29
-updated: 2026-11-23
+updated: 2026-11-29
 type: concept
 tags: [agent, harness, optimization, evaluation, validation]
 sources: [raw/articles/rrsi-harness-search-regularization-2026-09.md, docs:https://arxiv.org/abs/2609.24972v2, https://arxiv.org/abs/2507.02825]
 status: stable
 volatility: medium
 review_by: 2027-03-02
-description: 区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 ABC 防污染留出集、N_eff 有效样本量与 Goodhart 代理失真约束避免演化基准过拟合。
-aliases: [rrsi, harness-search-regularization]
+description: 区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 ABC 防污染留出集、聚类有效样本量与 Goodhart 代理失真约束避免演化基准过拟合。
+aliases: [rrsi, harness-search-regularization, Harness演化防过拟合, 候选搜索正则化]
 verified_at: 2026-11-02
 ---
 

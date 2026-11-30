@@ -1,13 +1,13 @@
 ---
 title: AI Agent Context Layer Operating Rules
 created: 2026-04-29
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, lifeos, context-engineering, knowledge-base, workflow, governance, project]
 sources: [raw/articles/machinelearningmastery-effective-context-engineering-ai-agents-2026-04-28.md, raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, raw/papers/arxiv-2608-26263-skill-state.md, concepts/hermes-context-engineering-design-priorities.md, concepts/hermes-layer-routing-decision-checklist.md, concepts/hermes-memory-skills-wiki-boundaries.md, docs:https://hermes-agent.nousresearch.com/docs, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, https://arxiv.org/abs/2310.08560]
 status: stable
-description: 定义 AI Agent context layer 在检索、压缩、路由和执行前装配中的操作规则，结合 MemGPT 虚拟上下文分层与参数化预算/探针契约（B_ctx / U_blk / R_probe）。
-aliases: [context-layer-rules, agent-context-layer-operating-rules]
+description: 定义 AI Agent context layer 在检索、压缩、路由和执行前装配中的操作规则，结合 MemGPT 虚拟上下文分层与分层预算配额、片段边际价值密度及关键事实保留探针契约。
+aliases: [context-layer-rules, agent-context-layer-operating-rules, 上下文层装配操作规则, 虚拟上下文分页与事实保留]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

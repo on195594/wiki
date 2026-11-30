@@ -1,7 +1,7 @@
 ---
 title: Dijkstra on AI Programming Formalization
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [llm, workflow, research, note]
 sources:
@@ -21,7 +21,7 @@ sources:
   - docs:http://csis.pace.edu/~ogotel/research/GOTEL94%20An%20Analysis%20of%20the%20Requirements%20Traceability%20Problem.pdf
 status: stable
 description: 整理 Dijkstra 思想对 AI 编程中规格化、形式化、pre-RS 意图追溯、规格投机缩放效应与变异测试近似验证边界的启发。
-aliases: [dijkstra-ai-programming]
+aliases: [dijkstra-ai-programming, Dijkstra形式化编程启发, AI编程规格化与验证边界]
 volatility: low
 ---
 

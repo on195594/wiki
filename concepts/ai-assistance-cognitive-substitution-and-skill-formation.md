@@ -1,7 +1,7 @@
 ---
 title: AI Assistance, Cognitive Substitution, and Skill Formation
 created: 2026-08-04
-updated: 2026-11-27
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, research, workflow, governance]
 sources:
@@ -24,7 +24,7 @@ sources:
   - https://doi.org/10.1056/NEJMra2503232
 status: stable
 description: 结合 Bainbridge 自动化讽刺、Parasuraman–Riley 误用/弃用分类与 2023–2026 技能形成/认知投降/监督悖论一手实证，区分即时辅助表现、撤除后独立能力与持续委派中的按需理解重建及责任边界。
-aliases: [ai-scaffolding-vs-substitution, cognitive-offloading-with-ai, accomplishment-hallucination, cognitive-surrender]
+aliases: [ai-scaffolding-vs-substitution, cognitive-offloading-with-ai, accomplishment-hallucination, cognitive-surrender, AI认知替代与技能形成, 自动化讽刺与认知投降]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

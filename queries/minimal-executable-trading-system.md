@@ -1,7 +1,7 @@
 ---
 title: Keeping a Trading System Small and Executable
 created: 2026-04-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: query
 tags: [investment, trading, architecture, governance]
 sources:
@@ -19,7 +19,7 @@ sources:
   - https://www.quantt.co.uk/resources/deflated-sharpe-ratio
 status: stable
 description: 回答如何控制交易系统规则数量：结合快省启发式（Fast-and-Frugal Heuristics）的偏差—方差权衡与样本外估计误差边界，让系统保持小、清楚且可执行。
-aliases: [how-i-should-keep-my-trading-system-small-and-executable]
+aliases: [how-i-should-keep-my-trading-system-small-and-executable, 精简可执行交易系统规则控制, 快省启发式与防规则膨胀]
 volatility: low
 ---
 

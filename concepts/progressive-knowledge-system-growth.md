@@ -1,14 +1,14 @@
 ---
 title: Progressive Knowledge System Growth
 created: 2026-05-11
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [knowledge-base, workflow, note]
 sources: [raw/articles/makeuseof-obsidian-perfect-vault-one-thing-2026-05-08.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, concepts/software-engineering-laws/software-engineering-laws-architecture.md]
 status: stable
 description: 说明个人知识系统应通过渐进生长和真实使用扩展，而不是预先重构成复杂体系。
 volatility: low
-aliases: [progressive-vault-growth, incremental-knowledge-growth]
+aliases: [progressive-vault-growth, incremental-knowledge-growth, 知识系统渐进式生长原则, 卡片盒自底向上演化]
 ---
 
 # Progressive Knowledge System Growth

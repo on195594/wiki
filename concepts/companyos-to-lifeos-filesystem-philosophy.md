@@ -1,14 +1,14 @@
 ---
 title: CompanyOS to LifeOS Filesystem Philosophy
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [lifeos, agent, workflow, research, note]
 sources: [raw/articles/yibie-companyos-lifeos-filesystem-philosophy-2026-02-12.md, https://sparsenotes.com/posts/2026/08/papers/unix-time-sharing-system/, https://9p.io/sys/doc/names.html, https://p9f.org/sys/doc/9.html, https://www.infraculture.org/2020-09-10-text-notes-architecture-of-complexity/, https://cosmonic.com/docs/platform-concepts/principle-of-least-authority/]
 status: stable
 description: 结合 Unix 文件抽象、Plan 9 进程级定制命名空间（9P 协议）、Simon 状态—过程转译理论与最小权威边界，提炼从 CompanyOS 到 LifeOS 的文件系统即状态与治理思想。
 volatility: low
-aliases: [companyos-to-lifeos, filesystem-philosophy]
+aliases: [companyos-to-lifeos, filesystem-philosophy, 文件系统即状态哲学, CompanyOS到LifeOS治理]
 ---
 
 # CompanyOS to LifeOS Filesystem Philosophy

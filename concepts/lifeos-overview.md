@@ -1,13 +1,13 @@
 ---
 title: LifeOS Overview
 created: 2026-04-21
-updated: 2026-11-15
+updated: 2026-11-29
 type: concept
 tags: [lifeos, operating-model, agent, governance]
 sources: [concepts/companyos-to-lifeos-filesystem-philosophy.md, concepts/hermes-lifeos-executable-architecture.md, concepts/household-fund-layering-model.md, concepts/work-and-career-operating-model.md, concepts/family-education-operating-model.md, concepts/personal-growth-operating-model.md, concepts/system-governance-operating-model.md, concepts/ai-assistance-cognitive-substitution-and-skill-formation.md]
 status: stable
 description: 概述可配置 LifeOS 的核心层次、可选领域、跨域参数耦合矩阵与治理边界，不保存个人状态。
-aliases: [life-operating-system, lifeos-framework]
+aliases: [life-operating-system, lifeos-framework, LifeOS个人操作系统总览, 跨域参数耦合与治理模板]
 volatility: low
 ---
 

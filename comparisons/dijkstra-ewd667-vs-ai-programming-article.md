@@ -1,13 +1,13 @@
 ---
 title: Dijkstra EWD667 vs 2026 AI Programming Article
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: comparison
 tags: [comparison, llm, workflow, research]
 sources: [raw/articles/dijkstra-ewd667-natural-language-programming-1978.md, raw/articles/arixzone-dijkstra-ai-programming-2026-03-31.md, raw/articles/kdnuggets-specification-engineering-2026-08-10.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md, docs:https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html, docs:http://www.cs.toronto.edu/~chechik/courses05/csc410/readings/dijkstra.pdf]
 status: stable
 description: 比较 Dijkstra EWD667 与 2026 AI 编程观点在自然语言、形式化和程序可靠性上的异同。
-aliases: [ewd667-vs-ai-programming]
+aliases: [ewd667-vs-ai-programming, EWD667与AI编程对比, 自然语言编程批判对照]
 volatility: low
 ---
 

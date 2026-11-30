@@ -1,13 +1,13 @@
 ---
 title: 周期利润正常化与低市盈率陷阱
 created: 2026-11-14
-updated: 2026-11-25
+updated: 2026-11-29
 type: concept
 tags: [investment, research]
 sources: [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/commodityvaluedrivers.htm]
 status: stable
 description: 公司分析方法卡：周期或商品类公司市盈率很低时，如何用利润正常化区分“价格低估”与“利润处于周期高位”。
-aliases: [周期股低PE, 利润正常化]
+aliases: [周期股低PE, 利润正常化, earnings-normalization, cyclical-low-pe-trap]
 volatility: low
 verified_at: 2026-11-14
 review_by: 2027-11-14

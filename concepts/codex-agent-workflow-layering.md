@@ -1,14 +1,14 @@
 ---
 title: Codex Agent Workflow Layering
 created: 2026-04-17
-updated: 2026-11-19
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, mcp, automation, workflow, configuration, tool]
 sources: [docs:https://learn.chatgpt.com/docs/agent-configuration/agents-md, docs:https://learn.chatgpt.com/docs/config-file/config-basic, docs:https://learn.chatgpt.com/docs/build-skills, raw/articles/openai-codex-best-practices-2026-04-17.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md]
 status: stable
 volatility: high
 description: 说明 Codex agent 工作流中 prompt、计划、AGENTS、skills、MCP 和自动化的分层职责。
-aliases: [codex-workflow-layering]
+aliases: [codex-workflow-layering, Codex工作流分层职责, AGENTS与技能配置分层]
 verified_at: 2026-11-10
 review_by: 2027-02-10
 ---

@@ -1,14 +1,14 @@
 ---
 title: Software Engineering Laws — Quality
 created: 2026-08-10
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [research, architecture, decision]
 sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/boy-scout-rule.md, raw/articles/laws-of-software-engineering/broken-windows-theory.md, raw/articles/laws-of-software-engineering/kernighans-law.md, raw/articles/laws-of-software-engineering/lehmans-laws.md, raw/articles/laws-of-software-engineering/linuss-law.md, raw/articles/laws-of-software-engineering/murphys-law.md, raw/articles/laws-of-software-engineering/pesticide-paradox.md, raw/articles/laws-of-software-engineering/postels-law.md, raw/articles/laws-of-software-engineering/sturgeons-law.md, raw/articles/laws-of-software-engineering/technical-debt.md, raw/articles/laws-of-software-engineering/testing-pyramid.md, docs:https://www.rfc-editor.org/info/rfc9413/]
 status: stable
 description: 汇总软件质量、演化、测试、协议主动维护（Postel's Law 与 RFC 9413 边界）及技术债相关经验法则，供设计和评审时快速检索。
 volatility: low
-aliases: [se-laws-quality, quality-engineering-laws]
+aliases: [se-laws-quality, quality-engineering-laws, 软件工程质量与演化法则, 破窗效应与技术债维护法则]
 ---
 
 # Software Engineering Laws — Quality
@@ -128,12 +128,12 @@ aliases: [se-laws-quality, quality-engineering-laws]
 
 ## 类别内关系
 
-- [综合] 小步清理能够偿还局部技术债，并减少可见缺陷持续传递质量松懈信号的机会。`supporting_ids: [lse-boy-scout-rule, lse-broken-windows-theory, lse-technical-debt]`
-- [综合] 长期软件的持续变化会增加复杂度和修改成本；重构、补测与设计改善分别提供复杂度控制和债务偿还手段。`supporting_ids: [lse-lehmans-laws, lse-technical-debt, lse-boy-scout-rule]`
-- [综合] 清晰实现降低调试负担，而有效同行审查增加发现和解释缺陷的机会；二者共同改善缺陷处理能力，但都不构成无缺陷保证。`supporting_ids: [lse-kernighans-law, lse-linuss-law]`
-- [综合] 防御性设计处理可预见失败，测试金字塔控制验证成本，农药悖论要求测试随缺陷模式持续更新。`supporting_ids: [lse-murphys-law, lse-testing-pyramid, lse-pesticide-paradox]`
-- [综合] Postel's Law 的输入宽容需要服从 Murphy's Law 所强调的失败处理；可解释的兼容偏差可以接受，危险或歧义输入仍需拒绝。`supporting_ids: [lse-postels-law, lse-murphys-law]`
-- [综合] 价值筛选可用于识别不值得继续维护的低价值功能或路径，从源头减少复杂度与技术债，但“90%”不能被当作删除配额。`supporting_ids: [lse-sturgeons-law, lse-technical-debt, lse-lehmans-laws]`
+- [综合] 小步清理（[[boy-scout-rule|The Boy Scout Rule]]）能够偿还局部[[technical-debt|技术债]]，并减少可见缺陷（[[broken-windows-theory|Broken Windows Theory]]）持续传递质量松懈信号的机会。
+- [综合] 长期软件的持续变化会增加复杂度和修改成本（[[lehmans-laws|Lehman's Laws]]）；重构、补测与小步设计改善（[[boy-scout-rule|The Boy Scout Rule]]）分别提供复杂度控制和[[technical-debt|技术债]]偿还手段。
+- [综合] 清晰实现（[[kernighans-law|Kernighan's Law]]）降低调试负担，而有效同行审查（[[linuss-law|Linus's Law]]）增加发现和解释缺陷的机会；二者共同改善缺陷处理能力，但都不构成无缺陷保证。
+- [综合] 防御性设计（[[murphys-law|Murphy's Law]]）处理可预见失败，[[testing-pyramid|测试金字塔]]控制验证成本，[[pesticide-paradox|农药悖论]]要求测试随缺陷模式持续更新。
+- [综合] [[postels-law|Postel's Law]] 的输入宽容需要服从 [[murphys-law|Murphy's Law]] 所强调的失败处理；可解释的兼容偏差可以接受，危险或歧义输入仍需拒绝。
+- [综合] 价值筛选（[[sturgeons-law|Sturgeon's Law]]）可用于识别不值得继续维护的低价值功能或路径，从源头减少长期演化复杂度（[[lehmans-laws|Lehman's Laws]]）与[[technical-debt|技术债]]，但“90%”不能被当作删除配额。
 
 ## 使用方法
 

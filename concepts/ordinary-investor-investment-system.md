@@ -1,7 +1,7 @@
 ---
 title: Ordinary Investor Investment System
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [investment, risk-control, operating-model, research, note]
 sources:
@@ -16,7 +16,7 @@ sources:
   - https://cpflueger.github.io/carolinpflueger_repository/CampbellPfluegerViceira_ARFE_20260529.pdf
 status: stable
 description: 整理普通投资者适用的长期资产配置、恒定混合再平衡凹性与战略缓冲边界、股债相关性通胀制度切换、摩擦控制和制度化投资系统。
-aliases: [ordinary-investor-system]
+aliases: [ordinary-investor-system, 普通投资者长期配置体系, 恒定混合再平衡与制度化投资]
 volatility: low
 verified_at: 2026-11-02
 ---

@@ -1,13 +1,13 @@
 ---
 title: Wiki 知识新鲜度改造：通用原则与历史决策
 created: 2026-08-26
-updated: 2026-11-12
+updated: 2026-11-29
 type: query
 tags: [governance, knowledge-base, verification, workflow, architecture]
 sources: [repository:SCHEMA.md, concepts/hermes-knowledge-freshness-and-claim-evidence.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, concepts/hermes-wiki-page-writing-standards.md, concepts/hermes-wiki-lint-and-health-check-standards.md]
 status: closed
 description: 面向任意知识库提炼证据绑定、时间区分与局部复查原则，保留已关闭的改造决策并与现行 Wiki 规则明确分开。
-aliases: [wiki-freshness-migration-principles, wiki-freshness-plan, claim-evidence-workflow]
+aliases: [wiki-freshness-migration-principles, wiki-freshness-plan, claim-evidence-workflow, 知识新鲜度改造历史方案, 证据绑定与局部复查演进记录]
 volatility: low
 ---
 

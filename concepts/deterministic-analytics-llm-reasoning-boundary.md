@@ -1,13 +1,13 @@
 ---
 title: Deterministic Analytics and LLM Reasoning Boundary
 created: 2026-05-25
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, llm, architecture, structured-output, verification, typed-boundary]
-sources: [raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/motherduck-jev-analytics-use-cases-2026-10-06.md, raw/articles/nature-rag-multi-agent-structural-health-monitoring-2026-10-15.md, raw/articles/towardsdatascience-report-100-clients-one-semantic-model-2026-11-05.md, https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf, https://en.wikipedia.org/wiki/Codd%27s_theorem]
+sources: [raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/motherduck-jev-analytics-use-cases-2026-10-06.md, raw/articles/nature-rag-multi-agent-structural-health-monitoring-2026-10-15.md, raw/articles/towardsdatascience-report-100-clients-one-semantic-model-2026-11-05.md, https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf, https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks, https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf]
 status: stable
 description: 区分概率性语义判断与确定性分析，将有界分类结果复用、复核，不把结构化标签当作已验证事实。
-aliases: [deterministic-llm-boundary]
+aliases: [deterministic-llm-boundary, 确定性分析与LLM推理边界, 概率语义分类与确定性聚合]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -49,7 +49,7 @@ AI Agent 迁移原则：
 - 执行器只消费结构化输入并输出结构化结果。
 - 如果执行器找不到匹配列、规则冲突或数据为空，应显式失败，而不是让 LLM 补全。
 
-从关系代数与形式化数据模型理论看，确定性分析引擎的数学基础源自 Edgar F. Codd（1970，*Communications of the ACM*；1972，*Relational Completeness of Data Base Sublanguages*，[IBM Research Report](https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf)、[Codd's theorem](https://en.wikipedia.org/wiki/Codd%27s_theorem)）所奠定的**关系代数（Relational Algebra）与一阶关系演算（First-Order Relational Calculus）等价性（即 Codd 完备性定理）**。关系代数中的投影（$\pi$）、选择（$\sigma$）、连接（$\bowtie$）与集合运算具备严格闭包性与无歧义语义，而扩展的聚集操作（如加和 $\sum$、计数 $\text{count}$）要求被操作的属性域具备明确的代数加法可结合性与可交换性。把这种形式化语义与大模型推理区分开，正是为了杜绝概率性自回归模型在处理可结合代数计算时固有的算术漂移。
+从关系代数与形式化数据模型理论看，确定性分析引擎的数学基础源自 Edgar F. Codd（1970，*Communications of the ACM* 13(6): 377–387，[*A Relational Model of Data for Large Shared Data Banks* PDF](https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf)、[IBM Research 官方记录](https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks)；1972，*Relational Completeness of Data Base Sublanguages*，[IBM Research Report RJ987 PDF](https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf)）所奠定的**关系代数（Relational Algebra）与一阶关系演算（First-Order Relational Calculus）等价性（即 Codd 完备性定理）**。关系代数中的投影（$\pi$）、选择（$\sigma$）、连接（$\bowtie$）与集合运算具备严格闭包性与无歧义语义，而扩展的聚集操作（如加和 $\sum$、计数 $\text{count}$）要求被操作的属性域具备明确的代数加法可结合性与可交换性。把这种形式化语义与大模型推理区分开，正是为了杜绝概率性自回归模型在处理可结合代数计算时固有的算术漂移。
 
 这补充 [[constrained-toolbox-evaluator-loop]]：后者强调受限工具箱和 evaluator；本页强调计算结果应由确定性执行器生成，输入质量与语义判断则需另行验证。程序可复现不代表输入标签正确。
 

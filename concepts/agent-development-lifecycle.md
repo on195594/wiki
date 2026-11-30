@@ -1,13 +1,13 @@
 ---
 title: Agent Development Lifecycle
 created: 2026-05-11
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [agent, lifecycle, evaluation, deployment, monitoring, governance, devops]
 sources: [raw/articles/langchain-agent-development-lifecycle-2026-05-09.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/claude-abc-legal-managed-agents-2026-08-17.md, raw/articles/anthropic-ai-native-sdlc-playbook-2026-08-21.md, raw/articles/microsoft-devblogs-agent-harness-production-ready-2026-08-27.md, raw/articles/thenewstack-agent-context-development-lifecycle-2026-08-31.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, raw/articles/tetral-next-scaling-problem-2026-09-06.md, docs:https://commandline.microsoft.com/new-agentic-software-delivery-primitives/, https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf]
 status: stable
 description: 定义 Agent 从构建、测试、部署、监控到治理的工程生命周期，结合 Sculley 等（NeurIPS 2015）机器学习系统隐性技术债（CACE 原则、未声明消费者与隐性反馈回路）说明各阶段和横切治理的检查项。
-aliases: [agent-lifecycle]
+aliases: [agent-lifecycle, Agent开发生命周期, 智能体工程生命周期]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

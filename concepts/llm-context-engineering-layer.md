@@ -1,7 +1,7 @@
 ---
 title: LLM Context Engineering Layer
 created: 2026-04-16
-updated: 2026-11-26
+updated: 2026-11-29
 type: concept
 tags: [llm, agent, workflow, research, context-engineering]
 sources:
@@ -10,7 +10,7 @@ sources:
   - raw/articles/nature-ontology-grounded-rag-semantic-drift-2026-10-16.md
   - https://arxiv.org/abs/2307.03172
   - https://aclanthology.org/2024.tacl-1.9/
-  - https://en.wikipedia.org/wiki/Information_bottleneck_method
+  - https://arxiv.org/abs/physics/0004057
   - docs:https://www.anthropic.com/research/contextual-retrieval
   - https://arxiv.org/html/2409.04701v3
   - https://arxiv.org/html/2504.19754v1
@@ -23,7 +23,7 @@ sources:
   - https://arxiv.org/html/2601.18886v1
 status: stable
 description: 定义检索与 prompt 之间的上下文工程层，结合上下文化分块、两阶段重排与抗腐烂入窗截断、句子级保真裁剪，以及 Agentic RAG 的证据信任与语义漂移边界。
-aliases: [context-engineering-layer]
+aliases: [context-engineering-layer, LLM上下文工程层, 上下文化分块重排与保真裁剪]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02
@@ -78,7 +78,7 @@ Re-ranker 会结合领域标签、相关性与去重后信息增益，再次决�
 
 ### 4. Context compression
 当候选上下文超出预算时，不应只做硬截断。
-更好的做法是按信息瓶颈原理（[Information bottleneck method](https://en.wikipedia.org/wiki/Information_bottleneck_method)，在压缩输入表示复杂度 $I(X; T)$ 的同时最大化对目标回答的互信息 $I(T; Y)$）先压缩冗余内容，尽量保留关键事实、约束和结构。
+更好的做法是按信息瓶颈原理（[Tishby, Pereira & Bialek, 1999, arXiv:physics/0004057](https://arxiv.org/abs/physics/0004057)，在压缩输入表示复杂度 $I(X; T)$ 的同时最大化对目标回答的互信息 $I(T; Y)$）先压缩冗余内容，尽量保留关键事实、约束和结构。
 
 **Token 级丢弃失真风险 vs. 句子级统一裁剪（`[推论]` `P_prune` 句法保真边界）**：
 - **Token 级困惑度压缩的精确符号禁区**：Huiqiang Jiang 等（ACL 2024，[*LongLLMLingua*，arXiv:2310.06839v2](https://arxiv.org/html/2310.06839v2)）利用问题条件对比困惑度重排文档并丢弃低信息 Token，在 NaturalQuestions（20 篇文档约 `4×` 压缩）与 LongBench（`6×` 压缩）上优于未压缩长提示；但原文附录 F 明确记录，子词/Token 级丢弃会直接截断年份数字（如 `"to air in 2019"` 变为 `"air in 209"`）、专有名词及代码常量与语法（如 `24 * 60 * 60 * 1000;` 变为 `24 * 00 *0;`），而后处理子序列恢复仅能修补原文直接复述片段，无法修复推理中间步骤的数值损坏，且压缩开销较高、无法跨查询缓存。

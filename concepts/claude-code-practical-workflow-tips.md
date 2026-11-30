@@ -1,14 +1,14 @@
 ---
 title: Claude Code Practical Workflow Tips
 created: 2026-04-17
-updated: 2026-11-11
+updated: 2026-11-29
 type: concept
 tags: [claude-code, agent, workflow, automation, browser, cron]
 sources: [docs:https://code.claude.com/docs/en/commands, docs:https://code.claude.com/docs/en/memory, docs:https://code.claude.com/docs/en/scheduled-tasks, raw/articles/xda-claude-code-practical-tips-2026-04-13.md, raw/articles/towardsdatascience-claude-code-self-validation-2026-05-05.md, raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md]
 status: stable
 volatility: high
 description: 沉淀 Claude Code 在侧问、浏览器验证、多目录和任务自动化中的实用工作流技巧。
-aliases: [claude-code-tips]
+aliases: [claude-code-tips, Claude-Code实用工作流技巧, 终端编码代理实操要点]
 verified_at: 2026-11-10
 review_by: 2027-02-10
 ---

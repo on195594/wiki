@@ -1,7 +1,7 @@
 ---
 title: Detecting Repeat Trading Mistakes
 created: 2026-04-17
-updated: 2026-11-25
+updated: 2026-11-29
 type: query
 tags: [investment, trading, validation, debugging]
 sources:
@@ -18,7 +18,7 @@ sources:
   - https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
 status: stable
 description: 回答如何从多笔交易中区分过程违背与合规亏损、识别重复错误模式并防范小样本假阳性过拟合。
-aliases: [how-i-should-detect-repeat-mistakes-in-my-trading]
+aliases: [how-i-should-detect-repeat-mistakes-in-my-trading, 重复交易错误识别与防假阳性, 过程违背与合规亏损分离]
 volatility: low
 ---
 

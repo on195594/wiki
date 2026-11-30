@@ -1,13 +1,13 @@
 ---
 title: Agent 失败闭环评估
 created: 2026-05-20
-updated: 2026-11-23
+updated: 2026-11-29
 type: concept
 tags: [agent, evaluation, monitoring, closeout, workflow]
 sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, docs:https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md]
 status: stable
 description: 说明如何把可复发 Agent 失败转化为成对差分防回归工件，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。
-aliases: [failure-loop-evaluation]
+aliases: [failure-loop-evaluation, 失败防回归闭环, 故障闭环评测]
 volatility: medium
 review_by: 2027-03-02
 verified_at: 2026-11-02

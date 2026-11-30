@@ -1,14 +1,14 @@
 ---
 title: Software Engineering Laws Decision Map
 created: 2026-08-10
-updated: 2026-11-10
+updated: 2026-11-29
 type: query
 tags: [research, architecture, decision]
 sources: [concepts/software-engineering-laws/software-engineering-laws-architecture.md, concepts/software-engineering-laws/software-engineering-laws-teams.md, concepts/software-engineering-laws/software-engineering-laws-planning.md, concepts/software-engineering-laws/software-engineering-laws-quality.md, concepts/software-engineering-laws/software-engineering-laws-scale.md, concepts/software-engineering-laws/software-engineering-laws-design.md, concepts/software-engineering-laws/software-engineering-laws-decisions.md]
 status: stable
 description: 按真实工程问题与 AI Agent 系统工程场景检索 56 条软件工程法则、量化模型与形式化边界（Amdahl / Gustafson / PACELC / RFC 9413 / Brooks / LoD / LSP / Lindy）的决策地图。
 volatility: low
-aliases: [se-laws-decision-map, software-laws-index]
+aliases: [se-laws-decision-map, software-laws-index, 软件工程法则问题决策地图, 56条工程经验法则检索入口]
 ---
 
 # Software Engineering Laws Decision Map
@@ -126,14 +126,14 @@ aliases: [se-laws-decision-map, software-laws-index]
 
 ## 跨类别张力
 
-- [综合] **兼容性与安全边界**：Hyrum's Law 提醒可观察行为可能成为依赖，Postel's Law 支持安全且确定的有限兼容，Murphy's Law 则要求畸形或危险输入具有明确失败处理；兼容不能演变为无条件接受。 supporting_ids: [lse-hyrums-law, lse-postels-law, lse-murphys-law]
-- [综合] **简单演化与必要复杂性**：Gall's Law、KISS 与 YAGNI 支持从当前需要的简单方案开始，Tesler's Law 提醒固有复杂性仍须由合适层承担，Lehman's Laws 则提示长期演化会继续积累复杂度。 supporting_ids: [lse-galls-law, lse-kiss-principle, lse-yagni, lse-teslers-law, lse-lehmans-laws]
-- [综合] **排期缓冲与范围膨胀**：Hofstadter's Law 和 The Ninety-Ninety Rule 要求为未知因素与收尾工作留下空间，Parkinson's Law、Second-System Effect 与 Zawinski's Law 则提醒宽松期限和继任计划可能吸收非必要工作。 supporting_ids: [lse-hofstadters-law, lse-ninety-ninety-rule, lse-parkinsons-law, lse-second-system-effect, lse-zawinskis-law]
-- [综合] **增员速度与知识韧性**：Brooks's Law 和 Ringelmann Effect 警示短期增员的协调成本，Bus Factor 又要求避免关键知识长期集中；应区分即时追赶进度与持续分散知识。 supporting_ids: [lse-brooks-law, lse-ringelmann-effect, lse-bus-factor]
-- [综合] **度量可见性与行为扭曲**：Gilb's Law 鼓励建立可解释的度量，Goodhart's Law 防止把代理指标直接目标化，Price's Law 与 Sturgeon's Law 的数字也不能用于人员、绩效或组织硬裁决。 supporting_ids: [lse-gilbs-law, lse-goodharts-law, lse-prices-law, lse-sturgeons-law]
-- [综合] **审查广度与验证责任**：Linus's Law 支持通过多样化关注增加发现缺陷的机会，Testing Pyramid 与 Pesticide Paradox要求保留分层且持续更新的验证；更多目光不能替代负责人和测试。 supporting_ids: [lse-linuss-law, lse-testing-pyramid, lse-pesticide-paradox]
-- [综合] **性能简单性与扩展模型**：Premature Optimization 要求先测量热点，Amdahl's Law 检查固定工作量的串行限制，Gustafson's Law 检查扩大工作量能否利用新增资源；三者不能脱离实际工作负载互相替代。 supporting_ids: [lse-premature-optimization, lse-amdahls-law, lse-gustafsons-law]
-- [综合] **模型判断与运行现实**：First Principles Thinking、Inversion 与 Occam's Razor帮助形成和筛选方案，Confirmation Bias、Dunning-Kruger Effect 与 The Map Is Not the Territory 则要求持续用反证、验证和运行事实校准结论。 supporting_ids: [lse-first-principles-thinking, lse-inversion, lse-occams-razor, lse-confirmation-bias, lse-dunning-kruger-effect, lse-map-is-not-the-territory]
+- [综合] **兼容性与安全边界**：[[hyrums-law|Hyrum's Law]] 提醒可观察行为可能成为依赖，[[postels-law|Postel's Law]] 支持安全且确定的有限兼容，[[murphys-law|Murphy's Law]] 则要求畸形或危险输入具有明确失败处理；兼容不能演变为无条件接受。
+- [综合] **简单演化与必要复杂性**：[[galls-law|Gall's Law]]、[[kiss-principle|KISS]] 与 [[yagni|YAGNI]] 支持从当前需要的简单方案开始，[[teslers-law|Tesler's Law]] 提醒固有复杂性仍须由合适层承担，[[lehmans-laws|Lehman's Laws]] 则提示长期演化会继续积累复杂度。
+- [综合] **排期缓冲与范围膨胀**：[[hofstadters-law|Hofstadter's Law]] 和 [[ninety-ninety-rule|The Ninety-Ninety Rule]] 要求为未知因素与收尾工作留下空间，[[parkinsons-law|Parkinson's Law]]、[[second-system-effect|Second-System Effect]] 与 [[zawinskis-law|Zawinski's Law]] 则提醒宽松期限和继任计划可能吸收非必要工作。
+- [综合] **增员速度与知识韧性**：[[brooks-law|Brooks's Law]] 和 [[ringelmann-effect|Ringelmann Effect]] 警示短期增员的协调成本，[[bus-factor|Bus Factor]] 又要求避免关键知识长期集中；应区分即时追赶进度与持续分散知识。
+- [综合] **度量可见性与行为扭曲**：[[gilbs-law|Gilb's Law]] 鼓励建立可解释的度量，[[goodharts-law|Goodhart's Law]] 防止把代理指标直接目标化，[[prices-law|Price's Law]] 与 [[sturgeons-law|Sturgeon's Law]] 的数字也不能用于人员、绩效或组织硬裁决。
+- [综合] **审查广度与验证责任**：[[linuss-law|Linus's Law]] 支持通过多样化关注增加发现缺陷的机会，[[testing-pyramid|Testing Pyramid]] 与 [[pesticide-paradox|Pesticide Paradox]] 要求保留分层且持续更新的验证；更多目光不能替代负责人和测试。
+- [综合] **性能简单性与扩展模型**：[[premature-optimization|Premature Optimization]] 要求先测量热点，[[amdahls-law|Amdahl's Law]] 检查固定工作量的串行限制，[[gustafsons-law|Gustafson's Law]] 检查扩大工作量能否利用新增资源；三者不能脱离实际工作负载互相替代。
+- [综合] **模型判断与运行现实**：[[first-principles-thinking|First Principles Thinking]]、[[inversion|Inversion]] 与 [[occams-razor|Occam's Razor]] 帮助形成和筛选方案，[[confirmation-bias|Confirmation Bias]]、[[dunning-kruger-effect|Dunning-Kruger Effect]] 与 [[map-is-not-the-territory|The Map Is Not the Territory]] 则要求持续用反证、验证和运行事实校准结论。
 
 ## AI Agent 使用方式
 
