@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-11-29
+updated: 2026-11-30
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。
 
-> Last updated: 2026-11-29 | Indexed pages: 139
+> Last updated: 2026-11-30 | Indexed pages: 139
 
 ## Entities
 - [Nimbus 文档站点框架](../entities/nimbus-docs.md) — 基于 Astro 7 的文档站点方案：仓库可编辑文件、Agent 可读端点、`nimbus-docs check --fix/--json` 校验、多平台服务器适配器、公开边界及采用限制
@@ -45,9 +45,9 @@ status: current
 
 ### 2. 上下文工程、记忆与技能演化 (Context Engineering, Memory & Skill Evolution)
 - [Agent 闭环学习：从用户纠错到规则升级](../concepts/agent-closed-loop-learning-from-corrections-to-rules.md) — Agent 闭环学习：先按可审阅性与反馈复用边界设计任务范围（目标工程案例），再结合 DSPy/GEPA 与影子实验验证规则晋升；区分来源机制和项目自定门禁，来源人工修正口径待核实
-- [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文工程总原则：用最小必要上下文防止偏航；结合长上下文 U 型位置退化（Lost in the Middle）与带边信息瓶颈（Information Bottleneck）解释即时加载、首尾锚定、上下文与记忆边界及出处债务；静态上下文面与历史/状态加工分别见两个子页
-- [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 上下文静态面：system prompt 作受静态预算配额约束的操作简报、窄工具面与四阶选择概率漏斗、可见不等于可用、以行为为主的示例
-- [Agent Context — History, State and Bounded Processing](../concepts/agent-context-history-state-and-bounded-processing.md) — 上下文动态面：结合 MemGPT 虚拟上下文分页区分输入转储、历史摘要与 `SKILL.state` 确定性状态折叠（受关键事实保留探针与端到端总成本约束）、子代理交接及专用模型有界加工
+- [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文工程总原则：结合序列位置退化、带边信息瓶颈、去字面匹配有效窗口断崖（NoLiMa）、同键语义竞争稀释与多轮会话过早锁定漂移（Lost in Conversation），界定即时加载、同键旧值驱逐、规格收敛重开、记忆边界与出处债务；动静态子面见两个子页
+- [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 上下文静态面：结合并发指令的逐条与整组遵从率（IFScale / VeyraBench）、多层指令优先级坍塌（ManyIH-Bench）与确定性运行时监视器边界，规范窄工具面四阶选择漏斗及区分思维链轨迹与动作边界的示例选型
+- [Agent Context — History, State and Bounded Processing](../concepts/agent-context-history-state-and-bounded-processing.md) — 上下文动态面：结合 MemGPT 虚拟分页、入窗前裁剪（TACO）、确定性观察掩码对照轨迹摘要拉长效应（The Complexity Trap）、多尺度折叠（ACON / AgentFold）、高水位防上下文焦虑（NOOA）、`SKILL.state` 强类型状态补丁、托管 API 服务端压缩重挂载契约与子代理有界交接
 - [Agent Experience Consolidation Loops](../concepts/agent-experience-consolidation-loops.md) — Agent 经验固化闭环：从重复任务的现场反馈发现知识缺口，核对证据后更新对应知识；结合互补学习系统（CLS）、Sleep-Time Compute 离线重组织、记忆再巩固的工程类比（Reconsolidation）、CL-Bench 1.0 跨模型记忆行为对比与断链修复案例，含基础激活信噪比、技能漏斗增益、晋升净效用与可逆状态分离、写入来源防洗白及级联撤回六维治理矩阵；写入范式与长期评测基准对照见独立对比页，Skill 治理与知识演化/元技能见子页；研究增益不当作默认执行授权
 - [Agent Skill Governance and Reversible Skill State](../concepts/agent-skill-governance-and-reversible-state.md) — Skill 治理：结合 ACT-R 知识编译与触发线索扇出稀释效应、SkillsBench 模块粒度（1–3 紧凑模块最优）与禁止运行时自生成直接激活红线，形式化使用漏斗、生命周期状态机与可回滚状态分离
 - [Agent Knowledge Evolution and Meta-Skills](../concepts/agent-knowledge-evolution-and-meta-skills.md) — 知识演化与元技能：结合稳定性—可塑性困境、EWC 二次惩罚、检索式记忆条件性样本复杂度分离定理（arXiv:2604.27707v2）与再巩固类比区分外部知识复用 vs 权重学习，以及任务技能 vs 支持设计元技能（arXiv:2609.38143v2）
@@ -56,7 +56,7 @@ status: current
 - [Audience-Situation Content Briefs](../concepts/audience-situation-content-briefs.md) — 受众情境内容简报：结合 Ehrenberg-Bass 心智可得性理论（Romaniuk & Sharp，心智渗透率、网络规模与心智份额）、CEP 与 7W 框架从真实决策场景出发，消除边际关键词搜索量混杂
 - [From Coping Skill Acquisition to Real-World Application](../concepts/coping-skill-application-and-imaginal-exposure.md) — 应对技能从习得到现实应用：结合抑制性学习（Craske 等）与压力接种三阶段模型（Meichenbaum），识别伪应对并以有界想象暴露检验技能是否减少回避，区分日常迁移与临床延长暴露边界
 - [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 检查内容与表头、单位、脚注的绑定：结合关系元组投影、TEDS、DPP 0.1 工作草案与“解析表示 → 多轮编辑 → 有界分类 → 确定性聚合”四阶误差传播闭环，区分局部结构评分、受限格式归一化和完整语义/合规验证
-- [AI Agent Context Engineering Design Priorities](../concepts/hermes-context-engineering-design-priorities.md) — 面向 AI Agent 的 context engineering 设计优先级：先做 budget、ranking、compression，再做 history decay；含分层有效窗口预算、候选片段边际价值密度、端到端总成本与关键事实保留率探针评估模型
+- [AI Agent Context Engineering Design Priorities](../concepts/hermes-context-engineering-design-priorities.md) — 面向 AI Agent 的 context engineering 设计优先级：先做预算控制、片段排序去重与缓存友好压缩，再做历史衰减；主维护分层有效窗口预算、边际价值密度、端到端总成本与关键事实保留率探针模型，并区分压缩前、中、后三阶段故障
 - [Wiki 知识新鲜度与断言证据绑定](../concepts/hermes-knowledge-freshness-and-claim-evidence.md) — 知识新鲜度、断言级来源绑定与 `locate` → `expand` 两步证据导航：区分 FActScore、ALCE 支持度与 Jaccard 稳定性，明确空集合和来源真实性边界
 - [AI Agent Memory Skills Wiki Boundaries](../concepts/hermes-memory-skills-wiki-boundaries.md) — AI Agent 内容归属主规则：结合 Tulving 情景/语义记忆、Squire 陈述/程序记忆分类学与 Bjork 存储/检索强度双维解耦，区分广义 agent memory 与默认 memory 载体，用正反例与去情境化晋升门禁路由 skills、wiki、sessions/project state 与历史证据
 - [AI Agent Skill Refactoring Methodology](../concepts/hermes-skill-refactoring-methodology.md) — AI Agent Skill 重构方法论：结合 Parnas 信息隐藏、Nielsen 渐进式披露与 Agent Skills 三层加载、SKILL.state 程序/状态分离（$\mathcal{O}(T)$ vs $\mathcal{O}(T^2)$）及 Warp/WikiSkill 双环演化机制，收敛默认路径与跨模型复验边界
@@ -93,7 +93,7 @@ status: current
 - [Agent Self-Validation Loops](../concepts/agent-self-validation-loops.md) — Agent 自我验证闭环：区分提示驱动修正局限、SCoRe 训练与环境反馈，结合确定性 Hook 护栏与 2025–2026 奖励黑客/测试篡改实证（进程外判分、测试访问控制、冲突上报、`sys.exit(0)` 防逃逸与外环过拟合边界）组织有界迭代
 - [Agent Skill Provider Governance Boundary](../concepts/agent-skill-provider-governance-boundary.md) — Agent Skill Provider 治理边界：形式化多源组合算子（`Aggregate / Deduplicate / Filter`）与命名空间遮蔽防御，结合 Saltzer–Schroeder 最小权限/完全中介原则与 Confused Deputy（ScopeGate 逐次参数值授权）分离静态暴露门控与动态执行授权
 - [AI Agent Active-Surface Lifecycle Governance](../concepts/hermes-active-surface-lifecycle-governance.md) — AI Agent 活跃面的生命周期治理：结合上下文房租（Context Rent）、CL-Bench 预设规则负增益实证（`-0.234`）与模型代际补丁边际净效用衰减，从基线、校准、晋升推进到事件触发的重基线与退役，含编译摊销盈亏比、抽象压缩率、入库实体消歧与重基线净效用诊断矩阵，不把体积比或效用示意式作为自动退役授权
-- [AI Agent Context Layer Operating Rules](../concepts/hermes-context-layer-operating-rules.md) — AI Agent 上下文装配规则：结合 MemGPT 主存/外存分页模型与分层窗口预算、片段边际价值密度及关键事实保留率探针契约，管理小型默认注入层、按需检索、历史压缩、长任务 project state 和隔离 handoff
+- [AI Agent Context Layer Operating Rules](../concepts/hermes-context-layer-operating-rules.md) — AI Agent 上下文装配操作规则：结合 MemGPT 主存/外存分页、单屏七步装配清单与五项反熵运行时门禁（竞争折算窗口、静态规则遵从、追加优先观察掩码、高水位压缩重挂载与规格收敛重开），治理会话工作集、长程状态投影与子代理交接
 - [Human and AI Agent Shared Knowledge Architecture](../concepts/hermes-knowledge-architecture.md) — 人类与 AI Agent 双一等公民共享知识架构与双入口导航：结合 Sleep-Time Compute 离线重组织、编译摊销盈亏平衡门槛、“博尔赫斯地图陷阱”抽象压缩率边界、纯检索六类结构失效与冲突感知对象组织运行时知识栈与 Wiki 文件层
 - [Shared Wiki Operating Flow](../concepts/hermes-knowledge-base-operating-flow.md) — 共享知识库端到端操作流：公开准入、读写提案与提交门禁分离（Proposal vs. Commit）、离线二阶段断链/偏差对账、检索门禁与授权回写
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合 ACT-R 基础水平激活历史幂律衰减与借鉴 Bjork 存储/检索强度区分的工程路由矩阵界定什么适合留在 memory，什么应进入 wiki、skill、项目状态或 session；用双时态区分事实变化与事后勘误

@@ -2,6 +2,12 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-11-30] improve | 深化 Agent 运行时上下文工程、长程状态折叠与多轮轨迹压缩集群（P0–P2），补齐首页入口并清理数字伪标签
+
+- [[agent-context-engineering]] 区分有效窗口、同键竞争与多轮漂移；[[hermes-context-engineering-design-priorities]] 集中维护预算、排序、端到端成本和必保事实探针。
+- [[agent-context-prompt-tools-and-examples]] 区分逐条指令命中与整组遵从；[[agent-context-history-state-and-bounded-processing]] 对照入窗前裁剪、观察掩码、状态补丁与自主折叠，并区分 Claude 和 OpenAI 压缩接口的续接要求。实验中的规则数和压缩水位不是通用默认值。
+- [[hermes-context-layer-operating-rules]] 同步装配清单；首页与主题索引补齐入口。[[agent-pre-deploy-regression-and-trace-debugging]] 和 [[mcp-stateless-architecture-and-authorization-boundaries]] 的议题编号改为不与标签混淆的写法。
+
 ## [2026-11-30] fix | 校正知识页压缩后遗漏的判定条件
 
 - 恢复自由线程 GIL 检查的通过条件、在途风险的计算范围、价格新低与迟滞提醒的状态条件，以及跨进程重试和快照体积估计的前提。

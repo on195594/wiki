@@ -290,7 +290,7 @@
       "path": "concepts/agent-context-engineering.md",
       "type": "concept",
       "title": "Agent Context Engineering",
-      "description": "定义 Agent 执行过程中的上下文装配总原则：最小可见信息、上下文腐败与即时加载防御、上下文与记忆工程边界、出处债务；静态上下文面与历史/状态加工见两个子页。",
+      "description": "定义 Agent 执行过程中的上下文装配总原则：最小可见信息、有效窗口竞争稀释与多轮会话漂移防御、上下文与记忆工程边界及出处债务；静态上下文面与历史状态加工见两个子页。",
       "status": "stable",
       "tags": [
         "agent",
@@ -306,7 +306,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer",
@@ -330,7 +330,7 @@
       "path": "concepts/agent-context-history-state-and-bounded-processing.md",
       "type": "concept",
       "title": "Agent Context — History, State and Bounded Processing",
-      "description": "说明 Agent 消息历史与运行状态如何裁剪：结合 MemGPT 虚拟上下文分页、转储与摘要分工、SKILL.state 状态折叠契约、子代理交接，以及专用模型有界加工的恢复与总成本边界。",
+      "description": "说明 Agent 消息历史与运行状态如何裁剪：结合 MemGPT 虚拟分页、入窗前压缩与观察掩码、多尺度轨迹折叠与 SKILL.state 状态补丁契约、服务端压缩缓存与重挂载边界及子代理有界交接。",
       "status": "stable",
       "tags": [
         "agent",
@@ -347,7 +347,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -362,7 +362,8 @@
           "subagent-orchestration-patterns",
           "deterministic-analytics-llm-reasoning-boundary",
           "agentic-programming-system-engineering",
-          "hermes-layer-routing-decision-checklist"
+          "hermes-layer-routing-decision-checklist",
+          "agent-resource-optimization"
         ]
       }
     },
@@ -370,7 +371,7 @@
       "path": "concepts/agent-context-prompt-tools-and-examples.md",
       "type": "concept",
       "title": "Agent Context — System Prompt, Tools and Examples",
-      "description": "说明 Agent 静态上下文面的设计：system prompt 作为受静态预算配额约束的操作简报、窄工具面与四阶工具选择概率漏斗、可见不等于可用的级联，以及以行为为主的示例。",
+      "description": "说明 Agent 静态上下文面的设计：并发指令的逐条与整组遵从率、多层指令优先级坍塌与运行时监视器边界、窄工具面四阶选择漏斗及区分推理轨迹与动作边界的示例选型。",
       "status": "stable",
       "tags": [
         "agent",
@@ -387,7 +388,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -800,7 +801,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-04",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -2544,11 +2545,12 @@
       "path": "concepts/hermes-context-engineering-design-priorities.md",
       "type": "concept",
       "title": "AI Agent Context Engineering Design Priorities",
-      "description": "定义 AI Agent 上下文工程的预算控制、排序、压缩和历史衰减优先级。",
+      "description": "定义 AI Agent 上下文工程的预算控制、片段排序、保真压缩与历史衰减优先级，并维护分层有效窗口预算、边际价值密度、端到端总成本与关键事实保留率探针评估模型。",
       "status": "stable",
       "tags": [
         "agent",
         "llm",
+        "context-engineering",
         "workflow",
         "decision"
       ],
@@ -2560,12 +2562,16 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer"
         ],
         "related": [
+          "agent-context-engineering",
+          "agent-context-prompt-tools-and-examples",
+          "agent-context-history-state-and-bounded-processing",
+          "hermes-context-layer-operating-rules",
           "hermes-retrieval-priority-and-answer-path",
           "wiki-ingestion-workflow",
           "agent-resource-optimization"
@@ -2576,7 +2582,7 @@
       "path": "concepts/hermes-context-layer-operating-rules.md",
       "type": "concept",
       "title": "AI Agent Context Layer Operating Rules",
-      "description": "定义 AI Agent context layer 在检索、压缩、路由和执行前装配中的操作规则，结合 MemGPT 虚拟上下文分层与分层预算配额、片段边际价值密度及关键事实保留探针契约。",
+      "description": "定义 AI Agent 上下文层在检索、压缩、路由与执行前装配中的操作规则，结合虚拟上下文分页、五项反熵运行时门禁与关键事实保留探针治理会话工作集、长程状态投影与子代理有界交接。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2596,7 +2602,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "hermes-context-engineering-design-priorities",
@@ -2604,6 +2610,9 @@
           "hermes-memory-skills-wiki-boundaries"
         ],
         "related": [
+          "agent-context-engineering",
+          "agent-context-prompt-tools-and-examples",
+          "agent-context-history-state-and-bounded-processing",
           "subagent-orchestration-patterns",
           "hermes-retrieval-priority-and-answer-path",
           "agent-experience-consolidation-loops"
@@ -3562,7 +3571,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
