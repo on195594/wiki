@@ -1,7 +1,7 @@
 ---
 title: 文档解析的结构保真与中间表示
 created: 2026-10-09
-updated: 2026-11-16
+updated: 2026-11-30
 type: concept
 tags: [llm, architecture, content-engineering, verification, structured-output]
 sources: [raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, docs:https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol, docs:https://www.parseprotocol.com/, https://epubs.siam.org/doi/10.1137/0218082, https://arxiv.org/abs/1911.10683]
@@ -16,6 +16,8 @@ volatility: low
 ## Summary
 
 文档解析的可靠性不只取决于文字和数值是否提取正确，还取决于它们是否保留正确的章节、表头、单位、脚注及空间关系。**可读、可复用的中间表示有助于检查这些关系，但格式本身不保证语义正确。**
+
+**表格验收先查归属，再查数值。** 跨列表头展平后，金额可能一分不差，却被放到了错误的年份。回到原表，沿所选单元格核对表头、单位和脚注；用 HTML `colspan` 表达合并表头，也不能省掉这一步。
 
 本页基于 LlamaIndex 的 [[llamaindex-markdown-is-all-you-need-2026-10-08]] 和 [Document Parsing Protocol（DPP）介绍](https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol)，适用于 PDF 入库、文档搜索、RAG 和字段抽取的表示选择与质量检查。Markdown 可作为正文的实用起点，复杂表格可补充 HTML，应用字段可用 JSON，视觉信息及溯源需求则按需保留图片、页码与坐标；这不是产品选型或统一格式的强制要求。
 

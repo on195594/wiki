@@ -55,7 +55,7 @@ status: current
 - [AI Agent Document Fidelity Risk](../concepts/ai-agent-document-fidelity-risk.md) — 多轮委托文档的保真风险：结合微软 DELEGATE-52 一手论文（arXiv:2604.15597，52 领域仅 Python 普遍达标、短程 2 轮表现无法预测 20 轮退化、通用工具退回整文件重写恶化 6%）与 Lens 往返定律类比，区分尝试恢复与真逆函数、压力测试边界与生产工作流，采用小步窄工具编辑、结构 diff 与中间态审计
 - [Audience-Situation Content Briefs](../concepts/audience-situation-content-briefs.md) — 受众情境内容简报：结合 Ehrenberg-Bass 心智可得性理论（Romaniuk & Sharp，心智渗透率、网络规模与心智份额）、CEP 与 7W 框架从真实决策场景出发，消除边际关键词搜索量混杂
 - [From Coping Skill Acquisition to Real-World Application](../concepts/coping-skill-application-and-imaginal-exposure.md) — 应对技能从习得到现实应用：结合抑制性学习（Craske 等）与压力接种三阶段模型（Meichenbaum），识别伪应对并以有界想象暴露检验技能是否减少回避，区分日常迁移与临床延长暴露边界
-- [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 检查内容与表头、单位、脚注的绑定：结合关系元组投影、TEDS、DPP 0.1 工作草案与“解析表示 → 多轮编辑 → 有界分类 → 确定性聚合”四阶误差传播闭环，区分局部结构评分、受限格式归一化和完整语义/合规验证
+- [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 表格验收先查数值归属：回原表核对表头、单位和脚注。结合关系元组投影、TEDS、DPP 0.1 工作草案与“解析表示 → 多轮编辑 → 有界分类 → 确定性聚合”四阶误差传播闭环，区分局部结构评分、受限格式归一化和完整语义/合规验证
 - [AI Agent Context Engineering Design Priorities](../concepts/hermes-context-engineering-design-priorities.md) — 面向 AI Agent 的 context engineering 设计优先级：先做预算控制、片段排序去重与缓存友好压缩，再做历史衰减；主维护分层有效窗口预算、边际价值密度、端到端总成本与关键事实保留率探针模型，并区分压缩前、中、后三阶段故障
 - [Wiki 知识新鲜度与断言证据绑定](../concepts/hermes-knowledge-freshness-and-claim-evidence.md) — 知识新鲜度、断言级来源绑定与 `locate` → `expand` 两步证据导航：区分 FActScore、ALCE 支持度与 Jaccard 稳定性，明确空集合和来源真实性边界
 - [AI Agent Memory Skills Wiki Boundaries](../concepts/hermes-memory-skills-wiki-boundaries.md) — AI Agent 内容归属主规则：结合 Tulving 情景/语义记忆、Squire 陈述/程序记忆分类学与 Bjork 存储/检索强度双维解耦，区分广义 agent memory 与默认 memory 载体，用正反例与去情境化晋升门禁路由 skills、wiki、sessions/project state 与历史证据
