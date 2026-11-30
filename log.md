@@ -6,6 +6,11 @@
 
 - [[document-parsing-structural-fidelity]] 在摘要用跨列表头错配说明：金额正确并不代表年份归属正确，须对照原表核对表头、单位和脚注。
 
+## [2026-11-30] improve | 校准确定性分析与公司估值的证据边界
+
+- [[deterministic-analytics-llm-reasoning-boundary]] 区分有效空结果与输入缺失、模型一致率与人工准确率、精确与近似去重；保留有界分类的检索入口，限定统计纠偏的抽样条件。
+- [[cyclical-earnings-normalization]] 区分船舶资产与股票回报、期货报价与未套保现金流；[[price-implied-expectations-analysis]] 区分价格隐含假设与唯一解、意外收益与超额收益。同步主题目录与公司分析决策入口，未刷新整页核验日期。
+
 ## [2026-11-30] improve | 深化 Agent 运行时上下文工程、长程状态折叠与多轮轨迹压缩集群（P0–P2），补齐首页入口并清理数字伪标签
 
 - [[agent-context-engineering]] 区分有效窗口、同键竞争与多轮漂移；[[hermes-context-engineering-design-priorities]] 集中维护预算、排序、端到端成本和必保事实探针。

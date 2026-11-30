@@ -1863,7 +1863,7 @@
       "path": "concepts/company-analysis/cyclical-earnings-normalization.md",
       "type": "concept",
       "title": "周期利润正常化与低市盈率陷阱",
-      "description": "公司分析方法卡：周期或商品类公司市盈率很低时，如何用利润正常化区分“价格低估”与“利润处于周期高位”。",
+      "description": "公司分析方法卡：结合跨周期利润与再投资假设、产能交付时滞、期货与现货价格口径、成本曲线分位与可变分红机制，区分价格低估与景气顶点低市盈率及高股息陷阱。",
       "status": "stable",
       "tags": [
         "investment",
@@ -1878,7 +1878,7 @@
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -1886,8 +1886,12 @@
         ],
         "related": [
           "company-analysis-decision-map",
+          "free-cash-flow-and-valuation-basis",
+          "growth-reinvestment-and-return-on-capital",
+          "competitive-advantage-period-and-capital-allocation",
           "price-implied-expectations-analysis",
-          "investment-risk-control-framework"
+          "investment-risk-control-framework",
+          "ordinary-investor-investment-system"
         ]
       }
     },
@@ -1994,7 +1998,7 @@
       "path": "concepts/company-analysis/price-implied-expectations-analysis.md",
       "type": "concept",
       "title": "价格隐含预期分析（反向估值）",
-      "description": "公司分析方法卡：从当前股价反推它隐含的经营预期（反向估值），再判断这些预期被上修或下修的可能。",
+      "description": "公司分析方法卡：从当前市值反推隐含的销售增长、经营利润率、预测期或再投资回报门槛，结合残差收益锚定、历史基准率分布与收益方差分解判断预期修正空间。",
       "status": "stable",
       "tags": [
         "investment",
@@ -2009,7 +2013,7 @@
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "free-cash-flow-and-valuation-basis",
@@ -2019,7 +2023,9 @@
         "related": [
           "company-analysis-decision-map",
           "cyclical-earnings-normalization",
-          "investment-risk-control-framework"
+          "losing-position-review-method",
+          "investment-risk-control-framework",
+          "ordinary-investor-investment-system"
         ]
       }
     },
@@ -2134,7 +2140,7 @@
       "path": "concepts/deterministic-analytics-llm-reasoning-boundary.md",
       "type": "concept",
       "title": "Deterministic Analytics and LLM Reasoning Boundary",
-      "description": "区分概率性语义判断与确定性分析，将有界分类结果复用、复核，不把结构化标签当作已验证事实。",
+      "description": "区分概率性语义判断与确定性数据分析，结合声明式语义算子、分类统计纠偏与 OLAP 可汇总条件约束落表复用与聚合边界，不把结构化标签当作已验证事实。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2152,7 +2158,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -4592,7 +4598,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-25",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",

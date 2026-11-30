@@ -30,7 +30,7 @@ status: current
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — AI 辅助与能力形成：结合 Bainbridge 自动化讽刺、Parasuraman–Riley 误用/弃用分类与 2023–2026 课堂/编程 RCT、三系统认知投降及监督悖论一手实证，区分即时辅助表现增益、撤除后独立技能保持与持续委派中的按需理解重建
 - [AI Assumption Challenger Before Execution](../concepts/ai-assumption-challenger-before-execution.md) — AI 执行前假设挑战者：结合事前验尸前瞻性后见之明原典、RLHF 迎合与多轮倒戈/面子迎合实证（FlipFlop / Truth Decay / SYCON-Bench / ELEPHANT）、权重更新纠缠边界及新会话去人称化隔离挑战契约，在复杂方案执行前实施第三人称反迎合压力测试
 - [Constrained Toolbox Evaluator Loop](../concepts/constrained-toolbox-evaluator-loop.md) — 受限工具箱评估闭环：结合语法制导综合（SyGuS）与反例制导归纳综合（CEGIS）把创造型 Agent 拆成合法算子空间生成、可执行转换、客观 evaluator 与多重检验样本外防过拟合闭环
-- [Deterministic Analytics and LLM Reasoning Boundary](../concepts/deterministic-analytics-llm-reasoning-boundary.md) — 确定性分析与语义推理边界：分开候选筛选、概率性分类与可复现计算；形式化二阶段“规则初筛 + 置信度路由”三类误差分解（漏召回、封闭集强迫归因、条件一致率幸存者偏差）、多受众配置驱动语义层、含可加性前提的度量与比率重聚纪律及输入缺口披露，不把类型、模型共识、落表标签或透明融合当作真实性证明
+- [Deterministic Analytics and LLM Reasoning Boundary](../concepts/deterministic-analytics-llm-reasoning-boundary.md) — 区分 SQL 执行、语义分类与金标验证；说明统计纠偏的适用条件，以及如何按粒度聚合、披露缺失输入。
 - [Dijkstra on AI Programming Formalization](../concepts/dijkstra-ai-programming-formalization.md) — Dijkstra 对自然语言编程的批判与 AI 编程：区分 EWD667 窄接口定性论证、最弱前置条件、SpecBench 规格残差缩放效应、Gotel pre-RS 意图追溯与差分变异近似验证边界
 - [Entropy and Entropy Increase](../concepts/entropy-and-entropy-increase.md) — 区分热力学熵、统计熵与信息熵，说明熵增的系统边界、开放系统例外，以及软件腐化与 AI 编程反熵约束类比的适用边界
 - [AI Agent Layer Routing Decision Checklist](../concepts/hermes-layer-routing-decision-checklist.md) — AI Agent 快速组合路由：按五种正交职责分量与跨会话激活频率、技能执行增益及晋升净效用门禁拆分需求，外部接入优先复用授权工具，MCP 可选
@@ -121,9 +121,9 @@ status: current
 - [Personal Growth Operating Model](../concepts/personal-growth-operating-model.md) — 个人成长域的 operating model：结合刻意练习解释力边界（Ericsson 1993 / Macnamara 2014）、认知负荷理论（Sweller 1988/1998）、任务切换注意力残留（Leroy 2009）与单双环复盘（Argyris & Schön），含输入—产出转化比、最小闭环周期与无辅助撤除迁移验证契约
 - [Investment Risk Control Framework](../concepts/investment-risk-control-framework.md) — 投资风险控制框架：核心仓按配置与再平衡带宽，进攻仓按趋势、禁止摊平和止损；含分散化与共同变动原理、共同经营驱动及压力检查推论（1952 原论文全文待补核）、计划止损/组合波动/最大回撤的区别，以及回撤恢复双曲方程（$G = DD/(1-DD)$）、杠杆 ETF 二次方方差拖累（$-\frac{1}{2}k^2\sigma^2$）与单笔风险预算、总名义敞口、同驱动簇风险、在途总风险、最大回撤停手红线及核心仓重平衡带宽门禁
 - [Work and Career Operating Model](../concepts/work-and-career-operating-model.md) — 工作与职业域的 operating model：结合人力资本分层（Becker 通用/企业特定与 Gibbons & Waldman 2004 任务特定）、探索—利用权衡（March 1991）与长工时边际产出非线性衰减（Pencavel 2015），兼顾现金流缓冲期、可持续投入上限、能力复利比、转换锁定成本与家庭兼容性
-- [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 公司分析方法卡：周期或商品类公司低市盈率时，用绝对利润、利润率或行业平均做正常化，并区分正常化商品价格与期货远期价格
+- [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 比较跨周期利润、资本开支和成本地位，区分期货报价与现货预测，核验低市盈率和高股息是否依赖景气高点。
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：用再投资率与新增资本回报估算经营利润增长，ROIC 的定义、研发与 `30%` 非研发 SG&A 组织资本调整（Peters & Taylor 2017 / Mauboussin 2022，FCF 恒等不变）、后租赁并表时代跨准则校准（IFRS 16 / ASC 842 / CAS 21）以及“可持续增长悖论”实证边界
-- [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 公司分析方法卡：从股价反推隐含的销售增长、利润率与投资要求（反向估值），再判断预期修正的方向
+- [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 给定折现率与预测期反推经营门槛，再用历史参考组与现金流、折现率消息检查替代解释。
 - [自由现金流与估值口径](../concepts/company-analysis/free-cash-flow-and-valuation-basis.md) — 公司分析方法卡：区分 CFO 减资本开支、FCFF、FCFE 与 owner earnings，对照 US GAAP、中国 CAS 与 2027 年生效的 IFRS 18 / IAS 7 现金流重分类及跨准则租赁本金错配，匹配折现率、SBC 稀释与高 ROIC 阶段性负 FCF 边界
 - [盈利质量与现金转化](../concepts/company-analysis/earnings-quality-and-cash-conversion.md) — 公司分析方法卡：基于 Sloan (1996) 应计持续性、Dechow–Dichev (2001/2002) 营运资本应计模型与反向保理/费用自然属性拆解新规（IAS 7.44H / ASU 2022-04 / DISE / IFRS 18），同期间、同范围解释利润与经营现金流差异
 - [资产负债表、偿债能力与财务困境风险](../concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md) — 公司分析方法卡：基于 Damodaran 困境估值截断风险模型、Altman Z / Z' / Z'' 适用口径边界与反向保理隐性刚兑墙核查（IAS 7.44H / ASU 2022-04），检验债务到期墙、下行利息保障与永久本金损失风险
