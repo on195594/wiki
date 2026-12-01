@@ -1,7 +1,7 @@
 ---
 title: Human and AI Agent Shared Knowledge Architecture
 created: 2026-04-16
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
 sources: [repository:SCHEMA.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
@@ -84,7 +84,7 @@ verified_at: 2026-11-02
 这一层只保存原始材料，原则上不直接改写。
 
 ### 3. Compiled knowledge layer
-- `entities/`：实体页，例如产品、组织、模型、项目
+- `entities/`：保留的实体分类槽位（公网可直接查核的产品与框架文档直接核对官方源，不在库内重复维护镜像）
 - `concepts/`：概念页，例如架构、方法论、机制
 - `comparisons/`：横向比较
 - `queries/`：值得长期保留的问题与答案

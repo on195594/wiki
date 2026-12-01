@@ -1,7 +1,7 @@
 ---
 title: Agent Orchestration Production Tradeoffs
 created: 2026-05-07
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, multi-agent, orchestration, architecture, evaluation, workflow, governance]
 sources:
@@ -22,7 +22,7 @@ status: stable
 description: 比较生产级 Agent 编排拓扑在成本、延迟、控制和准确性之间的取舍，结合任务与拓扑的基准对照、错误放大量和选型经验规则，以及多轮连续成功率、错误相关性、不可逆枢轴事务与协调成本四维裁决矩阵。
 aliases: [agent-orchestration-tradeoffs, Agent编排生产取舍, 多智能体拓扑权衡]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 verified_at: 2026-11-02
 ---
 

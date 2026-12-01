@@ -1,7 +1,7 @@
 ---
 title: Agent Skill Governance and Reversible Skill State
 created: 2026-10-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, lifecycle]
 sources:
@@ -19,7 +19,7 @@ sources:
 status: stable
 description: 说明如何把 Skill 作为受治理的程序性资产：结合 ACT-R 知识编译、扇出效应、SkillsBench 模块粒度与自生成负迁移实证形式化使用漏斗与晋升门禁、可回滚状态分离及演化评估边界。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 aliases: [skill-governance, reversible-skill-state, Skill治理与可逆状态, 程序性技能晋升门禁]
 verified_at: 2026-11-02
 ---
@@ -140,4 +140,4 @@ EvoLib 博客（[[microsoft-research-evolib-evolving-knowledge-2026-07-30]]）�
 
 ## Relations
 - refines: [[agent-experience-consolidation-loops]]
-- related: [[agent-memory-architectures-and-evaluation-benchmarks]], [[agent-knowledge-evolution-and-meta-skills]], [[agent-skill-provider-governance-boundary]], [[hermes-active-surface-lifecycle-governance]], [[hermes-agent-experience-consolidation-capability-assessment]], [[agent-self-validation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[agent-security-architecture-and-prompt-injection-defense]], [[agent-tool-and-interoperability-paradigms]]
+- related: [[agent-memory-architectures-and-evaluation-benchmarks]], [[agent-knowledge-evolution-and-meta-skills]], [[agent-skill-provider-governance-boundary]], [[hermes-active-surface-lifecycle-governance]], [[agent-self-validation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[agent-security-architecture-and-prompt-injection-defense]], [[agent-tool-and-interoperability-paradigms]]

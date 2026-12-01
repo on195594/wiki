@@ -1,7 +1,7 @@
 ---
 title: Typed AI Agent Boundaries
 created: 2026-05-01
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, typed-boundary, structured-output, pydantic, governance]
 sources:
@@ -24,7 +24,7 @@ status: stable
 description: 说明通过 typed input/output、FSM 约束解码、规格冲突的显式返回类型、窄工具面、强类型沙箱能力绑定（Code Mode Bindings）、显式依赖注入和属性测试降低 AI Agent 不确定性的边界设计。
 aliases: [typed-agent-boundaries, 类型化AI-Agent边界, 强类型契约与受限解码边界]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 verified_at: 2026-11-02
 ---
 
@@ -35,6 +35,8 @@ verified_at: 2026-11-02
 Pydantic AI 这篇文章 [[machinelearningmastery-pydantic-ai-agents-2026-04-29]] 的长期价值，不是“又一个 Python agent 框架教程”，而是给出了一种降低 AI 编程不确定性的工程边界：把 LLM 的自然语言输出、工具调用和外部依赖，压进 typed schema、typed function tools 和 dependency injection 里。模型仍然不确定，但系统边界变得更可验证、可测试、可替换。
 
 这页补充 [[dijkstra-ai-programming-formalization]] 与 [[hermes-ai-workflow-formalization-principles]]：前者说明 AI 编程仍需要形式化，后者说明 AI Agent 应采用“自然语言输入 + 形式化约束 + 验证闭环”；本页把这个原则落到 agent runtime 内部的三个窄接口上。
+
+章节路由：`Core pattern` · `What uncertainty this solves` · `AI Agent mapping` · `Operating rules` · `What this adds to the existing wiki` · `Relationship to document fidelity risk` · `Applied AI Agent practice` · `Relations`
 
 ## Core pattern
 

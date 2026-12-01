@@ -1,7 +1,7 @@
 ---
 title: Agent 闭环学习：从用户纠错到规则升级
 created: 2026-05-18
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, memory, optimization, evaluation, workflow, governance]
 sources: [raw/articles/microsoft-power-apps-mcp-closed-loop-learning-2026-05-12.md, docs:https://arxiv.org/html/2507.19457v2, docs:https://dspy.ai/3.1.3/api/optimizers/GEPA/overview/, docs:https://arxiv.org/abs/2310.03714, docs:https://www.langchain.com/blog/goal-engineering]
@@ -9,7 +9,7 @@ status: stable
 description: 从便于人工审阅与反馈复用的任务范围设计，到用户纠错的记录、泛化、验证与规则晋升。
 aliases: [closed-loop-learning, goal-engineering, 纠错到规则晋升, 智能体闭环学习]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-14
 verified_at: 2026-11-02
 ---
 

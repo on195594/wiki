@@ -1,7 +1,7 @@
 ---
 title: AI Agent Workflow Layering and Adoption Order
 created: 2026-04-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, mcp, automation, workflow, configuration, decision]
 sources:
@@ -14,7 +14,7 @@ sources:
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 description: 定义 AI Agent 采用 Agent 工作流分层时的优先顺序、CodeAct/Code Mode 程序化工具编排损益判据与落地边界。
 aliases: [agent-workflow-layering-and-adoption-order, Agent工作流分层与落地顺序, 程序化工具编排采用边界]
 verified_at: 2026-11-02

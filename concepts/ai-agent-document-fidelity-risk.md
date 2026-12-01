@@ -1,7 +1,7 @@
 ---
 title: AI Agent Document Fidelity Risk
 created: 2026-05-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, workflow, research, risk-control, evaluation, verification, ai-coding]
 sources: [raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, https://arxiv.org/abs/2604.15597, https://arxiv.org/html/2604.15597v1, https://www.microsoft.com/en-us/research/blog/further-notes-on-our-recent-research-on-ai-delegation-and-long-horizon-reliability/, https://github.com/microsoft/DELEGATE52, https://www.researchgate.net/publication/43921655_Combinators_for_bidirectional_tree_transformations_A_linguistic_approach_to_the_view-update_problem, https://royalsocietypublishing.org/rspa/article/478/2264/20220156/56657/A-mathematical-foundation-to-support-bidirectional]
@@ -9,7 +9,7 @@ status: stable
 description: 结合微软 DELEGATE-52 一手论文（arXiv:2604.15597）、双向变换 Lens 往返定律与复合跳跃退化模型，说明 AI Agent 多轮文档处理的领域就绪度差异、静默改写机制及工程验证边界。
 aliases: [document-fidelity-risk, 多轮文档保真风险, Agent文档静默改写防御]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-21
 verified_at: 2026-11-02
 ---
 

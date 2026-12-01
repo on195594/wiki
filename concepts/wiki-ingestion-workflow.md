@@ -1,7 +1,7 @@
 ---
 title: Wiki Ingestion Workflow
 created: 2026-04-16
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [knowledge-base, workflow, research, automation]
 sources: [repository:SCHEMA.md, concepts/hermes-wiki-page-writing-standards.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/organizer_system.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/analyzer_system.md, docs:https://www.cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf, docs:https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/on-the-logic-of-theory-change-partial-meet-contraction-and-revision-functions/7ED837BAD5FB6D9A7C77906D73527F9C, docs:https://www.semanticscholar.org/paper/Propositional-Knowledge-Base-Revision-and-Minimal-Katsuno-Mendelzon/779753587493e4574e29994a0c605bd467ae6732]
@@ -15,13 +15,13 @@ verified_at: 2026-11-02
 
 # Wiki Ingestion Workflow
 
-## Goal
-把适合公开的链接、文档、视频摘要等外部信息，稳定转化为可跨用户复用的长期知识。
-
 ## Summary
 这页定义人类与受授权的 AI Agent 把外部材料编译进公开 wiki 的共享入库路径：先判断是否适合公开并核对再发布依据，再按许可保存 raw 或仅保留来源链接，按五类变更（`NEW / CONFIRM / UPDATE / CONFLICT / SUPERSEDE`）与四项反失真边界（单源未披露 vs 跨源确认缺失、非同口径定量指标隔离、人类正式决策优先于模型推论、关键限定词有界保留）更新正式页面，并同步主题目录、受影响的任务入口与 [log.md](../log.md)。
 
 章节路由：`Goal` · `Standard flow` · `来源变化、候选发现与实体消歧（Fellegi–Sunter 记录链接模型）` · `五种分类与最小补丁（AGM 信念修正与次协调冲突保留）` · `抽取与合并的四项反失真边界（缺失定级、口径隔离与证据层级）` · `Filing rules` · `Quality bar` · `Anti-patterns` · `Review trigger` · `Relations`
+
+## Goal
+把适合公开的链接、文档、视频摘要等外部信息，稳定转化为可跨用户复用的长期知识。
 
 ## Standard flow
 1. 先过公开边界
@@ -87,8 +87,8 @@ verified_at: 2026-11-02
 ## Filing rules
 - 值得长期复用的问答，归档到 `queries/`
 - 横向分析放到 `comparisons/`
-- 方法论与架构放到 `concepts/`
-- 具体项目、模型、组织、产品放到 `entities/`
+- 方法论与架构放到 `concepts/`（涉及具体工具时仅沉淀可迁移工作流模式，不镜像高频变动的 CLI/API 参数表）
+- `entities/` 保留给确需跨源综合且公网无法直接检索替代的实体对象；纯公网可直接查核的产品、框架或官方文档不在库内重复新建或维护实体镜像（见 `SCHEMA.md` 与 [主题目录](../_meta/topic-index.md#entities)）
 
 ## Quality bar
 满足以下至少一项才进入正式知识层：

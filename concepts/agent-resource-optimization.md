@@ -1,7 +1,7 @@
 ---
 title: Agent Resource Optimization
 created: 2026-05-21
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, optimization, workflow, research, model-profiles]
 sources:
@@ -22,7 +22,7 @@ sources:
 status: stable
 description: 定义预算与能力约束下的 Agent 资源优化：结合整数规划（ILP）、跨模型路由、前缀 KV-Cache 经济学、按步推理深度路由与六参数裁决矩阵。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 verified_at: 2026-11-02
 aliases: [agent-resource-routing, model-routing-optimization, Agent资源优化与模型路由, 推理预算与缓存经济学]
 ---

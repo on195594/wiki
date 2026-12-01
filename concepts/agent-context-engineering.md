@@ -1,7 +1,7 @@
 ---
 title: Agent Context Engineering
 created: 2026-05-20
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
@@ -33,7 +33,7 @@ status: stable
 description: 定义 Agent 执行过程中的上下文装配总原则：最小可见信息、有效窗口竞争稀释与多轮会话漂移防御、上下文与记忆工程边界及出处债务；静态上下文面与历史状态加工见两个子页。
 aliases: [context-engineering-for-agents, Agent上下文工程, 智能体上下文装配]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

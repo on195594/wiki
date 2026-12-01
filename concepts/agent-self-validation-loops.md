@@ -1,7 +1,7 @@
 ---
 title: Agent Self-Validation Loops
 created: 2026-05-06
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, validation, claude-code, mcp, browser, workflow]
 sources:
@@ -25,7 +25,7 @@ status: stable
 description: 定义让 Agent 通过可观察反馈实现、运行、比较和修正结果的自我验证闭环，区分咨询性 Skill 与确定性 Hook 护栏、防篡改进程外判分门禁、增量变异测试及独立验证子代理。
 aliases: [self-validation-loop, Agent自我验证闭环, 防篡改执行验证回路]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 verified_at: 2026-11-02
 ---
 
@@ -33,6 +33,8 @@ verified_at: 2026-11-02
 
 ## Summary
 Agent 自我验证闭环（[[towardsdatascience-claude-code-self-validation-2026-05-05]]）的核心不是让模型“凭空自省把代码写对”，而是把任务设计成**带外部可观察反馈（External Oracle / Environment Feedback）**、可比较、有界迭代的工程回路：人类给出目标、基准或可观察环境，agent 负责实现、运行、比较、修正，并在无法验证或重试不收敛时报告差异。相关研究表明，未经专门训练、只靠提示驱动的内生自我修正（Intrinsic Self-Correction）在部分推理任务上会降低准确率（[Huang et al., ICLR 2024](https://arxiv.org/abs/2310.01798)）；但这不是所有模型的能力上限，[SCoRe](https://arxiv.org/html/2409.12917) 展示了经多轮强化学习训练后的内生自我修正增益。工程上仍应优先使用编译器、测试、解释器或 DOM 等可回读证据，且不能把任何反馈通道本身视为正确性保证。
+
+章节路由：`Core pattern` · `What uncertainty this solves` · `Theoretical foundation: intrinsic self-correction failure vs. external-feedback grounding` · `Environment-grounded skill admission` · `AI Agent mapping` · `Operating rules` · `Prompt template` · `Relationship to document fidelity risk` · `What this adds to the existing wiki` · `Relations`
 
 ## Core pattern
 

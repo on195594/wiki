@@ -1,7 +1,7 @@
 ---
 title: Repository-Level Code Intelligence Layer
 created: 2026-05-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [ai-coding, architecture, workflow, context-engineering, agent, project]
 sources: [raw/articles/marktechpost-repowise-repository-code-intelligence-2026-05-15.md, raw/articles/towardsdatascience-context-compiler-coding-agents-2026-08-01.md, https://arxiv.org/abs/2407.01489, https://aider.chat/2023/10/22/repomap.html, https://aider.chat/docs/repomap.html, https://sourcegraph.com/blog/announcing-scip, https://arxiv.org/abs/2404.05427, https://arxiv.org/abs/2503.09089, https://arxiv.org/abs/2506.15655, https://arxiv.org/abs/2602.11988, https://arxiv.org/abs/2601.20404, https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf]
@@ -9,7 +9,7 @@ status: stable
 description: 定义仓库级代码智能层：区分词法、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP），对比图引导、SBFL 与结构分块定位范式，结合版本共变耦合（ROSE）、AGENTS.md 正反实证及定位成本、符号精度、常驻净效用与共变影响半径四维门禁装配低噪音上下文。
 aliases: [repo-code-intelligence, 仓库级代码智能层, 语法AST与编译器语义索引图谱]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 verified_at: 2026-11-02
 ---
 

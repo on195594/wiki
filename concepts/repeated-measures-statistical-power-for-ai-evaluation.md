@@ -1,15 +1,15 @@
 ---
 title: 少样本 AI 评测中的重复任务、伪重复与统计功效
 created: 2026-08-09
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, evaluation, validation, research]
 sources: [raw/articles/towardsdatascience-statistical-power-more-problems-2026-08-04.md, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf, https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf, https://acs.ist.psu.edu/papers/clark73.pdf, https://arxiv.org/abs/2411.00640]
 status: stable
 description: 结合 Hurlbert 伪重复、Kish 设计效应（DEFF）、Clark 语言固定效应谬误（min F'）与 Miller 聚类标准误，区分参与主体数、任务数与有效独立样本量。
 aliases: [repeated-measures-power, pseudo-replication-in-ai-evaluation, AI评测伪重复与统计功效, 设计效应与聚类有效样本量]
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-24
 verified_at: 2026-11-02
 ---
 

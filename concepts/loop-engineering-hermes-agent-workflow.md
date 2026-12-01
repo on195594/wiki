@@ -1,7 +1,7 @@
 ---
 title: Loop Engineering for AI Agent Workflows
 created: 2026-06-10
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, workflow, automation, subagent, orchestration, closeout]
 sources:
@@ -19,7 +19,7 @@ status: stable
 description: 定义 AI Agent 工作流中计划、执行、验证和修正的 loop engineering 方法，含离散控制 Lyapunov 变体收敛判据及阶段自主度、首次编辑经济性、循环势函数熔断与人类审查队列利用率四维裁决矩阵。
 aliases: [loop-engineering, loop-engineering-agent-workflow, Agent工作流循环工程, 有界修复循环与不动点熔断]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 verified_at: 2026-11-02
 ---
 

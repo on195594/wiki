@@ -25,7 +25,7 @@ status: stable
 description: 按 Agent 设计问题检索第一代架构奠基论文（ReAct、Toolformer、Generative Agents、Voyager、AutoGen）与 2024–2026 第二代生产原语（CodeAct、Sleep-time Compute、CaMeL/Progent、τ²-Bench、SkillsBench、COLT）的机制与定量边界。
 aliases: [agent-primary-paper-map, agent-architecture-paper-map, Agent架构一手论文地图, 智能体奠基论文与生产原语索引]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-14
 verified_at: 2026-11-02
 ---
 

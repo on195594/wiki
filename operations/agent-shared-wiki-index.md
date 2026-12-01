@@ -92,4 +92,4 @@ verified_at: 2026-11-02
 
 - depends_on: [[hermes-context-layer-operating-rules]]
 - refines: [[hermes-retrieval-priority-and-answer-path]]
-- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-memory-skills-wiki-boundaries]], [[hermes-knowledge-architecture]], [[hermes-wiki-page-writing-standards]], [[wiki-ingestion-workflow]], [[hermes-wiki-lint-and-health-check-standards]], [[okf-for-hermes-wiki-governance-assessment]], [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]], [[wiki-cross-source-evidence-navigation-benchmark]], [[hermes-wiki-knowledge-freshness-improvement-plan]], [[nimbus-docs]]
+- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-memory-skills-wiki-boundaries]], [[hermes-knowledge-architecture]], [[hermes-wiki-page-writing-standards]], [[wiki-ingestion-workflow]], [[hermes-wiki-lint-and-health-check-standards]], [[okf-for-hermes-wiki-governance-assessment]], [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]], [[wiki-cross-source-evidence-navigation-benchmark]]

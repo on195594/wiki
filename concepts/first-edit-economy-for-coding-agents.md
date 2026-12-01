@@ -1,13 +1,13 @@
 ---
 title: First-edit Economy for Coding Agents
 created: 2026-07-07
-updated: 2026-11-19
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, workflow, optimization, evaluation]
 sources: [raw/articles/vscode-prompt-tuning-gpt55-coding-harness-2026-07-06.md, https://people.orie.cornell.edu/pfrazier/pub/frazier_dp_weor.pdf, https://www.inf.u-szeged.hu/~akiss/pub/fulltext/hodovan2016modernizing.pdf, https://userweb.cs.txstate.edu/~rp31/papersSQ/WeiserSlicing.pdf]
 status: stable
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-24
 aliases: [first-edit-economy, economical-search-and-edit, 少探索早验证]
 description: 结合样本信息期望价值（EVSI）最优停止判据与 Delta Debugging（ddmin）1-最小差分原则，把 VS Code GPT-5.5 案例抽象为 coding agent 的“首次编辑经济性”控制模式。
 verified_at: 2026-11-02

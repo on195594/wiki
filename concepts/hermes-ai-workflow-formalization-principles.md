@@ -1,7 +1,7 @@
 ---
 title: AI Agent Workflow Formalization Principles
 created: 2026-04-16
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, workflow, decision, note, skills, governance]
 sources: [raw/articles/dijkstra-ewd667-natural-language-programming-1978.md, raw/articles/arixzone-dijkstra-ai-programming-2026-03-31.md, raw/articles/towardsdatascience-vibe-coding-spec-driven-development-2026-05-12.md, raw/articles/addyosmani-agent-skills-2026-05-03.md, raw/articles/langchain-interpreter-skills-2026-05-30.md, raw/articles/kdnuggets-specification-engineering-2026-08-10.md, raw/articles/towardsdatascience-right-problem-agentic-ai-2026-09-03.md, docs:https://github.blog/ai-and-ml/github-copilot/when-chat-is-the-wrong-ui/, raw/articles/aymannadeem-plan-mode-is-dead-2026-09-24.md, raw/articles/thenewstack-kill-code-review-theater-2026-09-30.md, docs:https://www.oreilly.com/radar/code-review-after-code-gets-cheap/, raw/articles/claude-dev-solving-code-review-at-anthropic-2026-10-15.md, https://arxiv.org/abs/2307.09702, https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf, https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf]
@@ -9,7 +9,7 @@ aliases: [agent-ai-workflow-formalization-principles, AI工作流形式化原则
 status: stable
 description: 把形式化思想转译为 AI Agent 工作流中的规格、边界、验证和可回滚原则。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-28
 verified_at: 2026-11-02
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Agent Experience Consolidation Loops
 created: 2026-05-11
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, closeout]
 sources:
@@ -46,6 +46,8 @@ Agent experience consolidation loop 是让 Agent 从历史任务、失败、成�
 一句话原则：**不要把所有历史经验直接写进 memory 或公共 Wiki；先复盘，再按职责与公开边界路由。** 在线捕捉重要信息、离线依据原始观察对账与选择性维护的分工见下文。私有状态、会话记录、执行记录和一次性 closeout 仍留在原有私有或项目载体；只有适合公开且长期可复用的发现才编译进对应正式页面。
 
 经验既可成为执行者的任务技能，也可成为构建者的支持设计原则并落实为工具、状态或验证机制；两类用途须分别评估，机制与证据范围见 [[agent-knowledge-evolution-and-meta-skills]]。
+
+章节路由：`Source anchor` · `Online capture and offline consolidation` · `Core pattern` · `Anti-patterns` · `[推论] 参数化经验固化与技能治理裁决矩阵（B_act / P_skill / G_promo / I_rev / I_taint / I_retract）` · `Relations`
 
 ## Source anchor
 - **离线文本复盘（Dreaming）**：[[venturebeat-anthropic-dreaming-ai-agents-2026-05-07]] 报道的 Claude Managed Agents `dreaming` 并非权重训练，而是离线回顾历史 session 与 memory，提炼 plain-text notes / playbooks 供后续会话复用。
@@ -154,5 +156,6 @@ lesson candidate
 
 ## Relations
 
+- supersedes: [[hermes-agent-experience-consolidation-capability-assessment]]
 - depends_on: [[hermes-memory-skills-wiki-boundaries]], [[hermes-context-layer-operating-rules]], [[hermes-layer-routing-decision-checklist]]
-- related: [[agent-memory-architectures-and-evaluation-benchmarks]], [[agent-skill-governance-and-reversible-state]], [[agent-knowledge-evolution-and-meta-skills]], [[hermes-knowledge-architecture]], [[hermes-knowledge-base-operating-flow]], [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-memory-governance-notes]], [[hermes-active-surface-lifecycle-governance]], [[agent-self-validation-loops]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[subagent-orchestration-patterns]], [[hermes-agent-experience-consolidation-capability-assessment]], [[agent-security-architecture-and-prompt-injection-defense]], [[llm-summary-identification-step]]
+- related: [[agent-memory-architectures-and-evaluation-benchmarks]], [[agent-skill-governance-and-reversible-state]], [[agent-knowledge-evolution-and-meta-skills]], [[hermes-knowledge-architecture]], [[hermes-knowledge-base-operating-flow]], [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-memory-governance-notes]], [[hermes-active-surface-lifecycle-governance]], [[agent-self-validation-loops]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[subagent-orchestration-patterns]], [[agent-security-architecture-and-prompt-injection-defense]], [[llm-summary-identification-step]]

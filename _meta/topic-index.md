@@ -10,10 +10,10 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-01 | Indexed pages: 140
+> Last updated: 2026-12-01 | Indexed pages: 139
 
 ## Entities
-- [Nimbus 文档站点框架](../entities/nimbus-docs.md) — 基于 Astro 7 的文档站点方案：仓库可编辑文件、Agent 可读端点、校验工具、公开边界及采用限制。
+当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
 
 ## Concepts
 

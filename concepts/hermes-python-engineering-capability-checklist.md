@@ -1,7 +1,7 @@
 ---
 title: AI Agent Python Engineering Capability Checklist
 created: 2026-06-16
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, tool, ai-coding, workflow, governance, optimization, architecture, validation, pydantic, typed-boundary]
 sources:
@@ -39,7 +39,7 @@ aliases: [agent-python-engineering-capability-checklist, Python工程能力检�
 status: stable
 description: 列出 AI Agent 执行 Python 工程任务时的流式输入、边沿与电平触发屏蔽取消清理、有界队列内存背压、Pydantic v2 递归严格解析与判别联合分派、Python 3.14–3.15 自由线程 GIL 门禁及按变更压力选择最小设计边界。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-17
 verified_at: 2026-11-02
 ---
 # AI Agent Python Engineering Capability Checklist

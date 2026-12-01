@@ -1,15 +1,15 @@
 ---
 title: Chat to Agent Session Routing
 created: 2026-10-08
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, architecture, workflow, context-engineering]
 sources: [concepts/hermes-context-layer-operating-rules.md, concepts/hermes-memory-skills-wiki-boundaries.md, concepts/subagent-orchestration-patterns.md, docs:https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html, docs:https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html, docs:https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html]
 status: stable
 description: 聊天平台到有状态 AI Agent 运行时的会话路由、容器键隔离与幂等接收器（Idempotent Receiver）设计原则。
 aliases: [chat-agent-session-routing, chat-to-agent-routing, 聊天到Agent会话路由, 消息通道容器键隔离]
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-24
 verified_at: 2026-11-02
 ---
 

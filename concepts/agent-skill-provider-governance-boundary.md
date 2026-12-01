@@ -1,7 +1,7 @@
 ---
 title: Agent Skill Provider Governance Boundary
 created: 2026-05-25
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, skills, governance, architecture]
 sources:
@@ -15,7 +15,7 @@ sources:
   - concepts/mcp-stateless-architecture-and-authorization-boundaries.md
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 description: 结合多源组合代数、命名空间遮蔽防御、Saltzer–Schroeder 最小权限/完全中介原则与 Confused Deputy（ScopeGate 逐次参数授权）边界，定义多形态 Agent skill 进入统一 provider 的治理契约。
 aliases: [skill-provider-boundary, agent-skill-provider, Skill统一供给治理边界, 困惑副手参数授权]
 verified_at: 2026-11-02

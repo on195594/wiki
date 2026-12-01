@@ -1,7 +1,7 @@
 ---
 title: Agent 生产级 Harness 与云端运行时边界
 created: 2026-11-02
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, harness, lifecycle, deployment, orchestration, governance, verification, linux]
 sources:
@@ -40,7 +40,7 @@ sources:
 status: stable
 volatility: medium
 verified_at: 2026-11-02
-review_by: 2027-03-02
+review_by: 2027-01-17
 description: 定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放与图超步检查点对照、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。
 aliases: [production-agent-harness, cloud-agent-runtime-boundaries, harness-execution-boundary, 生产级Harness边界, 云端长程运行时恢复]
 ---

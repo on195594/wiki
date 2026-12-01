@@ -1,7 +1,7 @@
 ---
 title: Agentic GraphRAG：架构选型与适用边界
 created: 2026-11-19
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, architecture, knowledge-base, context-engineering, memory, evaluation, research]
 sources: [docs:https://towardsdatascience.com/a-practitioners-guide-to-6-agentic-graphrag-patterns/, docs:https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663, concepts/hermes-knowledge-freshness-and-claim-evidence.md, queries/wiki-cross-source-evidence-navigation-benchmark.md, https://arxiv.org/html/2404.16130v2, https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/, https://www.microsoft.com/en-us/research/story/the-evolution-of-graphrag-advancing-systems-and-evaluation-together/, https://arxiv.org/html/2410.05779v3, https://arxiv.org/html/2401.18059v1, https://arxiv.org/html/2405.14831v1, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2506.05690v3, https://arxiv.org/html/2506.02404v2, https://arxiv.org/html/2502.11371v3, https://arxiv.org/abs/2510.10114, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2601.02744v3, https://arxiv.org/html/2604.09666v1]
@@ -18,6 +18,8 @@ review_by: 2027-03-24
 ## Summary
 
 Agentic GraphRAG 让智能体根据已经查到的证据决定下一步查什么，而不只消费一次固定查询的结果。**先看问题缺的是哪种证据，再决定要不要引入图结构或多步遍历**：单跳已知对象查找优先用扁平混合检索加交叉编码重排；长文档跨层定位用递归聚类树或社区纵向下钻；大规模语料下的跨实体多跳推理用段落融合个性化 PageRank（PPR）或有界类型边展开。是否把历史运行记录建成可查询的关系，是另一个受生命周期与权限治理约束的独立决策。检索与重排入窗治理见 [[llm-context-engineering-layer]]，检索门禁见 [[hermes-retrieval-priority-and-answer-path]]。
+
+章节路由：`先选检索方式` · `再选要记什么` · `在现有 Wiki 中怎么采用` · `来源与证据边界` · `Relations`
 
 ## 先选检索方式
 
@@ -76,7 +78,7 @@ Agentic GraphRAG 让智能体根据已经查到的证据决定下一步查什么
 
 ## 在现有 Wiki 中怎么采用
 
-**[推论]** 本知识库本身即为由人类与 Agent 显式维护类型化边（`## Relations`）加完整 Markdown 段落节点的轻量图谱，天然规避了自动化 OpenIE 抽取噪声与社区预摘要的构建税，但同样面临高度数枢纽页一跳展开的候选膨胀（[[wiki-cross-source-evidence-navigation-benchmark]] 实测 Q1/Q3/Q5/Q6 枢纽入口一跳可达 `26–32` 页、体积 `252.9–306.1 KiB`，黄金正式页精确率降至 `0.14–0.16`）。落地遵循以下三条边界：
+**[推论]** 本知识库本身即为由人类与 Agent 显式维护类型化边（`## Relations`）加完整 Markdown 段落节点的轻量图谱，天然规避了自动化 OpenIE 抽取噪声与社区预摘要的构建税，但同样面临高度数枢纽页一跳展开的候选膨胀（[[wiki-cross-source-evidence-navigation-benchmark]] 第 3 节 `2026-11-26` 实测 Q1/Q3/Q5/Q6 枢纽侧入口一跳可达 `26–36` 页、体积 `371.9–624.9 KiB`，黄金正式页精确率降至 `0.11–0.16`）。落地遵循以下三条边界：
 
 1. **按证据缺口分流**：单页已知主题优先走 `locate`（`_meta/catalog.json` 元数据与词法检索）直读目标章节；仅跨源依赖、替代链与冲突消解进入 `expand`（算子顺序与度阻尼公式见 [[hermes-retrieval-priority-and-answer-path]]）。
 2. **保留段落保真与类型化边阻尼**：不将正式页压缩为脱离上下文的纯三元组；实验多跳检索配方时，优先区分强语义依赖边（`supersedes` / `conflicts_with` / `depends_on` / `refines`）与弱横向关联边（`related`），并对高连接度枢纽施加对数度阻尼（`D_hub`），入窗前配合句子级保真裁剪控制硬负样本腐烂（见 [[llm-context-engineering-layer]]）。

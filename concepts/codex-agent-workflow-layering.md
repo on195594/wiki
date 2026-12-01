@@ -1,7 +1,7 @@
 ---
 title: Codex Agent Workflow Layering
 created: 2026-04-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, mcp, automation, workflow, configuration, tool]
 sources: [docs:https://learn.chatgpt.com/docs/agent-configuration/agents-md, docs:https://learn.chatgpt.com/docs/config-file/config-basic, docs:https://learn.chatgpt.com/docs/build-skills, raw/articles/openai-codex-best-practices-2026-04-17.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md]
@@ -15,12 +15,12 @@ review_by: 2027-02-10
 
 # Codex Agent Workflow Layering
 
-## Freshness scope
-
-本页为混合知识：分层工程方法论可独立复用；文中所涉 Codex 的 `AGENTS.md` 发现链、`config.toml` 层级优先级与 `SKILL.md` 扫描预算已于 2026-11-10 对照官方文档完成核验（见各节 `[!volatile]` 块），页面级 `verified_at` 仅代表本页引用的官方文档配置面已全部核对，不代表已完成本机客户端运行测试；Codeplain 案例保留为 2026-06-26 的行业报道参考。使用前按 [[hermes-retrieval-priority-and-answer-path]] 检查关系及适用范围。
-
 ## Summary
 这页提炼 OpenAI 的 Codex best practices（[[openai-codex-best-practices-2026-04-17]]）：高质量 agent 工作流不是靠一次性 prompt magic，而是靠分层设计。单次任务目标放在 prompt，长期仓库规则放进 `AGENTS.md`，某类任务的方法沉淀成 skill，repo 外的实时上下文通过 MCP 接入，成熟后的稳定流程再交给 automation 调度。这样才能把“会写代码的助手”变成“可持续复用的工程代理”。
+
+## Freshness scope
+
+本页为混合知识：分层工程方法论可独立复用；文中所涉 Codex 的 `AGENTS.md` 发现链、`config.toml` 层级优先级与 `SKILL.md` 扫描预算已于 2026-11-10 对照官方文档完成核验（各节 `[!volatile]` 块仅作支撑分层职责的时点取证快照，不在库内充当完整配置手册镜像；现行参数语法直接查核官方文档），页面级 `verified_at` 仅代表本页引用的官方文档配置面已全部核对，不代表已完成本机客户端运行测试；Codeplain 案例保留为 2026-06-26 的行业报道参考。使用前按 [[hermes-retrieval-priority-and-answer-path]] 检查关系及适用范围。
 
 ## Layer model
 ### 1. Prompt defines the current task

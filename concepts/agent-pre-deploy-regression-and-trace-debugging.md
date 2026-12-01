@@ -1,7 +1,7 @@
 ---
 title: Agent 部署前结构回归与工具轨迹调试
 created: 2026-11-04
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, mcp, evaluation, validation, debugging, harness, workflow, monitoring]
 sources:
@@ -35,7 +35,7 @@ description: 定义工具调用六步调试证据链、OpenTelemetry GenAI 语�
 aliases: [agent-pre-deploy-regression, tool-call-trace-debugging, 部署前结构回归, 工具调用轨迹调试]
 volatility: medium
 verified_at: 2026-11-04
-review_by: 2027-03-02
+review_by: 2027-01-17
 ---
 
 # Agent 部署前结构回归与工具轨迹调试

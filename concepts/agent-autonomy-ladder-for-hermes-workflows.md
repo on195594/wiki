@@ -1,7 +1,7 @@
 ---
 title: Agent Autonomy Ladder for AI Agent Workflows
 created: 2026-07-01
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, workflow, orchestration, multi-agent, subagent, governance]
 sources:
@@ -22,7 +22,7 @@ status: stable
 description: 结合 Parasuraman–Sheridan–Wickens 四阶段十级自动化模型（LOA）、2025 用户角色五级自主度证书与 Anthropic 百万级工具调用生产遥测，划分 AI Agent 控制流自主度轨道、阶段非对称授权与动态监督边界。
 aliases: [agent-autonomy-ladder, agent-autonomy-ladder-for-agent-workflows, Agent自主度阶梯, 工作流分级授权]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-21
 verified_at: 2026-11-02
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: AI Agent Context Layer Operating Rules
 created: 2026-04-29
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, lifeos, context-engineering, knowledge-base, workflow, governance, project]
 sources:
@@ -23,7 +23,7 @@ status: stable
 description: 定义 AI Agent 上下文层在检索、压缩、路由与执行前装配中的操作规则，结合虚拟上下文分页、五项反熵运行时门禁与关键事实保留探针治理会话工作集、长程状态投影与子代理有界交接。
 aliases: [context-layer-rules, agent-context-layer-operating-rules, 上下文层装配操作规则, 虚拟上下文分页与事实保留]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

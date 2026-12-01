@@ -1,7 +1,7 @@
 ---
 title: AI Agent Context Engineering Design Priorities
 created: 2026-04-16
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, context-engineering, workflow, decision]
 sources:
@@ -19,7 +19,7 @@ status: stable
 description: 定义 AI Agent 上下文工程的预算控制、片段排序、保真压缩与历史衰减优先级，并维护分层有效窗口预算、边际价值密度、端到端总成本与关键事实保留率探针评估模型。
 aliases: [agent-context-engineering-design-priorities, 上下文工程设计优先级, 预算排序压缩与历史衰减]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

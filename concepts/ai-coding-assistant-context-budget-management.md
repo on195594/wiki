@@ -1,13 +1,13 @@
 ---
 title: AI Coding Assistant Context Budget Management
 created: 2026-05-09
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [ai-coding, agent, context-engineering, optimization, claude-code]
 sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577]
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 description: 总结 coding assistant 控制上下文预算、规避单次调用局部指标陷阱、选择性压缩工具输出、通过 Code Mode / PTC 隔离多步工具中间载荷和减少无效 token 消耗的方法。
 aliases: [coding-context-budget, context-budget-management, 编码助手上下文预算管理, 工具中间载荷隔离]
 verified_at: 2026-11-02

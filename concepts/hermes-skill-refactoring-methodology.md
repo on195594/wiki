@@ -1,7 +1,7 @@
 ---
 title: AI Agent Skill Refactoring Methodology
 created: 2026-05-15
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, skills, workflow, governance, verification, ai-coding, subagent]
 sources: [raw/articles/claude-warp-self-improving-agent-skills-2026-08-26.md, raw/papers/arxiv-2608-26263-skill-state.md, raw/papers/arxiv-2608-27454-wikiskill.md, concepts/agent-self-validation-loops.md, concepts/subagent-orchestration-patterns.md, docs:https://hermes-agent.nousresearch.com/docs, docs:https://agentskills.io/specification, https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf, https://blog.acolyer.org/2016/09/05/on-the-criteria-to-be-used-in-decomposing-systems-into-modules/, https://www.nngroup.com/articles/progressive-disclosure/]
@@ -9,7 +9,7 @@ status: stable
 description: 结合 Parnas 信息隐藏、Nielsen 渐进式披露与 Agent Skills 三层加载、SKILL.state 状态分离及 Warp/WikiSkill 双环演化机制，总结 AI Agent skill 重构与回归验证的可移植方法。
 aliases: [skill-refactoring, agent-skill-refactoring-methodology, Agent技能重构方法论, 渐进式披露与状态分离重构]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 verified_at: 2026-11-02
 ---
 

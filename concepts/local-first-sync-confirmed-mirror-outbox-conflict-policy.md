@@ -1,15 +1,15 @@
 ---
 title: Local-First 同步中的确认镜像、Outbox 与冲突政策
 created: 2026-09-06
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [architecture, workflow, research, verification, networking]
 sources: [raw/articles/reverse-linear-sync-engine-2026-09-06.md, https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p172-terry.pdf, https://sparsenotes.com/posts/2026/08/papers/eventually-consistent-bayou/, https://inria.hal.science/inria-00555588]
 status: stable
 description: 结合 Xerox PARC Bayou 的 Committed/Tentative 双前缀状态投影模型与 CRDT 半格边界，用确认镜像、持久化待提交事务（Outbox）、乐观内存视图和单调游标组织可恢复客户端同步。
 aliases: [local-first-sync-recoverable-transactions, 本地优先确认镜像同步, Outbox待提交事务与冲突策略]
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-24
 verified_at: 2026-11-02
 ---
 

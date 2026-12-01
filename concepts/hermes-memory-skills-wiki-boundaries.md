@@ -1,15 +1,15 @@
 ---
 title: AI Agent Memory Skills Wiki Boundaries
 created: 2026-04-16
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, knowledge-base, workflow, configuration]
 sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://pubmed.ncbi.nlm.nih.gov/11752477/, docs:https://pubmed.ncbi.nlm.nih.gov/1594723/, https://andymatuschak.org/prompts/Bjork1992.pdf]
 status: stable
 description: 结合认知神经科学记忆分类学（Tulving 情景/语义记忆、Squire 陈述/程序记忆与 Bjork 存储/检索强度双维解耦）定义 AI Agent memory、skills、wiki 和 sessions 的归类与晋升边界。
 aliases: [layer-boundaries, memory-skill-wiki-boundaries, agent-memory-skills-wiki-boundaries, 记忆技能与Wiki归属边界, 情景语义与程序记忆分层]
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-31
 verified_at: 2026-11-02
 ---
 

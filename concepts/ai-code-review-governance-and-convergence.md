@@ -1,7 +1,7 @@
 ---
 title: AI Code Review Governance, Traceability, and Convergence
 created: 2026-11-02
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, workflow, governance, verification, evaluation]
 sources:
@@ -38,7 +38,7 @@ status: stable
 description: 定义 AI 生成代码的分层审查、Gotel/NASA 双向追溯、Google/Meta 增量变异测试与风险分级收敛，并以微软/Google 审查原典及 Little 定律、Kingman 重负载公式约束审查容量边界。
 aliases: [ai-code-review-governance, code-review-convergence, agentic-code-review, orchestration-tax, AI代码审查治理与收敛, 代码审查容量与追溯边界]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 verified_at: 2026-11-02
 ---
 # AI Code Review Governance, Traceability, and Convergence

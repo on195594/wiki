@@ -1,7 +1,7 @@
 ---
 title: Agent Memory–Reflection–Planning Pipeline
 created: 2026-08-15
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, memory, architecture, research]
 sources: [raw/papers/arxiv-2304-03442-generative-agents.md, https://arxiv.org/abs/2304.03442, https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf, https://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf, https://arxiv.org/html/2410.10813v1, https://arxiv.org/abs/2610.30698]
@@ -9,7 +9,7 @@ status: stable
 description: 将 Agent 经历处理为可检索记忆、受证据约束的反思和可修订计划，补充三因子检索评分、反思触发方程及与 ACT-R 全历史幂律激活的适用边界对比，同时区分应用事件存储与 AI Agent 默认 memory。
 aliases: [agent-memory-pipeline, memory-reflection-planning, 记忆反思规划流水线, 生成式智能体记忆管线]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

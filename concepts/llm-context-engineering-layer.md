@@ -1,7 +1,7 @@
 ---
 title: LLM Context Engineering Layer
 created: 2026-04-16
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [llm, agent, workflow, research, context-engineering]
 sources:
@@ -25,7 +25,7 @@ status: stable
 description: 定义检索与 prompt 之间的上下文工程层，结合上下文化分块、两阶段重排与抗腐烂入窗截断、句子级保真裁剪，以及 Agentic RAG 的证据信任与语义漂移边界。
 aliases: [context-engineering-layer, LLM上下文工程层, 上下文化分块重排与保真裁剪]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 多智能体系统性失效模式
 created: 2026-08-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, multi-agent, orchestration, risk-control, governance]
 sources:
@@ -20,7 +20,7 @@ sources:
   - https://arxiv.org/html/2609.14438v2
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-21
 description: 从行为低方差、LLM 同错一致率与共识的验证边界、分歧路由、资源共谋、目标冲突升级及跨代理安全传播理解多智能体群体的系统性失败。
 aliases: [multiagent-systemic-failures, correlated-agent-failures, 多智能体同错共振与失效, 群体协同系统性风险]
 verified_at: 2026-11-02

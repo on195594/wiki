@@ -1,7 +1,7 @@
 ---
 title: Production AI Agent Evaluation Framework
 created: 2026-05-15
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, evaluation, validation, monitoring, harness, workflow]
 sources: [raw/articles/towardsdatascience-production-ai-agent-evaluation-harness-2026-05-13.md, raw/articles/machinelearningmastery-tool-selection-ai-agents-2026-07-06.md, raw/articles/kdnuggets-llm-latency-inference-cost-2026-07-18.md, raw/articles/langchain-similarweb-long-form-agent-report-evaluation-2026-07-29.md, raw/articles/towardsdatascience-tool-calling-agent-debugging-2026-08-06.md, raw/articles/medium-kritnandan-prompt-engineering-ai-product-2026-08-09.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/rrsi-harness-search-regularization-2026-09.md, raw/articles/motherduck-jev-analytics-use-cases-2026-10-06.md, raw/articles/nature-rag-multi-agent-structural-health-monitoring-2026-10-15.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, concepts/agent-evaluation-rubric-calibration.md, docs:https://www.langchain.com/blog/the-agent-lake]
@@ -9,7 +9,7 @@ status: stable
 description: 定义生产级 AI Agent 的检索、生成、行为与运营四层评估框架，含轨迹与任务结果关联及有效独立样本量、裁判偏差校准、非劣效边界与全周期摊销成本四维发布门禁；工具轨迹六步调试与结构回归探针见子页。
 aliases: [agent-evaluation-framework, 生产级AI-Agent四层评估框架, 检索生成行为与运营评估门禁]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-14
 verified_at: 2026-11-02
 ---
 
@@ -19,6 +19,8 @@ verified_at: 2026-11-02
 生产级 AI Agent 的可靠性不应只评估最终答案，而应同时评估检索、生成、工具行为、多步轨迹、成本和延迟。评估基础设施应在上线前建设，而不是上线后补救。
 
 这页编译自 [[towardsdatascience-production-ai-agent-evaluation-harness-2026-05-13]]，并由 [[machinelearningmastery-tool-selection-ai-agents-2026-07-06]]、[[kdnuggets-llm-latency-inference-cost-2026-07-18]]、[[langchain-similarweb-long-form-agent-report-evaluation-2026-07-29]]、[[towardsdatascience-tool-calling-agent-debugging-2026-08-06]]、[[medium-kritnandan-prompt-engineering-ai-product-2026-08-09]] 和 [[machinelearningmastery-agent-regression-tests-2026-08-17]] 补充工具选择、结构性部署前回归、生产延迟/成本基线、长篇研究报告 Rubric 校准、工具调用证据链与 Prompt 优化边际递减案例；它与 [[agent-self-validation-loops]]、[[agent-development-lifecycle]]、[[agent-orchestration-production-tradeoffs]] 和 [[agent-failure-closed-loop-evaluation]] 衔接。
+
+章节路由：`Core principle` · `Evaluation layers` · `部署前结构回归与 RAG 决策敏感性边界（子页导航）` · `Phased implementation` · `Production baselines and source thresholds` · `Rubric calibration` · `[推论] 参数化评估与门禁裁决矩阵（N_eff / J_judge / Δ_NI / C_amort）` · `What to preserve, what not to preserve` · `AI Agent mapping` · `Relations`
 
 ## Core principle
 
@@ -111,9 +113,9 @@ Sam Crowder 在 LangChain 的 [The Agent Lake](https://www.langchain.com/blog/th
 
 ## 部署前结构回归与 RAG 决策敏感性边界（子页导航）
 
-围绕部署前七类结构回归探针、工具调用六步调试证据链，以及检索上下文引发决策数值变化与质量增益的区分清单，已独立维护于子概念页 [[agent-pre-deploy-regression-and-trace-debugging]]，核心约束包括：
+围绕部署前八类结构回归探针、工具调用六步调试证据链，以及检索上下文引发决策数值变化与质量增益的区分清单，已独立维护于子概念页 [[agent-pre-deploy-regression-and-trace-debugging]]，核心约束包括：
 
-1. **部署前七类结构回归探针**（[[machinelearningmastery-agent-regression-tests-2026-08-17]]）：按系统能力条件触发上下文丢失与检索退化、工具执行幂等性、指令覆盖与注入、结构化输出依从性、非终止与有界编排、RAG 与参数记忆冲突、状态恢复与一致性七类探针；作为 [[agent-development-lifecycle]] 的 Test → Deploy 检查入口，仅在捕获真实本地失败时通过 [[agent-failure-closed-loop-evaluation]] 固化“原失败案例 + 相邻反例”。
+1. **部署前八类结构回归探针**（[[machinelearningmastery-agent-regression-tests-2026-08-17]] 及 2026 协议级混沌实证扩展）：按系统能力条件触发上下文丢失与检索退化、工具执行幂等性、指令覆盖与注入、结构化输出依从性、部分成功与 HTTP 200 静默截断、非终止与有界编排、RAG 与参数记忆冲突、状态恢复与一致性八类探针；作为 [[agent-development-lifecycle]] 的 Test → Deploy 检查入口，仅在捕获真实本地失败时通过 [[agent-failure-closed-loop-evaluation]] 固化“原失败案例 + 相邻反例”。
 2. **RAG 决策敏感性不等于质量增益**（[[nature-rag-multi-agent-structural-health-monitoring-2026-10-15]]）：检索上下文导致的风险或得分变化在缺乏独立真实值时只代表输出差异与上下文敏感性，不能冒充准确率提升或安全确认；职责分离与上下文信任边界分别衔接 [[deterministic-analytics-llm-reasoning-boundary]] 与 [[llm-context-engineering-layer]]。
 
 ## Phased implementation
@@ -222,6 +224,7 @@ Sam Crowder 在 LangChain 的 [The Agent Lake](https://www.langchain.com/blog/th
 - [[llm-engineering-knowledge-map]] 将评测定位为 LLM 工程栈的最终控制层；本页保留面向检索、生成、工具行为、成本与延迟的生产级检查清单。
 - [[agent-research-evidence-gate]] 将该评测框架应用于研究型工作流：由 Judge 门禁在生成最终报告前先行裁决来源充分性与缺失信息。
 - [[stateful-agent-environments-and-grounded-verification]] 收窄有状态计算机操作工作流的行为层：联合评估环境行为、任务深度与权威状态结果，并将模型、环境、任务和验证器失败解耦。
+- [[agent-harness-search-regularization]]（来源见 [[rrsi-harness-search-regularization-2026-09]]）— RRSI 补充自我演化期间的候选准入视角：在冻结的评测条件下，同时观察未见任务迁移、基线方差和 token 成本；其来源特定门槛不成为本页的生产默认阈值。
 - 本页补充生产级 eval 指标层：如何观察和量化一个 Agent 系统是否可靠。
 
 ## Relations
@@ -229,7 +232,3 @@ Sam Crowder 在 LangChain 的 [The Agent Lake](https://www.langchain.com/blog/th
 - refines: [[llm-engineering-knowledge-map]], [[agent-development-lifecycle]]
 - depends_on: [[agent-self-validation-loops]], [[deterministic-analytics-llm-reasoning-boundary]]
 - related: [[agent-pre-deploy-regression-and-trace-debugging]], [[agent-harness-search-regularization]], [[hermes-knowledge-freshness-and-claim-evidence]], [[wiki-cross-source-evidence-navigation-benchmark]], [[agent-evaluation-rubric-calibration]], [[production-agent-evaluation-baselines]], [[repeated-measures-statistical-power-for-ai-evaluation]], [[agent-research-evidence-gate]], [[stateful-agent-environments-and-grounded-verification]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-orchestration-production-tradeoffs]], [[llm-summary-identification-step]], [[typed-ai-agent-boundaries]], [[ai-agent-document-fidelity-risk]], [[ai-agent-tool-selection-architecture]], [[agent-failure-closed-loop-evaluation]], [[llm-context-engineering-layer]]
-
-## Related
-
-- [[agent-harness-search-regularization]]（来源见 [[rrsi-harness-search-regularization-2026-09]]）— RRSI 补充自我演化期间的候选准入视角：在冻结的评测条件下，同时观察未见任务迁移、基线方差和 token 成本；其来源特定门槛不成为本页的生产默认阈值。

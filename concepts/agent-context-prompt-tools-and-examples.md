@@ -1,7 +1,7 @@
 ---
 title: Agent Context — System Prompt, Tools and Examples
 created: 2026-10-17
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
@@ -32,7 +32,7 @@ sources:
 status: stable
 description: 说明 Agent 静态上下文面的设计：并发指令的逐条与整组遵从率、多层指令优先级坍塌与运行时监视器边界、窄工具面四阶选择漏斗及区分推理轨迹与动作边界的示例选型。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 aliases: [static-agent-context, prompt-tools-and-examples, Agent静态上下文, 系统提示词与工具示例]
 verified_at: 2026-11-02
 ---

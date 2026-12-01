@@ -27,7 +27,7 @@ status: stable
 description: 用真实问题和可衡量结果约束 AI Agent 项目设计，结合 Lee & See 三维信任、证据重叠与第二意见校准人机依赖，并以 Horvitz 混合主动期望效用、任务边界中断成本和 2025–2026 基准设计主动打断门禁与五维裁决矩阵。
 aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs, 人类结果优先设计原则, 主动式Agent打断门禁]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-21
 verified_at: 2026-11-02
 ---
 

@@ -24,7 +24,7 @@ sources:
   - comparisons/agent-tool-and-interoperability-paradigms.md
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-24
 description: 分类 subagent 编排中的 inline、fan-out、pool、team 及跨边界 A2A v1.0.1 不透明代理协作模式，结合单 Agent 基线、角色上下文交接、Bernstein 并发不交条件与 A2ABreak 委托隔离门禁。
 aliases: [subagent-patterns, 子代理编排模式, 并发分片与跨边界委托模式]
 verified_at: 2026-11-02
@@ -37,6 +37,8 @@ verified_at: 2026-11-02
 Subagent orchestration should be chosen by lifecycle complexity, not by how impressive the architecture sounds. The useful ladder is: one-shot subagent calls, parallel fan-out, persistent agent pools, and direct agent teams. AI Agent should default to the simplest mode that gives isolation and verifiable output, then only move up the ladder when the task has real concurrency or stateful-collaboration needs.
 
 This page synthesizes Phil Schmid's 2026 article [[philschmid-subagent-patterns-2026-05-05]] into AI Agent operating knowledge, and is complemented by AlphaSignal's benchmark-oriented trade-off analysis ([[alphasignal-agent-orchestration-patterns-2026-05-05]], [[agent-orchestration-production-tradeoffs]]). It complements [[hermes-context-layer-operating-rules]], which says when to use subagents, and [[ai-coding-agent-workflow-types]], which classifies external coding-agent interaction modes.
+
+章节路由：`Core pattern` · `Single-agent first escalation rule` · `Four orchestration modes` · `Production trade-off layer` · `AI Agent adoption order` · `Operating rules` · `What uncertainty this solves` · `What this adds to the existing wiki` · `Evidence boundary for adoption` · `Relations`
 
 ## Core pattern
 

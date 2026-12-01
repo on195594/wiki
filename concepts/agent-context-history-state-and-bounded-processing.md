@@ -1,7 +1,7 @@
 ---
 title: Agent Context — History, State and Bounded Processing
 created: 2026-10-17
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
@@ -28,7 +28,7 @@ sources:
 status: stable
 description: 说明 Agent 消息历史与运行状态如何裁剪：结合 MemGPT 虚拟分页、入窗前压缩与观察掩码、多尺度轨迹折叠与 SKILL.state 状态补丁契约、服务端压缩缓存与重挂载边界及子代理有界交接。
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 aliases: [agent-context-history-state, bounded-context-processing, 上下文历史与状态裁剪, 有界上下文加工]
 ---

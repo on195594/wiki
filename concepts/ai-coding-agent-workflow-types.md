@@ -1,7 +1,7 @@
 ---
 title: AI Coding Agent Workflow Types
 created: 2026-04-30
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, ai-coding, workflow, tool, deployment, governance]
 sources:
@@ -23,7 +23,7 @@ sources:
   - https://arxiv.org/html/2412.01769v1
 status: stable
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-01-31
 description: 分类 AI coding agent 的四类交互模式，结合受控生产力 RCT（绿地提速 vs 成熟大仓减速与感知错觉）、2026 去污染基准边界及 AI-Native SDLC 阶段工件链选择协作方式。
 aliases: [coding-agent-workflow-types, AI编程协作工作流类型, 编码智能体四种交互模式]
 verified_at: 2026-11-02

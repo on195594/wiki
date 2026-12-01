@@ -1,7 +1,7 @@
 ---
 title: Claude Code Practical Workflow Tips
 created: 2026-04-17
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [claude-code, agent, workflow, automation, browser, cron]
 sources: [docs:https://code.claude.com/docs/en/commands, docs:https://code.claude.com/docs/en/memory, docs:https://code.claude.com/docs/en/scheduled-tasks, raw/articles/xda-claude-code-practical-tips-2026-04-13.md, raw/articles/towardsdatascience-claude-code-self-validation-2026-05-05.md, raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md]
@@ -15,12 +15,12 @@ review_by: 2027-02-10
 
 # Claude Code Practical Workflow Tips
 
-## Freshness scope
-
-本页为混合知识：通用工作流与上下文预算方法论可独立复用；文中所涉 Claude Code 内置命令、目录加载与任务调度断言已于 2026-11-10 对照官方 Commands、Memory 与 Scheduled Tasks 文档完成核验（见各节 `[!volatile]` 块），页面级 `verified_at` 仅表示本页引用的官方文档接口面已全部核对，不代表已完成本机客户端实测或证明特定订阅/企业环境可用。使用前按 [[hermes-retrieval-priority-and-answer-path]] 检查关系及适用范围。
-
 ## Summary
 这页提炼 XDA 对 Boris Cherny 工作方式的总结（[[xda-claude-code-practical-tips-2026-04-13]]）：Claude Code 的实际效率不取决于“会不会写更高级的提示词”，而取决于是否把它放进一个完整的 agent workflow 里——能侧边提问、能自己验证结果、能自动重复执行、能跨目录拿到全局上下文、还能跨设备持续操作。
+
+## Freshness scope
+
+本页为混合知识：通用工作流与上下文预算方法论可独立复用；文中所涉 Claude Code 内置命令、目录加载与任务调度断言已于 2026-11-10 对照官方 Commands、Memory 与 Scheduled Tasks 文档完成核验（各节 `[!volatile]` 块仅作支撑工作流机制的时点取证快照，不在库内充当完整 CLI 命令手册镜像；具体语法与版本变更直接查核官方文档），页面级 `verified_at` 仅表示本页引用的官方文档接口面已全部核对，不代表已完成本机客户端实测或证明特定订阅/企业环境可用。使用前按 [[hermes-retrieval-priority-and-answer-path]] 检查关系及适用范围。
 
 ## Core ideas
 ### 1. Side questions should not break the main task

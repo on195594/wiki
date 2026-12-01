@@ -1,7 +1,7 @@
 ---
 title: Deterministic Analytics and LLM Reasoning Boundary
 created: 2026-05-25
-updated: 2026-11-30
+updated: 2026-12-01
 type: concept
 tags: [agent, llm, architecture, structured-output, verification, typed-boundary]
 sources:
@@ -29,7 +29,7 @@ status: stable
 description: 区分概率性语义判断与确定性数据分析，结合声明式语义算子、分类统计纠偏与 OLAP 可汇总条件约束落表复用与聚合边界，不把结构化标签当作已验证事实。
 aliases: [deterministic-llm-boundary, 确定性分析与LLM推理边界, 概率语义分类与确定性聚合]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-21
 verified_at: 2026-11-02
 ---
 

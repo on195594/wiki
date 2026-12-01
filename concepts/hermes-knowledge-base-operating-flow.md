@@ -1,7 +1,7 @@
 ---
 title: Shared Wiki Operating Flow
 created: 2026-04-16
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, knowledge-base, workflow, note]
 sources: [repository:SCHEMA.md, concepts/wiki-ingestion-workflow.md, concepts/hermes-knowledge-architecture.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md]
@@ -65,7 +65,7 @@ memory、skills、历史检索等只在宿主支持且已获授权时使用，�
 ## Step 4: compile
 把 raw 或对话结论编译成正式页面：
 - `concepts/`：架构、方法论、原理、边界规范
-- `entities/`：项目、产品、组织、模型、人物
+- `entities/`：保留的实体槽位（纯公网可直接检索的产品与框架文档不在库内重复维护镜像）
 - `comparisons/`：横向对比与取舍
 - `queries/`：值得长期保存的问题与答案
 - `operations/`：适合公开、可复用的操作指南

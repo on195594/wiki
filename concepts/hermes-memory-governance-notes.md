@@ -1,7 +1,7 @@
 ---
 title: AI Agent Memory Governance Notes
 created: 2026-04-22
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, memory, governance, orchestration, knowledge-base]
 sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, concepts/hermes-memory-skills-wiki-boundaries.md, concepts/hermes-layer-routing-decision-checklist.md, https://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf, https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf, https://andymatuschak.org/prompts/Bjork1992.pdf, https://bjorklab.psych.ucla.edu/research/, https://arxiv.org/html/2501.13956v1, https://arxiv.org/html/2609.25054v1]
@@ -9,7 +9,7 @@ status: stable
 description: 记录 AI Agent memory 的写入、更新、遗忘、ACT-R 幂律激活衰减、Bjork 存储强度 vs. 检索强度双维解耦与跨层治理注意事项。
 aliases: [memory-governance, agent-memory-governance-notes, Agent记忆治理要点, 记忆幂律衰减与双时态路由]
 volatility: medium
-review_by: 2027-03-02
+review_by: 2027-02-07
 verified_at: 2026-11-02
 ---
 

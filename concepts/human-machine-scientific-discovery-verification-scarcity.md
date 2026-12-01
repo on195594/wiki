@@ -1,15 +1,15 @@
 ---
 title: Human-Machine Scientific Discovery and Verification Scarcity
 created: 2026-08-18
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, research, workflow, evaluation, verification, decision]
 sources: [raw/articles/towardsdatascience-mathematical-experiments-human-machine-teaming-2026-08-15.md, docs:https://arxiv.org/pdf/2609.19644, https://lawrencecpaulson.github.io/2022/01/05/LCF.html, https://arxiv.org/abs/1501.02155, https://pages.ucsd.edu/~cmckenzie/Rosenthal1979PsychBulletin.pdf, https://www.nature.com/articles/s42256-026-01321-w]
 status: stable
 description: 区分 de Bruijn 准则与 LCF 架构，结合 Flyspeck 形式化规约边界、Rosenthal 抽屉问题和 EVA 的计算指标与功能实测案例，以分层验证、范围化负面结果和人类评审约束科学知识准入。
 aliases: [verification-scarcity, abundant-experiments-scarce-review, human-machine-mathematical-discovery, 人机科学发现与验证稀缺, 候选丰沛时代的分层验证准入]
-volatility: medium
-review_by: 2027-03-02
+volatility: low
+review_by: 2027-10-31
 verified_at: 2026-11-02
 ---
 
