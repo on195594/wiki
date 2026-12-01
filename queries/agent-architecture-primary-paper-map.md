@@ -1,7 +1,7 @@
 ---
 title: Agent Architecture Primary-Paper Map
 created: 2026-08-15
-updated: 2026-11-29
+updated: 2026-12-01
 type: query
 tags: [agent, research, architecture, decision]
 sources:
@@ -15,7 +15,7 @@ sources:
   - docs:https://arxiv.org/html/2303.11366v4
   - docs:https://arxiv.org/html/2409.12917
   - https://arxiv.org/abs/2402.01030
-  - https://arxiv.org/abs/2504.13171
+  - docs:https://arxiv.org/abs/2504.13171
   - https://arxiv.org/abs/2503.18813v2
   - https://arxiv.org/abs/2504.11703
   - https://arxiv.org/abs/2506.07982

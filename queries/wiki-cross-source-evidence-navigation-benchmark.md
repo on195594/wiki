@@ -1,7 +1,7 @@
 ---
 title: Wiki 跨源证据导航离线评测方案与拓扑基线
 created: 2026-11-02
-updated: 2026-11-30
+updated: 2026-12-01
 type: query
 tags: [agent, knowledge-base, evaluation, verification, architecture, workflow]
 sources: [repository:_meta/catalog.json, repository:_meta/retrieval-benchmark.json, repository:_meta/retrieval-benchmark-q5-q8.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/production-agent-evaluation-baselines.md, concepts/production-ai-agent-evaluation-framework.md, concepts/hermes-retrieval-priority-and-answer-path.md, concepts/agentic-graphrag-pattern-selection.md, concepts/agent-research-evidence-gate.md, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-harness-search-regularization.md, operations/agent-shared-wiki-index.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://github.com/open-telemetry/semantic-conventions-genai, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2608.06790v1, https://arxiv.org/html/2611.28341v1, https://arxiv.org/abs/2610.34817, https://pubmed.ncbi.nlm.nih.gov/3450848/, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf]
@@ -262,7 +262,7 @@ Q5 keyword 虽黄金页命中 `0/5`，包内 `production-ai-agent-evaluation-fra
 | `raw_frontier` | `raw-view` | 前沿推理档 | 自由搜索与读取 `raw/` 原文 | 无编译知识层时前沿模型的质量上限、峰值成本与最大单次载荷 |
 | `raw_light` | `raw-view` | 轻量高吞吐档 | 自由搜索与读取 `raw/` 原文 | 模型降级在无结构原文上的跨源召回与综合退化幅度 |
 | `wiki_light_fullread` | `wiki-view` | 轻量高吞吐档 | 可读 `_meta/catalog.json` 与正式页全文（无首屏行数限制） | 剥离编译型 Wiki 图结构收益，暴露超 `15 KB` 长页全读载荷 |
-| `wiki_light_progressive` | `wiki-view` | 轻量高吞吐档 | 执行 [[agent-shared-wiki-index]] 三步渐进读取（目录初筛 → 首屏 `60` 行 → `40–100` 行章节跳读 + Freshness Gate） | 检验首屏章节路由与定段跳读能否对 `raw_frontier` 质量非劣效并压降单次载荷 |
+| `wiki_light_progressive` | `wiki-view` | 轻量高吞吐档 | 执行 [[agent-shared-wiki-index]] 三步渐进读取（目录初筛 → 首屏定向（本臂固定读前 `60` 行）→ `40–100` 行章节跳读 + Freshness Gate） | 检验首屏章节路由与定段跳读能否对 `raw_frontier` 质量非劣效并压降单次载荷 |
 | `wiki_light_damped`（可选） | `wiki-view` | 轻量高吞吐档 | 在 `wiki_light_progressive` 上叠加第 5 节 `relations_damped` 对数度阻尼排序 | 检验枢纽度阻尼在 Q1/Q3/Q5/Q6 高扇出邻域上的额外降噪收益 |
 
 ### 底层工具事件与最大读取载荷六项审计门禁

@@ -1,7 +1,7 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
@@ -11,8 +11,8 @@ sources:
   - raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md
   - raw/articles/langchain-paid-media-agent-2026-09-13.md
   - raw/articles/langchain-organizing-context-multi-agent-harness-2026-09-08.md
-  - docs:https://www.nature.com/articles/s42256-026-01268-y
-  - docs:https://arxiv.org/abs/2512.08296
+  - https://www.nature.com/articles/s42256-026-01268-y
+  - https://arxiv.org/abs/2512.08296
   - https://www.semanticscholar.org/paper/Analysis-of-Programs-for-Parallel-Processing-Bernstein/f262d0aee47c1f9a047750957c25d4ffb9579b21
   - docs:https://a2a-protocol.org/latest/specification/
   - https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year

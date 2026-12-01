@@ -1,10 +1,10 @@
 ---
 title: AI Task Delegation Patterns from Local-Cloud Hybrid LLMs
 created: 2026-07-03
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, orchestration, subagent, decision, workflow, llm]
-sources: [raw/articles/towardsdatascience-local-cloud-llm-hybrid-patterns-2026-07-02.md, concepts/agent-autonomy-ladder-for-hermes-workflows.md, concepts/subagent-orchestration-patterns.md, concepts/agent-context-engineering.md, docs:https://arxiv.org/abs/2605.26128]
+sources: [raw/articles/towardsdatascience-local-cloud-llm-hybrid-patterns-2026-07-02.md, concepts/agent-autonomy-ladder-for-hermes-workflows.md, concepts/subagent-orchestration-patterns.md, concepts/agent-context-engineering.md, https://arxiv.org/abs/2605.26128]
 status: stable
 volatility: medium
 review_by: 2027-03-02

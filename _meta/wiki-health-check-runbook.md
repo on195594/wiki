@@ -141,7 +141,7 @@ This verifies citation identity and computes two-run fixed-packet citation Jacca
 - Generic product paths, configurable examples and obvious credential placeholders are allowed. A synthetic example does not prove deployment or authorization.
 ### Baseline candidate adjudication (2026-11-19)
 
-The local scan reported 0 violations and 15 non-blocking candidates across 13 tracked Markdown files. Review of the matched passages and their surrounding context found no personal instance records. All 15 are safe to retain:
+The local scan reported 0 violations and 16 non-blocking candidates across 14 tracked Markdown files. Review of the matched passages and their surrounding context found no personal instance records. All 16 are safe to retain:
 
 | File | Rule | Basis for retaining the content |
 | --- | --- | --- |

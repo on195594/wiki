@@ -13,6 +13,8 @@ description: One-sentence page purpose for agent routing and preview.
 
 ## Summary
 
+<!-- 先写结论，再写适用前提与边界（含冲突或时效限制）及必要入口；超 15 KB 长页在本节末尾单独一行 `章节路由：` 列出其余二级标题。 -->
+
 ## Key points
 
 ## Relations

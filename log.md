@@ -2,6 +2,22 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-12-01] improve | 精简主题目录 140 篇正式页摘要以恢复人类 30 秒扫读体验
+
+- `_meta/topic-index.md`：按页头摘要约定，在 100% 保留全部 `140` 篇正式页链接、分类锚点（`#entities` / `#concepts` / `#operations` / `#comparisons` / `#queries`）与关键边界声明（`已关闭记录`、`仍为 NOT_RUN`、`1952 原论文全文待补核`、`不保存个人状态` 等）前提下，将条目摘要统一收拢至 `36–81` 字（中位 `51` 字、均值 `51.9` 字），移除目录层的论文作者/arXiv 编号堆叠与冗长从句，同时保留证据口径限定（`RRSI 数值只限其评测条件`、`来源人工修正口径待核实`、`仅依据固定 GitHub 提交`、`不把体积比或效用示意式作为自动退役授权`）（总体积由 `53,970 B` 降至 `34,688 B`，净减 `35.7%`），不改动任何正式页正文或 `verified_at`。
+
+## [2026-12-01] improve | 将超 15 KB 长页首屏契约从行数预算收敛为“Summary 前置 + 章节路由”原则
+
+- [[hermes-wiki-page-writing-standards]]：删去首屏行数算术（文件前 `60` 行、正文前 `30` 行、frontmatter `25` 行、续读 `30` 行等），只保留 `15 KB` 触发条件与写作原则——`## Summary` 先给结论与关键阈值、再给适用前提与边界及入口，末尾 `章节路由：` 与正文二级标题一致，多行 `sources` 不为缩短开头而合并或删减；固定行数缺少实测依据，且与常见的字节预算或较大行区间读法不符。`## Relations` 段改为允许/禁止清单（规则不变），检查清单同步收敛；页面体积低于改动前（仅刷新 `updated`，`verified_at` 不变）。
+- [[agent-shared-wiki-index]]：读取规程改为“先读开头定向（行区间或字节预算均可，frontmatter 较长时读到 Summary 结束）→ 无路由时按标题行号定位 → 定段跳读”，并说明 `_meta/catalog.json` 只含生命周期与时效字段、不含 `sources`。
+- `_meta/topic-index.md` 页头新增摘要约定：一两句可扫读，证据限定语不得为压缩字数删除（取代原拟写入写作规范的 40–80 字建议）；`_meta/page-template.md` 的 `## Summary` 提示同步。
+- [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]] 本库侧描述改为“Summary 前置与章节路由、未照搬上游行数上限”；[[wiki-cross-source-evidence-navigation-benchmark]] 的 `wiki_light_progressive` 臂注明本臂自行固定读前 `60` 行，保持评测协议可复现（两页仅刷新 `updated`）。
+
+## [2026-12-01] fix | 统一 6 处跨页外链来源前缀并校准公开边界基线计数
+
+- 统一 6 个跨页重复外链的 `sources` 前缀以消除精确来源反查盲区：[[agent-tool-and-interoperability-paradigms]] 补齐 `docs:https://agentskills.io/specification`，[[agent-architecture-primary-paper-map]] 补齐 `docs:https://arxiv.org/abs/2504.13171`；[[agent-failure-closed-loop-evaluation]]、[[subagent-orchestration-patterns]] 与 [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]] 将 `arxiv:2503.13657`、`s42256-026-01268-y`、`arxiv:2512.08296` 与 `arxiv:2605.26128` 统一为裸 `https://`（仅刷新 `updated: 2026-12-01`，保持既有 `verified_at` 与 `review_by` 不变）。
+- 校准 [[wiki-health-check-runbook]] 中 `Baseline candidate adjudication (2026-11-19)` 段落的笔误计数（`15` 处 / `13` 文件 → `16` 处 / `14` 文件），与下方 16 行明细表及实时扫描 `candidate_count=16` 对齐。
+
 ## [2026-12-01] ingest | 区分人机判断中的证据重叠与信任权重
 
 - [[ai-agent-human-outcome-design-principle]] 新增信任校准小节：按可核查的增量证据评估第二意见，并关联 [[multiagent-systemic-failure-modes]]。对照 Kong 等预印本 v1 表 2，保留 ChatBench 模拟规则的全样本口径与模型差异（GPT-4o +2.6、Llama-3.1-8b −1.4 个百分点），不外推通用收益；同步主题目录与机器可读目录。
