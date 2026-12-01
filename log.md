@@ -2,6 +2,10 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-12-01] ingest | 区分人机判断中的证据重叠与信任权重
+
+- [[ai-agent-human-outcome-design-principle]] 新增信任校准小节：按可核查的增量证据评估第二意见，并关联 [[multiagent-systemic-failure-modes]]。对照 Kong 等预印本 v1 表 2，保留 ChatBench 模拟规则的全样本口径与模型差异（GPT-4o +2.6、Llama-3.1-8b −1.4 个百分点），不外推通用收益；同步主题目录与机器可读目录。
+
 ## [2026-12-01] improve | 启用正式页别名审计和按需状态投影
 
 - `wiki_maintain.py --check`、暂存快照门禁和 CI 均启用正式页别名审计（`wiki_alias_audit.py`）：P1 阻断、P2 仅提醒，逐条检查码与级别写入 [[wiki-health-check-runbook]]；标签遮蔽判定复用 `wiki_health_check.declared_tags()`，并修正其在 `## Tag Taxonomy` 为末节时匹配为空的问题。`--status-view --as-of YYYY-MM-DD`（`wiki_status_projection.py`）独立报告冲突边、关闭页承接、集中到期和正文缺口候选，不写入汇总文件。同步补充离线测试。

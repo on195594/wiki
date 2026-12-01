@@ -1,7 +1,7 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-11-29
+updated: 2026-12-01
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
@@ -21,8 +21,10 @@ sources:
   - https://arxiv.org/html/2602.01532v2
   - https://arxiv.org/pdf/2605.30152
   - https://arxiv.org/html/2611.05731v1
+  - https://arxiv.org/html/2611.05870v1
+  - https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130
 status: stable
-description: 用真实问题、可衡量结果和 Lee & See 三维信任边界约束 AI Agent 项目设计，结合 Horvitz 混合主动期望效用、任务边界中断成本与 2025–2026 主动式 Agent 基准校准打断门禁及并发隔离、上下文交接、端云脱敏、人类担责与主动打断效用五维裁决矩阵。
+description: 用真实问题和可衡量结果约束 AI Agent 项目设计，结合 Lee & See 三维信任、证据重叠与第二意见校准人机依赖，并以 Horvitz 混合主动期望效用、任务边界中断成本和 2025–2026 基准设计主动打断门禁与五维裁决矩阵。
 aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs, 人类结果优先设计原则, 主动式Agent打断门禁]
 volatility: medium
 review_by: 2027-03-02
@@ -38,6 +40,10 @@ AI Agent 项目设计不能从“模型能做什么”开始，而应从“要�
 Forbes 这篇创业公司 AI 落地文章 [[forbes-ai-implementation-startup-founders-human-needs-2026-06-16]] 的价值不是介绍某个工具，而是提供了两个反面案例：Fund Expo 的融资路径推荐在表格上合理、但对创始人的现实生活和心理压力不可执行；Wobble 则明确把 AI 放在工程、研究和后台行政中，却不让 AI 直接承担心理健康回应，因为用户信任边界不允许。
 
 这页补充 [[agentic-programming-system-engineering]]、[[typed-ai-agent-boundaries]] 和 [[agent-development-lifecycle]]：那些页面主要约束 Agent 的系统工程、接口和生命周期；本页约束更前置的产品/工作流起点——不要把 AI 能力误当成用户价值。
+
+信任校准的一个实用判据：AI 与人得出相同结论时，先问它补了什么可核查、足以改变判断的证据；共享证据不重复计入。
+
+章节路由：`Core principle` · `Failure case 1: technically sound, emotionally unworkable` · `Failure case 2: full automation breaks trust too early` · `Human design gap and appropriate reliance calibration`（含证据重叠与第二意见）· `AI Agent mapping` · `主动式 Agent：什么时候值得打断用户？` · `AI Agent project design checklist` · `What not to overgeneralize` · `Relations`
 
 ## Core principle
 
@@ -92,6 +98,14 @@ Wobble 是心理健康支持服务。创始人 Jack Murphy 早期曾关闭一个
 - workflow 减少了人工步骤，却也移除了必要责任人；
 - 输出看起来更快，但没有改善最终决策质量；
 - 自动化能力被当作卖点，而不是后台能力。
+
+### 人机判断中的证据重叠与信任校准
+
+**区分信息重叠与信任权重。** [Kong 等（2026，预印本 v1）](https://arxiv.org/html/2611.05870v1)将两件事分开：人与 AI 的判断在多大程度上依赖相同信息，以及人给 AI 建议多大的权重。忽略重叠会把同一证据重复计入；若双方只依据同一份材料，一致只能说明解读一致，不能算作对事实的独立验证。信任权重应随任务和 AI 实际补足的证据调整；新增证据若可核查且足以改变判断，不因由 AI 找到就一律打折。
+
+**证据边界。** 论文 [附录 K，表 2](https://arxiv.org/html/2611.05870v1#A11) 在 ChatBench 选择题数据上，只在人与 AI 答案不一致时用模拟规则选择答案。相较于参与者实际作答，按各模型全样本计，团队准确率对 GPT-4o 为 **+2.6 个百分点**（85.1% → 87.7%），对 Llama-3.1-8b 为 **−1.4 个百分点**。这是特定任务和模型的模拟结果，不是实际干预的观测收益，也不能外推为提高信任的通用收益。[MIT News（2026-11-30）](https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130)是同一研究的导读，数字口径以论文为准。
+
+**[实践推论] 用第二意见补证据。** 在研究取证或 Agent 复核中，问「新增了哪条证据？排除了哪种解释？」两份只转述同一篇论文的报告，只算一个原始来源。这个判据用于评估第二意见的增量，不要求每次都找第二个 Agent；群体层面的相关错误见 [[multiagent-systemic-failure-modes|多智能体系统性失效模式]]。
 
 ### `[推论]` 多智能体委派、上下文交接、人类信任与主动打断参数化裁决矩阵（`I_iso / M_ctx / T_tax / G_human / U_interrupt`）
 
@@ -175,4 +189,4 @@ LangChain 的 Sydney Runkle 在 [[langchain-building-proactive-agents-2026-11-17
 ## Relations
 
 - depends_on: [[agentic-programming-system-engineering]], [[typed-ai-agent-boundaries]], [[agent-development-lifecycle]]
-- related: [[agent-context-engineering]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[production-ai-agent-evaluation-framework]], [[public-info-monitoring-automation-methodology]], [[agent-autonomy-ladder-for-hermes-workflows]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[agentic-content-pipeline-design-patterns]], [[ai-assumption-challenger-before-execution]], [[subagent-orchestration-patterns]]
+- related: [[agent-context-engineering]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[production-ai-agent-evaluation-framework]], [[public-info-monitoring-automation-methodology]], [[agent-autonomy-ladder-for-hermes-workflows]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[agentic-content-pipeline-design-patterns]], [[ai-assumption-challenger-before-execution]], [[subagent-orchestration-patterns]], [[multiagent-systemic-failure-modes]]
