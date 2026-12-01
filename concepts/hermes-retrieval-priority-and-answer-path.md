@@ -4,7 +4,7 @@ created: 2026-04-16
 updated: 2026-12-01
 type: concept
 tags: [agent, knowledge-base, workflow, tool, configuration]
-sources: [repository:SCHEMA.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
+sources: [repository:SCHEMA.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
 status: stable
 description: 定义 AI Agent 回答问题时的检索优先级、Freshness Gate，以及结合查询复杂度分流与枢纽度阻尼的 locate/expand 证据导航路径。
 aliases: [retrieval-priority, answer-path, agent-retrieval-priority-and-answer-path, 检索优先级与回答路径, 新鲜度门禁与度阻尼扩展]
@@ -76,7 +76,7 @@ verified_at: 2026-11-02
 
 ### 检索算子顺序与证据导航图增益边界（Pre-Ranking Filter, RRF & Graph Expansion）
 
-结合 [[towardsdatascience-persistent-knowledge-layer-2026-08-16]]、[[langchain-agent-memory-openwiki-graphs-2026-10-28]] 与 [[langchain-self-correcting-memory-openwiki-2026-08-26]] 的案例，以下为 `[推论]` 检索设计建议，不表示本仓库已实现向量检索、RRF 或生效区间字段，也不是所有查询的默认技术选型：
+结合 [Designing a Persistent Knowledge Layer That Refuses to Guess](https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/)、[[langchain-agent-memory-openwiki-graphs-2026-10-28]] 与 [[langchain-self-correcting-memory-openwiki-2026-08-26]] 的案例，以下为 `[推论]` 检索设计建议，不表示本仓库已实现向量检索、RRF 或生效区间字段，也不是所有查询的默认技术选型：
 1. **先做时间窗与范围过滤，再做相似度/排名截断（Pre-Ranking Temporal Selection）**：设查询针对的目标时点为 $t_{\text{as\_of}}$（例如历史故障日或指定版本），在生效区间已知时，应先限定适用候选再截断排名。两个算子一般不可交换，但并非每次结果都不同：
    $$\mathcal{C}_k(q, t_{\text{as\_of}}) = \text{TopK}_{\text{RRF}}\!\Bigl(\bigl\{d \in \mathcal{D} \;\big|\; t_{\text{as\_of}} \in [t_{\text{eff}}(d), t_{\text{sup}}(d))\bigr\},\; q\Bigr) \not\equiv \sigma_{t_{\text{as\_of}}}\!\bigl(\text{TopK}_{\text{RRF}}(\mathcal{D}, q)\bigr)$$
    这里 $t_{\text{eff}}$ / $t_{\text{sup}}$ 表示从证据确认的生效/失效边界，不是必填 metadata；区间未知时应保留为待核验候选并按 Freshness Gate 降级，不能当成已失效而静默删除。若先取 Top-$k$ 再过滤，失效文档可能挤占槽位；若 Top-$k$ 都适用，两种顺序也可能得到相同结果。权限边界则始终须先满足。

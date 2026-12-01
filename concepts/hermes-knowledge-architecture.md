@@ -4,7 +4,7 @@ created: 2026-04-16
 updated: 2026-12-01
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
-sources: [repository:SCHEMA.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
+sources: [repository:SCHEMA.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
 status: stable
 description: 定义人类与 AI Agent 双一等公民共享知识系统的总体架构、双入口导航、层间边界及 Wiki 与原始搜索的适用范围。
 aliases: [knowledge-architecture, agent-knowledge-architecture, shared-knowledge-architecture, 共享知识架构, 双一等公民]
@@ -106,7 +106,7 @@ Anthropic 的 [[anthropic-components-of-agent-memory-2026-11-07]]（“Dreaming 
 
 从计算经济学角度看，将原始语料编译为持久 Wiki 层本质上是**用离线/入库期的写放大（Write Amplification）换取查询期的多轮推理摊销**。这一机制对应 Kevin Lin、Charlie Snell 等（2025，Letta & UC Berkeley，[*Sleep-time Compute: Beyond Inference Scaling at Test-time*，arXiv:2504.13171](https://arxiv.org/abs/2504.13171)）提出的**离线重组织计算（Sleep-time Compute）**：在交互间隙预先整理上下文与知识表示，可在保持同等准确率下将测试期推理开销降低约 $5\times$（在多问题共享同一上下文的 Multi-Query 场景下将单次查询均摊成本降低 $2.5\times$），且收益与未来查询的可预测性正相关。
 
-结合 [[towardsdatascience-persistent-knowledge-layer-2026-08-16]] 的 Token 损益方程，设语料含 $D$ 篇文档（均长 $T_{\text{doc}}$ tokens）、编译写放大倍数为 $M_{\text{write}}$，单次纯检索 RAG 消耗 $T_{\text{rag}}$ tokens，而混合 Wiki 检索仅消耗 $T_{\text{wiki}}$ tokens 并以比例 $v \in [0, 1]$ 触发原始证据核验 $T_{\text{verify}}$，则 `[推论]` 在忽略维护成本、固定语料且各类 token 等权的简化模型中，累计 $Q$ 次查询的 token 量与盈亏平衡查询量 $Q^*$ 为（不能直接视为货币成本或延迟）：
+结合 [Designing a Persistent Knowledge Layer That Refuses to Guess](https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/) 的 Token 损益方程，设语料含 $D$ 篇文档（均长 $T_{\text{doc}}$ tokens）、编译写放大倍数为 $M_{\text{write}}$，单次纯检索 RAG 消耗 $T_{\text{rag}}$ tokens，而混合 Wiki 检索仅消耗 $T_{\text{wiki}}$ tokens 并以比例 $v \in [0, 1]$ 触发原始证据核验 $T_{\text{verify}}$，则 `[推论]` 在忽略维护成本、固定语料且各类 token 等权的简化模型中，累计 $Q$ 次查询的 token 量与盈亏平衡查询量 $Q^*$ 为（不能直接视为货币成本或延迟）：
 $$C_{\text{RAG}}(Q) = Q \cdot T_{\text{rag}}, \qquad C_{\text{Hybrid}}(Q) = \underbrace{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}_{C_{\text{compile}}} + Q \cdot \bigl(T_{\text{wiki}} + v \cdot T_{\text{verify}}\bigr)$$
 $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T_{\text{wiki}} + v \cdot T_{\text{verify}})} \quad \Bigl(\text{前提：}\rho_{\text{ctx}} = \frac{T_{\text{wiki}} + v \cdot T_{\text{verify}}}{T_{\text{rag}}} < 1\Bigr)$$
 （在原文示例中，$D=50, T_{\text{doc}}=6{,}000, M_{\text{write}}=1.67 \Rightarrow C_{\text{compile}}=501{,}000$ tokens，$T_{\text{rag}}=6{,}000$ vs. $T_{\text{wiki}}+v T_{\text{verify}}=1{,}725$，约在 $Q^* \approx 117$ 次查询处收回编译成本；实测部署中概念页平均上下文约为 `500` tokens，较原始证据块 `1,750` tokens 压缩约 `3.5x`。）
@@ -119,7 +119,7 @@ $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T
 
 知识层不能只保存整理后的结论，还必须表达结论的适用边界、来源冲突和当前未知项。重要结论、数字、当前外部行为和规范性规则应尽量在同段或相邻句回到具体 Wiki、raw 或官方来源；页面级 `sources` 仍承担正式 provenance。否则，一条写入错误的长期结论会持续污染后续检索与回答。
 
-持久知识层来源文章 [[towardsdatascience-persistent-knowledge-layer-2026-08-16]] 给出三类可复用的知识对象：
+持久知识层来源文章 [Designing a Persistent Knowledge Layer That Refuses to Guess](https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/) 给出三类可复用的知识对象：
 
 - **Decision**：保存规则或结论、适用范围、生效时间、替代关系、决策理由和原始来源。仅凭“文档更新”不能推断新规则适用于所有对象或历史时点。
 - **Contradiction**：并列保存相互冲突的主张、各自来源与有效时间、责任方及未解决原因。冲突未被权威证据消解前，不按文档新旧或语义相似度自动选边。
@@ -147,10 +147,10 @@ $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T
 
 ### Retrieval routing and structural principles (Six RAG failure modes & hybrid fusion)
 
-[[towardsdatascience-persistent-knowledge-layer-2026-08-16]] 通过 21 份财产险合成文档实证总结了纯查询期 RAG 会自信答错、而编译知识层必须拦截的**六类结构性失效模式**：
+Miodrag Cekikj 在 21 份合成财产险文档中刻意设计了六类检索陷阱，以演示检索和编译知识层如何处理范围、冲突和关联。[案例原文](https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/)
 1. **局部范围替代（Scoped Supersession）**：如仅在 `Zone H3` 新业务将屋顶检查阈值从 20 年收紧至 15 年，纯检索极易丢失限定词并误推至全量保单；
 2. **真实跨团队矛盾（Genuine Contradiction）**：理赔手册（标准覆盖 `≤ €5,000`）与批单目录（需付费附加险 `HS-TA-01`）同时有效却相互冲突，模型在“乐于助人”提示下会静默选边；
-3. **术语漂移与概念碎片化（Terminology Drift）**：同一概念以 `Actual Cash Value / ACV / cash settlement basis / depreciated value` 出现，若入库时不加载现有 Wiki 别名表做实体消歧，实测 21 份文档会裂变出 `149` 个概念节点（相比人工整理的 `19` 个核心概念碎片化达 `~7.8x`）；
+3. **术语漂移与概念碎片化（Terminology Drift）**：`Actual Cash Value / ACV / cash settlement basis / depreciated value` 可指同一概念。案例中的精确别名匹配只能覆盖部分表述；实验条件与人工对照数见 [[wiki-ingestion-workflow]]。
 4. **生效日期错配（Effective-Date / `as_of` Scoping）**：出险日为 `2026-02-20` 的案件不适用 `2026-03-01` 才生效的新规，而向量余弦相似度完全不包含时间序；
 5. **决策理由丢失（Rationale Loss）**：规则写在正式指南中，但“为何定在 15 年（强风带位移率高 `3.4x`）”的唯一解释留在低排名邮件线程里；
 6. **多跳关系断裂（Multi-Hop Traversal）**：Top-$k$ 相似度只做扁平打分而不沿因果/引用链遍历。

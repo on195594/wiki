@@ -7,7 +7,7 @@ tags: [agent, ai-coding, workflow, tool, deployment, governance]
 sources:
   - raw/articles/realpython-ai-coding-agents-four-workflow-types-2026-04-29.md
   - raw/articles/towardsdatascience-work-with-ai-coding-agents-2026-08-27.md
-  - raw/articles/anthropic-ai-native-sdlc-playbook-2026-08-21.md
+  - docs:https://claude.com/blog/the-ai-native-sdlc-playbook
   - docs:https://hermes-agent.nousresearch.com/docs
   - https://arxiv.org/abs/2302.06590
   - https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
@@ -56,7 +56,7 @@ Agent 与普通 chatbot 的差异在于持续执行循环：read → reason → 
 
 ## AI-Native SDLC artifact chain and bottleneck shift
 
-Anthropic 的 [[anthropic-ai-native-sdlc-playbook-2026-08-21]]（Louis Claxton，2026-08-21）从软件开发全生命周期（Plan → Design → Build → Test → Deploy → Maintain）视角指出了 Coding Agent 普及后的结构性瓶颈转移：**当 Build（编码实现）阶段从数周被压缩至数小时后，系统瓶颈向左右两侧仍以人类速度运行的阶段（需求规划、跨团队设计对齐、代码/安全审查与发布审批）转移**。如果仅加速代码生成而保持传统手工交接，审查队列会迅速积压或迫使代码在审查不足下上线（排队论容量边界见 [[ai-code-review-governance-and-convergence]]）。
+Anthropic 的 [The AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook)（Louis Claxton，2026-08-21）从软件开发全生命周期（Plan → Design → Build → Test → Deploy → Maintain）视角指出了 Coding Agent 普及后的结构性瓶颈转移：**当 Build（编码实现）阶段从数周被压缩至数小时后，系统瓶颈向左右两侧仍以人类速度运行的阶段（需求规划、跨团队设计对齐、代码/安全审查与发布审批）转移**。如果仅加速代码生成而保持传统手工交接，审查队列会迅速积压或迫使代码在审查不足下上线（排队论容量边界见 [[ai-code-review-governance-and-convergence]]）。
 
 为消除阶段间的手工转译损耗与责任断层，该指南提出用**提交到版本控制的机器可读工件链（Committed Artifact Chain）**串联六个阶段：
 

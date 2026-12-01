@@ -5199,7 +5199,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-01",
       "relations": {
         "depends_on": [
           "software-engineering-laws-architecture",
@@ -5238,7 +5238,7 @@
       "volatility": "low",
       "review_by": "2027-11-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-11-25",
+      "updated": "2026-12-01",
       "relations": {
         "depends_on": [
           "investment-risk-control-framework",

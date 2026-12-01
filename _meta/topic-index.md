@@ -99,7 +99,7 @@ status: current
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合衰减与存储/检索解耦界定归属边界，并用双时态区分事实演进与勘误。
 - [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 检索优先级、Freshness Gate 与 `locate` → `expand` 证据导航路径，结合时间窗过滤、RRF 与枢纽度阻尼。
 - [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki 健康检查规范：自动门禁与只读顾问投影分工、别名唯一性与切裂校验、状态折叠及到期洪峰预警。
-- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 共享 Wiki 写作规范：命名、frontmatter、长页 Summary 与章节路由、Relations 及质量检查。
+- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 共享 Wiki 写作规范：必填字段与可选检索信息、长页 Summary 与章节路由、按需使用的 Relations 及质量检查。
 - [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 延迟、Token、缓存命中与全周期摊销成本观测基线，结合非劣效检验与重尾分布约束外部阈值。
 - [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 Agent 检索、生成、行为与运营四层评估框架及四维发布门禁；工具轨迹调试与结构回归见子页。
 - [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 工具调用六步调试证据链、OTel/MCP 带外零敏感载荷追踪、零出站回放与静默截断混沌回归探针。
@@ -151,7 +151,7 @@ status: current
 
 ## Queries
 - [Agent Architecture Primary-Paper Map](../queries/agent-architecture-primary-paper-map.md) — 按设计问题索引第一代 Agent 奠基论文（ReAct 等）与 2024–2026 第二代生产原语的机制和定量边界。
-- [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 按真实工程问题与 AI Agent 系统工程场景检索 56 条软件工程法则、形式化边界与跨类别张力的总入口。
+- [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 按工程问题检索 56 条法则、形式化边界与跨类别取舍，附英文摘录来源与再使用说明。
 - [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — 评估 OKF v0.2/v0.3 作为机器可读治理增强的采纳边界与字段对照；不替代现有 Markdown wiki 架构。
 - [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — 保存 Q1–Q8 检索与拓扑基线、Q5/Q8 公开证据包、度阻尼消融协议及自由检索端到端执行规程（仍为 NOT_RUN）。
 - [AI Agent Layer Routing Edge Cases](../queries/hermes-layer-routing-edge-cases.md) — 沉淀 AI Agent 层间路由中 10 类易混淆边界案例，按正交职责维度与晋升净效用门禁给出裁决规则。
@@ -164,7 +164,7 @@ status: current
 - [When Not to Trade](../queries/when-not-to-trade.md) — 默认停手与禁止交易情境：防范过度交易损耗，拦截进攻仓摊平亏损、情绪补仓、越权单与无退出计划交易。
 - [Reviewing a Losing Position](../queries/losing-position-review-method.md) — 亏损仓复盘方法：识别处置效应与回本效应，区分正常波动与结构失效，避免把止损单拖成长线死扛。
 - [Scaling Into and Out of a Position](../queries/position-scaling-method.md) — 分批进出仓方法：核心仓按配置再平衡；进攻仓防赌场钱效应，仅顺势非递增分层并合并核算总风险上限。
-- [Position Sizing by Risk Budget](../queries/position-sizing-method.md) — 参数化单笔仓位核算：基于 1R 风险预算、固定比例公式、分数凯利边界与回撤约束防范超仓和跳空风险。
+- [Position Sizing by Risk Budget](../queries/position-sizing-method.md) — 以隔离进攻仓当前净值计算单笔风险预算，按单位风险和最小交易批量定仓，并检查组合敞口与跳空风险。
 - [Managing a Winning Position](../queries/winning-position-risk-management.md) — 盈利仓风险管理：防范过早止盈与赌场钱效应，用结构移动止损与固定 1R 分母平衡利润保护与趋势延续。
 - [Deciding Between Inaction and Action](../queries/inaction-vs-action-decision-framework.md) — 不行动与行动裁决框架：识别行动偏误与换手摩擦损耗，区分条件化等待与止损/再平衡刚性执行。
 - [Building a Post-Trade Review Loop](../queries/post-trade-review-loop.md) — 交易后复盘闭环：结合过程合规性与 R 倍数分布区分执行偏差与模型缺口，用单步修正提升执行力。

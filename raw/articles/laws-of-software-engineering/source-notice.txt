@@ -1,0 +1,13 @@
+Laws of Software Engineering · 来源与再使用说明
+
+© 2026 Dr. Milan Milanović, Laws of Software Engineering
+原站目录：https://lawsofsoftwareengineering.com/
+作者的全站许可声明：https://lawsofsoftwareengineering.com/info/
+适用许可：Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International
+条款全文（含第 5 条免责声明）：https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+
+本说明随 2026-08-10 采集的目录和 56 个英文条目提供。每份详情快照均列出原标题、作者、原始网址、许可链接与提取说明。归档选取网页中的英文段落，以 Markdown 保存标题、列表与链接，省略站点导航、推广和装饰图像。采集信息及 Wiki 内的关系链接由本库添加。
+
+本组英文摘录仅按上述许可作非商业分享。分发全部或部分摘录时须保留署名、来源、许可及对格式变化的说明。许可涵盖必要的技术格式转换；商业分发、公开分享译文或其他改编作品须另有适用依据。原文所链接的第三方材料依各自许可处理。
+
+2026-12-01 对照了作者的许可声明、56 份快照的署名和来源字段，以及各条目至 Further Reading 前的正文。比对忽略排版、大小写和标点。Conway’s Law 的 Spotify 小节首句与现站不同：快照标注的来源日期为 2026-06-24，现站标注更新于 2026-08-22。引用当前措辞时请查看原页：https://lawsofsoftwareengineering.com/laws/conways-law/

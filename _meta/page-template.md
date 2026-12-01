@@ -6,7 +6,7 @@ type: concept
 tags: []
 sources: []
 status: draft
-description: One-sentence page purpose for agent routing and preview.
+# description: 可选。用一句话说明页面用途，供检索预览。
 ---
 
 # Page Title

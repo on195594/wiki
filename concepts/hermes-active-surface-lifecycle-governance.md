@@ -162,7 +162,7 @@ Rebase 是事件触发的重新验证，不是固定周期清空。文章中的�
 | --- | --- | --- | --- | --- |
 | `Q_amort` | **知识编译摊销盈亏比** | 仅当分母 $T_{\text{rag}} - (T_{\text{wiki}} + v T_{\text{verify}}) > 0$ 时，估计 $Q > Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T_{\text{wiki}} + v T_{\text{verify}})}$；这是简化 token 账本，多源综合需求另行判断 | 将原始材料编译为正式 Wiki 概念/决策/对比页（[[hermes-knowledge-architecture]]） | 单次简单定位或高频瞬变状态留在 `raw/` 或实时工具检索，禁止无意义编译刷页 |
 | `ρ_comp` | **知识抽象压缩率** | 记录编译后正式页与源材料体积比 $\rho_{\text{comp}} = |W| / |D|$，同时测量检索、理解与维护收益；无通用 $\rho_{\text{comp}} < 1$ 硬阈值 | 提炼跨文档结构化结论、适用范围与显式关系边 | 体积增大且无可测抽象/检索收益时，检查冗余与粒度；经审查和授权后再合并，不只按体积删页 |
-| `E_res` | **入库实体消歧与冲突门禁** | 入库前完成精确来源依赖反查及名称/`aliases` 候选的实体、范围核对；不声称已运行 Fellegi–Sunter 概率匹配。同范围未决冲突建立 `conflicts_with` | 按 `NEW / CONFIRM / UPDATE / SUPERSEDE` 落入唯一 canonical owner（[[wiki-ingestion-workflow]]） | 严禁绕过现有目录盲目建页（防 `~7.8x` 概念碎片化），严禁对同范围冲突按新旧自动选边 |
+| `E_res` | **入库实体消歧与冲突门禁** | 入库前完成精确来源依赖反查及名称/`aliases` 候选的实体、范围核对；不声称已运行 Fellegi–Sunter 概率匹配。同范围未决冲突建立 `conflicts_with` | 按 `NEW / CONFIRM / UPDATE / SUPERSEDE` 落入唯一 canonical owner（[[wiki-ingestion-workflow]]） | 严禁绕过现有目录盲目建页，严禁对同范围冲突按新旧自动选边 |
 | `ΔU_reb` | **活跃规则重基线净效用** | 模型/运行时升级后边际净收益 $\Delta U(r_j \mid M_{t+1}) > 0$ 或属于安全硬边界 $r_j \in \mathcal{I}_{\text{safety}}$ | 保留在常驻指令（`CLAUDE.md` / `AGENTS.md` / `MEMORY.md` 头部）或 active skill | 观测到零/负增益时先核对样本、业务不变量、调用者与回滚；获得授权后才降级为 JIT、退回 Wiki 或退役 |
 
 ## Source boundary
