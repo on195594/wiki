@@ -4,12 +4,12 @@ created: 2026-11-02
 updated: 2026-11-30
 type: query
 tags: [agent, knowledge-base, evaluation, verification, architecture, workflow]
-sources: [repository:_meta/catalog.json, repository:_meta/retrieval-benchmark.json, repository:_meta/retrieval-benchmark-q5-q8.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/production-agent-evaluation-baselines.md, concepts/production-ai-agent-evaluation-framework.md, concepts/hermes-retrieval-priority-and-answer-path.md, concepts/agentic-graphrag-pattern-selection.md, concepts/agent-research-evidence-gate.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2602.07549v1]
+sources: [repository:_meta/catalog.json, repository:_meta/retrieval-benchmark.json, repository:_meta/retrieval-benchmark-q5-q8.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/production-agent-evaluation-baselines.md, concepts/production-ai-agent-evaluation-framework.md, concepts/hermes-retrieval-priority-and-answer-path.md, concepts/agentic-graphrag-pattern-selection.md, concepts/agent-research-evidence-gate.md, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-harness-search-regularization.md, operations/agent-shared-wiki-index.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://github.com/open-telemetry/semantic-conventions-genai, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2608.06790v1, https://arxiv.org/html/2611.28341v1, https://arxiv.org/abs/2610.34817, https://pubmed.ncbi.nlm.nih.gov/3450848/, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf]
 status: stable
 volatility: medium
 verified_at: 2026-11-06
 review_by: 2027-03-02
-description: 保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正及同评分函数对数度阻尼类型化展开消融协议，区分候选召回、引用支持、事实核验和仍未执行的自由检索端到端评测。
+description: 保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正、同评分函数对数度阻尼消融协议及基于底层工具事件与最大读取载荷审计的自由检索端到端评测规程（NOT_RUN）。
 aliases: [cross-source-evidence-benchmark, evidence-navigation-benchmark, wiki-evidence-navigation-eval, 跨源证据导航评测基线, 双入口拓扑可达与度阻尼消融]
 ---
 
@@ -20,7 +20,9 @@ aliases: [cross-source-evidence-benchmark, evidence-navigation-benchmark, wiki-e
 本页从 [[hermes-knowledge-freshness-and-claim-evidence]] 拆出，独立维护面向 `locate` → `expand` 两步证据导航的 **8 组双入口跨源检索评测方案（Q1–Q8）** 与一跳双向关系拓扑基线，严格区分两类指标：
 
 1. **静态图拓扑可达性（按 `_meta/catalog.json` 实测）**：从双种子入口沿 `## Relations` 一跳双向展开后，完整可达正式页集合与 `raw/` 原始证据集合的重合度（Jaccard）及候选黄金集召回率，用于检测断链、孤岛与候选膨胀。
-2. **固定证据包引用一致性（2026-11-06 受控运行）**：第 5 节记录三策略固定证据包重复作答（8 题 × 3 策略 × 2 次，参考 [[langchain-agent-memory-openwiki-graphs-2026-10-28]] 与 [[langchain-self-correcting-memory-openwiki-2026-08-26]]）；完整多跳 Agent 自由检索端到端评测仍为 **NOT_RUN**。
+2. **固定证据包引用一致性（2026-11-06 受控运行）**：第 5 节记录三策略固定证据包重复作答（8 题 × 3 策略 × 2 次，参考 [[langchain-agent-memory-openwiki-graphs-2026-10-28]] 与 [[langchain-self-correcting-memory-openwiki-2026-08-26]]）；完整多跳 Agent 自由检索端到端评测仍为 **NOT_RUN**（执行规程与底层工具事件门禁见第 7 节）。
+
+章节路由：`1. 评测口径与证据边界` · `2. 8 组双入口候选问题（Q1–Q8）` · `3. 静态图谱一跳双向可达性基线（2026-11-26 实测）` · `4. 黄金断言与章节级证据映射表（Q1–Q8 Claim-to-Section Grounding Map）` · `5. 固定证据包真实问答基线（2026-11-06）` · `6. Q5/Q8 有界核验、评分纠正与补证路径（2026-11-09）` · `7. 自由检索端到端评测执行规程（NOT_RUN）` · `Relations`
 
 ## 1. 评测口径与证据边界
 
@@ -243,8 +245,45 @@ Q5 keyword 虽黄金页命中 `0/5`，包内 `production-ai-agent-evaluation-fra
 - **Q5 补证路径**：缺资源路由回读 [[agent-resource-optimization]] 模型分层节；缺证据门回读 [[agent-research-evidence-gate]] `## Gate contract`（含逐字引文账本门禁 `L_ledger`，见 [LiveLedger, arXiv:2602.07549v1](https://arxiv.org/html/2602.07549v1)）。
 - **Q8 补证路径**：先核包内执行职责是否漏用，缺语义可靠性再回读 [[deterministic-analytics-llm-reasoning-boundary]] 概率分类节与 MotherDuck 原段并逐值核表（仍缺则留白；任何补证或消融新运行须独立归档）。
 
+## 7. 自由检索端到端评测执行规程（NOT_RUN）
+
+固定证据包基线（4 页 / `9,000` 字节）隔离了候选排序收益，但未覆盖开放工具循环下的三类真实失效：高度数枢纽全量读取触发长上下文阶梯涨价、模型仅凭目录双链“懒引用”或吞入截断结果后静默编造，以及自由全文搜索直接命中本评测页导致答案自污染。参照 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]、[Anthropic `knowledge-wiki/utilities.py`](https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py) 与 [[agent-pre-deploy-regression-and-trace-debugging]]，后续端到端自由检索须按以下受控规程执行。
+
+### 防自污染只读双视图与正交实验臂
+
+自由搜索不得在原仓库根目录就地执行，须先在工作树外物化两个只读（`chmod -R a-w`）临时快照并记录目录树 SHA-256：
+- **`wiki-view`（去污染编译视图）**：复制正式知识目录、`raw/`、`index.md` 与 `SCHEMA.md`，物理剔除 `queries/wiki-cross-source-evidence-navigation-benchmark.md`、`_meta/retrieval-benchmark*.json` 与 `log.md`，并基于剩余正式页重算 `_meta/catalog.json`。
+- **`raw-view`（纯原文基线视图）**：仅保留 `raw/articles/**` 与 `raw/papers/**`，剥离全部编译后正式页、`index.md`、`SCHEMA.md` 与 `_meta/`，并对文档内容做指令惰性化包裹以防间接提示词注入。
+
+题集由 `Q1–Q8`（仅给自然语言问题，隐去双种子提示）与 `4` 道跨源留出题（`H1–H4`，防针对已知 8 题过拟合，见 [[agent-harness-search-regularization]]）组成；每组 `(arm, question)` 独立无状态运行 $m = 3$ 次：
+
+| 实验臂 | 挂载视图 | 模型档位 | 导航与读取规程 | 隔离检验的核心假设 |
+| --- | --- | --- | --- | --- |
+| `raw_frontier` | `raw-view` | 前沿推理档 | 自由搜索与读取 `raw/` 原文 | 无编译知识层时前沿模型的质量上限、峰值成本与最大单次载荷 |
+| `raw_light` | `raw-view` | 轻量高吞吐档 | 自由搜索与读取 `raw/` 原文 | 模型降级在无结构原文上的跨源召回与综合退化幅度 |
+| `wiki_light_fullread` | `wiki-view` | 轻量高吞吐档 | 可读 `_meta/catalog.json` 与正式页全文（无首屏行数限制） | 剥离编译型 Wiki 图结构收益，暴露超 `15 KB` 长页全读载荷 |
+| `wiki_light_progressive` | `wiki-view` | 轻量高吞吐档 | 执行 [[agent-shared-wiki-index]] 三步渐进读取（目录初筛 → 首屏 `60` 行 → `40–100` 行章节跳读 + Freshness Gate） | 检验首屏章节路由与定段跳读能否对 `raw_frontier` 质量非劣效并压降单次载荷 |
+| `wiki_light_damped`（可选） | `wiki-view` | 轻量高吞吐档 | 在 `wiki_light_progressive` 上叠加第 5 节 `relations_damped` 对数度阻尼排序 | 检验枢纽度阻尼在 Q1/Q3/Q5/Q6 高扇出邻域上的额外降噪收益 |
+
+### 底层工具事件与最大读取载荷六项审计门禁
+
+遵循“平台事件流优先于模型自述”原则（参考 [`utilities.py` 的 `check_run` / `read_sizes` / `question_usd`](https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py) 与 [OpenTelemetry GenAI 语义约定](https://github.com/open-telemetry/semantic-conventions-genai)，默认开启 `NO_CONTENT` 零敏感载荷门禁），逐次运行须通过六项确定性检查：
+
+1. **防污染与完整终态保底（`valid_complete_run`）**：要求 `stop_reason == "end_turn"`、受禁基准路径零触碰、工具错误与截断标记为零；`budget_reached` 等非正常终止单独计为成本下界，防范 HTTP 200 静默缺失与 `partial_success` 诱发编造（[AgentChaos, arXiv:2608.06790v1](https://arxiv.org/html/2608.06790v1)；[RetryRealistic, arXiv:2611.28341v1](https://arxiv.org/html/2611.28341v1)）。
+2. **真实读取背书率（`read_backed_citation_rate`）**：按调用 ID 配对 `tool_use` 与 `tool_result`，核验答案引用的正式页或 `raw/` 来源均具备非空且未报错的正文读取事件，拦截仅扫过 `_meta/catalog.json` 或 `## Relations` 的目录懒引用。
+3. **超 `15 KB` 长页首屏合规率（`progressive_60_compliance`）**：对大于 `15,360` UTF-8 字节的正式页（写作端契约见 [[hermes-wiki-page-writing-standards]]），核验渐进臂首次读取显式传入 `offset == 0` 且 `1 <= limit <= 60`（缺省 `limit` 全读计违例）。
+4. **替代链与冲突边追新合规（`supersedes_followed`）**：凡读取 `status: closed` 或声明 `supersedes` / `conflicts_with` 的页面（如 `Q2` 中 [[hermes-wiki-knowledge-freshness-improvement-plan]]），后续事件须包含其现行替代页或冲突对端读取（对齐 [LiveLedger, arXiv:2602.07549v1](https://arxiv.org/html/2602.07549v1)）。
+5. **单次最大读取载荷与异常模式审计（`fattest_call` / `max_pattern_len`）**：记录每题累计读取字节 `total_read_bytes`、单次最大 `tool_result` 字节数及调用签名，并审计搜索模式长度以捕获超长病态正则。
+6. **叶子推理计费悬崖与缓存卫生（`leaf_cost_usd`）**：仅聚合叶子级推理 Span 以防父子双计，分离 `cache_write` 与 `cache_read`（防动态前缀静默击穿缓存，见 [Silent and Costly, arXiv:2610.34817](https://arxiv.org/abs/2610.34817)），并逐次调用核对总输入是否跨过所用模型的长上下文阶梯单价阈值（阈值与倍率以运行当期官方定价为准，运行包须记录所用价目快照）。
+
+### 三态归因、聚类配对 TOST 与全周期摊销口径
+
+- **检索与生成三态分离**：锚定第 4 节 `Claim-to-Section Grounding Map`，结合 `tool_result` 返回的行区间将每题种子目标判为 `RETRIEVAL_MISS`（目标章节未入窗）、`GENERATION_OMISSION`（章节已入窗但综合断言漏用，延续第 6 节 Q5/Q8 口径）或 `GROUNDED_HIT`（章节入窗且断言受支持）；盲评剥离实验臂与轨迹标签，抽取不少于 `25%` 样本做双裁判一致性校准（见 [[agent-evaluation-rubric-calibration]]）。
+- **按题聚类配对非劣效与摊销边界**：先对每题内 $m = 3$ 次重复运行取均值，再以题目为独立单元执行配对双单侧非劣效检验（TOST，见 [[repeated-measures-statistical-power-for-ai-evaluation]]、[Hurlbert 1984](https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf)、[Schuirmann 1987](https://pubmed.ncbi.nlm.nih.gov/3450848/)、[Lakens 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/)）；成本与延迟同步报告算术均值（预算真相）与中位数/P95（见 [[production-agent-evaluation-baselines]]），按 $C_{\text{amort}}(N) = C_{\text{distill}} + M \cdot C_{\text{refresh}} + N \cdot \bar{c}_{\text{query}}$（$M$ 为评估期内触发的增量保鲜刷新轮次）核算含蒸馏构建与保鲜刷新的回本点（单题净节省不超过原文基线均值 `10%` 时抑制噪声回本外推）。
+- **状态与冻结边界**：`[推论]` 本节规程当前仍为 **NOT_RUN**，不改动 `_meta/retrieval-benchmark.json`、第 3 节 `2026-11-26` 拓扑快照指纹、第 5–6 节 `2026-11-06` / `2026-11-09` 历史基线或本页 `verified_at: 2026-11-06`；后续实跑结果须作为新日期运行包独立归档。
+
 ## Relations
 
 - refines: [[hermes-knowledge-freshness-and-claim-evidence]], [[production-agent-evaluation-baselines]]
 - depends_on: [[hermes-retrieval-priority-and-answer-path]], [[production-ai-agent-evaluation-framework]]
-- related: [[agent-context-engineering]], [[agent-context-history-state-and-bounded-processing]], [[hermes-context-engineering-design-priorities]], [[hermes-memory-skills-wiki-boundaries]], [[hermes-wiki-knowledge-freshness-improvement-plan]], [[hermes-knowledge-architecture]], [[hermes-wiki-page-writing-standards]], [[repeated-measures-statistical-power-for-ai-evaluation]], [[agent-evaluation-rubric-calibration]], [[agent-self-validation-loops]], [[hermes-ai-workflow-formalization-principles]], [[hermes-python-engineering-capability-checklist]], [[ai-code-review-governance-and-convergence]], [[dijkstra-ai-programming-formalization]], [[subagent-orchestration-patterns]], [[agent-orchestration-production-tradeoffs]], [[agent-resource-optimization]], [[agent-research-evidence-gate]], [[hermes-context-layer-operating-rules]], [[agent-context-prompt-tools-and-examples]], [[typed-ai-agent-boundaries]], [[ai-agent-tool-selection-architecture]], [[agent-experience-consolidation-loops]], [[agent-skill-governance-and-reversible-state]], [[agent-knowledge-evolution-and-meta-skills]], [[document-parsing-structural-fidelity]], [[ai-agent-document-fidelity-risk]], [[deterministic-analytics-llm-reasoning-boundary]], [[agentic-graphrag-pattern-selection]]
+- related: [[agent-context-engineering]], [[agent-context-history-state-and-bounded-processing]], [[hermes-context-engineering-design-priorities]], [[hermes-memory-skills-wiki-boundaries]], [[hermes-wiki-knowledge-freshness-improvement-plan]], [[hermes-knowledge-architecture]], [[hermes-wiki-page-writing-standards]], [[repeated-measures-statistical-power-for-ai-evaluation]], [[agent-evaluation-rubric-calibration]], [[agent-self-validation-loops]], [[hermes-ai-workflow-formalization-principles]], [[hermes-python-engineering-capability-checklist]], [[ai-code-review-governance-and-convergence]], [[dijkstra-ai-programming-formalization]], [[subagent-orchestration-patterns]], [[agent-orchestration-production-tradeoffs]], [[agent-resource-optimization]], [[agent-research-evidence-gate]], [[hermes-context-layer-operating-rules]], [[agent-context-prompt-tools-and-examples]], [[typed-ai-agent-boundaries]], [[ai-agent-tool-selection-architecture]], [[agent-experience-consolidation-loops]], [[agent-skill-governance-and-reversible-state]], [[agent-knowledge-evolution-and-meta-skills]], [[document-parsing-structural-fidelity]], [[ai-agent-document-fidelity-risk]], [[deterministic-analytics-llm-reasoning-boundary]], [[agentic-graphrag-pattern-selection]], [[agent-shared-wiki-index]], [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]], [[agent-pre-deploy-regression-and-trace-debugging]], [[agent-harness-search-regularization]]

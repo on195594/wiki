@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。
 
-> Last updated: 2026-11-30 | Indexed pages: 139
+> Last updated: 2026-11-30 | Indexed pages: 140
 
 ## Entities
 - [Nimbus 文档站点框架](../entities/nimbus-docs.md) — 基于 Astro 7 的文档站点方案：仓库可编辑文件、Agent 可读端点、`nimbus-docs check --fix/--json` 校验、多平台服务器适配器、公开边界及采用限制
@@ -98,15 +98,15 @@ status: current
 - [Shared Wiki Operating Flow](../concepts/hermes-knowledge-base-operating-flow.md) — 共享知识库端到端操作流：公开准入、读写提案与提交门禁分离（Proposal vs. Commit）、离线二阶段断链/偏差对账、检索门禁与授权回写
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合 ACT-R 基础水平激活历史幂律衰减与借鉴 Bjork 存储/检索强度区分的工程路由矩阵界定什么适合留在 memory，什么应进入 wiki、skill、项目状态或 session；用双时态区分事实变化与事后勘误
 - [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 人类与 Agent 检索路径：区分单源查找与跨源推理，结合排序前有效时间窗过滤、词法—语义倒数排名融合（RRF）、Adaptive-RAG 复杂度分流与类型化边对数度阻尼按 `locate` → `expand` 及 Freshness Gate 核验出入边与来源证据
-- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki lint / 健康检查规范：链接、索引、frontmatter、标签、页面及局部 claim 新鲜度与结构健康
-- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 人类与 AI Agent 共用的 Wiki 页面写作规范：命名、frontmatter、日期模板、结构、wikilinks、可选 Relations、局部 `[!volatile]` claim 与质量检查
+- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki lint / 健康检查规范：确定性门禁与只读顾问投影分工、正式页别名唯一性与逗号切裂校验准则、零构建耦合状态折叠与集中到期洪峰预警，以及链接、索引、标签与新鲜度判据
+- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 人类与 AI Agent 共用的 Wiki 页面写作规范：命名、frontmatter、日期模板、结构（含超 15 KB 长页前 60 行首屏章节路由契约）、wikilinks、可选 Relations、局部 `[!volatile]` claim 与质量检查
 - [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 评估基线：拆分延迟、Token、调用、前缀缓存读写命中与静默误配观测、工具耗时、单次正确回答全周期摊销成本与跨源证据导航待执行评测；结合 TOST 双单侧非劣效检验与右偏重尾分布均值—中位数公式，区分非显著与等价、中位成本与整体预算，并限制外部阈值的适用范围
 - [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 AI Agent 评估框架：分层评估检索（含跨运行引用一致性）、生成、行为和运营，含轨迹与任务结果关联及有效独立样本量、裁判偏差校准、非劣效边界与全周期摊销成本四维门禁裁决矩阵；工具轨迹六步调试、部署前七类结构回归探针与 RAG 决策敏感性见子页
 - [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 生产评估子页：六步工具调用证据、OpenTelemetry GenAI 语义约定与 MCP `params._meta` 带外追踪及零敏感载荷门禁、零出站确定性回放与 HTTP 200 静默截断混沌回归探针矩阵及 RAG 评估边界
 - [Progressive Knowledge System Growth](../concepts/progressive-knowledge-system-growth.md) — 知识系统的渐进式生长原则：结合 Gall 定律、Luhmann 卡片盒自底向上涌现与容器维护税实证（413 文件失速 vs 10 文件高显著性结构），先用真实问题产生内容，再让结构、链接和自动化从反复摩擦中生长
 - [少样本 AI 评测中的重复任务、伪重复与统计功效](../concepts/repeated-measures-statistical-power-for-ai-evaluation.md) — 少样本 AI 评测的重复测量与统计功效：结合 Hurlbert 伪重复、Kish 设计效应（$\text{DEFF} = 1 + (m-1)\rho$ 与有效样本量上限 $N/\rho$）、Clark 语言固定效应谬误（$\min F'$）及 Miller 聚类标准误与配对差值方差分解，区分主体、任务和有效独立证据
 - [System Governance Operating Model](../concepts/system-governance-operating-model.md) — 系统治理域的 operating model：管理 AI Agent LifeOS 的分层边界、沉淀路径、扩张节奏与结构健康
-- [Wiki Ingestion Workflow](../concepts/wiki-ingestion-workflow.md) — 把外部信息编译进知识库的标准入库流程：借记录链接与信念修正作概念类比，区分精确来源依赖、名称候选、范围复核与五类编辑动作（`NEW / CONFIRM / UPDATE / CONFLICT / SUPERSEDE`），不宣称实现概率匹配或次协调逻辑；先审查公开边界和再发布依据，按许可归档或只保留来源链接，再反查依赖、更新 Relations 并验证
+- [Wiki Ingestion Workflow](../concepts/wiki-ingestion-workflow.md) — 把外部信息编译进知识库的标准入库流程：借记录链接与信念修正作概念类比，区分精确来源依赖、名称候选、范围复核、五类编辑动作（`NEW / CONFIRM / UPDATE / CONFLICT / SUPERSEDE`）与四项反失真边界（单源未披露 vs 跨源确认缺失、非同口径指标隔离、人类正式决策优先于模型推论、关键限定词有界保留），不宣称实现概率匹配或次协调逻辑；先审查公开边界和再发布依据，按许可归档或只保留来源链接，再反查依赖、更新 Relations 并验证
 
 ### 5. 个人操作系统与投资决策 (LifeOS, Systems & Investment)
 - [CompanyOS to LifeOS Filesystem Philosophy](../concepts/companyos-to-lifeos-filesystem-philosophy.md) — 将公司和人生建模为文件系统：结合 Unix 文件与进程机制的四项归纳（基于 Ritchie & Thompson）、Plan 9 进程级定制命名空间与 9P 协议（Pike 等）、Simon 状态—过程转译理论及最小权威原则（PoLA），界定文件即状态与权限治理的适用边界
@@ -139,9 +139,10 @@ status: current
 - [Software Engineering Laws — Teams](../concepts/software-engineering-laws/software-engineering-laws-teams.md) — 软件工程 Teams 法则地图：团队规模、两两沟通通道二次方增长（Brooks's Law）、知识集中、组织结构与协作成本
 
 ## Operations
-- [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — Agent 共享 Wiki 的产品无关接入模板：根目录可配置、按需检索、项目规则优先且默认只读；获准维护时保留 raw 增删审查与清单差异回读
+- [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — Agent 共享 Wiki 的产品无关接入模板：根目录可配置、候选筛选后按前 60 行首屏路由与标题行号分段跳读、项目规则优先且默认只读；获准维护时保留 raw 增删审查与清单差异回读
 
 ## Comparisons
+- [Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构对照](../comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md) — 对照有界交易室四阶段动态工作流蒸馏（单题成本降约 15 倍、约 240 题回本，但共享页无锁并发直写存在约 5% 行覆盖）与本地乐观锁确定性门禁 Wiki，提炼首屏按行付费速览、有界缺口消解、二次回读原文核验与防退化边界
 - [Agent 记忆写入范式与长期评测基准对照](../comparisons/agent-memory-architectures-and-evaluation-benchmarks.md) — 对照五类 Agent 记忆写入与状态演化范式（CRUD、A-MEM、双时态图、离线巩固与类型化溯源图 MoM/P-Mem）及其状态键/聚合键隔离边界，并汇总 LongMemEval v1/V2、MemoryArena、MemoryAgentBench 审计陷阱与控制面治理状态损坏评测
 - [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 横向对照 CLI/Bash、精编 Agent Skills、扁平与分层网关无状态 MCP、Code Mode / PTC 沙箱编排及 A2A v1.0.1 跨代理任务委托；整合前缀缓存折算定律（25–28 工具拐点）、生产者工具集合完备召回、SkillsBench 自生成负迁移与 A2ABreak 状态机安全门禁，含候选工具规模、扣缓存检索净节省、未缓存中间输出体积、前置生产者工具完备召回、租户合规边界与不透明跨代理委托六维选型矩阵
 - [Dijkstra EWD667 vs 2026 AI Programming Article](../comparisons/dijkstra-ewd667-vs-ai-programming-article.md) — 对照 EWD667 原文与 2026 AI 编程文章：比较自然语言模糊性、窄接口、形式化契约、出处债务与认知风险，并区分原文论证和现代工程推论
@@ -152,7 +153,7 @@ status: current
 - [Agent Architecture Primary-Paper Map](../queries/agent-architecture-primary-paper-map.md) — Agent 架构一手论文地图：按设计问题映射 2022–2023 第一代原语（ReAct、Toolformer、Generative Agents、Voyager、AutoGen）与 2024–2026 第二代生产原语（CodeAct、Sleep-time Compute、CaMeL/Progent、$\tau^2$-Bench、SkillsBench、COLT）的机制和定量边界
 - [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 56 条软件工程法则的全量问题导向入口：按真实工程场景与 AI Agent 五维系统工程映射检索适用法则、形式化模型边界（Amdahl / Gustafson / PACELC / RFC 9413 / Brooks / LoD / LSP / Lindy）、跨类别张力和来源记录
 - [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — OKF v0.2/v0.3 规范与技能演进评估、采纳边界、全库正式页知识对象增强现状、本地 catalog 与字段对照及企业 Catalog 规模化触发条件；不替代现有 Markdown wiki 架构
-- [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — Q1–Q8 检索基线、Q5/Q8 公开证据与评分纠正及同评分函数对数度阻尼类型化展开消融协议；区分覆盖、引用支持与事实核验，自由检索端到端与度阻尼消融仍为待执行（NOT_RUN）
+- [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — Q1–Q8 检索基线、Q5/Q8 公开证据与评分纠正、同评分函数对数度阻尼消融协议，以及结合防自污染双视图快照、底层工具事件与最大读取载荷审计、按题聚类配对 TOST 与全周期摊销的自由检索端到端执行规程（仍为 NOT_RUN）
 - [AI Agent Layer Routing Edge Cases](../queries/hermes-layer-routing-edge-cases.md) — AI Agent 路由边界案例：结合正交职责分量与跨会话激活频率、技能执行增益及晋升净效用门禁裁决 10 类易混淆场景，区分可选接入、执行契约与公开操作指南
 - [AI Agent Layer Routing Sample Cases](../queries/hermes-layer-routing-sample-cases.md) — AI Agent 路由样例：按职责和授权选择载体，环境记忆不替代当前核验
 - [Using AI Agent for AI Coding with Typed Boundaries](../queries/how-i-should-use-hermes-for-ai-coding-with-typed-boundaries.md) — AI Agent 反熵编程主查询入口：整合成熟大仓复杂度分流、比例规格契约、二阶段结构化提取、首次编辑经济性、沙箱程序化编排、只读测试与冲突显式上报门禁、单意图小步有界清理与退出证据块；示例不表示已经部署

@@ -2,6 +2,39 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-11-30] fix | 基于反熵增准则审查并修复本批治理的源码行号出处、超 15 KB 首屏路由、图谱出边与表内实现边界
+
+- **校准上游源码出处、行号与耗时口径（P1，[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）**：回核 `anthropics/claude-quickstarts` 源码与运行快照，将 §3.5“以平台底层记录而非代理自述为准”从误标的 `CLAUDE.md` 修正至 `utilities.py`（L1358）与 Notebook Cell 39 并去除意译双引号，把 `[CLAUDE.md]` 归位至 §5 锚定“已提交运行输出不手工改写”规则；补齐 `normalize_pdf()` 定义行号（`L2013`，`L2045` 检出截断抛错）、`inert_markdown()` 完整转义范围，以及 `core` 构建阶段 `16.5` 分钟与含评测整本 `23` 分钟的口径区分。
+- **补齐触达超 `15 KB` 页首屏路由并统一路由行语法（P1，[[hermes-knowledge-architecture]]、[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]、[[wiki-ingestion-workflow]]、[[hermes-wiki-page-writing-standards]]）**：为本批触达且超 `15 KB` 的 [[hermes-knowledge-architecture]]（`21.2 KiB`）补齐前 `60` 行 `章节路由`；将对比页列表体 `- **章节路由**：` 统一为独立段落 `章节路由：`，并在 [[wiki-ingestion-workflow]] 路由行补入前置二级标题 `Goal`（各页 `verified_at` 不变）。
+- **清零正式页未声明出边、消除 `[[index]]` 歧义碰撞并对齐来源反查前缀（P1–P2）**：补齐 [[wiki-ingestion-workflow]] 正文已引用正式页（[[deterministic-analytics-llm-reasoning-boundary]]、[[free-cash-flow-and-valuation-basis]]、[[cyclical-earnings-normalization]]）及 [[hermes-wiki-page-writing-standards]]、[[agent-shared-wiki-index]]、[[hermes-wiki-lint-and-health-check-standards]] 的对称 `## Relations` `related` 边（所涉节点与 `Q1–Q8` 16 个种子页不交，零新增拓扑扰动）；将 [[hermes-knowledge-architecture]]、[[wiki-ingestion-workflow]]、[[hermes-wiki-lint-and-health-check-standards]] 中触发图谱 `ambiguous` 的裸 `[[index]]` 及反引号包裹导航链接统一改为标准相对链接；将本批 4 页新增的 Anthropic `knowledge-wiki` 来源前缀统一为 `docs:https://...` 以保证 `wiki_reverse_lookup` 精确反查一致。
+- **消解健康检查表内现行能力暗示、补严评测门禁边界与首页入口（P1–P2，[[hermes-wiki-lint-and-health-check-standards]]、[[wiki-cross-source-evidence-navigation-benchmark]]、`index.md`、`log.md`）**：在 [[hermes-wiki-lint-and-health-check-standards]] `## Automated vs human checks` 表内直接标注演进候选判据，避免前表与后文实现边界免责声明相悖；在 [[wiki-cross-source-evidence-navigation-benchmark]] §7 补齐 `raw/` 引用读取背书、显式 `1 <= limit <= 60` 防缺省全读旁路及摊销公式增量刷新轮次符号定义；在 `index.md` 补齐健康检查规范、新对比页与评测基线入口；并据实勘误下方 `ingest` 日志中 `Q7` 种子 A 实时一跳邻居计数（`28` → `29`）。
+- **移除无出处计费阈值、对齐单位并收窄冲突边对称性表述（P1–P2，[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]、[[wiki-cross-source-evidence-navigation-benchmark]]、[[hermes-wiki-lint-and-health-check-standards]]）**：删去引用页并未支撑的“超 `100k` 阶梯计费 / `5×` 跳变”具体数值，改为以运行当期官方定价为准并要求记录价目快照；对比页表格“超 `8 KB`”统一为与正文一致的“超 `8,000` 字符”，并为“12 行窗口”补上评测页出处；健康检查页将 `conflicts_with` 单侧声明定为提醒而非对称性违规（`SCHEMA.md` 不强制双向声明，检索端已按出入边双向处理）。
+
+## [2026-11-30] improve | 在健康检查标准页纳入正式页别名唯一性校验、零构建耦合状态投影与到期洪峰预警规范
+
+- [[hermes-wiki-lint-and-health-check-standards]] 增补正式页 `aliases` 唯一性、自指/标签遮蔽与内嵌逗号切裂检测准则，并结合 [[local-first-sync-confirmed-mirror-outbox-conflict-policy]] 与 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]] 界定零构建耦合按需只读状态投影与集中到期洪峰（Review Cliff）预警边界；明确规范判据与 `_meta/scripts/` 现行实现的分工边界（保持既有 `verified_at: 2026-11-02` 与跨源评测双种子一跳拓扑不变）。
+- 同步更新 `_meta/topic-index.md` 中对应概念页摘要。
+
+## [2026-11-30] improve | 为跨源证据导航评测基准页补齐前 60 行章节路由与自由检索事件审计规程
+
+- [[wiki-cross-source-evidence-navigation-benchmark]] 在 `## Summary` 补齐超 `15 KB` 长页前 `60` 行首屏章节路由行，并新增 `## 7. 自由检索端到端评测执行规程（NOT_RUN）`，明确防自污染只读双视图快照、正交实验臂与留出集、底层工具事件与最大读取载荷六项门禁、章节级三态归因、按题聚类配对 TOST 与全周期摊销口径，互链 [[agent-shared-wiki-index]]、[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]、[[agent-pre-deploy-regression-and-trace-debugging]] 与 [[agent-harness-search-regularization]]（100% 保持 `2026-11-26` 拓扑指纹、`2026-11-06` 固定证据包基线、`_meta/retrieval-benchmark*.json` 与 `verified_at: 2026-11-06` 不变）。
+- 同步更新 `_meta/topic-index.md` 中 `## Queries` 条目摘要。
+
+## [2026-11-30] improve | 对齐跨端共享检索入口的前 60 行首屏定向与按需分段跳读规程
+
+- [[agent-shared-wiki-index]] 补充本页首屏章节路由行，并在 `## Retrieval procedure` 增补三步渐进分段读取规程（前 `60` 行有界定向、未补路由存量长页的标题行号回退扫描、定段跳读与防首屏截断外推护栏），衔接 [[hermes-wiki-page-writing-standards]] 的超 `15 KB` 首屏契约与 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]] 的阅读经济学对照（保持既有 `verified_at` 与公开准入审阅指纹不变）。
+- 同步更新 `_meta/topic-index.md` 中 `## Operations` 条目摘要。
+
+## [2026-11-30] ingest | 对照 Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构取舍
+
+- 新建 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]（`status: stable`），对照 `anthropics/claude-quickstarts` 主干 `managed-agents/knowledge-wiki` 四阶段动态工作流蒸馏（21 题 × 27 轮双裁判基准与约 240 题回本边界，以及共享实体页无锁并发直写约 `5%` 行覆盖损耗）与本库乐观锁同步门禁架构，界定六项可迁移高信噪比机制与四项防退化红线。
+- 在 [[hermes-knowledge-architecture]] 与 [[okf-for-hermes-wiki-governance-assessment]] 补充入站语义互链（保持既有 `verified_at` 与 `2026-11-26` 历史评测快照表不变；实时复算中 `Q1–Q6` 与 `Q8` 双入口一跳集合不变，`Q7` 种子 A 因新页 `depends_on` 入边由 `28` 增至 `29`、两侧黄金正式页召回仍为 `1.00 / 1.00`），同步更新 `_meta/topic-index.md`（正式页计数 `139` → `140`）。
+
+## [2026-11-30] improve | 增补超 15 KB 长页首屏章节路由契约与入库四项反失真边界
+
+- [[hermes-wiki-page-writing-standards]] 增补新建或大修后超 `15 KB` 正式页的前 `60` 行首屏章节路由契约（前置有效判据与边界并在 `## Summary` 末尾附二级标题路由行，不追溯存量页面、不刷新 `verified_at`）。
+- [[wiki-ingestion-workflow]] 增补单源未披露与跨源确认缺失分离、非同口径定量指标隔离、人类正式决策优先于模型观察/空集推论及关键限定词有界保留四项约束，并在自身迈过 `15 KB` 后同步补齐首屏章节路由行；同步更新 `_meta/topic-index.md` 摘要。
+
 ## [2026-11-30] improve | 将表格验收要点前置
 
 - [[document-parsing-structural-fidelity]] 在摘要用跨列表头错配说明：金额正确并不代表年份归属正确，须对照原表核对表头、单位和脚注。

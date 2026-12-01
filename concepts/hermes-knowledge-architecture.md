@@ -1,7 +1,7 @@
 ---
 title: Human and AI Agent Shared Knowledge Architecture
 created: 2026-04-16
-updated: 2026-11-27
+updated: 2026-11-30
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
 sources: [repository:SCHEMA.md, raw/articles/towardsdatascience-persistent-knowledge-layer-2026-08-16.md, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
@@ -18,6 +18,8 @@ verified_at: 2026-11-02
 ## Summary
 本页定义人类与 AI Agent 双一等公民共用的知识架构：人类负责阅读、判断和编辑，Agent 在授权范围内检索、综合与维护；二者同为一等读者与受授权贡献者，共享同一份正式正文、来源与修订历史，但知识内容不授予执行权限。
 其中，`wiki` 是正式知识资产层；`memory`、`skills`、`sessions`、`tools/MCP` 分别承担不同职责，共同组成可持续积累、可检索、可回写的知识闭环。Wiki 是按需构建的知识表示，不替代原始搜索；是否值得编译，应按跨源综合需求与未来复用价值判断，证据与限制见下文。
+
+章节路由：`Architecture at a glance` · `Continue by question` · `Layer 1: AI Agent runtime knowledge stack` · `Layer 2: Wiki filesystem architecture` · `Wiki is a selective representation, not a replacement for search` · `Conflict-aware knowledge primitives and temporal scoping` · `Cross-layer invariants` · `Retrieval and write-back loop` · `Design constraints` · `Integration points` · `Relations`
 
 ## Architecture at a glance
 可以把接入 Wiki 的系统拆成两层；以下是职责模型，不要求每个客户端具备所有能力：
@@ -68,9 +70,9 @@ verified_at: 2026-11-02
 
 ## Layer 2: Wiki filesystem architecture
 ### 1. Navigation layer
-- [[index]]：任务导航；只有任务入口变化时才更新
+- [Wiki 任务导航](../index.md)：任务导航；只有任务入口变化时才更新
 - [主题目录](../_meta/topic-index.md)：正式页分类清单、摘要与 `Indexed pages` 计数；仅 `queries/` 中 `status: closed` 的历史计划可退出目录，`draft` 页标注草稿
-- [[log]]：知识库变更历史
+- [变更日志](../log.md)：知识库变更历史
 - `SCHEMA.md`：结构规则、标签体系、页面规范
 
 ### 2. Raw source layer
@@ -109,7 +111,7 @@ $$C_{\text{RAG}}(Q) = Q \cdot T_{\text{rag}}, \qquad C_{\text{Hybrid}}(Q) = \und
 $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T_{\text{wiki}} + v \cdot T_{\text{verify}})} \quad \Bigl(\text{前提：}\rho_{\text{ctx}} = \frac{T_{\text{wiki}} + v \cdot T_{\text{verify}}}{T_{\text{rag}}} < 1\Bigr)$$
 （在原文示例中，$D=50, T_{\text{doc}}=6{,}000, M_{\text{write}}=1.67 \Rightarrow C_{\text{compile}}=501{,}000$ tokens，$T_{\text{rag}}=6{,}000$ vs. $T_{\text{wiki}}+v T_{\text{verify}}=1{,}725$，约在 $Q^* \approx 117$ 次查询处收回编译成本；实测部署中概念页平均上下文约为 `500` tokens，较原始证据块 `1,750` tokens 压缩约 `3.5x`。）
 
-据此形成的使用判断是：**[推论] 重复出现、可预测性高且需要跨来源综合的问题更值得评估编译；是否达到 $Q > Q^*$ 且 $\rho_{\text{ctx}} < 1$，仍须估计实际复用次数与成本，不能只由问题类型推断；一次性的精确定位问题优先直接检索；需要原始措辞、合同逐字条款（[[anthropic-components-of-agent-memory-2026-11-07]] 中多 Agent 摘要共享合同表曾导致得分从 `57/57` 跌至 `41/57`，改为按合同分立页面并逐字引述条款后才恢复 `100%`）、最新状态或补足编译遗漏时，仍回到来源。** Wiki 的价值应看检索、判断或执行成本是否下降，而不是页面和链接是否增加；结构与自动化从真实需求生长，见 [[progressive-knowledge-system-growth]]。
+据此形成的使用判断是：**[推论] 重复出现、可预测性高且需要跨来源综合的问题更值得评估编译；是否达到 $Q > Q^*$ 且 $\rho_{\text{ctx}} < 1$，仍须估计实际复用次数与成本，不能只由问题类型推断；一次性的精确定位问题优先直接检索；需要原始措辞、合同逐字条款（[[anthropic-components-of-agent-memory-2026-11-07]] 中多 Agent 摘要共享合同表曾导致得分从 `57/57` 跌至 `41/57`，改为按合同分立页面并逐字引述条款后才恢复 `100%`）、最新状态或补足编译遗漏时，仍回到来源。** Wiki 的价值应看检索、判断或执行成本是否下降，而不是页面和链接是否增加；结构与自动化从真实需求生长，见 [[progressive-knowledge-system-growth]]（有界交易室批处理蒸馏与本库乐观锁持久架构的工程取舍对照见 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）。
 
 上述结果是来源文章的特定任务报告，已核对正文与提取图注，未独立复现，也未据此设定本地规模、收益或构建预算阈值；本页原有来源的核验日期不变。
 
@@ -175,7 +177,7 @@ $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T
 2. 按 [[hermes-retrieval-priority-and-answer-path]] 查找并检查现有知识的当前适用性
 3. 若 Wiki 不足，再读取合格 raw 或外部资料
 4. 经提炼且符合公共准入时，更新对应正式页面
-5. 同步主题目录与 [[log]]；任务入口变化时才更新 [[index]]
+5. 同步主题目录与 [log.md](../log.md)；任务入口变化时才更新 [index.md](../index.md)
 6. 后续问题继续复用经过范围与新鲜度检查的知识
 
 摄取细节由 [[wiki-ingestion-workflow]] 维护；内容归属不在本页重复展开。
@@ -199,4 +201,4 @@ $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T
 
 ## Relations
 
-- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-layer-routing-decision-checklist]], [[hermes-context-layer-operating-rules]], [[progressive-knowledge-system-growth]], [[agent-experience-consolidation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[wiki-ingestion-workflow]], [[hermes-retrieval-priority-and-answer-path]], [[agent-shared-wiki-index]]
+- related: [[hermes-knowledge-freshness-and-claim-evidence]], [[hermes-layer-routing-decision-checklist]], [[hermes-context-layer-operating-rules]], [[progressive-knowledge-system-growth]], [[agent-experience-consolidation-loops]], [[hermes-memory-skills-wiki-boundaries]], [[wiki-ingestion-workflow]], [[hermes-retrieval-priority-and-answer-path]], [[agent-shared-wiki-index]], [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]

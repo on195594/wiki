@@ -1,7 +1,7 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 139,
+  "total_pages": 140,
   "pages": [
     {
       "path": "comparisons/agent-memory-architectures-and-evaluation-benchmarks.md",
@@ -196,6 +196,53 @@
           "investment-risk-control-framework",
           "combining-two-investment-frameworks",
           "household-fund-layering-model"
+        ]
+      }
+    },
+    {
+      "path": "comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md",
+      "type": "comparison",
+      "title": "Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构对照",
+      "description": "对照 Anthropic Managed Agents Knowledge-Wiki 有界语料批处理蒸馏流水线与受治理持久 Markdown Wiki 的并发一致性、结构门禁、缺口消解及首屏按行付费阅读经济学，界定可迁移机制与防退化边界。",
+      "status": "stable",
+      "tags": [
+        "agent",
+        "knowledge-base",
+        "memory",
+        "comparison",
+        "architecture",
+        "governance",
+        "workflow",
+        "context-engineering"
+      ],
+      "aliases": [
+        "anthropic-knowledge-wiki",
+        "managed-agents-knowledge-wiki",
+        "deal-room-wiki-distillation",
+        "Anthropic知识维基对照",
+        "批处理知识蒸馏与持久Wiki对比"
+      ],
+      "volatility": "medium",
+      "review_by": "2027-03-30",
+      "verified_at": "2026-11-30",
+      "updated": "2026-11-30",
+      "relations": {
+        "depends_on": [
+          "hermes-knowledge-architecture",
+          "agent-experience-consolidation-loops",
+          "hermes-wiki-page-writing-standards",
+          "hermes-wiki-lint-and-health-check-standards"
+        ],
+        "related": [
+          "wiki-ingestion-workflow",
+          "hermes-retrieval-priority-and-answer-path",
+          "wiki-cross-source-evidence-navigation-benchmark",
+          "okf-for-hermes-wiki-governance-assessment",
+          "agent-memory-architectures-and-evaluation-benchmarks",
+          "agent-shared-wiki-index",
+          "agent-security-architecture-and-prompt-injection-defense",
+          "agent-pre-deploy-regression-and-trace-debugging",
+          "production-agent-evaluation-baselines"
         ]
       }
     },
@@ -2648,7 +2695,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "relations": {
         "related": [
           "hermes-knowledge-freshness-and-claim-evidence",
@@ -2659,7 +2706,8 @@
           "hermes-memory-skills-wiki-boundaries",
           "wiki-ingestion-workflow",
           "hermes-retrieval-priority-and-answer-path",
-          "agent-shared-wiki-index"
+          "agent-shared-wiki-index",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki"
         ]
       }
     },
@@ -3102,7 +3150,7 @@
       "path": "concepts/hermes-wiki-lint-and-health-check-standards.md",
       "type": "concept",
       "title": "Wiki Lint and Health Check Standards",
-      "description": "定义 AI Agent wiki 健康检查要回答的问题、自动检查与人工审查的分工、严重性原则和通过标准；具体检查码与命令见 runbook 和脚本。",
+      "description": "定义 AI Agent wiki 健康检查的方法与判据：自动门禁与只读顾问投影分工、正式页别名唯一性与逗号切裂校验准则、零构建耦合状态折叠与集中到期洪峰预警，以及严重性原则和通过标准。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3121,7 +3169,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-wiki-page-writing-standards"
@@ -3131,7 +3179,10 @@
           "wiki-ingestion-workflow"
         ],
         "related": [
-          "hermes-retrieval-priority-and-answer-path"
+          "hermes-retrieval-priority-and-answer-path",
+          "agent-shared-wiki-index",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki",
+          "local-first-sync-confirmed-mirror-outbox-conflict-policy"
         ]
       }
     },
@@ -3139,7 +3190,7 @@
       "path": "concepts/hermes-wiki-page-writing-standards.md",
       "type": "concept",
       "title": "Wiki Page Writing Standards",
-      "description": "定义 AI Agent wiki 正式页面的命名、frontmatter、结构、wikilinks、Relations 和质量检查规则。",
+      "description": "定义 AI Agent wiki 正式页面的命名、frontmatter、结构（含超 15 KB 长页首屏章节路由契约）、wikilinks、Relations 和质量检查规则。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3158,7 +3209,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -3169,7 +3220,8 @@
         "related": [
           "hermes-retrieval-priority-and-answer-path",
           "hermes-wiki-lint-and-health-check-standards",
-          "wiki-ingestion-workflow"
+          "wiki-ingestion-workflow",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki"
         ]
       }
     },
@@ -4357,7 +4409,7 @@
       "path": "concepts/wiki-ingestion-workflow.md",
       "type": "concept",
       "title": "Wiki Ingestion Workflow",
-      "description": "定义外部材料入库流程：审查公开边界与再发布依据，再按许可归档或只保存来源链接，提炼正式页面并验证。",
+      "description": "定义外部材料入库流程：审查公开边界与再发布依据，按五类变更、缺失定级、非同口径指标隔离及人类决策优先于模型推论规则编译正式页面并验证。",
       "status": "stable",
       "tags": [
         "knowledge-base",
@@ -4374,7 +4426,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -4384,7 +4436,11 @@
         ],
         "related": [
           "hermes-knowledge-freshness-and-claim-evidence",
-          "hermes-retrieval-priority-and-answer-path"
+          "hermes-retrieval-priority-and-answer-path",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki",
+          "deterministic-analytics-llm-reasoning-boundary",
+          "free-cash-flow-and-valuation-basis",
+          "cyclical-earnings-normalization"
         ]
       }
     },
@@ -4460,7 +4516,7 @@
       "path": "operations/agent-shared-wiki-index.md",
       "type": "operation",
       "title": "Agent Shared Wiki Index",
-      "description": "多种 coding/agent 客户端共用 Markdown 知识库时的可移植路由入口与读写边界。",
+      "description": "多种 coding/agent 客户端共用 Markdown 知识库时的可移植路由入口、首屏 60 行渐进分段读取规程与读写边界。",
       "status": "active",
       "tags": [
         "agent",
@@ -4477,7 +4533,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules"
@@ -4489,8 +4545,12 @@
           "hermes-knowledge-freshness-and-claim-evidence",
           "hermes-memory-skills-wiki-boundaries",
           "hermes-knowledge-architecture",
+          "hermes-wiki-page-writing-standards",
+          "wiki-ingestion-workflow",
           "hermes-wiki-lint-and-health-check-standards",
           "okf-for-hermes-wiki-governance-assessment",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki",
+          "wiki-cross-source-evidence-navigation-benchmark",
           "hermes-wiki-knowledge-freshness-improvement-plan",
           "nimbus-docs"
         ]
@@ -4943,7 +5003,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -4959,7 +5019,8 @@
           "hermes-knowledge-freshness-and-claim-evidence",
           "agent-context-engineering",
           "progressive-knowledge-system-growth",
-          "hermes-retrieval-priority-and-answer-path"
+          "hermes-retrieval-priority-and-answer-path",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki"
         ]
       }
     },
@@ -5311,7 +5372,7 @@
       "path": "queries/wiki-cross-source-evidence-navigation-benchmark.md",
       "type": "query",
       "title": "Wiki 跨源证据导航离线评测方案与拓扑基线",
-      "description": "保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正及同评分函数对数度阻尼类型化展开消融协议，区分候选召回、引用支持、事实核验和仍未执行的自由检索端到端评测。",
+      "description": "保存 Q1–Q8 检索基线、Q5/Q8 公开证据包与评分纠正、同评分函数对数度阻尼消融协议及基于底层工具事件与最大读取载荷审计的自由检索端到端评测规程（NOT_RUN）。",
       "status": "stable",
       "tags": [
         "agent",
@@ -5370,7 +5431,11 @@
           "document-parsing-structural-fidelity",
           "ai-agent-document-fidelity-risk",
           "deterministic-analytics-llm-reasoning-boundary",
-          "agentic-graphrag-pattern-selection"
+          "agentic-graphrag-pattern-selection",
+          "agent-shared-wiki-index",
+          "managed-agents-knowledge-wiki-vs-governed-markdown-wiki",
+          "agent-pre-deploy-regression-and-trace-debugging",
+          "agent-harness-search-regularization"
         ]
       }
     },
