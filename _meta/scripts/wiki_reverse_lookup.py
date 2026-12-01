@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from wiki_health_check import (
-    ALLOWED_RELATION_KEYS, RELATION_VALUE_PATTERN, extract_frontmatter,
+    ALLOWED_RELATION_KEYS, RELATION_VALUE_PATTERN, WikilinkResolver, extract_frontmatter,
     frontmatter_value, is_formal_page, is_live_file, rel, strip_code,
 )
 from wiki_root import resolve_root
@@ -52,19 +52,12 @@ def sources(frontmatter: str) -> list[str]:
     return [item[1:-1] if item[:1] in {"'", '"'} else item for item in items]
 
 
-def resolve_target(root: Path, current: Path, target: str, pages: list[Path]) -> str:
-    target = target.split("|", 1)[0].split("#", 1)[0].strip()
-    if not target:
-        return rel(root, current)
-    if "/" not in target and not target.endswith(".md"):
-        candidates = {p for p in pages if p.stem == target}
-    else:
-        names = [target] if target.endswith(".md") else [target, target + ".md"]
-        candidates = {(base / name).resolve() for base in (root, current.parent) for name in names}
-        candidates.intersection_update(pages)
+def resolve_target(links: WikilinkResolver, current: str, link: str) -> str:
+    """Resolve strictly: unlike WikilinkResolver.resolve, any ambiguity is an error."""
+    candidates = links.candidates(current, link)
     if len(candidates) != 1:
-        raise ValueError(f"unresolved or ambiguous relation target {target!r}: {sorted(str(p) for p in candidates)}")
-    return rel(root, candidates.pop())
+        raise ValueError(f"unresolved or ambiguous relation target {link!r}: {candidates}")
+    return candidates[0]
 
 
 def markdown_pages(root: Path) -> list[Path]:
@@ -103,6 +96,7 @@ def lookup(root: Path, *, source: str | None = None, page: str | None = None) ->
         page = rel(root, target)
     dependents: set[str] = set()
     relations: set[tuple[str, str, str]] = set()
+    links = WikilinkResolver(rel(root, p) for p in pages)
     for path in pages:
         if not is_formal_page(root, path):
             continue
@@ -127,7 +121,7 @@ def lookup(root: Path, *, source: str | None = None, page: str | None = None) ->
                     if not match or match[1] not in ALLOWED_RELATION_KEYS or not RELATION_VALUE_PATTERN.fullmatch(match[2]):
                         raise ValueError(f"invalid Relations line: {line}")
                     for link in re.findall(r"\[\[([^\]]+)\]\]", match[2]):
-                        resolved = resolve_target(root, path, link, pages)
+                        resolved = resolve_target(links, rel(root, path), link)
                         if resolved == page:
                             relations.add((rel(root, path), match[1], resolved))
         except (OSError, UnicodeError, ValueError) as exc:

@@ -459,5 +459,29 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         self.assertIn("invalid_relation_value", self.issue_codes("P2"))
 
 
+class WikilinkResolverTests(unittest.TestCase):
+    def test_stem_and_path_resolution_contract(self) -> None:
+        links = wiki_health_check.WikilinkResolver([
+            "concepts/a.md", "queries/a.md", "concepts/b.md", "concepts/sub/c.md",
+            "sub/c.md", "raw/file.pdf",
+        ])
+        src = "concepts/b.md"
+        cases = {
+            "b|label": (["concepts/b.md"], "concepts/b.md"),
+            "#heading": ([src], src),
+            "a": (["concepts/a.md", "queries/a.md"], None),  # exists, but ambiguous
+            "missing": ([], None),
+            "sub/c": (["sub/c.md", "concepts/sub/c.md"], "sub/c.md"),  # root first
+            "./sub/c.md#x": (["concepts/sub/c.md"], "concepts/sub/c.md"),
+            "../queries/a": (["queries/a.md"], "queries/a.md"),
+            "raw/file.pdf": (["raw/file.pdf"], "raw/file.pdf"),
+            "../../outside": ([], None),
+        }
+        for link, (candidates, resolved) in cases.items():
+            with self.subTest(link=link):
+                self.assertEqual(links.candidates(src, link), candidates)
+                self.assertEqual(links.resolve(src, link), resolved)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,12 @@
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
 
+## [2026-12-01] improve | 启用正式页别名审计和按需状态投影
+
+- `wiki_maintain.py --check`、暂存快照门禁和 CI 均启用正式页别名审计（`wiki_alias_audit.py`）：P1 阻断、P2 仅提醒，逐条检查码与级别写入 [[wiki-health-check-runbook]]；标签遮蔽判定复用 `wiki_health_check.declared_tags()`，并修正其在 `## Tag Taxonomy` 为末节时匹配为空的问题。`--status-view --as-of YYYY-MM-DD`（`wiki_status_projection.py`）独立报告冲突边、关闭页承接、集中到期和正文缺口候选，不写入汇总文件。同步补充离线测试。
+- 链接解析统一为 `wiki_health_check.WikilinkResolver`：替换健康检查的 `resolve_wikilink` / `resolve_wikilink_path`、`wiki_reverse_lookup.resolve_target` 内部候选生成与新增的 `FormalRelationTargets`，按调用方选择路径全集（全部现存文件 / 正式页 / 全部 Markdown）与歧义策略；显式 `./`、`../` 仅相对当前页解析。全库 4774 条 wikilink 与 1232 个 Relations 目标逐条对比新旧解析零差异，健康检查、别名审计、状态投影与反查输出与改动前一致；规则写入 [[wiki-health-check-runbook]]。
+- [[hermes-wiki-lint-and-health-check-standards]]：更新 `updated: 2026-12-01`（保持 `verified_at: 2026-11-02` 不变），`sources` 登记两个新脚本；别名四项判据由“目标级别”改为现行级别（含与其他正式页词干碰撞），并消除逗号切裂提示与纯 ASCII `lowercase-kebab-case` 约束的矛盾、在单源短路中补入切裂残片。
+
 ## [2026-11-30] fix | 基于反熵增准则审查并修复本批治理的源码行号出处、超 15 KB 首屏路由、图谱出边与表内实现边界
 
 - **校准上游源码出处、行号与耗时口径（P1，[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）**：回核 `anthropics/claude-quickstarts` 源码与运行快照，将 §3.5“以平台底层记录而非代理自述为准”从误标的 `CLAUDE.md` 修正至 `utilities.py`（L1358）与 Notebook Cell 39 并去除意译双引号，把 `[CLAUDE.md]` 归位至 §5 锚定“已提交运行输出不手工改写”规则；补齐 `normalize_pdf()` 定义行号（`L2013`，`L2045` 检出截断抛错）、`inert_markdown()` 完整转义范围，以及 `core` 构建阶段 `16.5` 分钟与含评测整本 `23` 分钟的口径区分。

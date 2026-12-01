@@ -1,7 +1,7 @@
 ---
 title: Wiki health check runbook
 created: 2026-05-11
-updated: 2026-11-27
+updated: 2026-12-01
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 ## Summary
 
-Use the repository-local scripts for deterministic structure, tag, catalog, public-boundary, provenance and raw-integrity checks. The scripts do not modify Agent runtime layers. Check-mode commands (`wiki_maintain.py --check`, `wiki_health_check.py`, `wiki_catalog.py --check`, `wiki_tag_audit.py`, `wiki_public_content_check.py` and `wiki_reverse_lookup.py`) are read-only; write modes (`wiki_maintain.py --fix`, `wiki_catalog.py`, `wiki_raw_hashes.py` and `wiki_maintain.py --install-hooks`) update only `_meta/catalog.json`, `_meta/raw-source-hashes.json` or the local Git pre-commit hook.
+Use the repository-local scripts for deterministic structure, tag, alias, catalog, public-boundary, provenance and raw-integrity checks. The scripts do not modify Agent runtime layers. Check-mode commands (`wiki_maintain.py --check`, `wiki_health_check.py`, `wiki_catalog.py --check`, `wiki_tag_audit.py`, `wiki_alias_audit.py`, `wiki_public_content_check.py` and `wiki_reverse_lookup.py`) and the advisory `wiki_maintain.py --status-view` / `wiki_status_projection.py` are read-only; write modes (`wiki_maintain.py --fix`, `wiki_catalog.py`, `wiki_raw_hashes.py` and `wiki_maintain.py --install-hooks`) update only `_meta/catalog.json`, `_meta/raw-source-hashes.json` or the local Git pre-commit hook.
 
 ## Root resolution
 
@@ -42,7 +42,7 @@ From the repository root:
 ```bash
 WIKI_ROOT=/path/to/wiki
 
-# 一键自动化质量门禁（单测、catalog.json、健康检查、标签审计、公开边界、git diff）：
+# 一键自动化质量门禁（单测、catalog.json、健康检查、标签和别名审计、公开边界、git diff）：
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --check
 
 # 先完成上面的 raw 新增/删除授权审查；同步后回读清单差异，再单独 --check：
@@ -50,6 +50,10 @@ python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --fix
 
 # 页面与局部断言的到期预警扫描（默认未来 30 天）：
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --freshness --days 30
+
+# 按需只读状态投影与集中到期预警（必须显式传入 UTC 基准日）：
+python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --status-view --as-of 2026-12-01 --format markdown
+python3 _meta/scripts/wiki_status_projection.py --root "$WIKI_ROOT" --as-of 2026-12-01 --days 30 --cliff-days 120 --cliff-threshold 10 --format markdown
 
 # 安装本地 Git pre-commit 钩子：
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --install-hooks
@@ -59,6 +63,8 @@ python3 _meta/scripts/wiki_health_check.py --root "$WIKI_ROOT"
 python3 _meta/scripts/wiki_health_check.py --root "$WIKI_ROOT" --format markdown
 python3 _meta/scripts/wiki_catalog.py --root "$WIKI_ROOT" --check
 python3 _meta/scripts/wiki_tag_audit.py --root "$WIKI_ROOT"
+python3 _meta/scripts/wiki_alias_audit.py --root "$WIKI_ROOT"
+python3 _meta/scripts/wiki_alias_audit.py --root "$WIKI_ROOT" --format markdown
 python3 _meta/scripts/wiki_public_content_check.py --root "$WIKI_ROOT"
 python3 -m unittest discover -s _meta/scripts -p 'test_*.py' -v
 git diff --check
@@ -68,7 +74,15 @@ git diff --check
 
 `wiki_maintain.py --check` preserves the health check's severity contract: P0/P1 fail, while P2 findings remain visible warnings. Public-content candidates are also reported for review without failing the check by themselves. A passing command establishes only the checks' coverage, not factual accuracy or completion of candidate review.
 
+The alias audit checks non-`_meta/`, non-`raw/` formal pages; aliases are compared after trimming and case folding. P1 blocks local `--check`, the staged gate and CI; P2 is printed but does not block. The standalone alias audit accepts `--format text|markdown|json`.
+
+- P1: `alias_malformed_syntax`, `alias_empty_or_untrimmed`, `alias_non_string` (unquoted boolean/null/number), `alias_repeats_self_stem`, `alias_collides_with_tag`, `alias_ascii_not_kebab`, `alias_collides_with_formal_stem` between non-`closed` pages, and `shared_alias_active` (two or more non-`closed` pages).
+- P2: `alias_split_fragment` (likely unquoted comma split such as `Inc.` or a year in a multi-item inline list), `alias_duplicate_in_page`, `alias_collides_with_formal_stem` involving a `closed` page, `alias_collides_with_raw_stem`, `shared_alias_closed`, and `shared_alias_unlinked_closed` (shared with a `closed` page that the current page does not `supersedes`). A current page that declares `supersedes` for the closed page is exempt.
+- Entries hit by `alias_split_fragment`, `alias_repeats_self_stem` or `alias_collides_with_tag` skip later collision checks, so one typo yields one finding.
+
 `--freshness` scans both page-level `review_by` and supported local `[!volatile]` deadlines, including claims on pages without a page-level deadline. Local results add `block` (one-based callout number, excluding code examples) and `source` in JSON; text output shows the block number. Page-level result fields remain unchanged. The due date is valid through that UTC day. The scan reports deadlines only; use `--check` for malformed metadata and review sources to establish factual currency.
+
+`--status-view` is separate from `--freshness` and the deterministic gate. It prints conflict pairs, closed-page successors, page/local deadlines, concentrated page deadlines and candidate prose gaps without writing files. Defaults: `--days 30`, `--cliff-days 120`, `--cliff-threshold 10` (minimum number of pages sharing one `review_by` date within `--cliff-days`). A completed report exits `0` even with findings; invalid inputs or read errors exit `2`. Prose matches are triage leads, not verified conflicts or gaps.
 
 ## Local `[!volatile]` result contract
 
@@ -198,8 +212,9 @@ Extra arguments are passed through to `lychee`.
 2. Wiki health check;
 3. catalog synchronization check (`wiki_catalog.py --check`);
 4. tag audit;
-5. public-content check;
-6. `git diff --check` over the pull-request merge base or pushed commit range.
+5. formal-page alias audit;
+6. public-content check;
+7. `git diff --check` over the pull-request merge base or pushed commit range.
 
 The deterministic job does not use secrets, `pull_request_target`, write permissions, metadata/raw-hash writers, network link checks or AI review. The whitespace step runs only for push and pull_request events because it needs a commit range. External-link liveness is network-dependent, so it runs in a separate `external-links` job on the weekly schedule or manual dispatch only, and as the operator command above.
 
@@ -216,6 +231,8 @@ For the Python checks:
 The structural health check covers core files, frontmatter, type/status/tag enums, wikilinks, relative Markdown links, index coverage, semantic inbound links, log order, raw references, raw hashes, duplicate-page signals, freshness metadata and Relations syntax. It checks local Markdown heading slugs and Obsidian heading names from Wiki pages (`broken_heading_anchor`); this does not cover Obsidian block IDs, browser text fragments or links originating inside raw captures. It does not replace content review for public suitability, source quality, contradictions or current product behavior.
 
 Index coverage recognizes both wikilinks and standard relative Markdown links in `index.md` and its explicitly linked `_meta/topic-index.md`; an unlinked topic directory does not establish coverage. Administrative navigation links do not count as semantic inbound links from another formal page. Catalog relations still come only from explicit `## Relations`; ordinary navigation links are not inferred as typed relations.
+
+The health check, alias audit, status projection and reverse lookup resolve wikilinks through `wiki_health_check.WikilinkResolver`. A bare name matches Markdown filename stems: it is not broken if any page matches, but it counts as an inbound link or relation target only when exactly one page matches. A path (containing `/` or ending in `.md`) is tried from the repository root, then from the linking page's directory (directory only after `./` or `../`), as `<target>.md` then `<target>`. Broken-link checks use all live files; the alias audit and status projection resolve `## Relations` against formal pages only; `wiki_reverse_lookup.py` uses all live Markdown and rejects any target with more than one match.
 
 ## Content-change readback
 

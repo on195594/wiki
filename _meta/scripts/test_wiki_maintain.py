@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -9,6 +11,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from wiki_maintain import check_all, fix_all, install_git_hook, report_freshness
+
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 class WikiMaintainTests(unittest.TestCase):
@@ -115,6 +119,7 @@ Text
         self.assertFalse(success)
 
     def test_check_all_preserves_health_severity_contract(self) -> None:
+        (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")
         for severity in ("P0", "P1", "P2"):
             with self.subTest(severity=severity):
                 issues = {key: [] for key in ("P0", "P1", "P2")}
@@ -136,6 +141,55 @@ Text
                 self.assertIn("test-finding", out.getvalue() + err.getvalue())
                 self.assertIn("INFO: 1 public-content candidates match the reviewed baseline.", out.getvalue())
                 self.assertEqual("public-content candidates need review" in out.getvalue(), severity != "P2")
+
+    def test_check_all_applies_alias_severity_contract(self) -> None:
+        (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")
+        page = self.root / "concepts" / "example.md"
+        page.parent.mkdir()
+        for aliases, expected_ok, finding in (
+            ("synonym, Ltd.", True, "[P2] alias_split_fragment"),
+            ("agent", False, "[P1] alias_collides_with_tag"),
+        ):
+            with self.subTest(aliases=aliases):
+                page.write_text(f"---\nstatus: stable\naliases: [{aliases}]\n---\n", encoding="utf-8")
+                with (
+                    patch("wiki_maintain.run_unit_tests", return_value=True),
+                    patch("wiki_maintain.check_catalog", return_value=True),
+                    patch("wiki_maintain.build_health_report", return_value={"issues": {"P0": [], "P1": [], "P2": []}, "pass": True}),
+                    patch("wiki_maintain.build_tag_report", return_value={}),
+                    patch("wiki_maintain.build_public_content_report", return_value={"violations": [], "pending_candidates": [], "reviewed_candidates": []}),
+                    patch("wiki_maintain.check_git_diff", return_value=True),
+                    patch("sys.stdout", new_callable=io.StringIO) as out,
+                    patch("sys.stderr", new_callable=io.StringIO),
+                ):
+                    self.assertEqual(check_all(self.root), expected_ok)
+                self.assertIn(finding, out.getvalue())
+
+    def test_status_view_delegates_without_running_other_modes(self) -> None:
+        (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")
+        before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        options = ["--root", str(self.root), "--as-of", "2026-11-30", "--days", "7",
+                   "--cliff-days", "90", "--cliff-threshold", "4", "--format", "json"]
+
+        def invoke(script: str, *args: str) -> subprocess.CompletedProcess[str]:
+            return subprocess.run([sys.executable, str(SCRIPT_DIR / script), *args], capture_output=True, text=True)
+
+        ctl = invoke("wiki_maintain.py", "--status-view", *options)
+        standalone = invoke("wiki_status_projection.py", *options)
+        self.assertEqual((ctl.returncode, standalone.returncode), (0, 0), (ctl.stderr, standalone.stderr))
+        self.assertEqual(ctl.stdout, standalone.stdout)
+        report = json.loads(ctl.stdout)
+        self.assertEqual(report["as_of"], "2026-11-30")
+        self.assertEqual((report["urgent_horizon_days"], report["cliff_horizon_days"], report["cliff_threshold"]), (7, 90, 4))
+        for extra, expected in ((["--fix", *options], "cannot be combined"),
+                                (["--root", str(self.root)], "--as-of"),
+                                (["--root", str(self.root), "--as-of", "2026-02-30"], "Invalid calendar date")):
+            result = invoke("wiki_maintain.py", "--status-view", *extra)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn(expected, result.stderr)
+        after = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
 
     def test_freshness_includes_local_claims_without_page_deadline(self) -> None:
         path = self.root / "concepts" / "claims.md"

@@ -14,11 +14,12 @@ import argparse
 import hashlib
 import itertools
 import json
-
+import posixpath
 import re
 import subprocess
 import sys
 import unicodedata
+from collections.abc import Iterable
 from datetime import date, datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -215,7 +216,7 @@ def declared_tags(root: Path) -> set[str]:
     if not schema.exists():
         return set()
     text = strip_code(read_text(schema))
-    match = re.search(r"^## Tag Taxonomy\s*$(.*?)^## ", text, flags=re.S | re.M)
+    match = re.search(r"^## Tag Taxonomy\s*$(.*?)(?=^## |\Z)", text, flags=re.S | re.M)
     if not match:
         return set()
     return set(re.findall(r"^- ([a-z0-9-]+)\s*$", match.group(1), flags=re.M))
@@ -319,57 +320,57 @@ def add_issue(issues: dict[str, list[dict[str, Any]]], severity: str, code: str,
     issues[severity].append(item)
 
 
-def resolve_wikilink(root: Path, current: Path, target: str, stems: dict[str, list[str]]) -> bool:
-    target = target.split("|", 1)[0].split("#", 1)[0].strip()
-    if not target:
-        return True
-    candidates: list[Path] = []
-    if target.endswith(".md"):
-        candidates.extend([root / target, current.parent / target])
-    elif "/" in target:
-        candidates.extend([
-            root / f"{target}.md",
-            root / target,
-            current.parent / f"{target}.md",
-            current.parent / target,
-        ])
-    else:
-        return target in stems
-    for candidate in candidates:
-        try:
-            resolved = candidate.resolve()
-            if resolved.exists() and resolved.is_relative_to(root.resolve()):
-                return True
-        except OSError:
-            continue
-    return False
+class WikilinkResolver:
+    """Resolve `[[target]]` against a fixed set of repository-relative POSIX paths.
 
+    `|label` and `#fragment` are ignored and an empty target means the linking
+    page. A bare name matches Markdown filename stems; it exists if any page
+    matches and resolves only when exactly one does. A path target (containing
+    `/` or ending in `.md`) tries the repository root before the linking page's
+    directory (only the latter after an explicit `./` or `../`), each as
+    `<target>.md` then `<target>`, and resolves to the first hit. Callers choose
+    the path universe, e.g. all live files for broken-link checks or formal
+    pages only for `## Relations`.
+    """
 
-def resolve_wikilink_path(root: Path, current: Path, target: str, stems: dict[str, list[str]]) -> Path | None:
-    """Resolve an unambiguous link to a path for inbound-link analysis."""
-    target = target.split("|", 1)[0].split("#", 1)[0].strip()
-    if not target:
+    def __init__(self, paths: Iterable[str]) -> None:
+        self.paths = frozenset(paths)
+        self.by_stem: dict[str, list[str]] = {}
+        for path in sorted(self.paths):
+            if path.endswith(".md"):
+                self.by_stem.setdefault(posixpath.basename(path)[:-3], []).append(path)
+
+    @staticmethod
+    def _target(link: str) -> str:
+        return link.split("|", 1)[0].split("#", 1)[0].strip()
+
+    @staticmethod
+    def _is_path(target: str) -> bool:
+        return "/" in target or target.endswith(".md")
+
+    def candidates(self, source: str, link: str) -> list[str]:
+        """Return every matching path in resolution order."""
+        target = self._target(link)
+        if not target:
+            return [source]
+        if not self._is_path(target):
+            return self.by_stem.get(target, [])
+        names = (target,) if target.endswith(".md") else (target + ".md", target)
+        bases = ("",) if not target.startswith(("./", "../")) else ()
+        found: list[str] = []
+        for base in (*bases, posixpath.dirname(source)):
+            for name in names:
+                path = posixpath.normpath(posixpath.join(base, name))
+                if path in self.paths and path not in found:
+                    found.append(path)
+        return found
+
+    def resolve(self, source: str, link: str) -> str | None:
+        """Return the unambiguous target path, or None if missing or ambiguous."""
+        found = self.candidates(source, link)
+        if len(found) == 1 or (found and self._is_path(self._target(link))):
+            return found[0]
         return None
-    if target.endswith(".md"):
-        candidates = [root / target, current.parent / target]
-    elif "/" in target:
-        candidates = [
-            root / f"{target}.md",
-            root / target,
-            current.parent / f"{target}.md",
-            current.parent / target,
-        ]
-    else:
-        matches = stems.get(target, [])
-        candidates = [root / matches[0]] if len(matches) == 1 else []
-    for candidate in candidates:
-        try:
-            resolved = candidate.resolve()
-            if resolved.exists() and resolved.is_relative_to(root.resolve()):
-                return resolved
-        except OSError:
-            continue
-    return None
 
 
 def git_status(root: Path) -> dict[str, Any]:
@@ -413,9 +414,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         top = parts[0] if len(parts) > 1 else "(root)"
         distribution[top] = distribution.get(top, 0) + 1
 
-    stems: dict[str, list[str]] = {}
-    for p in live_md:
-        stems.setdefault(p.stem, []).append(rel(root, p))
+    links = WikilinkResolver(rel(root, p) for p in all_files if is_live_file(root, p))
 
     issues: dict[str, list[dict[str, Any]]] = {"P0": [], "P1": [], "P2": []}
     notes: list[str] = []
@@ -603,7 +602,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         entry = navigation_text(index_path)
         topic_path = root / "_meta/topic-index.md"
         if re.search(r"(?<!!)\[[^\]]+\]\((?:\./)?_meta/topic-index\.md(?:#[^)]*)?\)", entry) or any(
-            resolve_wikilink_path(root, index_path, match.group(1), stems) == topic_path
+            links.resolve("index.md", match.group(1)) == "_meta/topic-index.md"
             for match in re.finditer(r"\[\[([^\]]+)\]\]", entry)
         ):
             navigation_paths.add(topic_path)
@@ -633,10 +632,11 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
             link = match.group(1).split("|", 1)[0].strip()
             target, _, fragment = link.partition("#")
             target = target.strip()
-            if not resolve_wikilink(root, p, target, stems):
+            if not links.candidates(r, target):
                 add_issue(issues, "P0", "broken_wikilink", r, "Broken wikilink", target=target)
                 continue
-            target_path = resolve_wikilink_path(root, p, target, stems) if target else p
+            resolved = links.resolve(r, target)
+            target_path = root / resolved if resolved else None
             if target_path is not None:
                 check_heading(p, target_path, fragment, link, wiki=True)
             if target and target_path in formal_paths:
@@ -682,7 +682,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 target = match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
                 if target:
                     index_links.add(target)
-                    if not resolve_wikilink(root, navigation, target, stems):
+                    if not links.candidates(rel(root, navigation), target):
                         add_issue(issues, "P0", "broken_index_target", rel(root, navigation), "Index target does not resolve", target=target)
     else:
         add_issue(issues, "P0", "missing_index", "index.md", "Missing index.md")

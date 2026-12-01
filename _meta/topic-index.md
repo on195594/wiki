@@ -98,7 +98,7 @@ status: current
 - [Shared Wiki Operating Flow](../concepts/hermes-knowledge-base-operating-flow.md) — 共享知识库端到端操作流：公开准入、读写提案与提交门禁分离（Proposal vs. Commit）、离线二阶段断链/偏差对账、检索门禁与授权回写
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合 ACT-R 基础水平激活历史幂律衰减与借鉴 Bjork 存储/检索强度区分的工程路由矩阵界定什么适合留在 memory，什么应进入 wiki、skill、项目状态或 session；用双时态区分事实变化与事后勘误
 - [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 人类与 Agent 检索路径：区分单源查找与跨源推理，结合排序前有效时间窗过滤、词法—语义倒数排名融合（RRF）、Adaptive-RAG 复杂度分流与类型化边对数度阻尼按 `locate` → `expand` 及 Freshness Gate 核验出入边与来源证据
-- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki lint / 健康检查规范：确定性门禁与只读顾问投影分工、正式页别名唯一性与逗号切裂校验准则、零构建耦合状态折叠与集中到期洪峰预警，以及链接、索引、标签与新鲜度判据
+- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki lint / 健康检查规范：`--check` 校验正式页别名，`--status-view` 只读投影冲突、关闭页承接和集中到期预警，以及链接、索引、标签与新鲜度判据
 - [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 人类与 AI Agent 共用的 Wiki 页面写作规范：命名、frontmatter、日期模板、结构（含超 15 KB 长页前 60 行首屏章节路由契约）、wikilinks、可选 Relations、局部 `[!volatile]` claim 与质量检查
 - [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 评估基线：拆分延迟、Token、调用、前缀缓存读写命中与静默误配观测、工具耗时、单次正确回答全周期摊销成本与跨源证据导航待执行评测；结合 TOST 双单侧非劣效检验与右偏重尾分布均值—中位数公式，区分非显著与等价、中位成本与整体预算，并限制外部阈值的适用范围
 - [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 AI Agent 评估框架：分层评估检索（含跨运行引用一致性）、生成、行为和运营，含轨迹与任务结果关联及有效独立样本量、裁判偏差校准、非劣效边界与全周期摊销成本四维门禁裁决矩阵；工具轨迹六步调试、部署前七类结构回归探针与 RAG 决策敏感性见子页

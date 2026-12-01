@@ -33,6 +33,8 @@ jobs:
         run: python3 _meta/scripts/wiki_maintain.py --root "$GITHUB_WORKSPACE" --freshness --days 30 --format markdown >> "$GITHUB_STEP_SUMMARY"
       - name: Tag audit
         run: python3 _meta/scripts/wiki_tag_audit.py --root "$GITHUB_WORKSPACE"
+      - name: Formal-page alias audit
+        run: python3 _meta/scripts/wiki_alias_audit.py --root "$GITHUB_WORKSPACE"
       - name: Public-content check
         run: python3 _meta/scripts/wiki_public_content_check.py --root "$GITHUB_WORKSPACE"
       - name: Commit-range whitespace check

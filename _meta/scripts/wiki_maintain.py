@@ -12,6 +12,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
+from wiki_alias_audit import WikiAuditError, format_report as format_alias_report, scan_vault_aliases
 from wiki_catalog import check_catalog, write_catalog
 from wiki_health_check import (
     build_report as build_health_report,
@@ -26,6 +30,7 @@ from wiki_health_check import (
 from wiki_public_content_check import build_report as build_public_content_report
 from wiki_raw_hashes import MANIFEST as RAW_HASH_MANIFEST, build_manifest as build_raw_manifest
 from wiki_root import resolve_root
+from wiki_status_projection import add_horizon_arguments, run_status_projection
 from wiki_tag_audit import build_report as build_tag_report
 
 HOOK_SIGNATURE = "# Wiki pre-commit hook: automated enforcement of catalog, health, tags, privacy, and tests"
@@ -66,7 +71,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
     all_ok = True
 
     # 1. Unit tests
-    print("[1/6] Running unit tests...")
+    print("[1/7] Running unit tests...")
     if not run_unit_tests(root):
         print("FAIL: Unit tests failed.", file=sys.stderr)
         all_ok = False
@@ -74,7 +79,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         print("PASS: All unit tests passed.")
 
     # 2. Catalog sync check
-    print("[2/6] Checking catalog.json synchronization...")
+    print("[2/7] Checking catalog.json synchronization...")
     if not check_catalog(root):
         print("FAIL: _meta/catalog.json is missing or out-of-date. Run 'python3 _meta/scripts/wiki_maintain.py --fix' to sync.", file=sys.stderr)
         all_ok = False
@@ -82,7 +87,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         print("PASS: catalog.json is up-to-date.")
 
     # 3. Health check
-    print("[3/6] Running Wiki health check...")
+    print("[3/7] Running Wiki health check...")
     health = build_health_report(root)
     p0 = health["issues"]["P0"]
     p1 = health["issues"]["P1"]
@@ -97,7 +102,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         print("PASS: Health check passed with 0 issues.")
 
     # 4. Tag audit
-    print("[4/6] Running tag taxonomy audit...")
+    print("[4/7] Running tag taxonomy audit...")
     tag_report = build_tag_report(root)
     undeclared = tag_report.get("undeclared_instance_count", 0)
     if undeclared > 0:
@@ -106,8 +111,19 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
     else:
         print("PASS: Tag taxonomy audit passed (0 undeclared tags).")
 
-    # 5. Public content check
-    print("[5/6] Checking public boundary and privacy...")
+    # 5. Alias audit
+    print("[5/7] Running formal-page alias audit...")
+    try:
+        alias_report = scan_vault_aliases(root)
+    except (WikiAuditError, OSError, UnicodeError) as exc:
+        print(f"FAIL: Could not run alias audit: {exc}", file=sys.stderr)
+        all_ok = False
+    else:
+        print(format_alias_report(alias_report, "text"))
+        all_ok = all_ok and alias_report.ok
+
+    # 6. Public content check
+    print("[6/7] Checking public boundary and privacy...")
     try:
         public_rep = build_public_content_report(root)
     except (OSError, ValueError) as exc:
@@ -127,15 +143,15 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         if reviewed:
             print(f"INFO: {len(reviewed)} public-content candidates match the reviewed baseline.")
 
-    # 6. Git diff check
+    # 7. Git diff check
     if not is_staged:
-        print("[6/6] Checking git whitespace and format...")
+        print("[7/7] Checking git whitespace and format...")
         if not check_git_diff(root):
             all_ok = False
         else:
             print("PASS: Git diff format clean.")
     else:
-        print("[6/6] Staged diff whitespace verified.")
+        print("[7/7] Staged diff whitespace verified.")
 
     print("========================================")
     if all_ok:
@@ -387,11 +403,16 @@ def main() -> int:
     parser.add_argument("--staged", action="store_true", help="Run validation on git staged index snapshot")
     parser.add_argument("--fix", action="store_true", help="Auto-sync catalog.json and raw hash manifest with drift protection")
     parser.add_argument("--freshness", action="store_true", help="Scan and report pages expiring soon or overdue")
-    parser.add_argument("--days", type=int, default=30, help="Days horizon for freshness scan (default 30)")
-    parser.add_argument("--format", choices=["text", "json", "markdown"], default="text", help="Output format for --freshness")
+    parser.add_argument("--status-view", action="store_true", help="Report read-only status and concentrated review deadlines")
+    add_horizon_arguments(parser)
     parser.add_argument("--install-hooks", action="store_true", help="Install Git pre-commit hook")
     parser.add_argument("--force", action="store_true", help="Force overwrite existing hooks when installing")
     args = parser.parse_args()
+
+    if args.status_view:
+        if any((args.check, args.snapshot_mode, args.staged, args.fix, args.freshness, args.install_hooks, args.force)):
+            parser.error("--status-view cannot be combined with another maintenance mode or --force")
+        return run_status_projection(args)
 
     root = resolve_root(args.root)
 
