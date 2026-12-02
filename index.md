@@ -1,7 +1,7 @@
 ---
 title: Wiki Index
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: meta
 status: current
 description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智能体架构、上下文工程、评测验证、安全治理、软件工程法则与投资/LifeOS 方法论；检索知识、核验时效或沉淀复用结论时从此路由。
@@ -12,7 +12,7 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 > 可跨用户、跨项目复用的公开知识目录。
 > 这里记录正式知识页面，不记录个人运行状态、私有会话或任务台账。
 > 使用知识前按 [AI Agent Retrieval Priority and Answer Path](concepts/hermes-retrieval-priority-and-answer-path.md) 执行 Freshness Gate；摄取分类见 [Wiki Ingestion Workflow](concepts/wiki-ingestion-workflow.md)。
-> Last updated: 2026-12-01
+> Last updated: 2026-12-02
 
 ## 按任务进入
 
@@ -21,9 +21,9 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 | 现在要做什么 | 入口 |
 |---|---|
 | 理解知识库如何分层 | [共享知识架构](concepts/hermes-knowledge-architecture.md) |
-| 找概念、方法或决策 | [完整主题目录](_meta/topic-index.md)；先读页面 Summary，再按需要追来源 |
+| 找概念、方法或决策 | [完整主题目录](_meta/topic-index.md)；[先读页面 Summary，再按需要追来源](SCHEMA.md#human-and-ai-agent-readers) |
 | 判断知识是否仍适用 | [检索与新鲜度规则](concepts/hermes-retrieval-priority-and-answer-path.md) |
-| 判断内容与证据是否可入库 | [Wiki Schema](SCHEMA.md)：准入、主维护位置、证据范围与历史保留 |
+| 判断内容与证据是否可入库 | [Wiki Schema：准入、主维护位置、证据范围与历史保留](SCHEMA.md) |
 | 新增或更新知识 | [入库流程](concepts/wiki-ingestion-workflow.md) · [写作规范](concepts/hermes-wiki-page-writing-standards.md) |
 | 检查链接、来源与结构 | [健康检查规范](concepts/hermes-wiki-lint-and-health-check-standards.md) · [健康检查操作指南](_meta/wiki-health-check-runbook.md) |
 | 接入 AI Agent | [Agent 按需检索入口](operations/agent-shared-wiki-index.md) |
@@ -35,8 +35,8 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 | 优化 Agent 成本、缓存与模型路由 | [资源优化与路由](concepts/agent-resource-optimization.md) · [生产延迟与成本基线](concepts/production-agent-evaluation-baselines.md) |
 | 设计与评测 Agent 记忆与经验固化 | [经验固化闭环](concepts/agent-experience-consolidation-loops.md) · [记忆架构与评测基准对照](comparisons/agent-memory-architectures-and-evaluation-benchmarks.md) · [批处理蒸馏与持久 Wiki 对照](comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md) · [跨源证据导航评测基线](queries/wiki-cross-source-evidence-navigation-benchmark.md) |
 | 评估 Agent 安全与防提示注入边界 | [安全架构与提示注入防御](concepts/agent-security-architecture-and-prompt-injection-defense.md) · [执行沙箱与浏览器隔离](concepts/agent-execution-sandboxing-and-browser-isolation.md) · [Skill Provider 治理边界](concepts/agent-skill-provider-governance-boundary.md) |
-| 查工具配置与能力边界 | [Claude Code 工作流](concepts/claude-code-practical-workflow-tips.md) · [Codex 工作流分层](concepts/codex-agent-workflow-layering.md)；具体命令先核对页面的局部证据与官方文档 |
-| 排查生产事故与设计只读监控 | [SRE 事故响应模式](concepts/google-sre-gemini-cli-incident-response.md) · [Agent 事故响应接入与安全边界](comparisons/hermes-vs-google-sre-agentic-incident-response.md) · [公开信息监控自动化方法](concepts/public-info-monitoring-automation-methodology.md)；执行仍以目标项目 runbook 与审批制度为准 |
+| 查工具配置与能力边界 | [Claude Code 工作流](concepts/claude-code-practical-workflow-tips.md) · [Codex 工作流分层](concepts/codex-agent-workflow-layering.md)；[具体命令先核对页面的局部证据与官方文档](SCHEMA.md#local-volatile-claims) |
+| 排查生产事故与设计只读监控 | [SRE 事故响应模式](concepts/google-sre-gemini-cli-incident-response.md) · [Agent 事故响应接入与安全边界](comparisons/hermes-vs-google-sre-agentic-incident-response.md) · [公开信息监控自动化方法](concepts/public-info-monitoring-automation-methodology.md)；[执行仍以目标项目 runbook 与审批制度为准](comparisons/hermes-vs-google-sre-agentic-incident-response.md#证据边界与不推广事项) |
 | 构建投资风控与评估企业基本面 | [投资风险控制框架](concepts/investment-risk-control-framework.md) · [普通人长期投资系统](concepts/ordinary-investor-investment-system.md) · [公司基本面分析决策地图](queries/company-analysis-decision-map.md) · [主动交易执行与复盘决策地图](queries/tactical-trading-execution-decision-map.md) |
 | 规划个人成长、职业跃迁、家庭教育与资金协同（LifeOS） | [LifeOS 总览](concepts/lifeos-overview.md) · [工作与职业模型](concepts/work-and-career-operating-model.md) · [家庭教育模型](concepts/family-education-operating-model.md) · [个人成长模型](concepts/personal-growth-operating-model.md) |
 | 查看治理与变更 | [Schema](SCHEMA.md) · [变更日志](log.md) |
