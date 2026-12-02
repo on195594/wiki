@@ -1,7 +1,7 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 139,
+  "total_pages": 140,
   "pages": [
     {
       "path": "comparisons/agent-memory-architectures-and-evaluation-benchmarks.md",
@@ -1847,7 +1847,7 @@
       "path": "concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md",
       "type": "concept",
       "title": "资产负债表、偿债能力与财务困境风险",
-      "description": "公司分析方法卡：基于 Damodaran 困境估值截断风险模型、Altman Z-score 口径边界与反向保理隐性负债核查（IAS 7.44H / ASU 2022-04），检验债务到期墙、利息保障与永久本金损失风险。",
+      "description": "公司分析方法卡：基于 Damodaran 困境估值截断模型、Altman Z-score、Shumway 动态风险率与 Bharath–Shumway 朴素违约距离、Campbell 困境风险之谜及反向保理隐性负债核查，检验债务到期墙与永久本金损失风险。",
       "status": "stable",
       "tags": [
         "investment",
@@ -1860,15 +1860,16 @@
         "solvency-and-distress-risk"
       ],
       "volatility": "low",
-      "review_by": "2027-11-19",
-      "verified_at": "2026-11-19",
-      "updated": "2026-11-25",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion"
         ],
         "related": [
           "company-analysis-decision-map",
+          "corporate-governance-and-agency-risk",
           "cyclical-earnings-normalization",
           "free-cash-flow-and-valuation-basis",
           "investment-risk-control-framework"
@@ -1879,7 +1880,7 @@
       "path": "concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md",
       "type": "concept",
       "title": "竞争优势持续期与资本配置",
-      "description": "公司分析方法卡：结合 Mauboussin 护城河评估、竞争优势持续期（CAP）与资本配置框架，判断 ROIC 超额回报的幅度、持续时长与管理层资本配置质量。",
+      "description": "公司分析方法卡：结合 Mauboussin 分行业 ROIC 衰减率与转移矩阵、股票回购黄金法则与 EPS 增厚陷阱、并购 SVAR 风险公式及资本配置实证基准率，评估超额回报持续期（CAP）与管理层资金配置质量。",
       "status": "stable",
       "tags": [
         "investment",
@@ -1891,9 +1892,9 @@
         "cap-and-capital-allocation"
       ],
       "volatility": "low",
-      "review_by": "2027-11-19",
-      "verified_at": "2026-11-19",
-      "updated": "2026-11-26",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "growth-reinvestment-and-return-on-capital",
@@ -1901,9 +1902,44 @@
         ],
         "related": [
           "company-analysis-decision-map",
+          "corporate-governance-and-agency-risk",
           "free-cash-flow-and-valuation-basis",
           "price-implied-expectations-analysis",
           "earnings-quality-and-cash-conversion"
+        ]
+      }
+    },
+    {
+      "path": "concepts/company-analysis/corporate-governance-and-agency-risk.md",
+      "type": "concept",
+      "title": "公司治理、股权结构与中小股东代理风险",
+      "description": "公司分析方法卡：基于两权分离掏空、跨市场股权质押分化、高管薪酬短期主义与审计/内控红旗实证，核查控股股东与管理层代理风险。",
+      "status": "stable",
+      "tags": [
+        "investment",
+        "research",
+        "risk-control",
+        "governance"
+      ],
+      "aliases": [
+        "公司治理与代理风险",
+        "控股股东掏空与股权质押",
+        "corporate-governance-agency-risk"
+      ],
+      "volatility": "low",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-02",
+      "relations": {
+        "depends_on": [
+          "earnings-quality-and-cash-conversion",
+          "balance-sheet-solvency-and-distress-risk"
+        ],
+        "related": [
+          "company-analysis-decision-map",
+          "competitive-advantage-period-and-capital-allocation",
+          "free-cash-flow-and-valuation-basis",
+          "investment-risk-control-framework"
         ]
       }
     },
@@ -1961,13 +1997,14 @@
         "profit-cash-conversion"
       ],
       "volatility": "low",
-      "review_by": "2027-11-15",
-      "verified_at": "2026-11-15",
-      "updated": "2026-12-01",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-02",
       "relations": {
         "related": [
           "company-analysis-decision-map",
           "balance-sheet-solvency-and-distress-risk",
+          "corporate-governance-and-agency-risk",
           "free-cash-flow-and-valuation-basis",
           "growth-reinvestment-and-return-on-capital",
           "investment-risk-control-framework",
@@ -3322,7 +3359,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-30",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "household-fund-layering-model",
@@ -3334,6 +3371,7 @@
           "leontraveller-vs-ordinary-investor-investment-system",
           "combining-two-investment-frameworks",
           "company-analysis-decision-map",
+          "corporate-governance-and-agency-risk",
           "tactical-trading-execution-decision-map",
           "position-sizing-method",
           "pre-trade-risk-checklist",
@@ -4624,13 +4662,14 @@
         "公司分析决策地图"
       ],
       "volatility": "low",
-      "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-30",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
           "balance-sheet-solvency-and-distress-risk",
+          "corporate-governance-and-agency-risk",
           "cyclical-earnings-normalization",
           "growth-reinvestment-and-return-on-capital",
           "competitive-advantage-period-and-capital-allocation",

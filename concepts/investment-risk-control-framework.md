@@ -1,7 +1,7 @@
 ---
 title: Investment Risk Control Framework
 created: 2026-04-17
-updated: 2026-11-30
+updated: 2026-12-02
 type: concept
 tags: [investment, governance, risk-control]
 sources:
@@ -39,7 +39,7 @@ volatility: low
 ## 入场四问与退出契约（Entry, Exit & Thesis Stop）
 
 - **下单前必答四问**（任一答不出即不买）：（1）归属长期核心配置还是主动进攻交易？（2）依据客观趋势/系统还是情绪想象？（3）预设退出条件是什么（核心仓看再平衡或逻辑失效；进攻仓锁死价格止损、时间止损与结构破坏，盈利后上移止损禁让浮盈变亏损）？（4）若触发止损是否影响后续继续执行系统？
-- **`[推论]` 基本面个股的账户归属契约**（尽调顺序见 [[company-analysis-decision-map]]）：划入**进攻仓**时基本面仅作筛选器，须无条件服从 `1R` 与价格/时间止损，严禁跌破止损后借“估值低、现金流好”就地变长线死扛；事前获准划入**核心仓**时受单票集中度约束，买入前须书面记录可证伪假设（如 ROIC 超 WACC 壁垒、FCF 转化率）并设**基本面失效退出（Thesis Stop）**——财报证伪护城河或盈利质量时按配置失效退出（同时区分正常周期回落与永久价值受损）。
+- **`[推论]` 基本面个股的账户归属契约**（尽调顺序见 [[company-analysis-decision-map]]）：划入**进攻仓**时基本面仅作筛选器，须无条件服从 `1R` 与价格/时间止损，严禁跌破止损后借“估值低、现金流好”就地变长线死扛；事前获准划入**核心仓**时受单票集中度约束，买入前须书面记录可证伪假设（如 ROIC 超 WACC 壁垒、FCF 转化率）并设**基本面失效退出（Thesis Stop）**——若财报证伪护城河或盈利质量假设，按配置失效退出，注意区分正常周期回落与永久价值受损。年报前审计师主动辞任、披露公司层面内控重大缺陷或疑似强平式减持，是立即复核的信号，不是自动退出条件。按 [[corporate-governance-and-agency-risk]] 核查公告与审计意见；若证据确认已触及事前写明的治理底线（如控股股东违规占用上市公司资金），则执行退出。
 
 ### 杠杆 ETF 的路径依赖与二次方方差损耗（Cheng & Madhavan, 2009）
 
@@ -83,4 +83,4 @@ $$A_t = A_0 \left(\frac{S_t}{S_0}\right)^k \exp\!\left(-\frac{1}{2}k(k-1)\sigma^
 ## Relations
 
 - depends_on: [[household-fund-layering-model]], [[ordinary-investor-investment-system]], [[leontraveller-trading-and-investment-system]]
-- related: [[money-as-tool-and-investment-vs-consumption-framework]], [[leontraveller-vs-ordinary-investor-investment-system]], [[combining-two-investment-frameworks]], [[company-analysis-decision-map]], [[tactical-trading-execution-decision-map]], [[position-sizing-method]], [[pre-trade-risk-checklist]], [[lifeos-overview]], [[work-and-career-operating-model]]
+- related: [[money-as-tool-and-investment-vs-consumption-framework]], [[leontraveller-vs-ordinary-investor-investment-system]], [[combining-two-investment-frameworks]], [[company-analysis-decision-map]], [[corporate-governance-and-agency-risk]], [[tactical-trading-execution-decision-map]], [[position-sizing-method]], [[pre-trade-risk-checklist]], [[lifeos-overview]], [[work-and-career-operating-model]]

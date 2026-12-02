@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-02 | Indexed pages: 139
+> Last updated: 2026-12-02 | Indexed pages: 140
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -125,9 +125,10 @@ status: current
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：核对再投资率与 ROIC 口径（含研发/组织资本与租赁跨准则调整），检验增长是否创造超额价值。
 - [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 公司分析方法卡：从当前市值反推隐含经营门槛，结合历史基准率与残差收益锚定判断预期修正空间。
 - [自由现金流与估值口径](../concepts/company-analysis/free-cash-flow-and-valuation-basis.md) — 公司分析方法卡：区分 FCF/FCFF/FCFE/所有者盈余及 US GAAP、CAS、IFRS 18 分类差异，匹配折现率与 SBC 稀释。
-- [盈利质量与现金转化](../concepts/company-analysis/earnings-quality-and-cash-conversion.md) — 公司分析方法卡：基于应计持续性与反向保理/费用拆解披露新规，同口径解释净利润与经营现金流差异。
-- [资产负债表、偿债能力与财务困境风险](../concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md) — 公司分析方法卡：检验债务到期墙、利息保障、反向保理隐性负债与困境估值截断，防范永久本金损失。
-- [竞争优势持续期与资本配置](../concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md) — 公司分析方法卡：评估护城河宽度、ROIC 超额回报持续期（CAP）及管理层五类资金去向的配置质量。
+- [盈利质量与现金转化](../concepts/company-analysis/earnings-quality-and-cash-conversion.md) — 公司分析方法卡：基于应计持续性、反向保理/费用拆解披露新规及 M-Score/F-Score 诊断拆解边界，同口径解释利润与经营现金流差异。
+- [资产负债表、偿债能力与财务困境风险](../concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md) — 公司分析方法卡：结合到期墙、反向保理隐性负债、Z-score、动态风险率/朴素违约距离与困境风险之谜，防范永久本金损失。
+- [公司治理、股权结构与中小股东代理风险](../concepts/company-analysis/corporate-governance-and-agency-risk.md) — 公司分析方法卡：核查两权分离掏空、跨市场股权质押分化、高管薪酬短期主义及审计师辞任/公司层面内控重大缺陷红旗。
+- [竞争优势持续期与资本配置](../concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md) — 公司分析方法卡：结合分行业 ROIC 衰减率与转移矩阵、回购 EPS 增厚陷阱及并购 SVAR 风险公式，评估护城河持续期与资本配置质量。
 
 ### 6. 软件工程基础法则 (Software Engineering Laws)
 - [Software Engineering Laws — Architecture](../concepts/software-engineering-laws/software-engineering-laws-architecture.md) — 架构法则地图：CAP/PACELC 分布式权衡、Hyrum 定律隐式接口、抽象泄漏、复杂性演化与跨平台选型成本。
@@ -158,7 +159,7 @@ status: current
 - [AI Agent Layer Routing Sample Cases](../queries/hermes-layer-routing-sample-cases.md) — AI Agent 层间路由典型样例：按职责与授权校准 wiki、memory、skill、cron 和 MCP 归类。
 - [Using AI Agent for AI Coding with Typed Boundaries](../queries/how-i-should-use-hermes-for-ai-coding-with-typed-boundaries.md) — 反熵 AI 编程主查询入口：整合复杂度分流、类型边界、首次编辑经济性、沙箱编排与有界清理；示例不表示已部署。
 - [Combining Two Investment Frameworks](../queries/combining-two-investment-frameworks.md) — 基于 BPT-MA 心理账户防火墙组合长期配置与主动交易双框架：长期制度管底盘，主动风控管进攻，严禁混仓。
-- [公司基本面分析决策地图](../queries/company-analysis-decision-map.md) — 公司基本面分析总入口：按四步尽调顺序与具体研究问题路由七张分析方法卡，衔接组合与风控门禁。
+- [公司基本面分析决策地图](../queries/company-analysis-decision-map.md) — 公司基本面分析总入口：按四步尽调顺序与具体研究问题路由八张分析方法卡，衔接组合与风控门禁。
 - [主动交易执行与复盘决策地图](../queries/tactical-trading-execution-decision-map.md) — 主动交易生命周期总入口：按开仓前、仓位核算、持仓管理与盘后复盘四阶段路由 11 篇战术查询页。
 - [Investment Pre-Trade Risk Checklist](../queries/pre-trade-risk-checklist.md) — 通用下单前风险清单：核对资金层、退出计划与 1R、名义敞口、同驱动簇、在途总风险及回撤红线。
 - [When Not to Trade](../queries/when-not-to-trade.md) — 默认停手与禁止交易情境：防范过度交易损耗，拦截进攻仓摊平亏损、情绪补仓、越权单与无退出计划交易。
