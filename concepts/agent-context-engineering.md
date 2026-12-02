@@ -1,7 +1,7 @@
 ---
 title: Agent Context Engineering
 created: 2026-05-20
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
@@ -46,6 +46,8 @@ verified_at: 2026-11-02
 这页综合 [[machinelearningmastery-prompt-engineering-agentic-ai-2026-05-19]]、[[machinelearningmastery-effective-context-engineering-ai-agents-2026-04-28]] 与 [[towardsdatascience-context-engineering-data-scientists-2026-08-30]] 等来源对 AI Agent 的可迁移原则，并整合 2024–2026 年关于非字面匹配有效窗口、同键语义竞争与多轮会话漂移的一手实证。
 
 它补充 [[llm-context-engineering-layer]] 与 [[hermes-context-engineering-design-priorities]]：前者讲 RAG 与 prompt 之间的上下文层，后者维护预算、排序、压缩优先级与四参数评估模型；本页聚焦 Agent 执行过程中 system prompt、tools、examples、message history/state 的即时选择、裁剪与隔离。
+
+章节路由：`Core principle` · `Sub-topics` · `Context rot and JIT defense` · `Context vs. memory engineering boundary` · `Provenance debt in generated code` · `Relationship to existing wiki` · `What not to promote blindly` · `Operating rules` · `Relations`
 
 ## Core principle
 

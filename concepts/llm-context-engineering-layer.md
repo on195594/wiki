@@ -1,7 +1,7 @@
 ---
 title: LLM Context Engineering Layer
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [llm, agent, workflow, research, context-engineering]
 sources:
@@ -33,6 +33,8 @@ verified_at: 2026-11-02
 
 ## Summary
 [[tds-rag-isnt-enough-context-engineering-2026-04-14]] 提出的关键结论是：RAG 只能解决“检索到什么”，但生产级 LLM 系统还必须有一层独立的 context engineering，来决定什么内容真正进入上下文窗口、以什么顺序进入、被压缩成什么形式，以及 token 预算如何分配。
+
+章节路由：`Core distinction` · `Why plain RAG breaks down` · `Proposed architecture` · `Practical implications` · `When this matters` · `Agentic RAG trust boundary` · `语义漂移与未知候选处理` · `Why it matters for AI Agent` · `Takeaway` · `Relationship to LLM engineering map` · `Relations`
 
 ## Core distinction
 可以把三层职责分开理解：

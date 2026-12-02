@@ -1,7 +1,7 @@
 ---
 title: Agent 闭环学习：从用户纠错到规则升级
 created: 2026-05-18
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, memory, optimization, evaluation, workflow, governance]
 sources: [raw/articles/microsoft-power-apps-mcp-closed-loop-learning-2026-05-12.md, docs:https://arxiv.org/html/2507.19457v2, docs:https://dspy.ai/3.1.3/api/optimizers/GEPA/overview/, docs:https://arxiv.org/abs/2310.03714, docs:https://www.langchain.com/blog/goal-engineering]
@@ -22,6 +22,8 @@ Agent 闭环学习是一种把真实使用中的用户纠错转化为可验证�
 一句话原则：**不要把一次用户纠正直接写成全局规则；先记忆、再泛化、再验证、最后推广。**
 
 闭环还有一个上游设计问题：任务范围是否便于人类审阅，以及反馈能否在明确边界内复用。下文以 LangChain 的“目标工程”（Goal Engineering）案例补充这一环节，不将其视为替代上下文工程的新架构。
+
+章节路由：`Source anchor` · `Core principle` · `Reusable pattern` · `Directional evidence from the source` · `AI Agent mapping` · `When to promote a correction` · `Limitations` · `Local operating rule` · `Relations`
 
 ## Source anchor
 

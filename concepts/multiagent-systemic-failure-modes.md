@@ -1,7 +1,7 @@
 ---
 title: 多智能体系统性失效模式
 created: 2026-08-17
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, multi-agent, orchestration, risk-control, governance]
 sources:
@@ -33,6 +33,8 @@ verified_at: 2026-11-02
 多智能体系统的风险不只是单个 Agent 会不会出错，还包括多个相似 Agent 的错误是否相关、少数派证据能否进入群体决策、共享资源竞争是否会形成拥塞或共谋，以及目标冲突时执行能力是否被用于升级对抗。更强的单体能力和更高的任务完成率都不能单独证明群体协调可靠。
 
 这补充了 [[subagent-orchestration-patterns]] 的生命周期选择：后者回答何时使用 inline、fan-out、pool 或 team；本页回答即使选择了某种编排拓扑，群体层面仍可能出现哪些失效，以及 AI Agent 应观察什么。
+
+章节路由：`四类系统性失效` · `来源中的协调证据` · `实证分类学补充：MAST 14 类多智能体工程失效模式` · `AI Agent 工作映射` · `证据边界` · `Relations`
 
 ## 四类系统性失效
 

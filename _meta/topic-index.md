@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-01
+updated: 2026-12-02
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-01 | Indexed pages: 139
+> Last updated: 2026-12-02 | Indexed pages: 139
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -153,7 +153,7 @@ status: current
 - [Agent Architecture Primary-Paper Map](../queries/agent-architecture-primary-paper-map.md) — 按设计问题索引第一代 Agent 奠基论文（ReAct 等）与 2024–2026 第二代生产原语的机制和定量边界。
 - [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 按工程问题检索 56 条法则、形式化边界与跨类别取舍，附英文摘录来源与再使用说明。
 - [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — 评估 OKF v0.2/v0.3 作为机器可读治理增强的采纳边界与字段对照；不替代现有 Markdown wiki 架构。
-- [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — 保存 Q1–Q8 检索与拓扑基线、Q5/Q8 公开证据包、度阻尼消融协议及自由检索端到端执行规程（仍为 NOT_RUN）。
+- [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — 保存 Q1–Q8 与 H1–H4 开发集基线、Q5/Q8 公开包、受控双入边度阻尼消融及 Top-6 渐进读取规程（端到端问答仍为 NOT_RUN）。
 - [AI Agent Layer Routing Edge Cases](../queries/hermes-layer-routing-edge-cases.md) — 沉淀 AI Agent 层间路由中 10 类易混淆边界案例，按正交职责维度与晋升净效用门禁给出裁决规则。
 - [AI Agent Layer Routing Sample Cases](../queries/hermes-layer-routing-sample-cases.md) — AI Agent 层间路由典型样例：按职责与授权校准 wiki、memory、skill、cron 和 MCP 归类。
 - [Using AI Agent for AI Coding with Typed Boundaries](../queries/how-i-should-use-hermes-for-ai-coding-with-typed-boundaries.md) — 反熵 AI 编程主查询入口：整合复杂度分流、类型边界、首次编辑经济性、沙箱编排与有界清理；示例不表示已部署。

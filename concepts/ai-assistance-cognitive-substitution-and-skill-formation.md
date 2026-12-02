@@ -1,7 +1,7 @@
 ---
 title: AI Assistance, Cognitive Substitution, and Skill Formation
 created: 2026-08-04
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, llm, research, workflow, governance]
 sources:
@@ -41,6 +41,8 @@ verified_at: 2026-11-02
 持续使用 Agent 时，还需区分“脱离工具的独立能力”与“借助工具仍能重建理解并为结果负责”：后者不能证明技能已学会，前者也不是低风险自动化的普遍前提。
 
 它补充 [[ai-assumption-challenger-before-execution]] 的角色设计、[[ai-agent-human-outcome-design-principle]] 的人类结果边界，以及 [[dijkstra-ai-programming-formalization]] 对独立工程判断和认知负债的讨论；本页负责人的能力形成、理解与判断权，工程审查的证据和吞吐边界见 [[ai-code-review-governance-and-convergence]]。
+
+章节路由：`Core distinction: performance is not learning` · `Four modes of assistance` · `一手实证锚点：从撤除后负迁移、编程技能折损到自动化偏差` · `Withdrawal and contribution tests` · `持续委派中的理解所有权：按需重建，而非默认接受` · `Fluency is not cognitive authorship` · `Practical implications by context` · `What not to overgeneralize` · `Layer boundary` · `Relations`
 
 ## Core distinction: performance is not learning
 

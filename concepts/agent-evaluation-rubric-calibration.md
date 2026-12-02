@@ -1,7 +1,7 @@
 ---
 title: Agent Evaluation Rubric Calibration
 created: 2026-07-31
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, evaluation, validation, harness, workflow]
 sources: [raw/articles/langchain-similarweb-long-form-agent-report-evaluation-2026-07-29.md, raw/articles/motherduck-jev-analytics-use-cases-2026-10-06.md, raw/articles/langchain-human-insight-strategic-advantage-agents.md, https://arxiv.org/abs/2306.05685, https://arxiv.org/abs/2301.09633, https://arxiv.org/abs/2605.06939, https://machinelearningmastery.com/the-complete-guide-to-llm-evaluation/, https://arxiv.org/abs/2601.08654, https://arxiv.org/abs/2601.04171, https://arxiv.org/abs/2605.18261]
@@ -20,6 +20,8 @@ verified_at: 2026-11-02
 Agent 评测器本身也是需要调试的测量系统。聚合分数只能指出“哪里可能变化”，不能单独证明真实回归；当分数、逐项评语、人工复核或 Trace 互相冲突时，应先校准 Rubric，再修改 Agent。
 
 本页提炼自 [[langchain-similarweb-long-form-agent-report-evaluation-2026-07-29]]，并与 [[production-ai-agent-evaluation-framework]] 和 [[agent-failure-closed-loop-evaluation]] 衔接。
+
+章节路由：`Match the evaluator to the output shape` · `评分器选择与可审计 Rubric` · `Treat the score as a diagnostic pointer` · `Audit the ruler before changing the Agent` · `Efficiency rubric must respect the execution contract` · `Turn expert review into reusable evaluation data` · `Calibration loop` · `Evidence boundary` · `AI Agent mapping` · `Relations`
 
 ## Match the evaluator to the output shape
 

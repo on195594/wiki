@@ -1,7 +1,7 @@
 ---
 title: AI Agent Workflow Formalization Principles
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, llm, workflow, decision, note, skills, governance]
 sources: [raw/articles/dijkstra-ewd667-natural-language-programming-1978.md, raw/articles/arixzone-dijkstra-ai-programming-2026-03-31.md, raw/articles/towardsdatascience-vibe-coding-spec-driven-development-2026-05-12.md, raw/articles/addyosmani-agent-skills-2026-05-03.md, raw/articles/langchain-interpreter-skills-2026-05-30.md, raw/articles/kdnuggets-specification-engineering-2026-08-10.md, raw/articles/towardsdatascience-right-problem-agentic-ai-2026-09-03.md, docs:https://github.blog/ai-and-ml/github-copilot/when-chat-is-the-wrong-ui/, raw/articles/aymannadeem-plan-mode-is-dead-2026-09-24.md, raw/articles/thenewstack-kill-code-review-theater-2026-09-30.md, docs:https://www.oreilly.com/radar/code-review-after-code-gets-cheap/, raw/articles/claude-dev-solving-code-review-at-anthropic-2026-10-15.md, https://arxiv.org/abs/2307.09702, https://www.inf.unibz.it/~franconi/teaching/2006/kbdb/Codd72a.pdf, https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf]
@@ -22,6 +22,8 @@ verified_at: 2026-11-02
 AI Agent 不应把对话本身当作最终控制面，而应不断把模糊意图压缩为 spec、检查清单、测试、结构化知识和可执行约束。
 自动检查通过不能替代团队对目标、关键决策和系统的共享理解；必要的决策理由与责任边界仍应保留在项目既有载体中。
 审查以需求与实现的双向追溯核对行为漂移，以断言和当前修订的证据检验测试，结合前置自验证、审查收敛控制与快速回滚，按影响半径与错误的可逆性分级投入人类注意力，并以回滚与事故率作为护栏。
+
+章节路由：`Principle 1: language is for intent, not for final control` · `Principle 2: prefer narrow interfaces` · `Principle 2.5: durable projects need a spec source of truth` · `Principle 2.6: specification is an agreement, not an eight-field ritual` · `Principle 3: formal artifacts are the real memory of work` · `Principle 4: verification is mandatory` · `Principle 5: use AI to reduce the cost of formalization` · `Principle 6: context should be compressed, not endlessly widened` · `Principle 7: skills should be executable workflows, not explanatory prose` · `Principle 8: let the model route, let deterministic code execute` · `Practical rules for AI Agent` · `Concrete mapping inside AI Agent` · `Takeaway` · `Relations`
 
 ## Principle 1: language is for intent, not for final control
 自然语言适合表达目标、背景、偏好和方向。

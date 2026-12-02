@@ -1,7 +1,7 @@
 ---
 title: AI Agent Tool Selection Architecture
 created: 2026-07-11
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, mcp, tool, context-engineering, evaluation, workflow]
 sources:
@@ -36,6 +36,8 @@ verified_at: 2026-11-02
 AI Agent 的工具选择不是“把所有工具交给模型后让它自己决定”，而是一个分层控制问题：先决定本轮是否需要工具，再缩小候选范围，然后选择并执行具体工具，最后对低置信度和失败结果进行回退。工具 Schema 同时也是上下文，因此工具越多、描述越相似，模型的注意力、Token 成本和选择难度越可能上升。
 
 本页编译自 Machine Learning Mastery 的 [[machinelearningmastery-tool-selection-ai-agents-2026-07-06]]，结合工具可用性与权限边界给出可迁移设计。文章提供的是架构候选和外部实验线索，不是 AI Agent runtime 的直接改造依据。
+
+章节路由：`Discovery precedes availability` · `Four distinct decisions` · `Six controls from the source` · `Training-time acquisition is not runtime tool routing` · `Evidence and limitations` · `AI Agent mapping` · `Minimal evaluation path` · `Adoption boundary` · `Relations`
 
 ## Discovery precedes availability
 

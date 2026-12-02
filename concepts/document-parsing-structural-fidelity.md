@@ -1,7 +1,7 @@
 ---
 title: 文档解析的结构保真与中间表示
 created: 2026-10-09
-updated: 2026-11-30
+updated: 2026-12-02
 type: concept
 tags: [llm, architecture, content-engineering, verification, structured-output]
 sources: [raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, docs:https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol, docs:https://www.parseprotocol.com/, https://epubs.siam.org/doi/10.1137/0218082, https://arxiv.org/abs/1911.10683]
@@ -20,6 +20,8 @@ volatility: low
 **表格验收先查归属，再查数值。** 跨列表头展平后，金额可能一分不差，却被放到了错误的年份。回到原表，沿所选单元格核对表头、单位和脚注；用 HTML `colspan` 表达合并表头，也不能省掉这一步。
 
 本页基于 LlamaIndex 的 [[llamaindex-markdown-is-all-you-need-2026-10-08]] 和 [Document Parsing Protocol（DPP）介绍](https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol)，适用于 PDF 入库、文档搜索、RAG 和字段抽取的表示选择与质量检查。Markdown 可作为正文的实用起点，复杂表格可补充 HTML，应用字段可用 JSON，视觉信息及溯源需求则按需保留图片、页码与坐标；这不是产品选型或统一格式的强制要求。
+
+章节路由：`失败机制：内容留下了，关系丢失了` · `格式按职责分工` · `何时需要独立中间层` · `最小质量检查` · `解析裁决与评估参考：DPP` · `证据与采用边界` · `Relations` · `Related`
 
 ## 失败机制：内容留下了，关系丢失了
 

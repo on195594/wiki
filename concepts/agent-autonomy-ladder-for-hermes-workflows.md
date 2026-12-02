@@ -1,7 +1,7 @@
 ---
 title: Agent Autonomy Ladder for AI Agent Workflows
 created: 2026-07-01
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, workflow, orchestration, multi-agent, subagent, governance]
 sources:
@@ -33,6 +33,8 @@ verified_at: 2026-11-02
 AI Agent 不应把“是否使用 agent”当成二元选择。更稳定的问题是：**这个任务应该给模型多少控制流自主权？** Machine Learning Mastery 的文章 [[machinelearningmastery-agentic-workflow-vs-autonomous-agent-2026-07-01]] 把 agentic workflow 与 autonomous agent 的分界归结为控制流归属：路径是人类在设计时写死，还是模型在运行时根据观察动态决定。
 
 这页把该光谱翻译为 AI Agent 的调度规则：从确定性 workflow、LLM 编排 workflow、受限 reactive loop，到 bounded multi-agent。自主度越高，越需要强验证、成本上限、权限边界、父级验收和人工确认点。
+
+章节路由：`Core distinction` · `AI Agent autonomy lanes` · `Failure case: plausible completion without semantic correctness` · `Promotion guidance` · `Operating rules` · `Relations`
 
 ## Core distinction
 

@@ -1,7 +1,7 @@
 ---
 title: Loop Engineering for AI Agent Workflows
 created: 2026-06-10
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, ai-coding, workflow, automation, subagent, orchestration, closeout]
 sources:
@@ -28,6 +28,8 @@ verified_at: 2026-11-02
 ## Summary
 
 Loop engineering 是把 coding agent 从“一轮 prompt → 一轮回答”的交互，提升为可审计的工作闭环：发现任务、隔离执行、验证结果、记录状态，并决定下一步。对 AI Agent 来说，它不是立即新增 cron/daemon/runtime 的理由，而是按目标宿主已有的委派、方法、产物记录与工作区能力组织验证闭环；缺少子代理时可由单 Agent 与工具顺序完成。
+
+章节路由：`Durable principle` · `Task-level efficiency evidence` · `Minimal executable landing` · `Deterministic dispatcher inside bounded loops` · `从一个可复现缺陷验证交付闭环` · `Source idea` · `LangChain loop-stack extension` · `Article-summary workflow application` · `AI Agent mapping` · `Adoption rule` · `Operating rules` · `[推论] 参数化编码工作流与循环控制裁决矩阵（L_auto / E_first / V_loop / ρ_rev）` · `What not to promote` · `Relations`
 
 ## Durable principle
 

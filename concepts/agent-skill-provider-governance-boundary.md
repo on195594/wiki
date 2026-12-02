@@ -1,7 +1,7 @@
 ---
 title: Agent Skill Provider Governance Boundary
 created: 2026-05-25
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, skills, governance, architecture]
 sources:
@@ -28,6 +28,8 @@ verified_at: 2026-11-02
 Agent skill 系统的长期价值不在于把所有技能塞进同一个目录，而在于把多种物理形态统一到一个可治理的 provider 抽象下。文件技能（file-based）、类封装技能（class-based）和运行时内联技能（inline/code-defined）可以共享发现、组合、过滤、去重与执行入口；但进入统一注册池前，必须先定义**命名空间优先级、最小暴露白名单、静态门控与动态逐次参数授权分离、沙箱隔离和审计边界**。
 
 这页把 Microsoft Dev Blogs 的 Agent Framework Python Skills 文章 [[microsoft-devblogs-agent-skills-python-provider-2026-05-24]] 与 [Agent Skills 开放规范](https://agentskills.io/specification)、系统安全中的**最小权限/最小权威原则（PoLP / PoLA）**及**困惑副手（Confused Deputy）**实证研究（[Cosmonic PoLA](https://cosmonic.com/docs/platform-concepts/principle-of-least-authority/)、[Mellafe Zuvic 2026 (`arXiv:2606.28679v1`)](https://arxiv.org/html/2606.28679v1)）编译为 AI Agent 可复用的治理原则。它连接 [[hermes-context-layer-operating-rules]]、[[hermes-memory-skills-wiki-boundaries]]、[[hermes-skill-refactoring-methodology]] 和 [[typed-ai-agent-boundaries]]。
+
+章节路由：`Durable principle` · `理论与安全根基：多源组合代数、最小权威原则（PoLA）与困惑副手防御` · `Governance boundary` · `What to preserve from the source` · `What not to promote` · `[推论] Skill Provider 接入与安全治理四步检查表` · `Relations`
 
 ## Durable principle
 

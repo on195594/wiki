@@ -1,7 +1,7 @@
 ---
 title: AI Coding Agent Workflow Types
 created: 2026-04-30
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, ai-coding, workflow, tool, deployment, governance]
 sources:
@@ -34,6 +34,8 @@ verified_at: 2026-11-02
 ## Summary
 
 AI coding agent 的选型不应先按品牌判断，而应先按交互模式判断（[[realpython-ai-coding-agents-four-workflow-types-2026-04-29]]）：IDE、Terminal、Pull Request、Cloud 四类工作流分别对应不同的控制方式、执行环境、自主程度和风险边界。这个分类补充了 [[codex-agent-workflow-layering]] 和 [[hermes-agent-workflow-layering-and-adoption-order]]：后者回答“agent 工作流内部应如何分层”，本页回答“当前任务该放在哪种 agent 交互模式里执行”。
+
+章节路由：`Core thesis` · `Collaboration loop and human review gate` · `AI-Native SDLC artifact chain and bottleneck shift` · `Empirical productivity boundaries and 2025–2026 benchmark cliffs` · `Four workflow types` · `Product categories blur` · `Decision rules` · `AI Agent interpretation` · `Anti-patterns` · `Relation to existing wiki pages` · `Relations`
 
 ## Core thesis
 

@@ -1,7 +1,7 @@
 ---
 title: Agent 部署前结构回归与工具轨迹调试
 created: 2026-11-04
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, mcp, evaluation, validation, debugging, harness, workflow, monitoring]
 sources:
@@ -43,6 +43,8 @@ review_by: 2027-01-17
 ## Summary
 
 本页是 [[production-ai-agent-evaluation-framework]] 的子主题，聚焦部署前与异常排障阶段的**可归因证据检查**：把单次工具调用拆成六步可独立定位的调试证据链（[[towardsdatascience-tool-calling-agent-debugging-2026-08-06]]），对齐 [OpenTelemetry GenAI 语义约定](https://github.com/open-telemetry/semantic-conventions-genai)的跨进程/MCP 带外追踪与隐私载荷门禁（`T_otel`），把编排层风险压成区分确定性零出站回放与 HTTP 200 静默截断混沌探针的结构回归矩阵（[[machinelearningmastery-agent-regression-tests-2026-08-17]]），并区分检索上下文引发的决策数值变化与有独立真实值支持的质量增益（[[nature-rag-multi-agent-structural-health-monitoring-2026-10-15]]）。
+
+章节路由：`1. 工具调用六步调试证据链` · `2. 部署前结构回归探针矩阵与混沌故障注入` · `3. RAG 决策敏感性不等于质量增益` · `Relations`
 
 ## 1. 工具调用六步调试证据链
 

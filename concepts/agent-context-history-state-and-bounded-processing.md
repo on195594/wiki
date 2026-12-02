@@ -1,7 +1,7 @@
 ---
 title: Agent Context — History, State and Bounded Processing
 created: 2026-10-17
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
@@ -38,6 +38,8 @@ aliases: [agent-context-history-state, bounded-context-processing, 上下文历�
 ## Summary
 
 本页是 [[agent-context-engineering]] 的子主题，处理“随执行推进而增长的上下文”：消息历史、运行状态、轨迹压缩原语、子代理交接和专用模型的有界加工。核心结论是：历史是有损且随任务变化的动态面，应按任务主导负载（工具观察密集 vs. 稀疏多跳线索 vs. 闭合程序态）选择入窗前裁剪、观察掩码、轨迹折叠或经校验的状态补丁，完整轨迹留在外部证据层可寻址回读。静态上下文面（system prompt、tools、examples）见 [[agent-context-prompt-tools-and-examples]]。
+
+章节路由：`Message history and state: dynamic, lossy, and task-scoped` · `子代理交接：因果延续与独立判断（Subagent Handoff）` · `专用模型承担有界上下文加工` · `Relations`
 
 ## Message history and state: dynamic, lossy, and task-scoped
 

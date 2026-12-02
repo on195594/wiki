@@ -1,7 +1,7 @@
 ---
 title: AI Agent Skill Refactoring Methodology
 created: 2026-05-15
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, skills, workflow, governance, verification, ai-coding, subagent]
 sources: [raw/articles/claude-warp-self-improving-agent-skills-2026-08-26.md, raw/papers/arxiv-2608-26263-skill-state.md, raw/papers/arxiv-2608-27454-wikiskill.md, concepts/agent-self-validation-loops.md, concepts/subagent-orchestration-patterns.md, docs:https://hermes-agent.nousresearch.com/docs, docs:https://agentskills.io/specification, https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf, https://blog.acolyer.org/2016/09/05/on-the-criteria-to-be-used-in-decomposing-systems-into-modules/, https://www.nngroup.com/articles/progressive-disclosure/]
@@ -20,6 +20,8 @@ verified_at: 2026-11-02
 Skill 重构不应从大重写或按执行流程图机械切分文件开始。应先明确单一职责、触发与跳过条件、硬安全线、合法例外和验证契约；主 `SKILL.md` 只保留执行时必须看到的稳定主契约，高波动的领域细节、脚本和长案例按**信息隐藏（Information Hiding）**与**渐进式披露（Progressive Disclosure）**下沉到单跳可达的 `references/` 与 `scripts/`。
 
 证据边界：本页综合公开的 Skill 演化与状态治理材料（[[claude-warp-self-improving-agent-skills-2026-08-26]]、[[arxiv-2608-26263-skill-state]]、[[arxiv-2608-27454-wikiskill]]）、[Agent Skills 开放规范](https://agentskills.io/specification) 以及软件工程模块化与交互设计一手文献（[Parnas 1972](https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf)、[Nielsen 2006](https://www.nngroup.com/articles/progressive-disclosure/)）。它没有公开基准证明某种目录结构必然提高所有任务成功率，也不表示任何本地 Skill 已按此改造、审查或发布。Skill 格式、加载及执行命令应以目标宿主为准；`SKILL.md` / `references/` / `scripts/` 是常见文件式实例，不是所有 Agent 的必要接口。
+
+章节路由：`理论与工程根基：信息隐藏、三层渐进式披露与程序—状态解耦` · `When this method applies` · `Phase 0: Read-only baseline` · `Phase 1: Tighten the main contract` · `Phase 2: Move conditional detail behind discoverable routes` · `Phase 3: Preserve behavioral evidence` · `Phase 4: Bounded review and convergence` · `[推论] Skill 重构四维诊断矩阵（I_hide / D_disc / S_sep / V_reg）` · `Reusable checklist` · `Anti-patterns` · `Takeaway` · `Relations`
 
 ## 理论与工程根基：信息隐藏、三层渐进式披露与程序—状态解耦
 

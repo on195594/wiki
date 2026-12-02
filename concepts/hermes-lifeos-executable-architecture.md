@@ -1,7 +1,7 @@
 ---
 title: AI Agent LifeOS Executable Architecture
 created: 2026-04-21
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, lifeos, architecture, workflow, governance, model-profiles]
 sources: [concepts/companyos-to-lifeos-filesystem-philosophy.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-memory-skills-wiki-boundaries.md, docs:https://hermes-agent.nousresearch.com/docs, https://www.infraculture.org/2020-09-10-text-notes-architecture-of-complexity/, https://pages.gseis.ucla.edu/faculty/agre/simon.html, https://9p.io/sys/doc/names.html]
@@ -18,6 +18,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页将“LifeOS 统一语义层在上、AI Agent 执行原语在下、独立 `profile` 仅承担高摩擦运行时隔离”整理为可移植的参考架构。它规定各层职责、越界禁令、渐进式演进顺序（Phase 0–5）与验收判据，不表示任何具体 AI Agent 实例已按此部署或默认启用相关外部连接。
+
+章节路由：`能力与术语边界` · `理论与系统根基：近可分解系统、快慢时间尺度解耦与稳定中间形态` · `核心架构决策` · `分层边界契约摘要` · `参考部署形态（合成示例）` · `分阶段演进路径（Phase 0–5：基于稳定中间形态构建）` · `运行与治理策略` · `架构健康度与退化信号` · `Relations`
 
 ## 能力与术语边界
 

@@ -1,7 +1,7 @@
 ---
 title: Wiki 知识新鲜度与断言证据绑定
 created: 2026-08-26
-updated: 2026-11-29
+updated: 2026-12-02
 type: concept
 tags: [agent, knowledge-base, memory, verification, architecture, workflow]
 sources: [raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, repository:_meta/catalog.json, concepts/hermes-knowledge-architecture.md, concepts/hermes-memory-skills-wiki-boundaries.md, https://arxiv.org/abs/2305.14251, https://arxiv.org/abs/2305.14627]
@@ -18,6 +18,8 @@ verified_at: 2026-11-02
 ## Summary
 
 外部来源沉淀到 AI Agent Wiki 后，不应只记录“页面来自哪里”，还应尽可能让重要结论回到具体来源，并区分来源事实、AI Agent 推论和待确认内容。OpenWiki（[[langchain-self-correcting-memory-openwiki-2026-08-26]]、[[langchain-agent-memory-openwiki-graphs-2026-10-28]]）提供了两个核心启发：其一，知识维护应将重要结论绑定到具体证据并在来源行变化时触发复查；其二，编译后的知识页负责领域关系综合，而显式类型化边负责稳定证据导航。AI Agent 采用现有的 `sources`、正文具体来源链接、规范 `## Relations`、可选 `volatility/verified_at/review_by`、`updated` 和 `[推论]` 表达这两层职责，不照搬 OpenWiki 的 claims 状态机或图运行时。
+
+章节路由：`可迁移原则` · `知识综合与证据导航` · `AI Agent 适用边界` · `建议的页面实践` · `当前规则与历史边界` · `Relations` · `Related`
 
 ## 可迁移原则
 

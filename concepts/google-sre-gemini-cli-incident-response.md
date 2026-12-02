@@ -1,7 +1,7 @@
 ---
 title: Google SRE Gemini CLI Incident Response Pattern
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, mcp, workflow, tool, research, devops, monitoring]
 sources:
@@ -49,6 +49,8 @@ verified_at: 2026-11-02
 本页以 Google Cloud 公开工程案例（[[google-sre-gemini-cli-outages-2026-01-22]]）为起点，结合 Google SRE 官方手册（[事故管理](https://sre.google/sre-book/managing-incidents/)、[消除琐事](https://sre.google/sre-book/eliminating-toil/)、[SLO 燃烧率告警](https://sre.google/workbook/alerting-on-slos/)、[无责复盘实践](https://sre.google/workbook/postmortem-culture/)）、大规模云服务故障实证与认知系统工程原典，提炼受控 AI Agent 接入生产事故响应的可迁移模式：**AI 在高压故障中的最佳位置不是全自动接管生产控制面，而是作为受策略、窄工具与人类枢轴审批约束的流程加速器——通过确定性遥测下推压缩诊断耗时（$T_{\text{triage}}$），在闭集通用缓解动作（Generic Mitigations）中先止血再追根因，并以持续负载浸泡回读（$G_{\text{soak}}$）与结构化复盘闭环消除次生级联故障。**
 
 任意 Agent 接入生产运维时的跨系统能力基准与安全职责裁决见横向对比页 [[hermes-vs-google-sre-agentic-incident-response]]。
+
+章节路由：`1. 事故响应目标：先止血（Mitigate First）与 MTTM 延迟分解` · `2. 生产故障致因实证与朴素时序相关陷阱` · `3. 遥测上下文爆炸与确定性查询下推（Q_push）` · `4. 闭集通用缓解、人机协同边界与复盘治理` · `5. 可迁移落地清单（Practical Checklist）` · `证据边界与适用限制` · `Relations`
 
 ## 1. 事故响应目标：先止血（Mitigate First）与 MTTM 延迟分解
 

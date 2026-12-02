@@ -1,7 +1,7 @@
 ---
 title: AI Code Review Governance, Traceability, and Convergence
 created: 2026-11-02
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, ai-coding, workflow, governance, verification, evaluation]
 sources:
@@ -46,6 +46,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页作为 [[hermes-ai-workflow-formalization-principles]]（Principle 4）的子主题，解决 AI 编程的代码激增下如何避免“形式化走过场（review theater）”与“Agent 互审死循环”：以需求—实现双向追溯识别行为偏移，以断言有效性与影响半径分配人工审查深度，并用前置自验证、共识降噪、风险分级审批、三轮收敛上限与快速回滚构建防线，以**回滚率与事故率不上升**作为硬护栏。
+
+章节路由：`1. 自动验证不替代共享理解：保留决策、讨论与责任` · `2. 以双向追溯、测试有效性与影响半径决定审查深度` · `3. 分层防线、风险分级审批与审查收敛：以回滚率约束人类注意力` · `4. 先读证据，并让生成吞吐服从可承担责任的处理能力` · `5. 全页证据与采用边界` · `Relations`
 
 ## 1. 自动验证不替代共享理解：保留决策、讨论与责任
 

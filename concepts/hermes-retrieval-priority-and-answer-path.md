@@ -1,7 +1,7 @@
 ---
 title: AI Agent Retrieval Priority and Answer Path
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, knowledge-base, workflow, tool, configuration]
 sources: [repository:SCHEMA.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
@@ -20,6 +20,8 @@ verified_at: 2026-11-02
 核心原则是 freshness-qualified wiki first：先检查知识是否适用于当前问题，再复用；实时事实优先当前证据，有写入授权才回写。
 
 以下 memory、skills 和历史检索只在宿主实际提供且与问题相关时使用；缺少能力直接跳过。顺序是知识检索参考，不覆盖用户请求、项目规则或工具权限。人类可通过编辑器的搜索与反向链接检查来源和关系；Agent 可使用下述只读脚本，核验范围相同。
+
+章节路由：`Priority order` · `Why this order` · `Answer path` · `Freshness Gate（canonical Agent 契约）` · `Path by question type` · `Relationship with boundaries` · `Write-back rule` · `Anti-patterns` · `Practical checklist` · `Canonical loop` · `Relations`
 
 ## Priority order
 默认优先级如下：

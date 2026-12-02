@@ -1,7 +1,7 @@
 ---
 title: AI Agent Python Engineering Capability Checklist
 created: 2026-06-16
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, tool, ai-coding, workflow, governance, optimization, architecture, validation, pydantic, typed-boundary]
 sources:
@@ -49,6 +49,8 @@ verified_at: 2026-11-02
 AI Agent 执行 Python 工程任务时，应按输入规模、资源生命周期与并发失败语义选型：在外部入口执行递归严格解析（`S_strict`），以有界屏蔽清理与队列背压（`C_cancel`）收紧异步及自由线程边界，坚持先测量后优化，并按真实变更压力选择最小抽象边界。
 
 本页整合 [[machinelearningmastery-python-concepts-ai-engineer-2026-06-12]]、[[realpython-python-performance-optimization-guide-2026-10-21]] 与 [[kdnuggets-advanced-python-design-patterns-for-data-scientists]]，并对照 Python 3.13–3.15 官方文档、PEP 规范与 Pydantic v2 文档补齐运行时不变量。
+
+章节路由：`Core principle` · `Durable units from the article` · `AI Agent 落地矩阵与晋升检查清单` · `适用边界与非目标` · `Relations`
 
 ## Core principle
 

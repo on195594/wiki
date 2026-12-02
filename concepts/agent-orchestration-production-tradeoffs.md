@@ -1,7 +1,7 @@
 ---
 title: Agent Orchestration Production Tradeoffs
 created: 2026-05-07
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, multi-agent, orchestration, architecture, evaluation, workflow, governance]
 sources:
@@ -33,6 +33,8 @@ verified_at: 2026-11-02
 Agent orchestration should be selected by the workload's dominant constraint: cost/scale, latency, balanced production control, or high-stakes accuracy. The reusable rule is: start with the least complex pattern that can meet the workload, add hierarchy only when routing and selective escalation matter, and add reflexive verification only when error cost is high enough to justify extra latency and cost.
 
 This page synthesizes AlphaSignal's 2026 article [[alphasignal-agent-orchestration-patterns-2026-05-05]] and connects it with [[subagent-orchestration-patterns]], [[agent-self-validation-loops]], and [[hermes-context-layer-operating-rules]].
+
+章节路由：`Core pattern` · `Language-native durable execution before platform orchestration` · `Four production orchestration patterns` · `Benchmark claims to preserve（历史参考口径：2024 代际模型）` · `Conversation programming is one orchestration abstraction` · `AI Agent mapping` · `Operating rules for future AI Agent workflows` · `What this adds to the existing wiki` · `Limits` · `Relations`
 
 ## Core pattern
 

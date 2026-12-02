@@ -1,7 +1,7 @@
 ---
 title: Software Engineering Laws — Architecture
 created: 2026-08-10
-updated: 2026-11-29
+updated: 2026-12-02
 type: concept
 tags: [research, architecture, decision, networking]
 sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/cap-theorem.md, raw/articles/laws-of-software-engineering/fallacies-of-distributed-computing.md, raw/articles/laws-of-software-engineering/galls-law.md, raw/articles/laws-of-software-engineering/hyrums-law.md, raw/articles/laws-of-software-engineering/law-of-leaky-abstractions.md, raw/articles/laws-of-software-engineering/law-of-unintended-consequences.md, raw/articles/laws-of-software-engineering/second-system-effect.md, raw/articles/laws-of-software-engineering/teslers-law.md, raw/articles/laws-of-software-engineering/zawinskis-law.md, docs:https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k, docs:https://www.hyrumslaw.com/, docs:https://devblogs.microsoft.com/dotnet/ai-cross-platform-decision-matrix/]
@@ -16,6 +16,8 @@ aliases: [se-laws-architecture, architecture-engineering-laws, 软件工程架�
 ## Summary
 
 本页汇集 9 条 Architecture 类法则，用于识别分布式系统约束、复杂系统演化、接口兼容风险、抽象泄漏、复杂性分配与功能膨胀。它们主要是设计和评审中的经验性检查工具，不是能够脱离上下文直接执行的强制规则。
+
+章节路由：`使用边界` · `法则记录` · `类别内关系` · `使用方法` · `Relations`
 
 ## 使用边界
 

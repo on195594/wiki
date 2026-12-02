@@ -1,7 +1,7 @@
 ---
 title: Software Engineering Laws — Decisions
 created: 2026-08-10
-updated: 2026-11-29
+updated: 2026-12-02
 type: concept
 tags: [research, architecture, decision]
 sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/confirmation-bias.md, raw/articles/laws-of-software-engineering/cunninghams-law.md, raw/articles/laws-of-software-engineering/dunning-kruger-effect.md, raw/articles/laws-of-software-engineering/first-principles-thinking.md, raw/articles/laws-of-software-engineering/hanlons-razor.md, raw/articles/laws-of-software-engineering/hype-cycle-amaras-law.md, raw/articles/laws-of-software-engineering/inversion.md, raw/articles/laws-of-software-engineering/lindy-effect.md, raw/articles/laws-of-software-engineering/map-is-not-the-territory.md, raw/articles/laws-of-software-engineering/occams-razor.md, raw/articles/laws-of-software-engineering/pareto-principle.md, raw/articles/laws-of-software-engineering/sunk-cost-fallacy.md, docs:https://pages.ucsd.edu/~mckenzie/nickersonConfirmationBias.pdf, docs:https://pubmed.ncbi.nlm.nih.gov/10626367/, docs:https://gwern.net/doc/iq/2020-gignac.pdf, docs:https://ideas.repec.org/a/eee/phsmap/v486y2017icp797-805.html, docs:https://www.inference.org.uk/mackay/itprnn/ps/343.355.pdf, docs:https://scholars.duke.edu/display/pub652753]
@@ -16,6 +16,8 @@ aliases: [se-laws-decisions, decision-engineering-laws, 软件工程决策与认
 ## Summary
 
 本页整理 [来源总索引](../../raw/articles/laws-of-software-engineering/index.md) 中 12 条与判断偏差、问题分析、技术选择和资源配置有关的经验法则，并将其转化为可在 [[software-engineering-laws-decision-map]] 中检索的评审问题。
+
+章节路由：`使用边界` · `法则记录` · `类别内关系` · `使用方法` · `Relations`
 
 ## 使用边界
 

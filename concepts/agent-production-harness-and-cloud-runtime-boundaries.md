@@ -1,7 +1,7 @@
 ---
 title: Agent 生产级 Harness 与云端运行时边界
 created: 2026-11-02
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, harness, lifecycle, deployment, orchestration, governance, verification, linux]
 sources:
@@ -55,6 +55,8 @@ aliases: [production-agent-harness, cloud-agent-runtime-boundaries, harness-exec
 2. **共享定义与薄宿主分离**：指令、工具、权限与生命周期收敛于单一 factory，由 CLI、托管服务与评测器作为薄宿主消费。
 3. **长程运行时与沙箱计算分离（`I_idem`）**：逐一核对意图提交、外部副作用、结果确认、重试身份与代际隔离五个故障窗口，以预落盘幂等键与崩溃对账约束跨系统写操作。
 4. **Agent-as-Code 与 PR 控制面**：prompt、工具列表与配置变更全量纳入 Git 与人工 PR 审批，禁止模型在线直接改写生产规则。
+
+章节路由：`1. Harness 作为有状态执行边界` · `2. 共享 Agent 定义与薄宿主分层` · `3. 云端长程 Agent：运行时与计算机分离及故障窗口` · `4. Agent-as-Code 与 PR 变更控制面` · `5. 证据边界与适用限制` · `Relations`
 
 ## 1. Harness 作为有状态执行边界
 

@@ -1,7 +1,7 @@
 ---
 title: Agent Skill Governance and Reversible Skill State
 created: 2026-10-17
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, lifecycle]
 sources:
@@ -29,6 +29,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页是 [[agent-experience-consolidation-loops]] 的子主题，回答“经验变成 Skill 之后怎么治理”。核心结论：Skill 的价值主要来自把噪声经验压缩成程序锚点，但“被命中、被应用、任务成功”是不同指标；Skill 库应是可审计的状态机而非 append-only 目录；回滚候选 Skill 不等于删除证据与被拒绝的理由；声称可迁移时要按 `Skill × model × harness × tool environment` 复验。知识演化与元技能见 [[agent-knowledge-evolution-and-meta-skills]]。
+
+章节路由：`Treat Skills as governed procedural assets` · `Separate persistent knowledge from reversible Skill state` · `Evaluation boundary for evolving knowledge` · `Relations`
 
 ## Treat Skills as governed procedural assets
 

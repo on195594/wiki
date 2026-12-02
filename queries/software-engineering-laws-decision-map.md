@@ -1,7 +1,7 @@
 ---
 title: Software Engineering Laws Decision Map
 created: 2026-08-10
-updated: 2026-12-01
+updated: 2026-12-02
 type: query
 tags: [research, architecture, decision]
 sources: [raw/articles/laws-of-software-engineering/source-notice.txt, concepts/software-engineering-laws/software-engineering-laws-architecture.md, concepts/software-engineering-laws/software-engineering-laws-teams.md, concepts/software-engineering-laws/software-engineering-laws-planning.md, concepts/software-engineering-laws/software-engineering-laws-quality.md, concepts/software-engineering-laws/software-engineering-laws-scale.md, concepts/software-engineering-laws/software-engineering-laws-design.md, concepts/software-engineering-laws/software-engineering-laws-decisions.md]
@@ -16,6 +16,8 @@ aliases: [se-laws-decision-map, software-laws-index, 软件工程法则问题决
 ## Summary
 
 本页把七个类别中的 56 条软件工程法则组织为面向评审的检索入口，帮助从具体问题定位相关法则、检查问题与适用边界。所有法则都是评审启发式，不是自动裁决器；最终判断仍须依据当前需求、运行证据、故障模型和团队约束。
+
+章节路由：`使用边界` · `快速决策入口` · `完整 56 条入口` · `跨类别张力` · `AI Agent 使用方式` · `Relations`
 
 ## 使用边界
 

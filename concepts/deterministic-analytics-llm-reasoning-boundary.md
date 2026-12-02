@@ -1,7 +1,7 @@
 ---
 title: Deterministic Analytics and LLM Reasoning Boundary
 created: 2026-05-25
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, llm, architecture, structured-output, verification, typed-boundary]
 sources:
@@ -44,6 +44,8 @@ AI 分析系统应把概率性语义判断和确定性数据分析（确定性�
 - **规约驱动确定性执行**（[[towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22]]）：**自然语言问题 → 语义映射与结构化分析规约 → 确定性执行器 → LLM 解释层**。
 - **自由文本有界分类落表**（[[motherduck-jev-for-analytics-2026-09-29]]、[[motherduck-jev-analytics-use-cases-2026-10-06]]）：**规则初筛与含逃生标签候选集 → 概率性分类与置信度分流复核 → 确定性聚合与人工标注抽样纠偏**。
 - **固定粒度与多受众语义层**（[[towardsdatascience-report-100-clients-one-semantic-model-2026-11-05]]）：**单一事实表固定粒度 + 指标公式与受众命名解耦 + 满足可加性与可汇总性前提的比率重聚 + 缺失输入缺口披露**。
+
+章节路由：`Core pattern` · `自由文本的有界语义分类：概率性加工，确定性聚合` · `多模态对齐与多受众语义层的可汇总性契约` · `五维架构裁决矩阵` · `Relations`
 
 ## Core pattern
 

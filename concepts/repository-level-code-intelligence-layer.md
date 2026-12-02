@@ -1,7 +1,7 @@
 ---
 title: Repository-Level Code Intelligence Layer
 created: 2026-05-17
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [ai-coding, architecture, workflow, context-engineering, agent, project]
 sources: [raw/articles/marktechpost-repowise-repository-code-intelligence-2026-05-15.md, raw/articles/towardsdatascience-context-compiler-coding-agents-2026-08-01.md, https://arxiv.org/abs/2407.01489, https://aider.chat/2023/10/22/repomap.html, https://aider.chat/docs/repomap.html, https://sourcegraph.com/blog/announcing-scip, https://arxiv.org/abs/2404.05427, https://arxiv.org/abs/2503.09089, https://arxiv.org/abs/2506.15655, https://arxiv.org/abs/2602.11988, https://arxiv.org/abs/2601.20404, https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf]
@@ -20,6 +20,8 @@ verified_at: 2026-11-02
 仓库级代码智能层把代码库从“文件集合”转成可排序、可查询、可验证的工程图谱，为 AI coding agent 提供比全仓扫描更稳定、更低噪音的上下文入口。它的核心不是某个工具，而是按任务复杂度选择**词法检索、句法 AST（Tree-sitter）或编译器语义索引（LSP / SCIP）**，结合结构依赖与版本共变风险排序，再把高密度信号压缩为按需上下文，而非无条件堆砌常驻仓库概览。
 
 这页编译自 [[marktechpost-repowise-repository-code-intelligence-2026-05-15]] 与 [[towardsdatascience-context-compiler-coding-agents-2026-08-01]]，并补充 [[ai-coding-assistant-context-budget-management]]、[[codex-agent-workflow-layering]] 和 [[claude-code-practical-workflow-tips]]：这些页面分别关注上下文预算、agent 工作流分层和 Claude Code 使用方式；本页关注代码仓库本身如何变成可分析、可验证的知识层。
+
+章节路由：`Core principle` · `Task-scoped context compilation` · `代码定位与检索范式对照（实证边界）` · `Repository intelligence layers` · `[推论] 参数化代码智能与上下文治理裁决矩阵（R_loc / P_sym / H_ctx / C_co）` · `AI Agent mapping` · `Relationship to existing concepts` · `What to preserve, what not to preserve` · `Practical checklist` · `Limits` · `Relations`
 
 ## Core principle
 
