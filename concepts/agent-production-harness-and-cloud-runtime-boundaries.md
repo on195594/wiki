@@ -1,7 +1,7 @@
 ---
 title: Agent 生产级 Harness 与云端运行时边界
 created: 2026-11-02
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [agent, harness, lifecycle, deployment, orchestration, governance, verification, linux]
 sources:
@@ -26,6 +26,12 @@ sources:
   - https://restate.dev/vs/temporal
   - https://restate.dev/blog/dealing-with-versioning-in-long-running-agents
   - https://www.dbos.dev/durable-execution
+  - https://www.dbos.dev/blog/dbos-new-features-march-2026
+  - https://www.dbos.dev/blog/whats-new-in-dbos-november-2026
+  - https://developers.cloudflare.com/agents/agent-class/durable-execution/
+  - https://blog.cloudflare.com/faster-agent-sandboxes
+  - https://vercel.com/i/agent-runtime
+  - https://www.anthropic.com/research/managed-agents
   - https://www.vldb.org/cidrdb/2026/consistency-and-correctness-in-data-oriented-workflow-systems.html
   - https://docs.langchain.com/oss/python/langgraph/checkpointers
   - https://docs.langchain.com/oss/javascript/langgraph/checkpointers
@@ -39,9 +45,9 @@ sources:
   - https://arxiv.org/html/2611.20711v1
 status: stable
 volatility: medium
-verified_at: 2026-11-02
-review_by: 2027-01-17
-description: 定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放与图超步检查点对照、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。
+verified_at: 2026-12-03
+review_by: 2027-04-03
+description: 定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。
 aliases: [production-agent-harness, cloud-agent-runtime-boundaries, harness-execution-boundary, 生产级Harness边界, 云端长程运行时恢复]
 ---
 
@@ -66,11 +72,18 @@ Stencil [[stencil-the-harness-playbook-2026-09-05]] 指出，Agent Harness 是�
 - **控制面与执行面分离**：受信任父进程/宿主持有状态、路由、审批、策略与凭据；Worker 与沙箱仅执行带显式超时、取消、资源上限与清理逻辑的有界工作单元。
 - **权威状态回读与最小表面**：UI/日志仅为状态投影，终态与副作用须从最强权威状态回读（见 [[stateful-agent-environments-and-grounded-verification]]）；无明确本地故障与独立验证路径前不预建冗余抽象。
 
-### 1.1 两类有状态持久化范式对照：事件溯源确定性重放 vs. 图超步状态快照（`D_replay`）
+### 1.1 三类有状态持久化范式对照：事件溯源确定性重放 vs. 边缘 Actor 显式检查点 vs. 图超步状态快照（`D_replay`）
 
 1. **事件溯源确定性重放（[Temporal](https://docs.temporal.io/workflow-definition) / [Restate](https://docs.restate.dev/foundations/key-concepts) / [DBOS](https://www.dbos.dev/durable-execution)）**：仅持久化外部非确定性结果日志 $H_{1..t-1} = \langle e_1, \dots, e_{t-1} \rangle$，经确定性折叠 $S_t = \text{FoldL}(f_{\text{det}}, x_0, H_{1..t-1})$ 重建内存态；重放命中历史事件即直接注入结果，混入未封装时钟、随机 UUID、外部读取或 LLM 采样致命令序列失配则抛 `Non-Determinism Error`。
 
-   - **实现取舍**：Temporal 外部集群单次 Event History 硬限 **51,200 事件或 50 MB**（10,240 事件 / 10 MB 告警，并发未决 Activity / 子流 / Signal 上限各 2,000），超长会话须调 [`Continue-As-New`](https://docs.temporal.io/workflow-execution/continue-as-new) 截断重开（[Execution Limits](https://docs.temporal.io/workflow-execution/limits)）；Restate 以内嵌共识日志与 HTTP/2 流将单步持久化 P99 压至 `< 10 ms` 并提供按键串行 Virtual Objects（[Restate vs Temporal](https://restate.dev/vs/temporal)）；DBOS 将检查点与 `@DBOS.transaction()` 合入同一 PostgreSQL 本地 ACID 事务（Stonebraker 等在 [CIDR 2026](https://www.vldb.org/cidrdb/2026/consistency-and-correctness-in-data-oriented-workflow-systems.html) 指出低冲突下物理回退优于 Saga，高并发或长外部步骤仍需 Saga 补偿）。
+   - **实现取舍**：Temporal 外部集群单次 Event History 设有严格硬限（见下方时效边界框），超长会话须调 [`Continue-As-New`](https://docs.temporal.io/workflow-execution/continue-as-new) 截断重开；Restate 以内嵌共识日志与 HTTP/2 流将单步持久化 P99 压至 `< 10 ms` 并提供按键串行 Virtual Objects（[Restate vs Temporal](https://restate.dev/vs/temporal)）；DBOS 将检查点与 `@DBOS.transaction()` 合入同一 PostgreSQL 本地 ACID 事务（Stonebraker 等在 [CIDR 2026](https://www.vldb.org/cidrdb/2026/consistency-and-correctness-in-data-oriented-workflow-systems.html) 指出低冲突下物理回退优于 Saga，高并发或长外部步骤仍需 Saga 补偿），并于 2026 年补齐**工作流热补丁（[DBOS Patching，2026-03-03](https://www.dbos.dev/blog/dbos-new-features-march-2026)）**与**零计算资源挂起（[DBOS Resource-Free Workflow Suspension，2026-11-30](https://www.dbos.dev/blog/whats-new-in-dbos-november-2026)，长等待审批或休眠期间释放全部 CPU/内存占用）**。
+
+> [!volatile]
+> verified_at: 2026-12-03
+> review_by: 2027-03-03
+> source: https://docs.temporal.io/workflow-execution/limits
+>
+> Temporal 外部集群单次 Workflow Execution 的 Event History 硬限为 **51,200 事件或 50 MB**（10,240 事件 / 10 MB 告警，并发未决 Activity / 子流 / Signal 上限各 2,000）。托管云版本配额随平台迭代可能调整，上线长程循环前须复核官方文档。
 
    - **跨版本钉扎防静默语义损坏**：[Restate 2026-03 报告](https://restate.dev/blog/dealing-with-versioning-in-long-running-agents)指出，挂起期间热改工具契约量纲（如风险分 `0–10` 改 `0–100`）会使恢复模型误读旧事件值 `8` 而**不触发重放报错（静默语义损坏）**；生产宜用执行钉扎（[Temporal `PINNED`](https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning) 配 `Continue-As-New` 或不可变端点）替代繁琐代码内 [`patched()`](https://docs.temporal.io/develop/python/workflows/versioning)。
 
@@ -78,11 +91,13 @@ Stencil [[stencil-the-harness-playbook-2026-09-05]] 指出，Agent Harness 是�
 
    - **节点内重放盲区与存储复杂度**：恢复停在超步/节点边界——单节点串联多次外部写操作中途崩溃或 `interrupt()` 会从头重跑前置副作用，须拆节点或用 [`@task`](https://docs.langchain.com/oss/python/langgraph/functional-api) 配幂等键（[Fault Tolerance](https://docs.langchain.com/oss/javascript/langgraph/fault-tolerance)）；每步追加固定大小数据保留 $N$ 步全量快照累计存储 $O(N^2)$，`langgraph>=1.2` 测试版 `DeltaChannel` 增量记录降至 $O(N)$。
 
-| 对照维度 | 事件溯源确定性重放（Temporal / Restate / DBOS） | 图超步状态快照（LangGraph Checkpointer） | `[推论]` 运行时契约 `D_replay` 门禁 |
-| :--- | :--- | :--- | :--- |
-| **最小恢复粒度** | 亚节点级：单个 `Activity` / `ctx.run()` / `@DBOS.step()` | 超步/节点级；多工具写拆节点或套 `@task`；外部写仍须幂等或对账 | 单恢复单元内禁裸串联多个非幂等外部写 |
-| **存储增长与硬限** | $O(N)$；Temporal 硬限 51,200 事件 / 50 MB | 每步追加固定大小数据且保留全部 $N$ 步时，全量快照累计 $O(N^2)$，增量记录 $O(N)$ | 长程循环绑定 `Continue-As-New` 或快照裁剪 |
-| **跨版本演进风险** | 序列变更报 `NonDeterminismError`；量纲热更致静默语义损坏 | 旧快照直跑新图易反序列化失败或语义错位 | 在途运行绑定不可变 `BuildID / SchemaHash`（`PINNED`） |
+3. **边缘 Actor 显式检查点（[Cloudflare Agents Fibers，2026-10-27](https://developers.cloudflare.com/agents/agent-class/durable-execution/)）**：面向 Durable Objects 这类可能因缩容或驱逐随时回收进程的无服务器边缘运行时，由于 JavaScript 闭包无法跨进程序列化，运行时不提供透明事件重放，而是要求开发者显式调用 `ctx.stash(data)` 落盘关键状态，并在实例重建后通过 `onFiberRecovered(ctx)` 钩子手工续接；且 `runFiber()` 默认不提供自动重试，外部调用仍需应用层配合幂等键与补偿。
+
+| 对照维度 | 事件溯源确定性重放（Temporal / Restate / DBOS） | 边缘 Actor 显式检查点（Cloudflare Agents Fibers） | 图超步状态快照（LangGraph Checkpointer） | `[推论]` 运行时契约 `D_replay` 门禁 |
+| :--- | :--- | :--- | :--- | :--- |
+| **最小恢复粒度** | 亚节点级：单个 `Activity` / `ctx.run()` / `@DBOS.step()` | 显式 `ctx.stash(data)` 边界；`runFiber()` 无自动重试 | 超步/节点级；多工具写拆节点或套 `@task`；外部写仍须幂等或对账 | 单恢复单元内禁裸串联多个非幂等外部写 |
+| **存储增长与硬限** | $O(N)$；Temporal 单次 Event History 有硬限（数值见上方时效框） | 受 Durable Object 存储配额约束，仅持久化显式 stash 载荷 | 每步追加固定大小数据且保留全部 $N$ 步时，全量快照累计 $O(N^2)$，增量记录 $O(N)$ | 长程循环绑定 `Continue-As-New`、增量压缩或快照裁剪 |
+| **跨版本演进风险** | 序列变更报 `NonDeterminismError`；量纲热更致静默语义损坏 | 闭包不可序列化，须在 `onFiberRecovered(ctx)` 自行处理版本兼容 | 旧快照直跑新图易反序列化失败或语义错位 | 在途运行绑定不可变 `BuildID / SchemaHash`（`PINNED`） |
 
 ## 2. 共享 Agent 定义与薄宿主分层
 
@@ -93,6 +108,12 @@ Stencil [[stencil-the-harness-playbook-2026-09-05]] 指出，Agent Harness 是�
 ## 3. 云端长程 Agent：运行时与计算机分离及故障窗口
 
 Tetral [[tetral-next-scaling-problem-2026-09-06]] 将无状态 Agent 循环与按需沙箱分离（Gateway 持凭据、Bridge 管 PostgreSQL 状态与回执、Queue/Inbox 持久投递、Sandbox 隔离执行；跨 thread 并行不共享上下文，会话路由见 [[chat-to-agent-session-routing]]）。
+
+### 2026 云端运行时等待态经济学与延迟边界
+
+生产级云端 Agent 的核心成本与延迟矛盾在于**算力空闲占比极高**：
+- **71–98% 推理等待与按需挂起**：[Vercel Agent Runtime](https://vercel.com/i/agent-runtime) 引用的一项 Agent 工作负载研究显示，模型推理占总运行时长的 **`71–98%`**（随基准与模型而异），沙箱在两次命令之间大多空等；按墙钟 CPU 计费的常驻容器因此会为等待付费，可改用只对实际 CPU 时间计费的运行时，或以 [DBOS 零计算资源挂起](https://www.dbos.dev/blog/whats-new-in-dbos-november-2026) 释放闲置算力。持久化工作流同样受事件预算约束：Vercel 默认 Node.js 运行时单次运行上限 `25,000` 事件、超过 `2,000` 事件后重放变慢，应把细碎操作合并为步骤；重新部署时在途运行默认钉扎在启动它的部署版本上（与上文跨版本钉扎同理）。
+- **懒加载沙箱与热池冷启动优化**：[Anthropic Managed Agents（2026-04-08）](https://www.anthropic.com/research/managed-agents)将外部只追加 Session 日志（按 `getEvents()` 切片按需入窗）与计算沙箱解耦，采用**懒加载沙箱分配（lazy sandbox provisioning）**将首字时间 p50 TTFT 降低约 **`60%`**、p95 降低 **`>90%`**；[Cloudflare Faster Agent Sandboxes（2026-09-30）](https://blog.cloudflare.com/faster-agent-sandboxes)通过预热虚拟机池与本地 Durable Object 调度，将沙箱中位可交互时间（TTI）从 **`4.049 s`** 压缩至 **`648 ms`**。
 
 ### 跨进程恢复的五个核对窗口与单调代际隔离
 
@@ -116,7 +137,14 @@ Kleppmann（2016，[*How to do distributed locking*](https://martin.kleppmann.co
 
 运行时内部 Effectively-Once 不自动延伸至外部 HTTP API（[DBOS Guide](https://www.dbos.dev/durable-execution)）：
 
-- **HTTP 幂等头与失败缓存差异**：[IETF `draft-ietf-httpapi-idempotency-key-header-09`（2026-11-21）](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-09)规定缺键返 `400`、同键异参返 `422`、在途冲突返 `409`（键长上限 255 字符、保留期至少 24 小时）；[Stripe v1](https://docs.stripe.com/api/idempotent_requests) 重放首次缓存响应（含首次 `500`），[Stripe v2](https://docs.stripe.com/api-v2-overview) 推进未完成操作重试收敛。幂等键须在副作用发生前同步落盘（`durability="sync"`）。
+- **HTTP 幂等头与失败缓存差异**：[Stripe v1](https://docs.stripe.com/api/idempotent_requests) 重放首次缓存响应（含首次 `500`），[Stripe v2](https://docs.stripe.com/api-v2-overview) 推进未完成操作重试收敛。幂等键须在副作用发生前同步落盘（`durability="sync"`），协议头状态码边界见下方时效框。
+
+> [!volatile]
+> verified_at: 2026-12-03
+> review_by: 2027-03-03
+> source: https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-09
+>
+> IETF `draft-ietf-httpapi-idempotency-key-header-09`（2026-11-21 草案）规定缺键返 `400`、同键异参返 `422`、在途冲突返 `409`（键长上限 `255` 字符、保留期至少 `24` 小时）。该文档尚处 Internet-Draft 阶段而非正式 RFC，对接外部网关前须核对最新草案版本或 RFC 定稿。
 
 - **“幂等不等于恢复”消融（[*Idempotency Is Not Recovery*，arXiv:2611.23353v2](https://arxiv.org/html/2611.23353v2)）**：Windows / Linux 各 `7,513` 次故障试验（F1–F10）中，完整配置 `B3`（预留账本 + 稳定标识 + 目标幂等 + 崩溃对账 + 密封证据）将重复副作用从 `117/200` 压至 **`0/200`**（F4 丢响应 `66/100 → 0/100`）；去本地账本（`A1`）致 **`170/170` 孤儿副作用**（恢复率 `300/300 → 200/300`），去崩溃对账（`A2`）致 **`100/100` 永久 `Ambiguous`**；`B3` 吞吐约为无持久基线的 `1/7`（Windows `3.00` vs `20.57 ops/s`，Linux `41.94` vs `318.81 ops/s`，单动作中位增 `4` 个 SQLite 事务与 `10,204` 字节；F6 证据 I/O 故障下 `75/100` 挂起未决）。
 

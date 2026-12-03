@@ -478,7 +478,7 @@
       "volatility": "medium",
       "review_by": "2027-01-17",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -540,7 +540,7 @@
       "path": "concepts/agent-execution-sandboxing-and-browser-isolation.md",
       "type": "concept",
       "title": "Agent Execution Sandboxing and Browser Isolation",
-      "description": "定义 AI Agent 代码执行隔离谱系（容器 / gVisor / Kata-Firecracker microVM、沙箱状态恢复、出口授权与代理层凭据注入）及浏览器/GUI Agent 视觉注入防御与 HTTP 语义沙箱边界。",
+      "description": "定义 AI Agent 代码执行隔离谱系（容器 / V8 Isolate / Wasmtime / gVisor 快照恢复 / Kata-Firecracker microVM）、网络层强制出口授权、代理凭据注入与困惑副手边界，以及浏览器/GUI Agent 视觉注入防御与非 Sitemap 生产防护。",
       "status": "stable",
       "tags": [
         "agent",
@@ -560,9 +560,9 @@
         "Agent沙箱安全边界"
       ],
       "volatility": "medium",
-      "review_by": "2027-03-24",
-      "verified_at": "2026-11-24",
-      "updated": "2026-11-29",
+      "review_by": "2027-04-17",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "agent-security-architecture-and-prompt-injection-defense"
@@ -669,7 +669,7 @@
       "path": "concepts/agent-harness-search-regularization.md",
       "type": "concept",
       "title": "Agent Harness 搜索正则化",
-      "description": "区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 ABC 防污染留出集、聚类有效样本量与 Goodhart 代理失真约束避免演化基准过拟合。",
+      "description": "区分可编辑的 Agent harness 与受约束的候选搜索、评估和采纳过程，结合 RRSI 两侧正则化定量对照、Harness 半衰期与仓库级渐进披露约束、ABC 防污染留出集及 Goodhart 代理失真约束避免演化基准过拟合。",
       "status": "stable",
       "tags": [
         "agent",
@@ -685,9 +685,9 @@
         "候选搜索正则化"
       ],
       "volatility": "medium",
-      "review_by": "2027-02-14",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "review_by": "2027-04-10",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -700,7 +700,10 @@
           "fixed-budget-optimizer-selection-aca-case",
           "agent-knowledge-evolution-and-meta-skills",
           "repeated-measures-statistical-power-for-ai-evaluation",
-          "software-engineering-laws-planning"
+          "software-engineering-laws-planning",
+          "agent-production-harness-and-cloud-runtime-boundaries",
+          "agent-pre-deploy-regression-and-trace-debugging",
+          "hermes-active-surface-lifecycle-governance"
         ]
       }
     },
@@ -830,7 +833,7 @@
       "path": "concepts/agent-pre-deploy-regression-and-trace-debugging.md",
       "type": "concept",
       "title": "Agent 部署前结构回归与工具轨迹调试",
-      "description": "定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定与 MCP 带外追踪及零敏感载荷契约、部署前确定性零出站回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。",
+      "description": "定义工具调用六步调试证据链、OpenTelemetry GenAI 语义约定（含 Weaver 实时合规校验与评估事件）与 MCP 带外追踪及零敏感载荷契约、部署前确定性零出站/切点回放与 HTTP 200 静默截断混沌探针矩阵，以及检索上下文敏感性评估边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -849,9 +852,9 @@
         "工具调用轨迹调试"
       ],
       "volatility": "medium",
-      "review_by": "2027-01-17",
-      "verified_at": "2026-11-04",
-      "updated": "2026-12-02",
+      "review_by": "2027-04-03",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -873,7 +876,9 @@
           "production-agent-evaluation-baselines",
           "agentic-programming-system-engineering",
           "google-sre-gemini-cli-incident-response",
-          "hermes-vs-google-sre-agentic-incident-response"
+          "hermes-vs-google-sre-agentic-incident-response",
+          "stateful-agent-environments-and-grounded-verification",
+          "agent-harness-search-regularization"
         ]
       }
     },
@@ -881,7 +886,7 @@
       "path": "concepts/agent-production-harness-and-cloud-runtime-boundaries.md",
       "type": "concept",
       "title": "Agent 生产级 Harness 与云端运行时边界",
-      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放与图超步检查点对照、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。",
+      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。",
       "status": "stable",
       "tags": [
         "agent",
@@ -901,9 +906,9 @@
         "云端长程运行时恢复"
       ],
       "volatility": "medium",
-      "review_by": "2027-01-17",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "review_by": "2027-04-03",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "agent-development-lifecycle"
@@ -1271,7 +1276,7 @@
       "path": "concepts/agentic-programming-system-engineering.md",
       "type": "concept",
       "title": "Agentic Programming as System Engineering",
-      "description": "定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由持久化重放、预落盘幂等对账、带外语义追踪、取消清理背压与递归严格解析五项运行时契约。",
+      "description": "定义把 Agentic programming 作为确定性宿主控制面包裹有界随机推理算子的软件系统工程原则，并路由持久化重放、预落盘幂等对账、带外语义追踪、取消清理背压、递归严格解析与执行沙箱/GUI 隔离六项运行时契约。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1290,7 +1295,7 @@
       "volatility": "medium",
       "review_by": "2027-01-17",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "agent-context-engineering",
@@ -1307,7 +1312,8 @@
           "stateful-agent-environments-and-grounded-verification",
           "agent-production-harness-and-cloud-runtime-boundaries",
           "agent-pre-deploy-regression-and-trace-debugging",
-          "hermes-python-engineering-capability-checklist"
+          "hermes-python-engineering-capability-checklist",
+          "agent-execution-sandboxing-and-browser-isolation"
         ]
       }
     },
@@ -2138,7 +2144,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2147,6 +2153,7 @@
         ],
         "related": [
           "lifeos-overview",
+          "hermes-lifeos-executable-architecture",
           "wiki-ingestion-workflow"
         ]
       }
@@ -2364,7 +2371,7 @@
       "path": "concepts/family-education-operating-model.md",
       "type": "concept",
       "title": "Family Education Operating Model",
-      "description": "提供可跨家庭复用的教育决策变量、基本心理需要（自主/胜任/归属）、发展性工作记忆边界与可持续性原则。",
+      "description": "提供可跨家庭复用的教育决策变量、基本心理需要（自主/胜任/归属）与父母自主支持元分析、发展性工作记忆边界、生成式 AI 学习护栏实证及可持续性原则。",
       "status": "stable",
       "tags": [
         "lifeos",
@@ -2379,8 +2386,8 @@
       ],
       "volatility": "low",
       "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-29",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -2390,7 +2397,8 @@
           "household-fund-layering-model",
           "work-and-career-operating-model",
           "personal-growth-operating-model",
-          "system-governance-operating-model"
+          "system-governance-operating-model",
+          "ai-assistance-cognitive-substitution-and-skill-formation"
         ]
       }
     },
@@ -2894,9 +2902,9 @@
         "快慢时间尺度解耦架构"
       ],
       "volatility": "medium",
-      "review_by": "2027-02-28",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "review_by": "2027-06-03",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "companyos-to-lifeos-filesystem-philosophy",
@@ -2906,6 +2914,7 @@
         "related": [
           "lifeos-overview",
           "hermes-lifeos-layer-boundary-contract",
+          "system-governance-operating-model",
           "hermes-knowledge-base-operating-flow",
           "hermes-layer-routing-edge-cases"
         ]
@@ -3443,8 +3452,8 @@
       ],
       "volatility": "low",
       "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-29",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "companyos-to-lifeos-filesystem-philosophy",
@@ -3453,6 +3462,7 @@
         "related": [
           "family-education-operating-model",
           "household-fund-layering-model",
+          "money-as-tool-and-investment-vs-consumption-framework",
           "work-and-career-operating-model",
           "personal-growth-operating-model",
           "system-governance-operating-model",
@@ -3697,10 +3707,11 @@
       "path": "concepts/money-as-tool-and-investment-vs-consumption-framework.md",
       "type": "concept",
       "title": "Money as Tool and Investment-vs-Consumption Framework",
-      "description": "区分钱作为自由工具、投资资产和消费支出，并检查现金缓冲与自我投资失败风险的判断框架。",
+      "description": "结合稀缺与认知带宽实证边界、花钱买时间实验及心理账户理论，区分钱作为自由工具、投资资产和消费支出，并检查现金缓冲与自我投资失败风险的判断框架。",
       "status": "stable",
       "tags": [
         "investment",
+        "lifeos",
         "research",
         "note"
       ],
@@ -3712,10 +3723,12 @@
       ],
       "volatility": "low",
       "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-29",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "related": [
+          "lifeos-overview",
+          "work-and-career-operating-model",
           "ordinary-investor-investment-system",
           "leontraveller-trading-and-investment-system",
           "household-fund-layering-model",
@@ -3825,8 +3838,8 @@
       ],
       "volatility": "low",
       "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-29",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -4319,7 +4332,7 @@
       "path": "concepts/stateful-agent-environments-and-grounded-verification.md",
       "type": "concept",
       "title": "Stateful Agent Environments and Grounded Verification",
-      "description": "用 environment + tasks + verifier 评估有状态 Agent 的行为保真、工作流深度与权威结果校验，涵盖 τ/τ²-Bench 单双控终态比对、ABC 终态校验三准则及四类失败归因。",
+      "description": "用 environment + tasks + verifier 评估有状态 Agent 的行为保真、工作流深度与权威结果校验，涵盖 τ/τ²-Bench 单双控终态比对、2026 跨域基准防作弊与环境重置边界、ABC 终态校验三准则及四类失败归因。",
       "status": "stable",
       "tags": [
         "agent",
@@ -4336,9 +4349,9 @@
         "环境任务与验证器三元评测"
       ],
       "volatility": "medium",
-      "review_by": "2027-01-17",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "review_by": "2027-04-10",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -4347,6 +4360,8 @@
         "related": [
           "agent-development-lifecycle",
           "agent-production-harness-and-cloud-runtime-boundaries",
+          "agent-pre-deploy-regression-and-trace-debugging",
+          "agent-execution-sandboxing-and-browser-isolation",
           "subagent-orchestration-patterns",
           "agent-failure-closed-loop-evaluation",
           "local-first-sync-confirmed-mirror-outbox-conflict-policy",
@@ -4408,7 +4423,7 @@
       "path": "concepts/system-governance-operating-model.md",
       "type": "concept",
       "title": "System Governance Operating Model",
-      "description": "定义 LifeOS 和 AI Agent 系统治理中的层级边界、变更控制和长期维护模型。",
+      "description": "结合 Ashby 必要多样性定律、Conant-Ashby 良调节器定理、Meadows 杠杆点层级与本地受控治理实证，定义 LifeOS 和 AI Agent 系统治理中的层级边界、变更控制和长期维护模型。",
       "status": "stable",
       "tags": [
         "agent",
@@ -4423,13 +4438,14 @@
         "分层边界与长期维护治理"
       ],
       "volatility": "low",
-      "review_by": "2027-10-31",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "review_by": "2027-12-03",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "lifeos-overview",
           "hermes-lifeos-executable-architecture",
+          "hermes-lifeos-layer-boundary-contract",
           "hermes-knowledge-architecture",
           "hermes-memory-skills-wiki-boundaries"
         ],
@@ -4438,7 +4454,8 @@
           "household-fund-layering-model",
           "work-and-career-operating-model",
           "personal-growth-operating-model",
-          "hermes-active-surface-lifecycle-governance"
+          "hermes-active-surface-lifecycle-governance",
+          "hermes-wiki-lint-and-health-check-standards"
         ]
       }
     },
@@ -4530,7 +4547,7 @@
       "path": "concepts/work-and-career-operating-model.md",
       "type": "concept",
       "title": "Work and Career Operating Model",
-      "description": "定义工作与职业在 LifeOS 中的目标、人力资本分层（通用/任务特定/企业特定）、探索—利用平衡与家庭约束协调模型。",
+      "description": "定义工作与职业在 LifeOS 中的目标、人力资本分层与 2024–2026 AI 时代编码/默会知识重定价实证、下班心理脱离恢复边界、探索—利用平衡与家庭约束协调模型。",
       "status": "stable",
       "tags": [
         "lifeos",
@@ -4547,8 +4564,8 @@
       ],
       "volatility": "low",
       "review_by": null,
-      "verified_at": null,
-      "updated": "2026-11-29",
+      "verified_at": "2026-12-03",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "lifeos-overview",

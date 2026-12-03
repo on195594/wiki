@@ -19,12 +19,12 @@ status: current
 
 ### 1. 智能体架构、边界与运行时 (Agent Architecture, Boundaries & Runtime)
 - [Agent Development Lifecycle](../concepts/agent-development-lifecycle.md) — Agent 开发生命周期（Build → Test → Deploy → Monitor）与横切治理：防范隐性技术债、阶段交接与规则重基线。
-- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 生产级 Harness 边界：事件溯源重放与图快照对照、跨版本钉扎、预落盘幂等对账恢复及 Agent-as-Code PR 控制面。
-- [Agent Harness 搜索正则化](../concepts/agent-harness-search-regularization.md) — 约束 Harness 候选搜索与采纳：用留出集、聚类有效样本与防代理失真检验改动迁移；RRSI 数值只限其评测条件。
+- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 生产级 Harness 边界：事件溯源重放/边缘 Fiber/图快照对照、等待态经济学、跨版本钉扎、预落盘幂等对账恢复及 Agent-as-Code PR 控制面。
+- [Agent Harness 搜索正则化](../concepts/agent-harness-search-regularization.md) — 约束 Harness 候选搜索与采纳：结合 RRSI 两侧正则化对照、模型换代支架半衰期、仓库级渐进披露及防污染留出集检验迁移；RRSI 数值只限其评测条件。
 - [Agent Resource Optimization](../concepts/agent-resource-optimization.md) — 预算与能力约束下的资源优化：整数规划、跨模型路由、前缀 KV-Cache 经济学与按步推理深度路由。
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
-- [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / gVisor / microVM）、出口授权与凭据注入，以及浏览器视觉注入与语义沙箱防御。
-- [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压与严格解析契约。
+- [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / V8 / Wasmtime / gVisor 快照恢复 / microVM）、网络层出口授权与代理凭据困惑副手边界，以及浏览器视觉注入与非 Sitemap 防御。
+- [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压、严格解析与执行沙箱/GUI 隔离六项契约。
 - [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用真实问题与可衡量结果约束 Agent 设计，通过分阶段实验决定上线或淘汰，结合证据重叠校准人机信任，并用效用与中断成本设计主动打断门禁。
 - [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 分离工具发现、可用性、候选缩减、选择与回退，分析工具选择漏斗、前缀缓存损益拐点与三代工具调用演进。
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — 结合自动化讽刺与认知投降实证，区分即时辅助增益、撤除后独立技能保持与持续委派中的责任边界。
@@ -40,7 +40,7 @@ status: current
 - [Local-First 同步中的确认镜像、Outbox 与冲突政策](../concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md) — 用确认镜像、持久化 Outbox、乐观视图与单调游标组织可恢复本地优先同步；仅在真实离线和恢复需求下采用。
 - [MCP 无状态架构与授权安全边界](../concepts/mcp-stateless-architecture-and-authorization-boundaries.md) — MCP 2026-07-28 无状态逐请求架构、双时代探测、不可信工具注解原则及 OAuth 2.1 令牌隔离与授权安全边界。
 - [Public Info Monitoring Automation Methodology](../concepts/public-info-monitoring-automation-methodology.md) — 只读公开信息监控方法论：结合 LKG 基线、CUSUM 变点检测、迟滞去重与低基率告警降噪，控制误报与故障域耦合。
-- [Stateful Agent Environments and Grounded Verification](../concepts/stateful-agent-environments-and-grounded-verification.md) — 用环境、任务与验证器评估有状态 Agent 的行为保真，从权威终态核验恢复、取消、清理与外部副作用。
+- [Stateful Agent Environments and Grounded Verification](../concepts/stateful-agent-environments-and-grounded-verification.md) — 用环境、任务与验证器评估有状态 Agent 的行为保真，结合 2026 跨域基准防作弊与快速重置边界，从权威终态核验恢复、取消、清理与外部副作用。
 - [Typed AI Agent Boundaries](../concepts/typed-ai-agent-boundaries.md) — 通过强类型输入输出、语法约束解码、显式冲突返回、窄工具面、沙箱能力绑定与属性测试收敛 LLM 不确定性。
 
 ### 2. 上下文工程、记忆与技能演化 (Context Engineering, Memory & Skill Evolution)
@@ -102,26 +102,26 @@ status: current
 - [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 共享 Wiki 写作规范：必填字段与可选检索信息、长页 Summary 与章节路由、按需使用的 Relations 及质量检查。
 - [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 延迟、Token、缓存命中与全周期摊销成本观测基线，结合非劣效检验与重尾分布约束外部阈值。
 - [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 Agent 检索、生成、行为与运营四层评估框架及四维发布门禁；工具轨迹调试与结构回归见子页。
-- [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 工具调用六步调试证据链、OTel/MCP 带外零敏感载荷追踪、零出站回放与静默截断混沌回归探针。
+- [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 工具调用六步调试证据链、OTel（含 Weaver 实时校验与评估事件）/MCP 带外零敏感载荷追踪、零出站与切点回放及静默截断混沌回归探针。
 - [Progressive Knowledge System Growth](../concepts/progressive-knowledge-system-growth.md) — 知识系统渐进式生长原则：先由真实问题产生内容，再让结构、链接与自动化从反复摩擦中演进，防范维护税。
 - [少样本 AI 评测中的重复任务、伪重复与统计功效](../concepts/repeated-measures-statistical-power-for-ai-evaluation.md) — 区分参与主体数、重复任务数与有效独立样本量，用设计效应与聚类标准误避免少样本评测假阳性。
-- [System Governance Operating Model](../concepts/system-governance-operating-model.md) — 系统治理运行模型：管理 LifeOS 与 AI Agent 的分层边界、沉淀路径、扩张节奏与长期结构健康。
+- [System Governance Operating Model](../concepts/system-governance-operating-model.md) — 系统治理运行模型：结合必要多样性、良调节器与杠杆点层级及本地受控治理“实现≠有效”实证，管理 LifeOS 与 AI Agent 的分层边界、扩张节奏与结构健康。
 - [Wiki Ingestion Workflow](../concepts/wiki-ingestion-workflow.md) — 外部材料标准入库流程：公开准入与再发布核查、依赖反查、五类最小补丁分类、四项反失真边界与验证闭环。
 
 ### 5. 个人操作系统与投资决策 (LifeOS, Systems & Investment)
 - [CompanyOS to LifeOS Filesystem Philosophy](../concepts/companyos-to-lifeos-filesystem-philosophy.md) — 提炼从 CompanyOS 到 LifeOS 的文件系统即状态、命名空间隔离与最小权威治理思想及适用边界。
-- [Family Education Operating Model](../concepts/family-education-operating-model.md) — 家庭教育运行模型：以孩子适配、基本心理需要、发展性工作记忆边界与家庭可持续为核心决策变量。
-- [AI Agent LifeOS Executable Architecture](../concepts/hermes-lifeos-executable-architecture.md) — LifeOS 可执行参考架构：按快慢时间尺度解耦与阶段演进组织 `wiki / memory / skills / cron / MCP / profiles`。
+- [Family Education Operating Model](../concepts/family-education-operating-model.md) — 家庭教育运行模型：以孩子适配、基本心理需要与父母自主支持元分析、发展性工作记忆边界、AI 学习护栏实证及家庭可持续为核心决策变量。
+- [AI Agent LifeOS Executable Architecture](../concepts/hermes-lifeos-executable-architecture.md) — LifeOS 可执行参考架构：结合快慢时间尺度解耦、Context Rot、本地治理控制面与 Agent OS 分层实证，按阶段组织 `wiki / memory / skills / cron / MCP / profiles`。
 - [AI Agent LifeOS Layer Boundary Contract](../concepts/hermes-lifeos-layer-boundary-contract.md) — LifeOS 七层架构的保护域、职责准入、越界禁令与升降级契约，严格分离领域知识与运行时权限隔离。
 - [Trend-Following Trading System (Summary of Leontraveller Public Notes)](../concepts/leontraveller-trading-and-investment-system.md) — 整理 Leontraveller 公开笔记中的顺势交易、仓位、止损、控回撤与复盘纪律，并说明动量与止损理论边界。
-- [LifeOS Overview](../concepts/lifeos-overview.md) — LifeOS 可配置总览模板：定义可选领域、跨域参数耦合矩阵、守恒不变量与公开/私有边界，不保存个人状态。
-- [Money as Tool and Investment-vs-Consumption Framework](../concepts/money-as-tool-and-investment-vs-consumption-framework.md) — 区分金钱作为自由工具、投资资产与消费支出，以现金缓冲保留选择权并评估自我投资失败承受力。
+- [LifeOS Overview](../concepts/lifeos-overview.md) — LifeOS 可配置总览模板：定义可选领域、跨域参数耦合矩阵、睡眠/脱离/财务认知带宽约束与公开/私有边界，不保存个人状态。
+- [Money as Tool and Investment-vs-Consumption Framework](../concepts/money-as-tool-and-investment-vs-consumption-framework.md) — 结合财务稀缺认知带宽边界、花钱买时间实验与心理账户理论，区分金钱作为自由工具、投资资产与消费支出，以现金缓冲保留选择权并评估自我投资失败承受力。
 - [Ordinary Investor Investment System](../concepts/ordinary-investor-investment-system.md) — 普通人长期投资体系：恒定混合再平衡、股债相关性切换、行为差距/主动跑输/个股偏态量化基线、个股基本面八卡路由与行为纪律。
 - [Portfolio Construction and Multi-Asset Diversification](../concepts/portfolio-construction-and-multi-asset-diversification.md) — 多资产组合构建边界：国际分散与股债汇率对冲不对称性、通胀制度替代分散工具（TIPS/黄金/商品/趋势）常态取舍及因子出版后衰减与跟踪误差陷阱。
 - [Household Fund Layering Model](../concepts/household-fund-layering-model.md) — 家庭资金参数化三桶分层模型：分离安全层、配置层与教育目标层，兼顾序列回报风险与人力资本耦合。
-- [Personal Growth Operating Model](../concepts/personal-growth-operating-model.md) — 个人成长运行模型：结合刻意练习边界、认知负荷、注意力残留与双环复盘，强调无辅助迁移验证。
+- [Personal Growth Operating Model](../concepts/personal-growth-operating-model.md) — 个人成长运行模型：结合刻意练习边界、认知负荷、注意力残留、睡眠限制失准与下班心理脱离实证及双环复盘，强调无辅助迁移验证。
 - [Investment Risk Control Framework](../concepts/investment-risk-control-framework.md) — 双层投资风控框架与参数契约：核心仓再平衡、进攻仓 1R/敞口/同驱动簇/回撤熔断（$G = DD/(1-DD)$）、杠杆损耗、分数凯利估计误差、跳空现金锁与涨跌停微观结构边界（1952 原论文全文待补核）。
-- [Work and Career Operating Model](../concepts/work-and-career-operating-model.md) — 工作与职业运行模型：人力资本分层、探索—利用平衡、长工时边际衰减及家庭约束协调。
+- [Work and Career Operating Model](../concepts/work-and-career-operating-model.md) — 工作与职业运行模型：人力资本分层与 2024–2026 AI 时代编码/默会知识重定价实证、下班心理脱离恢复边界、探索—利用平衡及家庭约束协调。
 - [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 公司分析方法卡：比较跨周期利润、产能时滞、期货/现货口径与成本曲线，识别景气顶点低 PE 与高股息陷阱。
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：核对再投资率与 ROIC 口径（含研发/组织资本与租赁跨准则调整），检验增长是否创造超额价值。
 - [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 公司分析方法卡：从当前市值反推隐含经营门槛，结合历史基准率与残差收益锚定判断预期修正空间。

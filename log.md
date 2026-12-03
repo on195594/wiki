@@ -4,6 +4,26 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-03] improve | 完成 LifeOS 领域簇 P1/P2 扩展、跨页去重与图谱校准
+
+- **同日审查校准**：SuperLocalMemory 4.0 改引 v2（作者已撤回 v1 的 `1.687–2.728 ms` 开销数字）；AIOS 改述为 Agent OS 软件分层；Vercel `71–98%` 改为其引用研究中的推理占比；Chronicle 补齐 `6` 个模拟事故的样本边界；下班心理脱离证据收口到 [[work-and-career-operating-model]] 并更正 $I^2$ 归属，[[personal-growth-operating-model]] 与 [[lifeos-overview]] 改为路由，后者把财务担忧耦合降为 `[推论]`。
+- **补齐个人成长睡眠与心理脱离边界**：在 [[personal-growth-operating-model]] 新增第 5 条决策原则，补入慢性睡眠限制与主观困倦失准实证（Van Dongen 2003、Belenky 2003、Wüst 2024 单夜边界）及下班心理脱离元分析与纵向证据（Sonnentag & Fritz 2007/2015、Wendsche & Lohmann-Haislah 2017 含创造力/反刍边界、Blake 2025），为周成长净投入 `P` 建立客观恢复底线，并刷新 `verified_at: 2026-12-03`。
+- **更新可执行架构前沿实证并按 SSOT 去重**：在 [[hermes-lifeos-executable-architecture]] 补充 Chroma Context Rot（2025-07，18 模型对比）、SuperLocalMemory 4.0（2026-08，v2 口径）与 AIOS（COLM 2025，Agent OS 软件分层而非内核级隔离）实证，精简与 [[hermes-lifeos-layer-boundary-contract]] 重复的逐层越界与术语细目，补建与 [[system-governance-operating-model]] 的关联边，刷新 `verified_at: 2026-12-03` 并将 `review_by` 顺延至 `2027-06-03`。
+- **强化总览跨域认知带宽耦合与文件系统页笔误修复**：在 [[lifeos-overview]] 补入睡眠底线、心理脱离与持续财务担忧对 `E / T_c / P` 认知余量的跨域耦合说明并补挂 [[money-as-tool-and-investment-vs-consumption-framework]] 关联边（刷新 `verified_at: 2026-12-03`）；在 [[companyos-to-lifeos-filesystem-philosophy]] 修正繁体“标准的狀態转换”笔误、补充 Context Rot 检索卫生衔接并关联 [[hermes-lifeos-executable-architecture]]（仅刷新 `updated`）；同步更新 `_meta/topic-index.md`。
+
+## [2026-12-03] improve | 补强 LifeOS 领域簇 4 篇核心运行模型的一手学术与控制论实证（P0）
+
+- **补强系统治理控制论根基**：在 [[system-governance-operating-model]] 引入 Ashby 必要多样性定律（1956）、Conant & Ashby 良调节器定理（1970，区分原因控制与误差控制）、Donella Meadows 12 杠杆点（1999）及 SuperLocalMemory 4.0（2026-08，按 v2 口径：撤回 v1 写入开销数字、原位约 11.0 ms 受治理写入以“实现 ≠ 有效”负面结果），补建与 [[hermes-lifeos-layer-boundary-contract]] 及 [[hermes-wiki-lint-and-health-check-standards]] 的 `Relations`，并刷新 `verified_at: 2026-12-03` / `review_by: 2027-12-03`。
+- **补齐行为金融学一手支柱**：在 [[money-as-tool-and-investment-vs-consumption-framework]] 补充财务稀缺与认知带宽实证及复现校准（Shah 2012、Mani 2013 平衡对照 Wicherts & Zand Scholten 2013、de Almeida 2024 元分析与 Szecsi 2025 注册报告）、花钱买时间实验（Whillans 2017 *PNAS* 及倒 U 边界）与心理账户自律/可替代性扭曲（Thaler 1999）；补挂 `lifeos` 标签并补建与 [[lifeos-overview]]、[[work-and-career-operating-model]] 的关联边。
+- **更新 AI 时代职业人力资本与下班脱离边界**：在 [[work-and-career-operating-model]] 补充 2024–2026 AI 劳动力经济学实证（Brynjolfsson/Chandar/Chen 2026-08 ADP 描述性缺口、Chandar & Klein Teeselink 2026-11 41 国资历偏向 IV、Levy Yeyati 2026-10 学历折价与实践经验溢价、Dell'Acqua 2026 锯齿前沿、Brynjolfsson/Li/Raymond 2025 *QJE*、Acemoglu 2024/2025 宏观 TFP 上限及 Autor & Thompson 2025），并为投入上限 `E` 补入下班心理脱离实证（Sonnentag & Fritz 2007/2015、Wendsche & Lohmann-Haislah 2017 与 Blake 2025）。
+- **泛化家庭教育学段并补齐自主支持与 AI 学习护栏实证**：在 [[family-education-operating-model]] 将核心目标由“小学阶段”泛化至全成长学段，补充 Vasquez 等（2016，*Educational Psychology Review*）父母自主支持元分析（双亲协同 > 单亲，标注相关性非因果）与 Bastani 等（2025，*PNAS*）高中数学 AI 学习拐杖 RCT（无护栏练习 +48% 但闭卷 -17% 且学生无感知，护栏版消除伤害但无净迁移增益），并补建与 [[ai-assistance-cognitive-substitution-and-skill-formation]] 的关联边；同步更新 `_meta/topic-index.md`。
+
+## [2026-12-03] improve | 升级生产级 Agent 运行时、Harness、执行沙箱与有状态验证领域簇（P0+P1+P2）
+
+- **P0 架构契约与前沿补强**：在 [[agentic-programming-system-engineering]] 将五参数运行时契约扩展为六参数，新增 `I_iso / S_gui` 指向 [[agent-execution-sandboxing-and-browser-isolation]] 并补建 `Relations`（仅刷新 `updated`）；在 [[agent-harness-search-regularization]] 补齐 RRSI Harvey LAB Table 1/2 定量对照、跨任务/跨模型迁移与 Token 口径核对、Anthropic Harness 半衰期重基线与 OpenAI 仓库级渐进披露约束并补建三条横向关联边；在 [[agent-execution-sandboxing-and-browser-isolation]] 扩展 V8 Isolates、Wasmtime Component Model 与 gVisor 2026-11 快速检查点恢复（`71 ms` / `939 ms` + `cuda-checkpoint`），补充网络层防 `HTTP_PROXY` 绕过、凭据注入后困惑副手风险、AgentShield/MIRAGE 隐蔽视觉注入及非 Sitemap 站点的生产浏览器防护，并补齐长页逐字 `章节路由:`。
+- **P1 持久化运行时、OTel/切点回放与有状态基准演进**：在 [[agent-production-harness-and-cloud-runtime-boundaries]] 新增 Cloudflare Agents Fibers 显式检查点、DBOS 2026 热补丁与零资源挂起、71–98% 等待态计费与懒加载/热池延迟经济学，并将 Temporal 历史硬限与 IETF `draft-ietf-httpapi-idempotency-key-header-09` 纳入 `[!volatile]` 块（`review_by: 2027-03-03`）；在 [[agent-pre-deploy-regression-and-trace-debugging]] 补充 OTel 2026-11 `weaver registry live-check`、`execute_tool` 细化、`gen_ai.evaluation.result`、Chronicle 切点回放与 `Development` 状态 `[!volatile]` 块，补建与有状态验证及正则化页的关联边；在 [[stateful-agent-environments-and-grounded-verification]] 修正繁体“終态”笔误，补充 2026 跨域基准防作弊（SWE-bench Verified 退役、SWE-Bench Pro V2 锁网与洁净重评、OSWorld 2.0 / Terminal-Bench 4.1 / τ-bench 2.0）与 gVisor 快速重置，并补齐长页逐字 `章节路由:`。
+- **P2 去重、目录同步与波次错峰**：精简 [[agent-development-lifecycle]] 中与子页重复的四条 Harness 要点为单点路由段落（保留原 `verified_at` / `review_by`）；同步 `_meta/topic-index.md` 对应摘要；对 5 篇完成外部一手复核的概念页刷新 `verified_at: 2026-12-03` 并将 `review_by` 错峰至 `2027-04-03`–`2027-04-17`，缓解 Wave A1 到期集中度。
+
 ## [2026-12-03] ingest | Agent 实现成本下降后的产品验证与取舍
 
 - 将 Addy Osmani 的四类产品探索、分阶段验证及实验退出条件并入 [[ai-agent-human-outcome-design-principle]]；公开来源登记于 `sources`，不转载全文与配图。文章数字只作作者示例；同步主题目录，保留页面原有的核验日期与复核期限。

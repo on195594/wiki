@@ -1,10 +1,10 @@
 ---
 title: CompanyOS to LifeOS Filesystem Philosophy
 created: 2026-04-16
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [lifeos, agent, workflow, research, note]
-sources: [raw/articles/yibie-companyos-lifeos-filesystem-philosophy-2026-02-12.md, https://sparsenotes.com/posts/2026/08/papers/unix-time-sharing-system/, https://9p.io/sys/doc/names.html, https://p9f.org/sys/doc/9.html, https://www.infraculture.org/2020-09-10-text-notes-architecture-of-complexity/, https://cosmonic.com/docs/platform-concepts/principle-of-least-authority/]
+sources: [raw/articles/yibie-companyos-lifeos-filesystem-philosophy-2026-02-12.md, https://sparsenotes.com/posts/2026/08/papers/unix-time-sharing-system/, https://9p.io/sys/doc/names.html, https://p9f.org/sys/doc/9.html, https://www.infraculture.org/2020-09-10-text-notes-architecture-of-complexity/, https://cosmonic.com/docs/platform-concepts/principle-of-least-authority/, https://www.trychroma.com/research/context-rot]
 status: stable
 description: 结合 Unix 文件抽象、Plan 9 进程级定制命名空间（9P 协议）、Simon 状态—过程转译理论与最小权威边界，提炼从 CompanyOS 到 LifeOS 的文件系统即状态与治理思想。
 volatility: low
@@ -54,7 +54,7 @@ Herbert A. Simon（1962，*Proceedings of the American Philosophical Society* 10
 - **状态描述（State Description，“被感知的世界 / 蓝图”）**：刻画系统在某一时刻的结构与准则；
 - **过程描述（Process Description，“被作用的动作 / 食谱”）**：刻画消除“当前状态 $S_t$”与“目标状态 $S^*$”差异的算子序列。
 
-**[推论]** 把企业（CompanyOS）或个人系统（LifeOS）建模为文件系统的理论实质，正是为 AI Agent 提供了一套**持久、可寻址、可差分（diffable）的状态描述层**。当状态被锁在封闭 App 的私有数据库与 UI 背后时，Agent 既无法完整感知 $S_t$，其过程动作也缺乏统一的回读验证面；而在文件化命名空间（配合成熟的 Git 版本历史或快照目录）下，Agent 的规划与执行被收敛为标准的狀態转换：
+**[推论]** 把企业（CompanyOS）或个人系统（LifeOS）建模为文件系统的理论实质，正是为 AI Agent 提供了一套**持久、可寻址、可差分（diffable）的状态描述层**。当状态被锁在封闭 App 的私有数据库与 UI 背后时，Agent 既无法完整感知 $S_t$，其过程动作也缺乏统一的回读验证面；而在文件化命名空间（配合成熟的 Git 版本历史或快照目录）下，Agent 的规划与执行被收敛为标准的状态转换：
 
 $$S_{t+1} = \operatorname{Apply}\!\big(S_t,\; \Delta_{\text{file}}(p, \text{op})\big)$$
 
@@ -127,7 +127,8 @@ $$S_{t+1} = \operatorname{Apply}\!\big(S_t,\; \Delta_{\text{file}}(p, \text{op})
 这篇文章与当前知识库的分层设计高度呼应：
 - [[hermes-knowledge-architecture]] 规定可跨项目复用的正式知识沉淀到文件化 Wiki，并与个人私有运行状态严格分界；
 - [[hermes-ai-workflow-formalization-principles]] 强调把模糊的自然语言意图压缩为带 Schema 与验证门的形式化文件产物；
-- [[hermes-knowledge-base-operating-flow]] 与 [[wiki-ingestion-workflow]] 建立了从公开边界准入、`raw/` 不可变快照、正式页编译到确定性健康检查的完整闭环。
+- [[hermes-knowledge-base-operating-flow]] 与 [[wiki-ingestion-workflow]] 建立了从公开边界准入、`raw/` 不可变快照、正式页编译到确定性健康检查的完整闭环；
+- 按目录分层与按需定位读取（而非向窗口灌入完整历史）也是防御长上下文腐烂（Context Rot，[Hong et al. 2025](https://www.trychroma.com/research/context-rot)）的工程前提，具体执行层架构见 [[hermes-lifeos-executable-architecture]]。
 
 ## Takeaway
 
@@ -136,4 +137,4 @@ $$S_{t+1} = \operatorname{Apply}\!\big(S_t,\; \Delta_{\text{file}}(p, \text{op})
 ## Relations
 
 - depends_on: [[hermes-knowledge-architecture]], [[hermes-ai-workflow-formalization-principles]], [[hermes-knowledge-base-operating-flow]]
-- related: [[lifeos-overview]], [[wiki-ingestion-workflow]]
+- related: [[lifeos-overview]], [[hermes-lifeos-executable-architecture]], [[wiki-ingestion-workflow]]

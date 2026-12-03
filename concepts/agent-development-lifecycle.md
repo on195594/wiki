@@ -1,7 +1,7 @@
 ---
 title: Agent Development Lifecycle
 created: 2026-05-11
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [agent, lifecycle, evaluation, deployment, monitoring, governance, devops]
 sources: [raw/articles/langchain-agent-development-lifecycle-2026-05-09.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/claude-abc-legal-managed-agents-2026-08-17.md, docs:https://claude.com/blog/the-ai-native-sdlc-playbook, raw/articles/microsoft-devblogs-agent-harness-production-ready-2026-08-27.md, raw/articles/thenewstack-agent-context-development-lifecycle-2026-08-31.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, raw/articles/tetral-next-scaling-problem-2026-09-06.md, docs:https://commandline.microsoft.com/new-agentic-software-delivery-primitives/, https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf]
@@ -33,12 +33,7 @@ Agent 工程化的核心不是让模型一次跑通，而是建立 `Build → Te
 
 ### 生产级 Harness、薄宿主与云端运行时边界（子页导航）
 
-围绕模型/工具循环的有状态执行边界、共享 Agent 定义与薄宿主分层、云端长程运行时与沙箱计算分离，以及 Agent-as-Code 的 PR 变更控制面已拆分为独立子概念页 [[agent-production-harness-and-cloud-runtime-boundaries]]，核心约束包括：
-
-1. **Harness 作为有状态执行边界**（[[stencil-the-harness-playbook-2026-09-05]]）：持久化单一权威会话状态（客户端同步见 [[local-first-sync-confirmed-mirror-outbox-conflict-policy]]），分离父级控制面与沙箱执行面，为后台作业设置显式超时、取消与清理契约，并从权威状态而非 UI 投影回读完成与副作用。
-2. **共享 Agent 定义与薄宿主**（[[microsoft-devblogs-agent-harness-production-ready-2026-08-27]]）：将指令、工具、权限与生命周期集中在单一 factory，由 CLI、托管服务与评测器作为薄宿主按环境策略消费同一定义；子进程执行器（如 `LocalCodeAct`）不等于安全沙箱。
-3. **云端长程运行时与计算机分离**（[[tetral-next-scaling-problem-2026-09-06]]）：解耦 Gateway、Bridge、Queue 与 Sandbox，跨进程恢复需逐项核对**意图提交、外部效果、结果确认、重试身份与旧执行者代际隔离**五个故障窗口（持久化取舍见 [[agent-orchestration-production-tradeoffs]]），并区分凭据隔离与 Tool Gate 操作授权。
-4. **Agent-as-Code 与 PR 控制面**（[[claude-abc-legal-managed-agents-2026-08-17]]）：将 Agent 配置纳入 Git 与人工 PR 审批，通过 `Initial Agent → Harvester → Tuner` 离线提议变更，禁止模型直接在线改写生产规则（晋升与固化边界见 [[agent-closed-loop-learning-from-corrections-to-rules]] 与 [[agent-experience-consolidation-loops]]）。
+围绕模型/工具循环的有状态执行边界（事件溯源重放、边缘 Fiber 与图超步快照选型）、共享 Agent factory 与薄宿主分层、云端长程运行时（等待态经济学、五窗口预落盘幂等对账与单调代际隔离）以及 Agent-as-Code 的 PR 变更控制面，已统一收口至单一事实源子页 [[agent-production-harness-and-cloud-runtime-boundaries]]（由 [[stencil-the-harness-playbook-2026-09-05]]、[[microsoft-devblogs-agent-harness-production-ready-2026-08-27]]、[[tetral-next-scaling-problem-2026-09-06]] 与 [[claude-abc-legal-managed-agents-2026-08-17]] 综合而来）；内核级代码执行沙箱与浏览器视觉注入隔离则由 [[agent-execution-sandboxing-and-browser-isolation]] 主维护，本页聚焦上层 `Build → Test → Deploy → Monitor → Govern` 生命周期总线的阶段交接而不重复展开细则。
 
 ### Context Development Lifecycle：上下文资产的聚焦视角
 
