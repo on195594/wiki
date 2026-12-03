@@ -23,8 +23,9 @@ sources:
   - https://arxiv.org/html/2611.05731v1
   - https://arxiv.org/html/2611.05870v1
   - https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130
+  - docs:https://x.com/addyosmani/status/2128026328871952420
 status: stable
-description: 用真实问题和可衡量结果约束 AI Agent 项目设计，结合 Lee & See 三维信任、证据重叠与第二意见校准人机依赖，并以 Horvitz 混合主动期望效用、任务边界中断成本和 2025–2026 基准设计主动打断门禁与五维裁决矩阵。
+description: 用真实问题和可衡量结果约束 AI Agent 项目设计，以分阶段产品实验验证取舍，以证据重叠校准人机信任，并以期望效用与中断成本设计主动打断门禁。
 aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs, 人类结果优先设计原则, 主动式Agent打断门禁]
 volatility: medium
 review_by: 2027-02-21
@@ -43,7 +44,9 @@ Forbes 这篇创业公司 AI 落地文章 [[forbes-ai-implementation-startup-fou
 
 信任校准的一个实用判据：AI 与人得出相同结论时，先问它补了什么可核查、足以改变判断的证据；共享证据不重复计入。
 
-章节路由：`Core principle` · `Failure case 1: technically sound, emotionally unworkable` · `Failure case 2: full automation breaks trust too early` · `Human design gap and appropriate reliance calibration` · `AI Agent mapping` · `主动式 Agent：什么时候值得打断用户？` · `AI Agent project design checklist` · `What not to overgeneralize` · `Relations`
+当 Agent 降低原型成本，用更快拿到的用户证据决定做什么、上线什么、淘汰什么；扩大生成量之前，先确认验证和决策跟得上。
+
+章节路由：`Core principle` · `Agent 降低实现成本后，如何验证产品方向` · `Failure case 1: technically sound, emotionally unworkable` · `Failure case 2: full automation breaks trust too early` · `Human design gap and appropriate reliance calibration` · `AI Agent mapping` · `主动式 Agent：什么时候值得打断用户？` · `AI Agent project design checklist` · `What not to overgeneralize` · `Relations`
 
 ## Core principle
 
@@ -58,6 +61,21 @@ Forbes 这篇创业公司 AI 落地文章 [[forbes-ai-implementation-startup-fou
 - AI 是在支撑承诺，还是被包装成承诺本身？
 
 如果这些问题答不清，继续堆模型、工具、subagent、MCP 或自动化权限，只会扩大错误方向。
+
+## Agent 降低实现成本后，如何验证产品方向
+
+Addy Osmani 在 [Your Ambition is your Agent’s Bottleneck](https://x.com/addyosmani/status/2128026328871952420)（X，2026-12-02）区分了三项工作：**验证做对了、决定值不值得发布、及时终止不值得继续的方案**。代码测试通过只回答第一项的一部分；原型能跑，也不代表用户愿意用或团队值得长期维护。
+
+原文的四类产品选择，可分别用不同证据推进：
+
+1. **清理已达成共识的待办**：按优先级、风险和可验证性筛选，用自动检查处理可判定的低风险工作，把人工判断留给需求冲突和高影响变更。
+2. **用实验收敛争议**：先在沙箱中跑通候选原型，再由团队试用、少量目标用户测试、向小范围用户验证早期信号；流量和样本量允许时，只对最后的候选与现状做 A/B 测试。可用性反馈和早期行为信号不能代替因果证据。
+3. **试探未知需求**：开工前写明保留指标、观察期限、暴露范围和退出方式。到期未达标，默认下线；即使达标，也要单独评估后续维护、文档、支持和安全成本。
+4. **探索下一个产品**：从用户反复导出数据、手工搬运或绕过现有流程的地方找需求，用低成本原型验证方向，再判断分发、信任、销售与支持是否可行。
+
+**如何发现瓶颈。** 作者建议用较短的假设期限倒推约束，而不把它作为承诺。例如，SSO 原型能接入测试身份提供方，并不意味着安全审查、客户 IT 协调或真实集成验证已经完成。扩大并行量时，分别看变更回滚率、从证据就绪到作出决定的耗时，以及未达标实验的按时终止比例。回滚率上升时，先补检查、再扩大产出；代码层面的风险与审查分工见 [[ai-code-review-governance-and-convergence]]。
+
+**[推论] 最小落地。** 从一个待办或一个用户问题开始，在现有记录里写清「假设 → 用户结果与判断标准 → 取证方式与范围 → 决策日期 → 保留或退出」。如果证据不足，记录缺口和下一次检查，别把原型默认为永久功能。原文是产品实践观点，所用倍率、候选数量及期限都是示例，不是通用配额、生产承诺或效果实证。
 
 ## Failure case 1: technically sound, emotionally unworkable
 
@@ -189,4 +207,4 @@ LangChain 的 Sydney Runkle 在 [[langchain-building-proactive-agents-2026-11-17
 ## Relations
 
 - depends_on: [[agentic-programming-system-engineering]], [[typed-ai-agent-boundaries]], [[agent-development-lifecycle]]
-- related: [[agent-context-engineering]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[production-ai-agent-evaluation-framework]], [[public-info-monitoring-automation-methodology]], [[agent-autonomy-ladder-for-hermes-workflows]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[agentic-content-pipeline-design-patterns]], [[ai-assumption-challenger-before-execution]], [[subagent-orchestration-patterns]], [[multiagent-systemic-failure-modes]]
+- related: [[agent-context-engineering]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[production-ai-agent-evaluation-framework]], [[public-info-monitoring-automation-methodology]], [[agent-autonomy-ladder-for-hermes-workflows]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[agentic-content-pipeline-design-patterns]], [[ai-assumption-challenger-before-execution]], [[subagent-orchestration-patterns]], [[multiagent-systemic-failure-modes]], [[ai-code-review-governance-and-convergence]]

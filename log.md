@@ -4,6 +4,11 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-03] ingest | Agent 实现成本下降后的产品验证与取舍
+
+- 将 Addy Osmani 的四类产品探索、分阶段验证及实验退出条件并入 [[ai-agent-human-outcome-design-principle]]；公开来源登记于 `sources`，不转载全文与配图。文章数字只作作者示例；同步主题目录，保留页面原有的核验日期与复核期限。
+- 原文来源反查命中该页，章节路由、目录和公开边界通过检查。
+
 ## [2026-12-03] fix | 校正投资风控口径与上下文计费边界
 
 - 区分计划止损与成交损失、超额对数增速与破产；国际债券按支出币种对冲，通胀卫星按拟用权重评估跟踪误差，区分相关性增强与变号。

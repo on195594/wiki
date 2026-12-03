@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-02
+updated: 2026-12-03
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-02 | Indexed pages: 141
+> Last updated: 2026-12-03 | Indexed pages: 141
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -25,7 +25,7 @@ status: current
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
 - [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / gVisor / microVM）、出口授权与凭据注入，以及浏览器视觉注入与语义沙箱防御。
 - [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压与严格解析契约。
-- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用真实问题与可衡量结果约束 Agent 设计，结合证据重叠校准人机信任，并用效用与中断成本设计主动打断门禁。
+- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用真实问题与可衡量结果约束 Agent 设计，通过分阶段实验决定上线或淘汰，结合证据重叠校准人机信任，并用效用与中断成本设计主动打断门禁。
 - [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 分离工具发现、可用性、候选缩减、选择与回退，分析工具选择漏斗、前缀缓存损益拐点与三代工具调用演进。
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — 结合自动化讽刺与认知投降实证，区分即时辅助增益、撤除后独立技能保持与持续委派中的责任边界。
 - [AI Assumption Challenger Before Execution](../concepts/ai-assumption-challenger-before-execution.md) — 在复杂方案执行前用事前验尸与新会话去人称化隔离挑战，实施反迎合压力测试。

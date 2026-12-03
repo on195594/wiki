@@ -1357,7 +1357,7 @@
       "path": "concepts/ai-agent-human-outcome-design-principle.md",
       "type": "concept",
       "title": "AI Agent Human Outcome Design Principle",
-      "description": "用真实问题和可衡量结果约束 AI Agent 项目设计，结合 Lee & See 三维信任、证据重叠与第二意见校准人机依赖，并以 Horvitz 混合主动期望效用、任务边界中断成本和 2025–2026 基准设计主动打断门禁与五维裁决矩阵。",
+      "description": "用真实问题和可衡量结果约束 AI Agent 项目设计，以分阶段产品实验验证取舍，以证据重叠校准人机信任，并以期望效用与中断成本设计主动打断门禁。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1395,7 +1395,8 @@
           "agentic-content-pipeline-design-patterns",
           "ai-assumption-challenger-before-execution",
           "subagent-orchestration-patterns",
-          "multiagent-systemic-failure-modes"
+          "multiagent-systemic-failure-modes",
+          "ai-code-review-governance-and-convergence"
         ]
       }
     },
