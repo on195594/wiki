@@ -1,7 +1,7 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-12-01
+updated: 2026-12-03
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
@@ -20,6 +20,7 @@ sources:
   - https://github.com/a2aproject/A2A/releases
   - https://agent2agent.info/docs/reference/interoperability/
   - https://arxiv.org/html/2609.10871v1
+  - concepts/agent-orchestration-production-tradeoffs.md
   - concepts/mcp-stateless-architecture-and-authorization-boundaries.md
   - comparisons/agent-tool-and-interoperability-paradigms.md
 status: stable
@@ -72,13 +73,9 @@ This source is a general tutorial rather than production evidence, so it strengt
 
 ### Single-agent baseline before multi-agent escalation
 
-[[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]]（Yubin Kim 等，2026，*Nature Machine Intelligence* 8, 1157–1172，[DOI 10.1038/s42256-026-01268-y](https://www.nature.com/articles/s42256-026-01268-y)，预印本 [arXiv:2512.08296](https://arxiv.org/abs/2512.08296)）在匹配提示词、工具与算力预算的条件下横评了 3 个模型家族、5 种架构与 6 个基准共 260 种配置，提供了更严格的升级前置条件：多智能体协作并不天然优于单 Agent；任务可分解性与协调瓶颈影响收益，不能只按名义任务难度或团队人数选型。`[推论]` 独立可验证性可作为工程上的附加门槛；随着单 Agent 基线能力增强，多 Agent 协作的边际净收益可收窄甚至反转为负，可用以下示意账本表达（不是论文给出的效用估计器）：
-$$\Delta U_{\text{multi}}(k) = U_{\text{collab}}(k) - U_{\text{single}} - C_{\text{coord}}(k) - L_{\text{corr}}(c_{\text{err}}, k)$$
-各项须换算为同一效用口径且避免重复计入损耗；只有实测净收益为正且满足权限与验证边界时才考虑升级。这里 $C_{\text{coord}}(k)$ 为跨代理通信、上下文压缩与合并开销，$L_{\text{corr}}(c_{\text{err}}, k)$ 为同源误差相关系数 $c_{\text{err}}$ 导致的共模错误放大损耗（参见 [[multiagent-systemic-failure-modes]]）。弱耦合、可独立核验的子任务才适合 fan-out；强顺序依赖或共享可变状态的任务通常不应拆分为多代理。
+[[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]]（Yubin Kim 等，2026，[*Nature Machine Intelligence*](https://www.nature.com/articles/s42256-026-01268-y)，预印本 [arXiv:2512.08296](https://arxiv.org/abs/2512.08296)）证实多智能体协作并不天然优于单 Agent：收益取决于**任务可分解性**与**协调损耗边界**，而非名义任务难度或代理人数；弱耦合、可独立核验的子任务才适合 fan-out，强顺序依赖或共享可变状态的任务拆分为多代理反而容易因协调开销与共模误差导致净收益转负（260 种配置基准对比、错误放大倍数、净效用账本 $\Delta U_{\text{multi}}(k)$ 及 `pass^k / c_err / T_pivot / C_coord` 四维裁决矩阵统一由 [[agent-orchestration-production-tradeoffs]] 主维护；失效模式分类见 [[multiagent-systemic-failure-modes]]）。
 
-[推论] AI Agent rule: establish the single-agent baseline, identify a real bottleneck, confirm genuine parallelism, define merge and verification criteria, then run a small comparison. Agreement among similar agents is not independent evidence; parent-level evidence review remains mandatory.
-
-The paper's numerical threshold, benchmark deltas, and coordination multipliers are source-specific observations, not AI Agent defaults. [推论] This update is a slimming rule: do not create a multi-agent workflow, pool, team, or router without local evidence that the gain exceeds communication, context, latency, and error-propagation costs.
+[推论] AI Agent rule: establish the single-agent baseline, identify a real bottleneck, confirm genuine parallelism, define merge and verification criteria, then run a small comparison. Agreement among similar agents is not independent evidence; parent-level evidence review remains mandatory. Do not create a multi-agent workflow, pool, team, or router without local evidence that the gain exceeds communication, context, latency, and error-propagation costs.
 
 ## Four orchestration modes
 
@@ -181,9 +178,9 @@ Failure mode:
 The four modes above assume subagents run inside one shared harness or trust domain. When collaboration crosses framework, service, or organizational boundaries, protocol architecture separates into two complementary open standards under the Linux Foundation ([A2A Protocol Specification](https://a2a-protocol.org/latest/specification/); [Linux Foundation A2A 2026 update](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)):
 
 - **MCP（Agent ↔ Tool / Data）**：用于单一代理发现并调用结构化工具、资源与数据源，不负责跨不透明代理的多轮任务协商（2026-07-28 无状态请求模型与 OAuth 2.1 边界见 [[mcp-stateless-architecture-and-authorization-boundaries]]）。
-- **A2A（Agent ↔ Opaque Agent）**：用于异构、不透明的外部代理之间通过标准化能力声明与任务生命周期交换消息和产物，而无需共享内部提示词、记忆或私有工具。[A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)（及 [v1.0.1](https://github.com/a2aproject/A2A/releases)）将 `spec/a2a.proto` 确立为唯一规范事实源，统一多模态 `Part`（`text / raw / url / data`），在 `/.well-known/agent-card.json` 发布支持 RFC 8785 JCS + RFC 7515 JWS 签名的 `AgentCard`，并定义 9 态 `TASK_STATE_*` 状态机（含可恢复中断态 `TASK_STATE_INPUT_REQUIRED` 与 `TASK_STATE_AUTH_REQUIRED`；工程联调需显式携带 `A2A-Version: 1.0` 头，否则服务端会静默回退至不兼容的 `v0.3` 语义，见 [A2A Interop](https://agent2agent.info/docs/reference/interoperability/)）。
+- **A2A（Agent ↔ Opaque Agent）**：用于跨组织或异构框架的不透明外部代理之间通过 `AgentCard` 能力声明与标准化任务状态机交换消息和 `Artifact`，而无需暴露内部提示词、记忆或私有工具（[A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)、[v1.0.1](https://github.com/a2aproject/A2A/releases) 与 [版本头互操作约束](https://agent2agent.info/docs/reference/interoperability/) 完整协议细节统一由 [[agent-tool-and-interoperability-paradigms]] 主维护）。
 
-**[推论] 选型与跨代理委托安全门禁**：凡同一信任域内可由受控子代理或窄工具完成的任务，优先停留在同 Harness 的 Inline / Fan-out 模式，不引入跨进程 A2A 通信开销（全维选型矩阵见 [[agent-tool-and-interoperability-paradigms]]）。一旦接入跨边界外部代理，针对形式化安全审计 [A2ABreak（ACSAC '26，arXiv:2609.10871v1）](https://arxiv.org/html/2609.10871v1) 在 37 态状态机中检出的 11 类符合规范却可被利用的漏洞，网关层必须强制补齐三条边界：（1）将 `contextId` 与发起主体身份强绑定，阻断跨客户端多轮上下文注入；（2）跨多跳委托链（`A → B → C`）强制采用 RFC 8693 OBO 令牌交换，同时保留原始用户 `sub` 与代理链 `act` 声明以收窄交集权限；（3）不将 `AgentCard` 的 JWS 域名签名等同于技能无投毒背书，将远端返回的 `Message` 与 `Artifact` 一律视为不可信外部输入（参见 [[agent-security-architecture-and-prompt-injection-defense]]）。
+**[推论] 选型与跨代理委托安全门禁**：同一信任域内可由受控子代理完成的任务，优先保持同 Harness 的 Inline / Fan-out 模式；确需跨信任域接入外部代理时，网关层必须针对 [A2ABreak（ACSAC '26，arXiv:2609.10871v1）](https://arxiv.org/html/2609.10871v1) 揭示的规范级委托风险强制执行 `contextId` 主体绑定、多跳 RFC 8693 OBO 交集换票与远端 `Artifact` 不可信污点隔离（11 类状态机漏洞细节与六参数选型矩阵见 [[agent-tool-and-interoperability-paradigms]]，注入防御见 [[agent-security-architecture-and-prompt-injection-defense]]）。
 
 ## Production trade-off layer
 
@@ -245,4 +242,4 @@ An earlier version cited a private search-workflow trial as validation. No publi
 ## Relations
 
 - depends_on: [[hermes-context-layer-operating-rules]], [[agent-context-engineering]]
-- related: [[agent-orchestration-production-tradeoffs]], [[agent-research-evidence-gate]], [[ai-coding-agent-workflow-types]], [[multiagent-systemic-failure-modes]], [[ai-assumption-challenger-before-execution]], [[hermes-agent-workflow-layering-and-adoption-order]], [[hermes-layer-routing-decision-checklist]], [[agent-self-validation-loops]], [[wiki-ingestion-workflow]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-security-architecture-and-prompt-injection-defense]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]]
+- related: [[agent-orchestration-production-tradeoffs]], [[agent-research-evidence-gate]], [[ai-coding-agent-workflow-types]], [[multiagent-systemic-failure-modes]], [[ai-assumption-challenger-before-execution]], [[hermes-agent-workflow-layering-and-adoption-order]], [[hermes-layer-routing-decision-checklist]], [[agent-self-validation-loops]], [[wiki-ingestion-workflow]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-security-architecture-and-prompt-injection-defense]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]], [[software-engineering-laws-teams]]

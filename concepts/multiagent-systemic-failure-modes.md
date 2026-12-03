@@ -13,7 +13,6 @@ sources:
   - https://academic.oup.com/jrsssd/article/38/3/181/7122472
   - https://econ.biu.ac.il/sites/econ/files/shared/staff/u37/the_survey_13.11.13.pdf
   - https://arxiv.org/abs/2503.13657
-  - https://arxiv.org/html/2503.13657v3
   - https://arxiv.org/abs/2506.07962
   - https://arxiv.org/abs/2603.06612
   - https://arxiv.org/html/2606.04223v1

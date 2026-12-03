@@ -1,7 +1,7 @@
 ---
 title: 竞争优势持续期与资本配置
 created: 2026-11-19
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [investment, research]
 sources:
@@ -38,7 +38,7 @@ verified_at: 2026-12-02
 
 - Michael J. Mauboussin & Dan Callahan，《[Measuring the Moat: Assessing the Magnitude and Sustainability of Value Creation](https://www.morganstanley.com/im/publication/insights/articles/article_measuringthemoat.pdf)》（Morgan Stanley Counterpoint Global，2024-10-15）与《[ROIC and the Investment Process](https://www.morganstanley.com/im/publication/insights/articles/article_roicandtheinvestmentprocess.pdf)》（2023-06-06）。2026-12-02 核对 1963–2023 年行业内与行业间 ROIC 离散度对比、1990–2022 年 Russell 3000 非金融/地产 3 年期 ROIC 五分位转移矩阵与年化 TSR 对应表。
 - Michael J. Mauboussin & Dan Callahan，《[Competitive Advantage Period: The Neglected Value Driver](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_theneglectedvaluedriver_ltr.pdf)》（Morgan Stanley Counterpoint Global，2026-04-14）。2026-12-02 核对 1970–2024 年美国非金融上市公司无形资产调整后 ROIC 分布、9 大板块 1 年/5 年 ROIC 相关系数与隐含年衰减率 $f$、简化自 David Holland 的终值衰减公式、差异化 vs 成本领先对长期高 ROIC 的贡献及 1926–2025 年上市公司存活寿命基准率。
-- Michael J. Mauboussin & Dan Callahan，《[Capital Allocation](https://www.morganstanley.com/im/publication/insights/articles/article_capitalallocation.pdf)》（2025-11-05）、《[Cost of Capital and Capital Allocation](https://www.morganstanley.com/im/publication/insights/articles/article_costofcapitalandcapitalallocation.pdf)》（2024-02-28）、《[Share Repurchase from All Angles](https://www.realclearmarkets.com/blog/MauboussinOnStrategyShareRepurchaseFromAllAngles_MIPX014745.pdf)》（2012-06-11）、[Expectations Investing Tutorial #9](https://www.expectationsinvesting.com/online-tutorial-9)（Rappaport & Sirower 并购 SVAR 公式）、[KPMG《The M&A Dance》](https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/08/ma-dance.pdf.coredownload.inline.pdf)（2025-08，2012–2022 年 682 笔超 1 亿美元公开并购追踪）及 [KPMG Board Leadership Center 2026 访谈](https://kpmg.com/us/en/board-leadership/articles/2026/oversight-capital-allocation-in-changing-investment-landscape.html)。2026-12-02 核对回购黄金法则、EPS 增厚陷阱充要不等式、SVAR 现金与换股公式及并购实证胜率。
+- Michael J. Mauboussin & Dan Callahan，《[Capital Allocation](https://www.morganstanley.com/im/publication/insights/articles/article_capitalallocation.pdf)》（2025-11-05）、《[Cost of Capital and Capital Allocation](https://www.morganstanley.com/im/publication/insights/articles/article_costofcapitalandcapitalallocation.pdf)》（2024-02-28）、《[Share Repurchase from All Angles](https://www.realclearmarkets.com/blog/MauboussinOnStrategyShareRepurchaseFromAllAngles_MIPX014745.pdf)》（2012-06-11）、[Expectations Investing Tutorial No. 9](https://www.expectationsinvesting.com/online-tutorial-9)（Rappaport & Sirower 并购 SVAR 公式）、[KPMG《The M&A Dance》](https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/08/ma-dance.pdf.coredownload.inline.pdf)（2025-08，2012–2022 年 682 笔超 1 亿美元公开并购追踪）及 [KPMG Board Leadership Center 2026 访谈](https://kpmg.com/us/en/board-leadership/articles/2026/oversight-capital-allocation-in-changing-investment-landscape.html)。2026-12-02 核对回购黄金法则、EPS 增厚陷阱充要不等式、SVAR 现金与换股公式及并购实证胜率。
 
 标为“本页推论”的内容是应用建议，原文没有。
 

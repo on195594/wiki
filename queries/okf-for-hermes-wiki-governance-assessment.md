@@ -1,7 +1,7 @@
 ---
 title: OKF Concepts for AI Agent Wiki Governance Assessment
 created: 2026-06-18
-updated: 2026-12-01
+updated: 2026-12-03
 type: query
 tags: [agent, knowledge-base, governance, context-engineering]
 sources:
@@ -132,9 +132,9 @@ Google Cloud 的官方实现说明 [[google-cloud-okf-knowledge-catalog-2026-08-
 
 ## Pilot scope and current rollout status
 
-知识对象增强最早在首批 5 个治理核心页完成试点（[[hermes-knowledge-architecture|Human and AI Agent Shared Knowledge Architecture]]、[[wiki-ingestion-workflow|Wiki Ingestion Workflow]]、[[hermes-wiki-page-writing-standards|Wiki Page Writing Standards]]、[[hermes-wiki-lint-and-health-check-standards|Wiki Lint and Health Check Standards]]、[[hermes-memory-skills-wiki-boundaries|AI Agent Memory Skills Wiki Boundaries]]）。经日常任务触达下的渐进维护，截至 2026-12-01，`_meta/catalog.json` 收录的全部 **139 篇正式页**已覆盖一句话 `description`、受控 `aliases`、`volatility` 与仅指向正式页的 `## Relations`。
+知识对象增强最早在首批 5 个治理核心页完成试点（[[hermes-knowledge-architecture|Human and AI Agent Shared Knowledge Architecture]]、[[wiki-ingestion-workflow|Wiki Ingestion Workflow]]、[[hermes-wiki-page-writing-standards|Wiki Page Writing Standards]]、[[hermes-wiki-lint-and-health-check-standards|Wiki Lint and Health Check Standards]]、[[hermes-memory-skills-wiki-boundaries|AI Agent Memory Skills Wiki Boundaries]]）。经日常任务触达下的渐进维护，截至 2026-12-03，`_meta/catalog.json` 与[主题目录](../_meta/topic-index.md)收录的全部 **141 篇正式页**（实时总数以主题目录头部 `Indexed pages` 为唯一事实源）已覆盖一句话 `description`、受控 `aliases`、`volatility` 与仅指向正式页的 `## Relations`。
 
-后续维护继续遵循按需最小补丁原则：新建或触达页面时保持 YAML 1.2 兼容写法、简洁路由 `description` 与正式页关系边界，不为追求原生 OKF 字段外观而启动破坏性格式迁移。每次修改后同步 catalog、运行门禁并更新 [[log]]；结构元数据齐备不代表页面事实已获全面核验。
+后续维护继续遵循按需最小补丁原则：新建或触达页面时保持 YAML 1.2 兼容写法、简洁路由 `description` 与正式页关系边界，不为追求原生 OKF 字段外观而启动破坏性格式迁移。每次修改后同步 catalog、运行门禁并更新 [log.md](../log.md)；结构元数据齐备不代表页面事实已获全面核验。
 
 ## Governance risks
 

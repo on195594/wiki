@@ -11,6 +11,7 @@ sources:
   - raw/articles/addyosmani-critical-thinking-when-agents-do-the-work-2026-11-03.md
   - concepts/hermes-ai-workflow-formalization-principles.md
   - concepts/agent-self-validation-loops.md
+  - https://claude.dev/blog/solving-code-review-at-anthropic/
   - https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
   - https://davisjam.github.io/model-based-agentic-software-engineering/book/se-handbook/software-engineering-handbook.pdf
   - https://sback.it/publications/icse2013.pdf

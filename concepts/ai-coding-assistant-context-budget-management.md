@@ -1,10 +1,10 @@
 ---
 title: AI Coding Assistant Context Budget Management
 created: 2026-05-09
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [ai-coding, agent, context-engineering, optimization, claude-code]
-sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577]
+sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577, comparisons/agent-tool-and-interoperability-paradigms.md]
 status: stable
 volatility: medium
 review_by: 2027-01-31
@@ -92,10 +92,10 @@ GitHub Copilot 团队的受控实验文章 [[github-copilot-cost-efficient-codin
 
 ### 3.2 Eliminate multi-turn JSON plumbing via programmatic tool execution (Code Mode / PTC)
 
-除了裁剪单次工具输出，多工具工作流中另一项主要的上下文膨胀源是**跨工具中间载荷的逐轮回传**。如 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/) 与 [Anthropic Programmatic Tool Calling (PTC)](https://www.anthropic.com/research/advanced-tool-use) 所示（形式化损益不等式见 [[hermes-agent-workflow-layering-and-adoption-order]]）：
+除裁剪单次工具输出（`3.1`）外，多步工作流还要控制**跨工具中间载荷的逐轮回传**。新结果首次进入请求时不在旧缓存前缀中；后续请求若保留相同前缀并命中缓存，这部分输入可按缓存读价计费，但仍占用上下文窗口。结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)（及 [MCP 续篇](https://blog.cloudflare.com/code-mode-mcp/)）与 [Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use)，编码助手侧的预算隔离遵循两条准则（跨范式 Token 节省比例与简单顺序调用反增开销对账统一见 [[agent-tool-and-interoperability-paradigms]]，二次方累积成本不等式见 [[hermes-agent-workflow-layering-and-adoption-order]]）：
 
-- **用 `Search + Execute` 替代全量 MCP Schema 预载**：当外部 API 或 MCP Server 拥有数百至上千个端点时，全量预载工具定义可在任务开始前即耗尽数十万至上百万 Tokens（[Cloudflare 续篇](https://blog.cloudflare.com/code-mode-mcp/)报告 2,500+ 端点全量 Schema 约 `117 万` Tokens）；其 `search()` + `execute()` 方案按需发现接口，可将常驻工具定义压降至约 `1,000` Tokens（参见 [[ai-agent-tool-selection-architecture]]）。
-- **将中间数据留在执行沙箱，仅向主上下文回传终态摘要**：当任务需要对多步工具返回的数据做分页拉取、过滤、排序或关联（如在 200KB 原始记录中筛出 1KB 异常项）时，由模型编写脚本在受控沙箱内完成循环与过滤，避免中间 JSON 反复进入模型历史消息（Anthropic 报告复杂研究任务平均 Token 消耗下降 `37%`，并消除 19+ 次模型前向推理往返）。这同样属于特定工作负载的第一方报告，迁移时须遵守 [[typed-ai-agent-boundaries]] 的宿主凭据隔离与逐次调用 Tool Gate 授权边界。
+- **用按需发现替代超大工具面常驻预载**：面对数百至上千端点的外部 API / MCP 服务，避免在会话前缀一次性灌入全量 Schema，改用轻量 `search() + execute()` 按当前子任务拉取目标接口签名（发现漏斗见 [[ai-agent-tool-selection-architecture]]）。
+- **将确定性中间载荷留在沙箱内存，仅向会话历史回传终态摘要**：需要跨多步执行分页拉取、过滤、排序或字段连接时，由受控沙箱脚本就地消化原始大体积返回，只把决策所需的紧凑结论写回主上下文，同时严格遵守 [[typed-ai-agent-boundaries]] 的宿主凭据隔离与逐次调用 Tool Gate 授权边界。
 
 ### 4. File access should be explicit and deny noisy surfaces
 “读整个仓库”通常是上下文预算灾难。文章建议从明确文件开始，只允许读取 import/调用链相关文件，并 deny `.env`、secrets、`node_modules`、build、coverage、logs 等噪音目录。

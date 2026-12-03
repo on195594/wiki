@@ -1,7 +1,7 @@
 ---
 title: Wiki health check runbook
 created: 2026-05-11
-updated: 2026-12-01
+updated: 2026-12-03
 type: meta
 status: current
 ---
@@ -257,5 +257,5 @@ A publication hook must be default-off: exit without invoking another repository
 
 - [[hermes-wiki-lint-and-health-check-standards]]
 - [[wiki-ingestion-workflow]]
-- [[index]]
-- [[log]]
+- [index.md](../index.md)
+- [log.md](../log.md)

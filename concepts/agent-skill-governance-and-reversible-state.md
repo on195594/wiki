@@ -13,7 +13,6 @@ sources:
   - https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf
   - https://iccm-conference.neocities.org/2016/proceedings/thomson2016iccm.pdf
   - https://arxiv.org/abs/2602.16313
-  - https://arxiv.org/html/2602.16313v1
   - https://arxiv.org/html/2602.12670v4
   - comparisons/agent-tool-and-interoperability-paradigms.md
 status: stable

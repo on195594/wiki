@@ -1,7 +1,7 @@
 ---
 title: Progressive Knowledge System Growth
 created: 2026-05-11
-updated: 2026-11-29
+updated: 2026-12-03
 type: concept
 tags: [knowledge-base, workflow, note]
 sources: [raw/articles/makeuseof-obsidian-perfect-vault-one-thing-2026-05-08.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, concepts/software-engineering-laws/software-engineering-laws-architecture.md]
@@ -71,7 +71,7 @@ aliases: [progressive-vault-growth, incremental-knowledge-growth, 知识系统�
 - 不为尚未验证的领域提前铺很多空页面。
 - 不把一次性文章摘要直接当正式概念页。
 - 先保留 raw source，再把可迁移模式编译成概念知识。
-- `[[index]]` 只收录有长期检索价值的正式页面。
+- [主题目录](../_meta/topic-index.md)收录全部有长期检索价值的正式页面，[index.md](../index.md) 只维护高频任务入口。
 - 新 skill、cron、runtime registry 或 MCP 接入应来自已验证的重复摩擦，而不是架构想象。
 
 这与 [[hermes-knowledge-architecture]] 和 [[wiki-ingestion-workflow]] 的分层原则一致：raw source 是来源层，concept page 是编译后的知识层，skill/automation 是经过验证后的执行层。

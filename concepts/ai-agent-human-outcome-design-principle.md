@@ -1,7 +1,7 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-12-01
+updated: 2026-12-03
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
@@ -43,7 +43,7 @@ Forbes 这篇创业公司 AI 落地文章 [[forbes-ai-implementation-startup-fou
 
 信任校准的一个实用判据：AI 与人得出相同结论时，先问它补了什么可核查、足以改变判断的证据；共享证据不重复计入。
 
-章节路由：`Core principle` · `Failure case 1: technically sound, emotionally unworkable` · `Failure case 2: full automation breaks trust too early` · `Human design gap and appropriate reliance calibration`（含证据重叠与第二意见）· `AI Agent mapping` · `主动式 Agent：什么时候值得打断用户？` · `AI Agent project design checklist` · `What not to overgeneralize` · `Relations`
+章节路由：`Core principle` · `Failure case 1: technically sound, emotionally unworkable` · `Failure case 2: full automation breaks trust too early` · `Human design gap and appropriate reliance calibration` · `AI Agent mapping` · `主动式 Agent：什么时候值得打断用户？` · `AI Agent project design checklist` · `What not to overgeneralize` · `Relations`
 
 ## Core principle
 

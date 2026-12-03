@@ -1,7 +1,7 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 140,
+  "total_pages": 141,
   "pages": [
     {
       "path": "comparisons/agent-memory-architectures-and-evaluation-benchmarks.md",
@@ -67,7 +67,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "mcp-stateless-architecture-and-authorization-boundaries",
@@ -186,7 +186,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "leontraveller-trading-and-investment-system",
@@ -194,6 +194,7 @@
         ],
         "related": [
           "investment-risk-control-framework",
+          "portfolio-construction-and-multi-asset-diversification",
           "combining-two-investment-frameworks",
           "household-fund-layering-model"
         ]
@@ -601,7 +602,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "supersedes": [
           "hermes-agent-experience-consolidation-capability-assessment"
@@ -727,7 +728,7 @@
       "volatility": "medium",
       "review_by": "2027-02-18",
       "verified_at": "2026-11-18",
-      "updated": "2026-11-29",
+      "updated": "2026-12-02",
       "relations": {
         "refines": [
           "agent-experience-consolidation-loops"
@@ -802,7 +803,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -1334,7 +1335,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -1375,7 +1376,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "agentic-programming-system-engineering",
@@ -1421,7 +1422,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -1634,7 +1635,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "llm-context-engineering-layer",
@@ -1894,7 +1895,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "growth-reinvestment-and-return-on-capital",
@@ -2451,7 +2452,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": "2026-11-04",
-      "updated": "2026-11-29",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "production-ai-agent-evaluation-framework"
@@ -2570,7 +2571,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -2628,7 +2629,8 @@
           "agent-failure-closed-loop-evaluation",
           "subagent-orchestration-patterns",
           "loop-engineering-hermes-agent-workflow",
-          "ai-assumption-challenger-before-execution"
+          "ai-assumption-challenger-before-execution",
+          "dijkstra-ewd667-vs-ai-programming-article"
         ]
       }
     },
@@ -2770,7 +2772,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2855,7 +2857,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
@@ -2865,7 +2867,8 @@
         ],
         "related": [
           "agent-experience-consolidation-loops",
-          "hermes-context-engineering-design-priorities"
+          "hermes-context-engineering-design-priorities",
+          "hermes-layer-routing-sample-cases"
         ]
       }
     },
@@ -3101,6 +3104,7 @@
           "agent-context-engineering",
           "software-engineering-laws-planning",
           "software-engineering-laws-design",
+          "software-engineering-laws-scale",
           "production-agent-evaluation-baselines",
           "ai-coding-agent-workflow-types",
           "how-i-should-use-hermes-for-ai-coding-with-typed-boundaries",
@@ -3282,7 +3286,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "lifeos-overview",
@@ -3292,6 +3296,7 @@
         "related": [
           "investment-risk-control-framework",
           "ordinary-investor-investment-system",
+          "portfolio-construction-and-multi-asset-diversification",
           "combining-two-investment-frameworks",
           "leontraveller-vs-ordinary-investor-investment-system",
           "pre-trade-risk-checklist",
@@ -3359,7 +3364,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "household-fund-layering-model",
@@ -3368,6 +3373,7 @@
         ],
         "related": [
           "money-as-tool-and-investment-vs-consumption-framework",
+          "portfolio-construction-and-multi-asset-diversification",
           "leontraveller-vs-ordinary-investor-investment-system",
           "combining-two-investment-frameworks",
           "company-analysis-decision-map",
@@ -3512,7 +3518,7 @@
       "volatility": "low",
       "review_by": "2027-10-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "related": [
           "llm-context-engineering-layer",
@@ -3773,8 +3779,8 @@
         "恒定混合再平衡与制度化投资"
       ],
       "volatility": "low",
-      "review_by": null,
-      "verified_at": "2026-11-02",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
       "updated": "2026-12-02",
       "relations": {
         "depends_on": [
@@ -3783,11 +3789,13 @@
         "related": [
           "household-fund-layering-model",
           "investment-risk-control-framework",
+          "portfolio-construction-and-multi-asset-diversification",
           "leontraveller-vs-ordinary-investor-investment-system",
           "combining-two-investment-frameworks",
           "company-analysis-decision-map",
           "balance-sheet-solvency-and-distress-risk",
           "competitive-advantage-period-and-capital-allocation",
+          "corporate-governance-and-agency-risk",
           "cyclical-earnings-normalization",
           "earnings-quality-and-cash-conversion",
           "free-cash-flow-and-valuation-basis",
@@ -3830,6 +3838,38 @@
           "system-governance-operating-model",
           "coping-skill-application-and-imaginal-exposure",
           "ai-assistance-cognitive-substitution-and-skill-formation"
+        ]
+      }
+    },
+    {
+      "path": "concepts/portfolio-construction-and-multi-asset-diversification.md",
+      "type": "concept",
+      "title": "Portfolio Construction and Multi-Asset Diversification",
+      "description": "整理长期核心组合的跨国分散与股债汇率对冲不对称性、通胀制度切换下的替代分散工具取舍，以及因子投资出版后衰减与跟踪误差风险。",
+      "status": "stable",
+      "tags": [
+        "investment",
+        "risk-control",
+        "research"
+      ],
+      "aliases": [
+        "multi-asset-diversification",
+        "跨国分散与汇率对冲",
+        "通胀制度分散与因子衰减"
+      ],
+      "volatility": "low",
+      "review_by": "2027-12-02",
+      "verified_at": "2026-12-02",
+      "updated": "2026-12-03",
+      "relations": {
+        "depends_on": [
+          "ordinary-investor-investment-system",
+          "investment-risk-control-framework"
+        ],
+        "related": [
+          "household-fund-layering-model",
+          "leontraveller-vs-ordinary-investor-investment-system",
+          "combining-two-investment-frameworks"
         ]
       }
     },
@@ -3893,7 +3933,7 @@
       "volatility": "medium",
       "review_by": "2027-02-14",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "refines": [
           "llm-engineering-knowledge-map",
@@ -3920,7 +3960,8 @@
           "ai-agent-document-fidelity-risk",
           "ai-agent-tool-selection-architecture",
           "agent-failure-closed-loop-evaluation",
-          "llm-context-engineering-layer"
+          "llm-context-engineering-layer",
+          "fixed-budget-optimizer-selection-aca-case"
         ]
       }
     },
@@ -3944,7 +3985,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -4296,7 +4337,7 @@
       "volatility": "medium",
       "review_by": "2027-01-17",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -4337,7 +4378,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
@@ -4357,7 +4398,8 @@
           "agent-closed-loop-learning-from-corrections-to-rules",
           "agent-security-architecture-and-prompt-injection-defense",
           "mcp-stateless-architecture-and-authorization-boundaries",
-          "agent-tool-and-interoperability-paradigms"
+          "agent-tool-and-interoperability-paradigms",
+          "software-engineering-laws-teams"
         ]
       }
     },
@@ -4421,7 +4463,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "dijkstra-ai-programming-formalization",
@@ -4541,7 +4583,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules"
@@ -4627,7 +4669,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-02",
       "relations": {
         "depends_on": [
           "ordinary-investor-investment-system",
@@ -5010,7 +5052,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -5238,7 +5280,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "software-engineering-laws-architecture",
@@ -5277,7 +5319,7 @@
       "volatility": "low",
       "review_by": "2027-11-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "investment-risk-control-framework",

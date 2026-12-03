@@ -1,7 +1,7 @@
 ---
 title: Typed AI Agent Boundaries
 created: 2026-05-01
-updated: 2026-12-01
+updated: 2026-12-03
 type: concept
 tags: [agent, ai-coding, typed-boundary, structured-output, pydantic, governance]
 sources:
@@ -12,6 +12,7 @@ sources:
   - raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md
   - concepts/dijkstra-ai-programming-formalization.md
   - concepts/hermes-ai-workflow-formalization-principles.md
+  - comparisons/agent-tool-and-interoperability-paradigms.md
   - https://arxiv.org/abs/2307.09702
   - https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf
   - https://arxiv.org/abs/2402.01030
@@ -92,9 +93,9 @@ Microsoft Developer 的 AX 文章（[[microsoft-developer-ai-coding-agents-use-t
 
 ### 3.1 Programmatic tool composition and capability-bound sandboxes (Code Mode / PTC)
 
-当任务需要串联多个工具处理大体积中间数据（如拉取 100 条记录过滤排序后再逐条更新）时，传统的逐轮 JSON `tool_call` 会迫使大模型充当高成本、易出错的“JSON 搬运工”。结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)、[Anthropic Programmatic Tool Calling (PTC)](https://www.anthropic.com/research/advanced-tool-use) 与 [CodeAct（Wang et al., ICML 2024）](https://arxiv.org/abs/2402.01030)，可将窄工具接口升级为**强类型 SDK 沙箱绑定（Typed SDK Bindings in Sandbox）**（工作流分层与损益判据见 [[hermes-agent-workflow-layering-and-adoption-order]]）：
+当多步确定性工具流下沉至沙箱代码编排（二次方载荷损益判据见 [[hermes-agent-workflow-layering-and-adoption-order]]，跨范式定量基准与选型矩阵统一见 [[agent-tool-and-interoperability-paradigms]]）时，本页只规定沙箱与宿主之间的**强类型接口与能力安全契约**（结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)、[Anthropic PTC](https://www.anthropic.com/research/advanced-tool-use) 与 [CodeAct](https://arxiv.org/abs/2402.01030)）：
 
-- **从 JSON Schema 到强类型语言 API 桩（Typed Stubs）**：将 MCP Server 或内部工具的 JSON Schema 自动转译为带完整类型签名与文档注释的 TypeScript `.d.ts` 或 Python `typing.Protocol` / Pydantic 函数桩。Cloudflare 报告以 TypeScript API 暴露工具时可处理更多、更复杂的工具，并将更丰富的真实代码训练语料列为可能解释；这支持尝试用代码表达循环、过滤与错误处理，但不是对所有模型和任务准确率的普遍保证。
+- **从 JSON Schema 到强类型语言 API 桩（Typed Stubs）**：将 MCP Server 或内部工具的 JSON Schema 自动转译为带完整类型签名与失败语义注释的 TypeScript `.d.ts` 或 Python `typing.Protocol` / Pydantic 函数桩，使沙箱脚本在执行前即可接受静态类型或签名校验，而非拼接无类型字典。
 - **能力绑定隔离（Capability Bindings over Raw Network / Credentials）**：沙箱内的生成代码绝不能拥有任意外网访问权限或直接读取原始 API Key。如 [Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/) 所示，沙箱完全断网，仅能调用宿主注入的强类型 RPC Binding 对象（如 `env.mcp_server.call(...)`）；凭证注入、OAuth 令牌刷新与网络通信严格保留在沙箱外的受信任宿主（Supervisor / Harness）中。
 - **[推论] 沙箱内代码编排不豁免逐次调用的 Tool Gate 授权**：将多个工具调用合并进一段 Python/TypeScript 脚本只改变了**控制流与中间数据驻留位置**，绝不改变外部副作用的安全等级。宿主在接收沙箱发出的每一次 RPC 工具调用时，仍必须独立执行 Schema 校验、参数值级权限检查（如 `ScopeGate` 防范 Confused Deputy，见 [[agent-skill-provider-governance-boundary]]）以及不可逆写操作（枢轴事务）前的人工审批（见 [[agent-production-harness-and-cloud-runtime-boundaries]]），严禁因为代码在沙箱内运行就默认放行其发起的外部写请求。
 - **[推论] 从沙箱能力绑定衔接数据流污点与控制流隔离（CaMeL 边界）**：强类型 Stub 与断网 RPC Binding 能隔离原始凭据，但如果同一上下文同时读取不可信外部内容并持有外发通道，仅靠类型合法性无法阻断间接提示注入。高风险场景可用 [CaMeL](https://arxiv.org/abs/2503.18813) 式控制流隔离与数据来源追踪，或参考 [Beurer-Kellner 等提出的六类模式](https://arxiv.org/abs/2506.08837) 选择适合任务的隔离方式；如果敏感参数仍可由不可信内容影响，就必须在模型外逐次校验和授权，完整选型与威胁模型见 [[agent-security-architecture-and-prompt-injection-defense]]。

@@ -1,7 +1,7 @@
 ---
 title: Shared Wiki Operating Flow
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-03
 type: concept
 tags: [agent, knowledge-base, workflow, note]
 sources: [repository:SCHEMA.md, concepts/wiki-ingestion-workflow.md, concepts/hermes-knowledge-architecture.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md]
@@ -93,7 +93,7 @@ memory、skills、历史检索等只在宿主支持且已获授权时使用，�
 知识库不是写完就完，需要持续维护：
 - 页面写作遵循 [[hermes-wiki-page-writing-standards]]
 - 健康检查遵循 [[hermes-wiki-lint-and-health-check-standards]]
-- 新增页面后同步[主题目录](../_meta/topic-index.md)与 `[[log]]`；只有任务入口变化时才更新 `[[index]]`
+- 新增页面后同步[主题目录](../_meta/topic-index.md)与 [log.md](../log.md)；只有任务入口变化时才更新 [index.md](../index.md)
 - 稳定流程可作为 skill 候选，稳定事实可作为 memory 候选；只有宿主支持、满足准入且已有相应写入授权时才晋升
 
 ## Operational checkpoints

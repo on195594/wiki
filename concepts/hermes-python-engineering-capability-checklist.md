@@ -139,4 +139,4 @@ AI Agent 执行 Python 工程任务时，应按输入规模、资源生命周期
 
 - refines: [[hermes-ai-workflow-formalization-principles]]
 - depends_on: [[typed-ai-agent-boundaries]], [[agent-self-validation-loops]], [[dijkstra-ai-programming-formalization]]
-- related: [[ai-code-review-governance-and-convergence]], [[agentic-programming-system-engineering]], [[agent-context-engineering]], [[software-engineering-laws-planning]], [[software-engineering-laws-design]], [[production-agent-evaluation-baselines]], [[ai-coding-agent-workflow-types]], [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]], [[loop-engineering-hermes-agent-workflow]]
+- related: [[ai-code-review-governance-and-convergence]], [[agentic-programming-system-engineering]], [[agent-context-engineering]], [[software-engineering-laws-planning]], [[software-engineering-laws-design]], [[software-engineering-laws-scale]], [[production-agent-evaluation-baselines]], [[ai-coding-agent-workflow-types]], [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]], [[loop-engineering-hermes-agent-workflow]]

@@ -1,7 +1,7 @@
 ---
 title: Agent Knowledge Evolution and Meta-Skills
 created: 2026-10-17
-updated: 2026-11-29
+updated: 2026-12-02
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent]
 sources:
@@ -14,7 +14,6 @@ sources:
   - https://arxiv.org/abs/1612.00796
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4588064/
   - https://arxiv.org/abs/2604.27707
-  - https://arxiv.org/html/2604.27707v2
   - https://arxiv.org/html/2609.38143v2
 status: stable
 description: 说明经验进入持久层后的演化与元技能：结合稳定性—可塑性困境、EWC 二阶正则化、检索式记忆条件性样本复杂度分离与记忆再巩固类比区分外部知识复用与权重学习，并明确任务技能与支持设计元技能边界。

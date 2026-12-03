@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-02 | Indexed pages: 140
+> Last updated: 2026-12-02 | Indexed pages: 141
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -116,10 +116,11 @@ status: current
 - [Trend-Following Trading System (Summary of Leontraveller Public Notes)](../concepts/leontraveller-trading-and-investment-system.md) — 整理 Leontraveller 公开笔记中的顺势交易、仓位、止损、控回撤与复盘纪律，并说明动量与止损理论边界。
 - [LifeOS Overview](../concepts/lifeos-overview.md) — LifeOS 可配置总览模板：定义可选领域、跨域参数耦合矩阵、守恒不变量与公开/私有边界，不保存个人状态。
 - [Money as Tool and Investment-vs-Consumption Framework](../concepts/money-as-tool-and-investment-vs-consumption-framework.md) — 区分金钱作为自由工具、投资资产与消费支出，以现金缓冲保留选择权并评估自我投资失败承受力。
-- [Ordinary Investor Investment System](../concepts/ordinary-investor-investment-system.md) — 普通人长期投资体系：恒定混合再平衡、股债相关性切换、摩擦控制、个股基本面七卡路由与行为纪律。
+- [Ordinary Investor Investment System](../concepts/ordinary-investor-investment-system.md) — 普通人长期投资体系：恒定混合再平衡、股债相关性切换、行为差距/主动跑输/个股偏态量化基线、个股基本面八卡路由与行为纪律。
+- [Portfolio Construction and Multi-Asset Diversification](../concepts/portfolio-construction-and-multi-asset-diversification.md) — 多资产组合构建边界：国际分散与股债汇率对冲不对称性、通胀制度替代分散工具（TIPS/黄金/商品/趋势）常态取舍及因子出版后衰减与跟踪误差陷阱。
 - [Household Fund Layering Model](../concepts/household-fund-layering-model.md) — 家庭资金参数化三桶分层模型：分离安全层、配置层与教育目标层，兼顾序列回报风险与人力资本耦合。
 - [Personal Growth Operating Model](../concepts/personal-growth-operating-model.md) — 个人成长运行模型：结合刻意练习边界、认知负荷、注意力残留与双环复盘，强调无辅助迁移验证。
-- [Investment Risk Control Framework](../concepts/investment-risk-control-framework.md) — 双层投资风控框架与参数契约：核心仓再平衡、进攻仓 1R/敞口/同驱动簇/回撤熔断（$G = DD/(1-DD)$）与杠杆损耗边界（1952 原论文全文待补核）。
+- [Investment Risk Control Framework](../concepts/investment-risk-control-framework.md) — 双层投资风控框架与参数契约：核心仓再平衡、进攻仓 1R/敞口/同驱动簇/回撤熔断（$G = DD/(1-DD)$）、杠杆损耗、分数凯利估计误差、跳空现金锁与涨跌停微观结构边界（1952 原论文全文待补核）。
 - [Work and Career Operating Model](../concepts/work-and-career-operating-model.md) — 工作与职业运行模型：人力资本分层、探索—利用平衡、长工时边际衰减及家庭约束协调。
 - [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 公司分析方法卡：比较跨周期利润、产能时滞、期货/现货口径与成本曲线，识别景气顶点低 PE 与高股息陷阱。
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：核对再投资率与 ROIC 口径（含研发/组织资本与租赁跨准则调整），检验增长是否创造超额价值。

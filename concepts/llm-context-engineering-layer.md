@@ -8,6 +8,7 @@ sources:
   - raw/articles/tds-rag-isnt-enough-context-engineering-2026-04-14.md
   - raw/articles/thenewstack-building-trust-agentic-rag-2026-09-05.md
   - raw/articles/nature-ontology-grounded-rag-semantic-drift-2026-10-16.md
+  - https://doi.org/10.1038/s44482-026-00048-0
   - https://arxiv.org/abs/2307.03172
   - https://aclanthology.org/2024.tacl-1.9/
   - https://arxiv.org/abs/physics/0004057

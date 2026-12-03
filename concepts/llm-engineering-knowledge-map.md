@@ -1,10 +1,10 @@
 ---
 title: LLM Engineering Knowledge Map
 created: 2026-05-17
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [llm, architecture, workflow, evaluation, deployment]
-sources: [raw/articles/towardsdatascience-must-know-topics-llm-engineer-2026-05-09.md, raw/articles/github-calmrocks-ai-engineer-notebooks-readme-2026-09-30.md]
+sources: [raw/articles/towardsdatascience-must-know-topics-llm-engineer-2026-05-09.md, raw/articles/github-calmrocks-ai-engineer-notebooks-readme-2026-09-30.md, https://github.com/calmrocks/ai-engineer-notebooks]
 status: stable
 description: 提供 LLM 工程知识主题地图，用于定位模型、数据、评估、部署和治理能力。
 aliases: [llm-knowledge-map, LLM工程知识地图, 大模型系统能力导航图]

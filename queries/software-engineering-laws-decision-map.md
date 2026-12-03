@@ -1,7 +1,7 @@
 ---
 title: Software Engineering Laws Decision Map
 created: 2026-08-10
-updated: 2026-12-02
+updated: 2026-12-03
 type: query
 tags: [research, architecture, decision]
 sources: [raw/articles/laws-of-software-engineering/source-notice.txt, concepts/software-engineering-laws/software-engineering-laws-architecture.md, concepts/software-engineering-laws/software-engineering-laws-teams.md, concepts/software-engineering-laws/software-engineering-laws-planning.md, concepts/software-engineering-laws/software-engineering-laws-quality.md, concepts/software-engineering-laws/software-engineering-laws-scale.md, concepts/software-engineering-laws/software-engineering-laws-design.md, concepts/software-engineering-laws/software-engineering-laws-decisions.md]
@@ -21,7 +21,7 @@ aliases: [se-laws-decision-map, software-laws-index, 软件工程法则问题决
 
 ## 使用边界
 
-引用或再分发随库保存的英文摘录时，请保留作者、来源与许可说明。适用范围见[法则归档的来源与再使用说明](https://github.com/on195594/wiki/blob/main/raw/articles/laws-of-software-engineering/source-notice.txt)。
+引用或再分发随库保存的英文摘录时，请保留作者、来源与许可说明。适用范围见[法则归档的来源与再使用说明](../raw/articles/laws-of-software-engineering/source-notice.txt)。
 
 - CAP 仅在网络分区发生时聚焦一致性与可用性的取舍，不能解释为系统在所有时刻只能保留三项属性中的两项；无分区的常态运行权衡可结合 [[software-engineering-laws-architecture|PACELC 定理]] 检查延迟（L）与一致性（C）的取舍。
 - Postel's Law 对不可信输入不能解释成无条件宽容；容错必须具有确定、安全且一致的解释规则。按 [[software-engineering-laws-quality|IETF RFC 9413（主动协议维护）]]，长期静默容忍违规输入会导致协议退化（Protocol Decay），对越界或歧义输入应优先显式失败。

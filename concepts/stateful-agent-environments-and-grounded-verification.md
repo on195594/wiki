@@ -1,10 +1,10 @@
 ---
 title: Stateful Agent Environments and Grounded Verification
 created: 2026-08-03
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, browser, evaluation, verification, workflow, research, linux]
-sources: [raw/articles/microsoft-research-echoverse-computer-use-agent-environments-2026-07-30.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, https://arxiv.org/abs/2406.12045, https://arxiv.org/html/2406.12045v1, https://arxiv.org/abs/2506.07982, https://github.com/amazon-agi/tau2-bench-verified, https://arxiv.org/abs/2507.02825]
+sources: [raw/articles/microsoft-research-echoverse-computer-use-agent-environments-2026-07-30.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, https://arxiv.org/abs/2406.12045, https://arxiv.org/abs/2506.07982, https://github.com/amazon-agi/tau2-bench-verified, https://arxiv.org/abs/2507.02825]
 status: stable
 volatility: medium
 review_by: 2027-01-17

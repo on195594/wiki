@@ -1,6 +1,40 @@
 # Wiki Log
 
 > Public repository maintenance history. This log records reusable repository changes, not personal runtime state, private sessions, local backups or task transcripts.
+> Format: `## [YYYY-MM-DD] action | subject`
+> Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
+
+## [2026-12-03] fix | 校正投资风控口径与上下文计费边界
+
+- 区分计划止损与成交损失、超额对数增速与破产；国际债券按支出币种对冲，通胀卫星按拟用权重评估跟踪误差，区分相关性增强与变号。
+- 区分跨工具载荷占用的上下文窗口与后续轮次可能享受的前缀缓存折扣。
+
+## [2026-12-03] improve | 按单点事实源（SSOT）收敛三组跨页重复的量化基准与风控公式推导
+
+- **收敛 Code Mode / PTC 与前缀缓存拐点五页重述簇**：将 CodeAct 多工具实证、Cloudflare 2,500+ 端点压缩读数与 Anthropic PTC 复杂研究任务降幅统一补齐至主对照页 [[agent-tool-and-interoperability-paradigms]]（同步补登对应 `sources`）；精简 [[hermes-agent-workflow-layering-and-adoption-order]]（仅保留分层职责与二次方累积成本损益不等式）、[[typed-ai-agent-boundaries]]（仅保留强类型桩、断网能力绑定与逐次 Tool Gate 契约）、[[ai-agent-tool-selection-architecture]]（仅保留四阶条件概率漏斗结构修正与三代控制流分界）及 [[ai-coding-assistant-context-budget-management]]（仅保留编码会话上下文预算隔离准则）中的重复实验数字。
+- **收敛多智能体协作收益、错误放大与跨边界协议双页重叠**：将 Kim et al. (2026) 260 种配置规模说明与净效用账本不等式 $\Delta U_{\text{multi}}(k) > 0$ 归口至 [[agent-orchestration-production-tradeoffs]]；精简 [[subagent-orchestration-patterns]] 中重复展开的效用账本与 A2A / A2ABreak 协议字段细目，保持子代理生命周期分级、角色上下文交接与 Bernstein 并发不交条件主线聚焦。
+- **收敛交易路由地图页重复的凯利与止损公式推导**：精简 [[tactical-trading-execution-decision-map]] 中重复展开的 Thorp (2006) 连续高斯扩散分数凯利推导、Kaminski & Lo (2014) 序列相关与制度切换代数条件及 Odean (1998) 账户比率明细，保留结论性门禁触发规则并分别指向 [[position-sizing-method]]、[[investment-risk-control-framework]]、[[leontraveller-trading-and-investment-system]] 与 [[winning-position-risk-management]] 单点事实源（全部受影响正式页仅刷新 `updated: 2026-12-03`，原样保留既有 `verified_at` 与 `review_by`）。
+
+## [2026-12-03] fix | 修复日志模板破损、伪标签污染、章节路由尾注及跨页计数与导航链接
+
+- **恢复 `log.md` 页头模板说明并清理伪标签污染（P1）**：修复 `log.md` 中段被 `2026-11-06` 记录劈裂的 `> Format:` 说明行与归档说明并归位至页头，还原 `## [2026-11-06] fix | Harden navigation compatibility...` 二级标题，同时移除 `log.md` 行内前导井号与 [[competitive-advantage-period-and-capital-allocation]] 正文 `Tutorial No. 9` 的井号以消除运行期 `metadata.tags` 数字/锚点污染。
+- **对齐长页章节路由、跨页滞后计数与便携相对链接（P2）**：移除 [[ai-agent-human-outcome-design-principle]] 首屏 `章节路由：` 多余括号尾注以逐字匹配二级标题；将 [[tactical-trading-execution-decision-map]] 的“七张公司分析方法卡”同步为“八张”，更新 [[okf-for-hermes-wiki-governance-assessment]] 的正式页计数至 `141` 篇（以 `_meta/topic-index.md` 为动态唯一事实源）与 [[progressive-knowledge-system-growth]] 的目录/入口职责说明；将 [[hermes-knowledge-base-operating-flow]]、[[agent-shared-wiki-index]]、[[okf-for-hermes-wiki-governance-assessment]] 及 `_meta/wiki-health-check-runbook.md` 残留的导航 wikilinks 统一改为标准相对 Markdown 链接，并将 [[software-engineering-laws-decision-map]] 与日志中指向现存 `source-notice.txt` 的硬编码仓库 URL 改为仓库内相对路径（全部正式页保留既有 `verified_at` 与 `review_by` 不变）。
+
+## [2026-12-02] improve | 为 5 篇单入边准孤岛活跃正式页补强相邻主卡横向关联边
+
+- **清零活跃正式页单入边准孤岛（5 处横向语义边补齐）**：在不改动既有 `verified_at` / `review_by` 的前提下，分别为 [[hermes-ai-workflow-formalization-principles]] 补充 `related: [[dijkstra-ewd667-vs-ai-programming-article]]`（对齐双来源形式化对照）、为 [[production-ai-agent-evaluation-framework]] 补充 `related: [[fixed-budget-optimizer-selection-aca-case]]`（回接固定预算参数与有效样本核验案例）、为 [[hermes-python-engineering-capability-checklist]] 补充 `related: [[software-engineering-laws-scale]]`（衔接自由线程 GIL 串行瓶颈与 Amdahl / Gustafson 加速法则）、为 [[subagent-orchestration-patterns]] 补充 `related: [[software-engineering-laws-teams]]`（衔接多智能体协调成本与 Brooks / Conway / Ringelmann 团队规模法则）、为 [[hermes-layer-routing-decision-checklist]] 补充 `related: [[hermes-layer-routing-sample-cases]]`（回接五维层间路由典型校准样例）。至此，全库 `139` 篇非 `closed` 活跃正式页在 `## Relations` 中均具备至少 `2` 条独立入站语义边。
+
+## [2026-12-02] fix | 补齐 5 篇正式页正文一手外链溯源并归一 6 篇正式页重复 arXiv 来源条目
+
+- **补齐正文一手外链至 `sources`（消除反查盲区）**：为 [[ai-code-review-governance-and-convergence]]（补入 `https://claude.dev/blog/solving-code-review-at-anthropic/`）、[[fixed-budget-optimizer-selection-aca-case]]（补入仓库根 `https://github.com/JQSakaJoo/Population-optimization-algorithms-MQL5`）、[[hermes-ai-workflow-formalization-principles]]（以 `%2C` 百分号编码转义 URL 路径内嵌逗号补入 `plan-mode-is-dead.html`，避免行内列表切裂）、[[llm-context-engineering-layer]]（补入 `https://doi.org/10.1038/s44482-026-00048-0`）及 [[llm-engineering-knowledge-map]]（补入 `https://github.com/calmrocks/ai-engineer-notebooks`）登记正文已引用的一手外部链接，使 `wiki_reverse_lookup` 可精确反查到对应宿主页。
+- **清理单页重复并列的同源 arXiv `abs` 与 `html` 双条目（6 篇共 8 组）**：在不改动正文深链与既有 `verified_at` / `review_by` 的前提下，将 [[agent-experience-consolidation-loops]]（`2602.16313`、`2410.10813`、`2606.24322` 三组）、[[agent-knowledge-evolution-and-meta-skills]]（`2604.27707`）、[[agent-skill-governance-and-reversible-state]]（`2602.16313`）、[[ai-agent-document-fidelity-risk]]（`2604.15597`）、[[multiagent-systemic-failure-modes]]（`2503.13657`）与 [[stateful-agent-environments-and-grounded-verification]]（`2406.12045`）的页面级 `sources` 统一收敛为单一规范 `https://arxiv.org/abs/<id>` 条目。
+
+## [2026-12-02] improve | 深化个人长期资产配置、多资产组合构建与风控微观结构边界（P0+P1+P2）
+
+- **新建多资产组合构建专题页 [[portfolio-construction-and-multi-asset-diversification]]**：系统沉淀跨国分散与股债汇率对冲不对称性（Campbell, Serfaty-de Medeiros & Viceira 2010、Perold & Schulman 1988、Vanguard 2018 & 2025-11、LGT 2026-09：外债默认对冲降波 36%–55%，外股对冲取决于本币避险/顺周期属性）、通胀制度切换下替代分散工具的胜率与常态机会成本对照（Neville et al. 2021、AQR Q3 2026、Vanguard 2026-05、Harvey 2025-10：TIPS/黄金/商品/趋势跟踪及 2.5%–3.1% 跟踪误差代价），以及因子投资出版后衰减与拥挤踩踏陷阱（McLean & Pontiff 2016 的 26%/58% 衰减、Alpha Architect 2026-11、MSCI 2026-08、RAFI 实际回撤与 200 bps 行为损耗），配齐首屏 `章节路由：` 与 `verified_at: 2026-12-02`。
+- **修复 8 卡路由漂移并升级 [[ordinary-investor-investment-system]]**：将过时的“七张公司分析方法卡”同步为八卡并接入 [[corporate-governance-and-agency-risk]]（正文与 `## Relations`）；补入 Morningstar *Mind the Gap US 2026*（`-1.2 pp` 行为差距、ETF `-1.6 pp` 悖论、波动率五分位及机械定投边界）、SPIVA Mid-Year 2026 & Persistence YE 2025（美/欧/亚太跑输率及 `0.00%` 5 年连续前四分位持续性）与 Bessembinder (2018/2023/2026) 个股收益极度右偏实证基线，同步更新 `verified_at: 2026-12-02` 与 `review_by: 2027-12-02`。
+- **收口风控数学与微观结构边界至 [[investment-risk-control-framework]]**：补入无杠杆方差拖累（$g \approx \mu - \frac{1}{2}\sigma^2$）与分数凯利估计误差 20:2:1 收缩边界（Thorp 2006、MacLean-Thorp-Ziemba 2010）、Grossman & Zhou (1993) / Cont & Tankov (2009) / Colaneri et al. (2024) 跳空穿底现金锁（Cash-Lock）风险，以及涨跌停流动性锁死与 A 股 T+1 非对称隔夜负收益对 `1R` 止损与 `G_max` 的约束（Chen et al. 2024、Bongaerts et al. 2024、Bao Qi 2023、Zhang et al. 2023 磁吸分歧、Qiao & Dam 2020、An et al. 2022），增配首屏 `章节路由：` 并保留原页面级 `verified_at` 边界（新段落标注 `2026-12-02` 局部核对）。
+- **关联页与目录同步**：更新 [[household-fund-layering-model]]（中期目标桶国际债汇率对冲接口）、[[leontraveller-vs-ordinary-investor-investment-system]]（通胀期趋势微笑凸性实证）、[[combining-two-investment-frameworks]]（跳空/跌停穿损禁转核心仓条款）、`_meta/topic-index.md`（正式页计数更新为 `141`）及 `index.md` 投资任务入口。
 
 ## [2026-12-02] improve | 深化公司基本面分析体系：新增公司治理排雷卡并升级 CAP/资本配置、动态违约与错报诊断边界
 
@@ -32,7 +66,7 @@
 
 ## [2026-12-01] fix | 补齐原文分发依据，校正风控分母、消歧实验及来源反查
 
-- 移除 Anthropic《The AI-Native SDLC Playbook》和 Towards Data Science《Designing a Persistent Knowledge Layer That Refuses to Guess》的正文快照，因缺少适用于这两篇正文的公开再发布依据。正式页保留书目信息并改引出版方原文。软件工程法则的 56 份快照保留，归档随附[作者许可、提取范围和比对结果](https://github.com/on195594/wiki/blob/main/raw/articles/laws-of-software-engineering/source-notice.txt)。
+- 移除 Anthropic《The AI-Native SDLC Playbook》和 Towards Data Science《Designing a Persistent Knowledge Layer That Refuses to Guess》的正文快照，因缺少适用于这两篇正文的公开再发布依据。正式页保留书目信息并改引出版方原文。软件工程法则的 56 份快照保留，归档随附[作者许可、提取范围和比对结果](raw/articles/laws-of-software-engineering/source-notice.txt)。
 - [[wiki-ingestion-workflow]] 校正实体消歧实验的条件：原系统已加载既有 Wiki 并执行别名匹配，仍从 21 份文档提取出 149 个概念对象，人工图谱有 19 个。架构页与相关治理表同步修正归因。
 - [[position-sizing-method]]、[[position-scaling-method]] 与交易决策地图统一按隔离进攻仓当前净值核算风险预算。[[mcp-stateless-architecture-and-authorization-boundaries]] 登记正文使用的版本探测与缓存规范，使两个 URL 均能反查到本页。
 - 写作清单、编译流程、Inbox 与模板统一按 Schema 区分必填字段、可选的 `description` 和按需使用的 `## Relations`。
@@ -70,7 +104,7 @@
 
 ## [2026-12-01] improve | 精简主题目录 140 篇正式页摘要以恢复人类 30 秒扫读体验
 
-- `_meta/topic-index.md`：按页头摘要约定，在 100% 保留全部 `140` 篇正式页链接、分类锚点（`#entities` / `#concepts` / `#operations` / `#comparisons` / `#queries`）与关键边界声明（`已关闭记录`、`仍为 NOT_RUN`、`1952 原论文全文待补核`、`不保存个人状态` 等）前提下，将条目摘要统一收拢至 `36–81` 字（中位 `51` 字、均值 `51.9` 字），移除目录层的论文作者/arXiv 编号堆叠与冗长从句，同时保留证据口径限定（`RRSI 数值只限其评测条件`、`来源人工修正口径待核实`、`仅依据固定 GitHub 提交`、`不把体积比或效用示意式作为自动退役授权`）（总体积由 `53,970 B` 降至 `34,688 B`，净减 `35.7%`），不改动任何正式页正文或 `verified_at`。
+- `_meta/topic-index.md`：按页头摘要约定，在 100% 保留全部 `140` 篇正式页链接、分类锚点（`entities` / `concepts` / `operations` / `comparisons` / `queries`）与关键边界声明（`已关闭记录`、`仍为 NOT_RUN`、`1952 原论文全文待补核`、`不保存个人状态` 等）前提下，将条目摘要统一收拢至 `36–81` 字（中位 `51` 字、均值 `51.9` 字），移除目录层的论文作者/arXiv 编号堆叠与冗长从句，同时保留证据口径限定（`RRSI 数值只限其评测条件`、`来源人工修正口径待核实`、`仅依据固定 GitHub 提交`、`不把体积比或效用示意式作为自动退役授权`）（总体积由 `53,970 B` 降至 `34,688 B`，净减 `35.7%`），不改动任何正式页正文或 `verified_at`。
 
 ## [2026-12-01] improve | 将超 15 KB 长页首屏契约从行数预算收敛为“Summary 前置 + 章节路由”原则
 
@@ -823,8 +857,7 @@
 - Kept single-run model-comparison limits, the contract task's joint intervention and criterion-coverage denominator, and the unresolved cost/freshness trade-off. No universal reliability guarantee, numeric injection threshold, default scheduler, Skill or runtime change is introduced. Existing page-level verification dates remain unchanged. Updated topic descriptions and catalog; formal-page count and task navigation are unchanged.
 - Validation: original captured body matches the extraction; critical experimental numbers and section names were checked against that body. Source reverse lookup resolves to the four intended owners. All 68 maintenance tests, catalog synchronization, health (zero issues), tag audit, public-content blocking checks and Git whitespace checks passed. Raw/manifest review shows only the authorized addition, with no previous source modified or removed. The changed experience-loop page's pre-existing public-content candidate was re-reviewed as a generic prohibition on private session/task records; the other unchanged candidates remain covered only by their prior review scope.
 
-
-> Format: `## [2026-11-06] fix | Harden navigation compatibility and clarify retrieval measurement scope
+## [2026-11-06] fix | Harden navigation compatibility and clarify retrieval measurement scope
 
 - Secondary navigation now recognizes `./_meta/topic-index.md` and resolvable wikilinks while excluding commented examples. Added regression cases for visible and commented variants.
 - Freshness summaries count expired local claims independently of parent-page volatility, without upgrading local claims to `high` by assumption; the displayed volatility column explicitly names the page scope.
@@ -839,9 +872,6 @@
 - Made the existing freshness scan available as a CI summary with explicit maintainer ownership and disposition rules. Advisory counts distinguish page/claim scopes and high volatility; green CI does not close unresolved items.
 - Moved the complete 126-page listing into [[topic-index]], keeping [[index]] as task navigation. Updated schema, direct intake/write paths and health checks; tests cover an unlinked secondary directory and HTML-comment links. Consolidated raw synchronization instructions in [[wiki-health-check-runbook]] and clarified that completed `closed` records are not uniformly OKF `deprecated`.
 - Validation: 63 unit tests and repository maintenance gates; deterministic checks establish structure and citation identity, while the separate AI assessment covers only provided answer evidence. No raw-source modification or runtime/deployment change.
-
-## [YYYY-MM-DD] action | subject`
-> Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
 ## [2026-11-06] fix | Correct evidence-section references, product boundaries, and public-content review scope
 
@@ -919,7 +949,7 @@ Reviewed the pending changes against local source captures and the repository sc
 - **Oversized page modularization**: Extracted the three long-form AI code review governance subsections from Principle 4 of [[hermes-ai-workflow-formalization-principles]] (reducing it from 30.9 KB to 19.6 KB) into the dedicated sub-concept [[ai-code-review-governance-and-convergence]], cross-linked it from [[hermes-ai-workflow-formalization-principles]], [[agent-self-validation-loops]], [[ai-coding-agent-workflow-types]], and [[hermes-knowledge-freshness-and-claim-evidence]], and updated [[index]] (`Indexed pages: 121`).
 
 ## [2026-11-02] governance | Execute prioritized audit fixes across metadata, freshness windows, structure, and taxonomy
-- **P1 syntax & provenance hygiene**: Replaced `#1-`..`#10-` heading anchor links in [[public-info-monitoring-automation-methodology]] that triggered false-positive inline hashtag extraction; removed deprecated `- conflicts_with: []` and `- supersedes: []` example lines in [[okf-for-hermes-wiki-governance-assessment]]; normalized bare `https://` source URLs to canonical `docs:https://` in [[agentic-content-pipeline-design-patterns]] and [[document-parsing-structural-fidelity]]; and added the `hermes` tag to [[hermes-vs-google-sre-agentic-incident-response]].
+- **P1 syntax & provenance hygiene**: Replaced numbered heading anchor links (`1-`..`10-`) in [[public-info-monitoring-automation-methodology]] that triggered false-positive inline hashtag extraction; removed deprecated `- conflicts_with: []` and `- supersedes: []` example lines in [[okf-for-hermes-wiki-governance-assessment]]; normalized bare `https://` source URLs to canonical `docs:https://` in [[agentic-content-pipeline-design-patterns]] and [[document-parsing-structural-fidelity]]; and added the `hermes` tag to [[hermes-vs-google-sre-agentic-incident-response]].
 - **P2 freshness & source alignment**: Populated upstream `sources` on [[chat-to-agent-session-routing]] (eliminating the last empty `sources: []` on a formal page) and recorded `verified_at: 2026-11-02` (`review_by: 2027-03-02`) after re-verifying all 25 in-vault `raw/` captures and upstream `repository:`/`concepts/` sources across 21 formal pages ([[hermes-vs-google-sre-agentic-incident-response]], [[chat-to-agent-session-routing]], [[agent-autonomy-ladder-for-hermes-workflows]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-context-engineering]], [[agent-context-history-state-and-bounded-processing]], [[agent-evaluation-rubric-calibration]], [[agent-memory-reflection-planning-pipeline]], [[agent-orchestration-production-tradeoffs]], [[agent-research-evidence-gate]], [[agent-resource-optimization]], [[agent-self-validation-loops]], [[hermes-knowledge-base-operating-flow]], [[hermes-lifeos-layer-boundary-contract]], [[hermes-retrieval-priority-and-answer-path]], [[hermes-wiki-lint-and-health-check-standards]], [[public-info-monitoring-automation-methodology]], [[system-governance-operating-model]], [[wiki-ingestion-workflow]], [[agent-shared-wiki-index]], and [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]]).
 - **P2 structural & writing-standard consolidation**: Consolidated fragmented `## Relationship to ...` sections in [[production-ai-agent-evaluation-framework]], [[agent-orchestration-production-tradeoffs]], and [[llm-summary-identification-step]]; documented numbered `## Sources` footnote conventions in [[hermes-wiki-page-writing-standards]]; and moved `status: closed` historical queries ([[hermes-wiki-knowledge-freshness-improvement-plan]], [[hermes-agent-experience-consolidation-capability-assessment]]) to the bottom of `## Queries` in [[index]].
 - **P3 alias & tag taxonomy completeness**: Normalized space-containing English `aliases` to lowercase kebab-case in [[hermes-knowledge-freshness-and-claim-evidence]], [[entropy-and-entropy-increase]], and [[hermes-wiki-knowledge-freshness-improvement-plan]]; added non-colliding `aliases` to the remaining 27 formal pages so all 120 formal pages carry routing aliases; enriched the 4 previously single-use tags (`lifecycle`, `model-profiles`, `closeout`, `pydantic`) across [[agent-skill-governance-and-reversible-state]], [[hermes-active-surface-lifecycle-governance]], [[agent-resource-optimization]], [[hermes-lifeos-executable-architecture]], [[agent-experience-consolidation-loops]], [[loop-engineering-hermes-agent-workflow]], [[hermes-python-engineering-capability-checklist]], and [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]]; and documented `project` alongside reserved tags in `SCHEMA.md`.

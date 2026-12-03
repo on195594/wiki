@@ -1,7 +1,7 @@
 ---
 title: Agent Experience Consolidation Loops
 created: 2026-05-11
-updated: 2026-12-01
+updated: 2026-12-02
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, closeout]
 sources:
@@ -18,16 +18,13 @@ sources:
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC4588064/
   - https://arxiv.org/html/2611.21648v1
   - https://arxiv.org/abs/2602.16313
-  - https://arxiv.org/html/2602.16313v1
   - https://arxiv.org/abs/2504.19413
   - https://arxiv.org/html/2502.12110v11
   - https://wal.sh/research/2026-agent-memory-systems/
   - https://arxiv.org/abs/2410.10813
-  - https://arxiv.org/html/2410.10813v1
   - https://arxiv.org/html/2602.17692v2
   - https://arxiv.org/html/2608.28978v1
   - https://arxiv.org/abs/2606.24322
-  - https://arxiv.org/html/2606.24322
   - https://arxiv.org/html/2609.25054v1
   - https://arxiv.org/abs/2610.30698
   - docs:https://www.langchain.com/blog/knowledge-factory

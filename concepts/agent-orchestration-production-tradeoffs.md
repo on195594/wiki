@@ -1,7 +1,7 @@
 ---
 title: Agent Orchestration Production Tradeoffs
 created: 2026-05-07
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [agent, multi-agent, orchestration, architecture, evaluation, workflow, governance]
 sources:
@@ -49,12 +49,12 @@ The same specialist agents can be connected in different ways; the architecture 
 
 ### Additive value must beat coordination cost
 
-[[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]] 所对应的 [Nature Machine Intelligence 正式版](https://www.nature.com/articles/s42256-026-01268-y)以单 Agent 为基线比较多 Agent 拓扑。解读时区分基准观测、统计检验与拟合出的选型规则：
+[[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]] 所对应的 [Nature Machine Intelligence 正式版](https://www.nature.com/articles/s42256-026-01268-y)（Yubin Kim 等，2026，预印本 [arXiv:2512.08296](https://arxiv.org/abs/2512.08296)，匹配提示词、工具与算力预算横评 3 个模型家族、5 种架构与 6 个基准共 260 种配置）以单 Agent 为基线比较多 Agent 拓扑。解读时区分基准观测、统计检验与拟合出的选型规则：
 - **任务与拓扑的基准对照**：Finance Agent 上集中式多 Agent 得分 `0.631`，相对单 Agent 的 `0.349` 提升 `80.8%`；PlanCraft 上独立式多 Agent 得分 `0.170`，相对单 Agent 的 `0.568` 下降 `70.0%`。这是两组不同任务和拓扑的结果，不是多 Agent 的通用增益范围。
 - **轨迹级错误放大**：论文的轨迹分析以单 Agent 为基线，独立式多 Agent 的错误放大倍数为 `17.2×`，集中式为 `4.4×`。这是该实验的拓扑对比，不是对任意中心化校验器的效果预测。
 - **选型经验规则与协调成本趋势**：约 `45%` 的单 Agent 基线得分来自另行拟合的“基线 × 团队规模”选型规则，不是通用阈值。主回归中的基线与团队规模交互项，以及工具数量相关效应，均未通过按数据集聚类的显著性检验；工具密集任务较高的协调开销只作为观察到的趋势。
 
-[推论] Multi-agent evaluation should compare against the single-agent baseline and record communication, extra inference, latency, merge quality, and whether multiple workers repeat the same mistake. Do not treat worker count or agreement as a quality or independence metric.
+[推论] 随着单 Agent 基线能力增强，多 Agent 协作的边际净收益可收窄甚至反转为负，工程升级前可按统一效用口径核对净收益账本（示意分解，非原论文估计器，各项避免重复计损）：$\Delta U_{\text{multi}}(k) = U_{\text{collab}}(k) - U_{\text{single}} - C_{\text{coord}}(k) - L_{\text{corr}}(c_{\text{err}}, k) > 0$。Multi-agent evaluation should compare against the single-agent baseline and record communication, extra inference, latency, merge quality, and whether multiple workers repeat the same mistake. Do not treat worker count or agreement as a quality or independence metric.
 
 [推论] Use these benchmark observations and the fitted rule to design local comparisons, not as global routing gates or default team sizes.
 
