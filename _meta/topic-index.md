@@ -65,13 +65,13 @@ status: current
 - [Repository-Level Code Intelligence Layer](../concepts/repository-level-code-intelligence-layer.md) — 仓库级代码智能层：区分词法、AST 与 LSP/SCIP 语义索引，结合版本共变与四维门禁装配低噪音代码上下文。
 
 ### 3. 工作流编排与代码工程 (Workflows, Orchestration & Coding)
-- [Agent Autonomy Ladder for AI Agent Workflows](../concepts/agent-autonomy-ladder-for-hermes-workflows.md) — 划分 Agent 控制流自主度轨道（确定性、编排、受限循环、有界多代理），落实阶段非对称授权与动态监督。
+- [Agent Autonomy Ladder for AI Agent Workflows](../concepts/agent-autonomy-ladder-for-hermes-workflows.md) — 划分 Agent 控制流自主度轨道（确定性、编排、受限循环、有界多代理），结合 CSA v2.0 复合自主度控制、2026 HITL 中断陷阱与阶段非对称授权界定动态监督。
 - [Agent Memory–Reflection–Planning Pipeline](../concepts/agent-memory-reflection-planning-pipeline.md) — 将经历转为事件流、三因子检索、受证据约束的反思与分层计划，区分应用事件存储与 Agent 默认 memory。
-- [Agent Orchestration Production Tradeoffs](../concepts/agent-orchestration-production-tradeoffs.md) — 比较生产级编排拓扑在成本、延迟、错误放大与控制力上的取舍，提供四维选型裁决矩阵。
+- [Agent Orchestration Production Tradeoffs](../concepts/agent-orchestration-production-tradeoffs.md) — 比较生产级编排拓扑在成本、延迟、超线性协调开销、固定 vs 动态工作流及控制力上的取舍，提供四维选型裁决矩阵与 MAF 1.0 演进边界。
 - [Agentic Content Pipeline Design Patterns](../concepts/agentic-content-pipeline-design-patterns.md) — 用窄职责技能链、真实数据源、低成本中间产物与前置人工方向构建 Agent 内容生产流水线。
 - [AI Coding Agent Workflow Types](../concepts/ai-coding-agent-workflow-types.md) — 分类 AI 编程代理四类交互模式（IDE、Terminal、PR、Cloud），结合绿地与成熟大仓实证差异选择协作方式。
 - [AI Coding Assistant Context Budget Management](../concepts/ai-coding-assistant-context-budget-management.md) — 控制编码助手上下文预算：规避单次局部指标陷阱，用符号图、选择性输出压缩与 Code Mode 隔离中间载荷。
-- [AI Task Delegation Patterns from Local-Cloud Hybrid LLMs](../concepts/ai-task-delegation-patterns-from-local-cloud-hybrid-llms.md) — 抽象端云混合 LLM 的五种任务委派模式（任务包、计划落地、困难升级、草稿精修、交叉审查）及脱敏与校验边界。
+- [AI Task Delegation Patterns from Local-Cloud Hybrid LLMs](../concepts/ai-task-delegation-patterns-from-local-cloud-hybrid-llms.md) — 抽象端云混合 LLM 的五种任务委派模式（任务包、计划落地、困难升级、草稿精修、交叉审查），结合 MinionS/xRouter/Planner-as-Router 经济学实证与脱敏校验边界。
 - [Claude Code Practical Workflow Tips](../concepts/claude-code-practical-workflow-tips.md) — Claude Code 实操工作流：侧问、目标循环、浏览器与提示审计、循环调度、多目录规则隔离与后台接续。
 - [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — Codex 工作流分层职责：prompt、planning、`AGENTS.md`、配置文件、skills、MCP 与自动化各司其职。
 - [First-edit Economy for Coding Agents](../concepts/first-edit-economy-for-coding-agents.md) — 编码代理的首次编辑经济性：在有明确锚点与便宜验证时减少宽泛探索，小步编辑并立即验证。
@@ -80,9 +80,9 @@ status: current
 - [AI Agent Workflow Formalization Principles](../concepts/hermes-ai-workflow-formalization-principles.md) — 将自然语言意图收敛为可验证规格、窄接口、可执行技能与可回滚边界；代码审查收敛治理见子页。
 - [AI Code Review Governance, Traceability, and Convergence](../concepts/ai-code-review-governance-and-convergence.md) — AI 生成代码的分层审查治理：双向追溯、增量变异测试、风险分级收敛及人类审查队列容量约束。
 - [AI Agent Python Engineering Capability Checklist](../concepts/hermes-python-engineering-capability-checklist.md) — Python 工程检查清单：流式内存预算、异步取消清理与队列背压、Pydantic v2 严格解析及自由线程 GIL 门禁。
-- [Loop Engineering for AI Agent Workflows](../concepts/loop-engineering-hermes-agent-workflow.md) — 用类型化信号、确定性调度器、收敛势函数与不动点熔断组织计划—执行—验证—修正闭环，保留审批边界。
-- [多智能体系统性失效模式](../concepts/multiagent-systemic-failure-modes.md) — 剖析多智能体同错共振、相关投票退化、资源共谋与跨代理安全传播，严格区分群体共识与独立证据。
-- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A 代理编排模式，界定并发读写不交条件与委托隔离门禁。
+- [Loop Engineering for AI Agent Workflows](../concepts/loop-engineering-hermes-agent-workflow.md) — 用类型化信号、确定性调度器、Lyapunov 势函数、执行停止与有效终止之分、代理状态预算及静默失败接缝缩减组织有界计划—执行—验证—修正闭环，保留审批边界。
+- [多智能体系统性失效模式](../concepts/multiagent-systemic-failure-modes.md) — 剖析多智能体同错共振、选择性复核反转、竞争式辩论坍塌与辩论翻转、少数派证据丢失、共谋与 `ASI08` 级联失效，严格区分群体共识与独立证据。
+- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A（AAIF）不透明代理编排模式，界定框架交接原语、并发读写不交条件与 A2ABreak v3 委托隔离门禁。
 - [Chat to Agent Session Routing](../concepts/chat-to-agent-session-routing.md) — 聊天平台到有状态 Agent 运行时的会话路由、容器键隔离、回复目标闭包与幂等接收器去重边界。
 
 ### 4. 评测、验证与知识治理 (Evaluation, Verification & Governance)

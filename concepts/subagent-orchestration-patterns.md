@@ -17,9 +17,15 @@ sources:
   - docs:https://a2a-protocol.org/latest/specification/
   - https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year
   - https://a2a-protocol.org/latest/whats-new-v1/
+  - https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
   - https://github.com/a2aproject/A2A/releases
   - https://agent2agent.info/docs/reference/interoperability/
-  - https://arxiv.org/html/2609.10871v1
+  - https://arxiv.org/html/2609.10871v3
+  - https://arxiv.org/html/2605.05440v1
+  - https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-confused-deputy-prompt-injection/
+  - https://openai.github.io/openai-agents-python/handoffs/
+  - https://adk.dev/2.0/
+  - https://www.anthropic.com/research/multi-agent-research-system
   - concepts/agent-orchestration-production-tradeoffs.md
   - concepts/mcp-stateless-architecture-and-authorization-boundaries.md
   - comparisons/agent-tool-and-interoperability-paradigms.md
@@ -109,7 +115,7 @@ Without assuming that AI Agent exposes a literal fork mode, preserve the useful 
 - **Self-contained researcher**: provide the question, source standard and output contract only; this keeps parallel fan-out from duplicating irrelevant history.
 - **Memory-oriented child**: use only when the conversation itself is necessary evidence, and retain AI Agent's existing privacy, layer-routing and explicit write-authorization boundaries.
 
-Prompt-cache savings are a possible property of LangChain's full fork, not a AI Agent default. Add a fork-like runtime only after a real workload shows repeated rediscovery that bounded evidence packets cannot solve and a comparison measures quality, latency and token cost.
+Prompt-cache savings are a possible property of LangChain's full fork, not an AI Agent default. Add a fork-like runtime only after a real workload shows repeated rediscovery that bounded evidence packets cannot solve and a comparison measures quality, latency and token cost. 2026 主流框架进一步把交接边界原语化：[OpenAI Agents SDK Handoffs](https://openai.github.io/openai-agents-python/handoffs/) 提供 `input_filter` 过滤下一代理收到的输入，`RunConfig.nest_handoff_history`（可由单个 `handoff()` 覆盖）为默认关闭的 opt-in beta；`is_enabled` 在 SDK 准备可用 handoff、模型返回参数之前求值，不能据参数授权，依赖解析后字段的授权应在 `on_handoff` 开头、任何副作用之前检查，失败时抛出异常；[Google ADK 2.0](https://adk.dev/2.0/) 的 TypeScript / Go Event 结构提供 `isolationScope` 字段，限制哪些代理上下文能在 LLM 提示历史中看到该事件（Python 2.0 未列出该字段）；[Anthropic Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system) 则让子代理把产物存入外部系统、只向协调者回传轻量引用，以减少“传话游戏”式的信息失真。
 
 ### 2. Fan-out: spawn independent agents and wait for results
 
@@ -168,7 +174,7 @@ Use only when:
 AI Agent mapping:
 - This should remain experimental for AI Agent unless there is a validated project proving value.
 - It requires cycle detection, deadlock timeouts, conflict handling, and clear reporting contracts.
-- It is not appropriate as a default Telegram workflow because the user needs concise, verifiable results.
+- It is not appropriate as a default interactive chat-channel workflow because the user needs concise, verifiable results.
 
 Failure mode:
 - Agents can deadlock, talk past each other, edit the same files, or hide important state inside inter-agent conversations.
@@ -178,9 +184,9 @@ Failure mode:
 The four modes above assume subagents run inside one shared harness or trust domain. When collaboration crosses framework, service, or organizational boundaries, protocol architecture separates into two complementary open standards under the Linux Foundation ([A2A Protocol Specification](https://a2a-protocol.org/latest/specification/); [Linux Foundation A2A 2026 update](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)):
 
 - **MCP（Agent ↔ Tool / Data）**：用于单一代理发现并调用结构化工具、资源与数据源，不负责跨不透明代理的多轮任务协商（2026-07-28 无状态请求模型与 OAuth 2.1 边界见 [[mcp-stateless-architecture-and-authorization-boundaries]]）。
-- **A2A（Agent ↔ Opaque Agent）**：用于跨组织或异构框架的不透明外部代理之间通过 `AgentCard` 能力声明与标准化任务状态机交换消息和 `Artifact`，而无需暴露内部提示词、记忆或私有工具（[A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)、[v1.0.1](https://github.com/a2aproject/A2A/releases) 与 [版本头互操作约束](https://agent2agent.info/docs/reference/interoperability/) 完整协议细节统一由 [[agent-tool-and-interoperability-paradigms]] 主维护）。
+- **A2A（Agent ↔ Opaque Agent）**：用于跨组织或异构框架的不透明外部代理之间通过 `AgentCard` 能力声明与标准化任务状态机交换消息和 `Artifact`，而无需暴露内部提示词、记忆或私有工具；A2A 官方博客于 2026-08-27 宣布项目加入 Linux Foundation 旗下的 **Agentic AI Foundation（AAIF）**（[公告](https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/)；[A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)、[v1.0.1](https://github.com/a2aproject/A2A/releases) 与 [版本头互操作约束](https://agent2agent.info/docs/reference/interoperability/) 完整协议细节统一由 [[agent-tool-and-interoperability-paradigms]] 主维护）。
 
-**[推论] 选型与跨代理委托安全门禁**：同一信任域内可由受控子代理完成的任务，优先保持同 Harness 的 Inline / Fan-out 模式；确需跨信任域接入外部代理时，网关层必须针对 [A2ABreak（ACSAC '26，arXiv:2609.10871v1）](https://arxiv.org/html/2609.10871v1) 揭示的规范级委托风险强制执行 `contextId` 主体绑定、多跳 RFC 8693 OBO 交集换票与远端 `Artifact` 不可信污点隔离（11 类状态机漏洞细节与六参数选型矩阵见 [[agent-tool-and-interoperability-paradigms]]，注入防御见 [[agent-security-architecture-and-prompt-injection-defense]]）。
+**[推论] 选型与跨代理委托安全门禁**：同一信任域内可由受控子代理完成的任务，优先保持同 Harness 的 Inline / Fan-out 模式；确需跨信任域接入外部代理时，网关层必须针对 [A2ABreak（ACSAC '26，arXiv:2609.10871v3）](https://arxiv.org/html/2609.10871v3) 基于 `37` 状态 / `76` 转移统一状态机模型揭示的 `11` 个新漏洞强制执行 `contextId` 主体绑定、多跳 RFC 8693 OBO 交集换票与远端 `Artifact` 不可信污点隔离（11 个漏洞细节与六参数选型矩阵见 [[agent-tool-and-interoperability-paradigms]]，注入防御见 [[agent-security-architecture-and-prompt-injection-defense]]）。同时，Tallam（2026，[*Authorization Propagation in Multi-Agent AI Systems: Identity Governance as Infrastructure*](https://arxiv.org/html/2605.05440v1)）主张权限不得沿委托链累积（无提权），并追溯发起主体；CSA 将 2026-02-17 的 `cline@2.3.0` 事件归为提示注入驱动的 AI 代理混淆副手案例（该版本被下载约 `4,000` 次，约 8 小时后撤回；见 2026-11-03 修订的 [CSA Research Note](https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-confused-deputy-prompt-injection/)）。
 
 ## Production trade-off layer
 

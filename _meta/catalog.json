@@ -270,7 +270,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns",
@@ -287,7 +287,9 @@
           "hermes-layer-routing-decision-checklist",
           "ai-agent-human-outcome-design-principle",
           "ai-assistance-cognitive-substitution-and-skill-formation",
-          "agent-production-harness-and-cloud-runtime-boundaries"
+          "agent-production-harness-and-cloud-runtime-boundaries",
+          "agent-orchestration-production-tradeoffs",
+          "multiagent-systemic-failure-modes"
         ]
       }
     },
@@ -825,7 +827,9 @@
           "public-info-monitoring-automation-methodology",
           "agent-architecture-primary-paper-map",
           "multiagent-systemic-failure-modes",
-          "stateful-agent-environments-and-grounded-verification"
+          "stateful-agent-environments-and-grounded-verification",
+          "agent-autonomy-ladder-for-hermes-workflows",
+          "loop-engineering-hermes-agent-workflow"
         ]
       }
     },
@@ -1688,7 +1692,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "agent-autonomy-ladder-for-hermes-workflows"
@@ -1703,7 +1707,8 @@
           "wiki-ingestion-workflow",
           "agent-resource-optimization",
           "multiagent-systemic-failure-modes",
-          "typed-ai-agent-boundaries"
+          "typed-ai-agent-boundaries",
+          "agent-orchestration-production-tradeoffs"
         ]
       }
     },
@@ -3640,7 +3645,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -3656,7 +3661,9 @@
           "ai-coding-agent-workflow-types",
           "hermes-context-layer-operating-rules",
           "wiki-ingestion-workflow",
-          "ai-code-review-governance-and-convergence"
+          "ai-code-review-governance-and-convergence",
+          "agent-orchestration-production-tradeoffs",
+          "multiagent-systemic-failure-modes"
         ]
       }
     },
@@ -3759,7 +3766,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"

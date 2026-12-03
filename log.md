@@ -4,6 +4,14 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-03] improve | 多智能体编排专题 6 篇核心页补入 2025–2026 一手实证与安全治理边界
+
+- **拓扑权衡与框架演进**：[[agent-orchestration-production-tradeoffs]] 补入 Kim 等预印本 v3 的协调轮次拟合（$T = 2.72(n+0.5)^{1.724}$，区别于摘要总体拟合 $R^2 = 0.373$）、SWE-bench Verified `20` 题子集与 BrowseComp-Plus 强弱混配小样本观测，Anthropic Multi-Agent Research System 与 BenchAgent（6 种 MAS 中 5 种落后单代理；PAE 设置下 Claude Code 风格运行时工作流）对照；补记 MAF 1.0 GA（2026-04-02，汇合 AutoGen 与 Semantic Kernel）及 AutoGen 归档。
+- **子代理交接与跨边界委托**：[[subagent-orchestration-patterns]] 补入 OpenAI Agents SDK `is_enabled` / `on_handoff` 授权时机、ADK 2.0 Event `isolationScope`、外部存储引用交接、A2A 加入 AAIF（2026-08-27 公告）、A2ABreak v3（`37` 状态 / `76` 转移，`11` 个新漏洞）、委托链不累积权限与 `cline@2.3.0` 混淆副手案例。
+- **系统性失效**：[[multiagent-systemic-failure-modes]] 补入共享失效下的选择性复核反转、竞争式辩论坍塌与同构协作边界、Flip-Test 翻转毁掉正确答案约 `2.4×`（8B 模型）、Minority Sentinel 少数派正确率、PROVE 共谋抑制、OWASP Q3 2026 评测代理遏制失效事件及 `ASI08` 与谱系图治理层。
+- **自主度、有界循环与端云委派**：[[agent-autonomy-ladder-for-hermes-workflows]] 补入 CSA 非官方 AI 辅助研究稿 v2.0 的复合自主度与 L4 一分钟停机开关、LangGraph / ADK / OpenAI 护栏的 HITL 实现陷阱；[[loop-engineering-hermes-agent-workflow]] 补入执行停止与有效终止之分、Verdict 代理四态与周期预算、静默失败分类与接缝缩减；[[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]] 补入 Minion/MinionS、xRouter、Planner-as-Router 实证与 `章节路由:`。三页及上述页面同时去除私有工具简写与聊天渠道名。
+- **证据边界**：新增数字均回读原文或官方页面；Kim v3 附加分析与 Chen 表 9 的部分数字来自页面摘录而非逐字核对，CSA 框架为其自标的非官方 AI 辅助研究稿。各页 `verified_at` / `review_by` 保持原值，因未重核整页既有结论。
+
 ## [2026-12-03] improve | 完成 LifeOS 领域簇 P1/P2 扩展、跨页去重与图谱校准
 
 - **同日审查校准**：SuperLocalMemory 4.0 改引 v2（作者已撤回 v1 的 `1.687–2.728 ms` 开销数字）；AIOS 改述为 Agent OS 软件分层；Vercel `71–98%` 改为其引用研究中的推理占比；Chronicle 补齐 `6` 个模拟事故的样本边界；下班心理脱离证据收口到 [[work-and-career-operating-model]] 并更正 $I^2$ 归属，[[personal-growth-operating-model]] 与 [[lifeos-overview]] 改为路由，后者把财务担忧耦合降为 `[推论]`。

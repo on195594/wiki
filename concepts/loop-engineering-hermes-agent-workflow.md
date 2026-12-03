@@ -1,7 +1,7 @@
 ---
 title: Loop Engineering for AI Agent Workflows
 created: 2026-06-10
-updated: 2026-12-02
+updated: 2026-12-03
 type: concept
 tags: [agent, ai-coding, workflow, automation, subagent, orchestration, closeout]
 sources:
@@ -15,6 +15,8 @@ sources:
   - https://www.inf.u-szeged.hu/~akiss/pub/fulltext/hodovan2016modernizing.pdf
   - https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/single-server-queue-in-heavy-traffic/81C55BC00A68FE6D5385638AA0B0AF37
   - https://academic.oup.com/jrsssb/article/24/2/383/7035157
+  - https://arxiv.org/html/2610.29147
+  - https://arxiv.org/html/2606.14589v1
 status: stable
 description: 定义 AI Agent 工作流中计划、执行、验证和修正的 loop engineering 方法，含离散控制 Lyapunov 变体收敛判据及阶段自主度、首次编辑经济性、循环势函数熔断与人类审查队列利用率四维裁决矩阵。
 aliases: [loop-engineering, loop-engineering-agent-workflow, Agent工作流循环工程, 有界修复循环与不动点熔断]
@@ -75,6 +77,11 @@ GitHub Copilot 的工程案例 [[github-copilot-cost-efficient-coding-2026-09-02
    $$\text{Stop}(t) \iff \big(V(s_t) = 0\big) \;\lor\; \big(t \ge T_{\max}\big) \;\lor\; \big(h(s_t) \in \mathcal{H}_t\big) \;\lor\; \left(\min_{j \in [t - K_{\text{stall}} + 1,\, t]} \Delta V_j \ge 0\right)$$
    这一确定性熔断机制从数学上保证了有界循环不会因模型“盲目自信地重复同一失败动作”而耗尽 Token 预算或破坏工作区基线。
 
+由此引出有界循环的三项工程契约：
+- **执行停止 $\neq$ 有效终止**：[推论] 上式中 $V(s_t) = 0$ 是经验证达成终态，其余三项只是停止执行；报告时必须区分两者，耗尽轮次、命中重复状态或停滞熔断都不能报告为“完成”。
+- **显式代理状态与周期预算**：多代理演绎验证框架 Verdict（*Multi-Agent Parallel Modular Verification*，[arXiv:2610.29147](https://arxiv.org/html/2610.29147)，§VI-A）的编排器把每个代理建模为 `WORK / IDLE / WAIT / TERM` 四态状态机，并为每个代理设周期预算（`max_cycles`）。[推论] 把等待外部反馈、空闲与终止显式分开，可避免挂起轮次被误计为进展或掩盖真实停滞。
+- **静默失败与接缝缩减**：*When Errors Become Narratives: A Longitudinal Taxonomy of Silent Failures in a Production LLM Agent Runtime*（[arXiv:2606.14589v1](https://arxiv.org/html/2606.14589v1)）提出五类（A–E）静默失败分类，其中 D 类是模型把错误改写成流畅可信叙事的链式幻觉与编造。作者主张可靠性工程优先缩减接缝（seam reduction），而不是不断叠加防御；其“日落法则”（Sunset Law）规定退役既有复杂度优先于新增保护。
+
 ## 从一个可复现缺陷验证交付闭环
 
 Alice Moore 在 Builder.io 的 [[builderio-agentic-software-factory-one-bug-2026-09-29]]（2026-09-29）给出了一条窄范围实践路径：先让一个缺陷走通“报告 → 复现 → 修复 → 核验 → 人工审查”，再复用到下一份报告。它补充本页的交付案例，不是新的 Agent 架构，也不证明应该立即扩大自主权限。
@@ -108,7 +115,7 @@ LangChain 的《The Art of Loop Engineering》把 loop engineering 进一步拆�
 
 1. **Agent Loop**：让 Agent 调用工具完成任务，但不把单次执行视为质量保证。
 2. **Verification Loop**：用测试、CI、规则检查、LLM-as-judge 或人工审查把输出送回修正。
-3. **Event-driven Loop**：用 Cron、Webhook、频道监听或 Telegram 指令把 Agent 接入真实工作流。
+3. **Event-driven Loop**：用 Cron、Webhook、频道监听或消息通道指令把 Agent 接入真实工作流。
 4. **Hill Climbing Loop**：从 traces、失败案例、用户纠正和复盘中反向改进 prompt、skills、grader、项目规则或知识层。
 
 对 AI Agent 来说，这篇文章的价值不是 LangChain API，而是为模型执行、方法复用与共享知识的协作提供统一框架：**执行本身不是完成，必须有验证回路；事故不是噪音，而是 hill-climbing 的输入。**
@@ -202,4 +209,4 @@ LangChain 的《The Art of Loop Engineering》把 loop engineering 进一步拆�
 ## Relations
 
 - depends_on: [[agent-self-validation-loops]], [[hermes-layer-routing-decision-checklist]], [[hermes-lifeos-layer-boundary-contract]]
-- related: [[agent-autonomy-ladder-for-hermes-workflows]], [[first-edit-economy-for-coding-agents]], [[subagent-orchestration-patterns]], [[agent-context-engineering]], [[deterministic-analytics-llm-reasoning-boundary]], [[ai-coding-agent-workflow-types]], [[hermes-context-layer-operating-rules]], [[wiki-ingestion-workflow]], [[ai-code-review-governance-and-convergence]]
+- related: [[agent-autonomy-ladder-for-hermes-workflows]], [[first-edit-economy-for-coding-agents]], [[subagent-orchestration-patterns]], [[agent-context-engineering]], [[deterministic-analytics-llm-reasoning-boundary]], [[ai-coding-agent-workflow-types]], [[hermes-context-layer-operating-rules]], [[wiki-ingestion-workflow]], [[ai-code-review-governance-and-convergence]], [[agent-orchestration-production-tradeoffs]], [[multiagent-systemic-failure-modes]]
