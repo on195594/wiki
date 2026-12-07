@@ -1,7 +1,7 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 141,
+  "total_pages": 142,
   "pages": [
     {
       "path": "comparisons/agent-memory-architectures-and-evaluation-benchmarks.md",
@@ -270,7 +270,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-07",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns",
@@ -280,6 +280,7 @@
           "hermes-context-layer-operating-rules"
         ],
         "related": [
+          "agent-ticketing-for-async-handoffs",
           "agent-self-validation-loops",
           "agent-context-engineering",
           "ai-coding-agent-workflow-types",
@@ -1193,6 +1194,35 @@
       }
     },
     {
+      "path": "concepts/agent-ticketing-for-async-handoffs.md",
+      "type": "concept",
+      "title": "Agent 工单：异步交接与任务状态",
+      "description": "按工单发起者和执行者选择异步交接方式，用最小记录保留负责人、阻塞项、下一步和验收证据。",
+      "status": "stable",
+      "tags": [
+        "agent",
+        "workflow",
+        "orchestration",
+        "governance"
+      ],
+      "aliases": [
+        "智能体工单",
+        "Agent 异步交接",
+        "async-agent-handoffs"
+      ],
+      "volatility": "low",
+      "review_by": null,
+      "verified_at": "2026-12-07",
+      "updated": "2026-12-07",
+      "relations": {
+        "related": [
+          "agent-autonomy-ladder-for-hermes-workflows",
+          "subagent-orchestration-patterns",
+          "ai-coding-agent-workflow-types"
+        ]
+      }
+    },
+    {
       "path": "concepts/agentic-content-pipeline-design-patterns.md",
       "type": "concept",
       "title": "Agentic Content Pipeline Design Patterns",
@@ -1546,7 +1576,7 @@
       "path": "concepts/ai-code-review-governance-and-convergence.md",
       "type": "concept",
       "title": "AI Code Review Governance, Traceability, and Convergence",
-      "description": "定义 AI 生成代码的分层审查、Gotel/NASA 双向追溯、Google/Meta 增量变异测试与风险分级收敛，并以微软/Google 审查原典及 Little 定律、Kingman 重负载公式约束审查容量边界。",
+      "description": "定义 AI 生成代码的分层审查、Gotel/NASA 双向追溯、Google/Meta 增量变异测试、安全默认漏洞与 Slopsquatting 依赖准入门禁、克隆膨胀监控及风险分级收敛，并以 Little 定律、Kingman 重负载公式约束审查容量边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1565,9 +1595,9 @@
         "代码审查容量与追溯边界"
       ],
       "volatility": "medium",
-      "review_by": "2027-01-31",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "review_by": "2027-05-01",
+      "verified_at": "2026-12-07",
+      "updated": "2026-12-07",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -1582,7 +1612,8 @@
           "ai-assumption-challenger-before-execution",
           "ai-coding-agent-workflow-types",
           "loop-engineering-hermes-agent-workflow",
-          "ai-assistance-cognitive-substitution-and-skill-formation"
+          "ai-assistance-cognitive-substitution-and-skill-formation",
+          "repository-level-code-intelligence-layer"
         ]
       }
     },
@@ -1608,7 +1639,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-07",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order",
@@ -1620,7 +1651,8 @@
           "first-edit-economy-for-coding-agents",
           "agent-development-lifecycle",
           "hermes-ai-workflow-formalization-principles",
-          "agent-self-validation-loops"
+          "agent-self-validation-loops",
+          "repository-level-code-intelligence-layer"
         ]
       }
     },
@@ -1646,7 +1678,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-07",
       "relations": {
         "refines": [
           "llm-context-engineering-layer",
@@ -4101,7 +4133,7 @@
       "path": "concepts/repository-level-code-intelligence-layer.md",
       "type": "concept",
       "title": "Repository-Level Code Intelligence Layer",
-      "description": "定义仓库级代码智能层：区分词法、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP），对比图引导、SBFL 与结构分块定位范式，结合版本共变耦合（ROSE）、AGENTS.md 正反实证及定位成本、符号精度、常驻净效用与共变影响半径四维门禁装配低噪音上下文。",
+      "description": "定义仓库级代码智能层：区分精确检索（Agentic/Instant Grep）、向量代码索引、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP）的实证边界，结合图引导定位、版本共变耦合（ROSE）、AGENTS.md 正反实证及四维门禁装配低噪音上下文。",
       "status": "stable",
       "tags": [
         "ai-coding",
@@ -4117,9 +4149,9 @@
         "语法AST与编译器语义索引图谱"
       ],
       "volatility": "medium",
-      "review_by": "2027-01-31",
-      "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "review_by": "2027-04-24",
+      "verified_at": "2026-12-07",
+      "updated": "2026-12-07",
       "relations": {
         "refines": [
           "ai-coding-assistant-context-budget-management",
@@ -4401,7 +4433,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-07",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
@@ -4409,6 +4441,7 @@
         ],
         "related": [
           "agent-orchestration-production-tradeoffs",
+          "agent-ticketing-for-async-handoffs",
           "agent-research-evidence-gate",
           "ai-coding-agent-workflow-types",
           "multiagent-systemic-failure-modes",
@@ -4922,7 +4955,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-07",
       "relations": {
         "depends_on": [
           "typed-ai-agent-boundaries",
@@ -4938,7 +4971,9 @@
           "entropy-and-entropy-increase",
           "hermes-agent-workflow-layering-and-adoption-order",
           "ai-agent-tool-selection-architecture",
-          "hermes-python-engineering-capability-checklist"
+          "hermes-python-engineering-capability-checklist",
+          "repository-level-code-intelligence-layer",
+          "ai-coding-assistant-context-budget-management"
         ]
       }
     },

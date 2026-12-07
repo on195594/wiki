@@ -1,7 +1,7 @@
 ---
 title: AI Coding Assistant Context Budget Management
 created: 2026-05-09
-updated: 2026-12-03
+updated: 2026-12-07
 type: concept
 tags: [ai-coding, agent, context-engineering, optimization, claude-code]
 sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577, comparisons/agent-tool-and-interoperability-paradigms.md]
@@ -18,7 +18,7 @@ verified_at: 2026-11-02
 ## Summary
 AI coding assistant 的成本与稳定性主要受上下文输入治理影响，而不只是模型价格或 prompt 文案。文章《23 Tips for Smart Claude Code Token Saving》（[[analyticsvidhya-claude-code-token-saving-2026-05-08]]）把 Claude Code 的省 token 技巧组织成一套更通用的原则：把上下文窗口当作预算资源，主动限制历史、文件、工具输出、日志和全局指令进入模型。
 
-章节路由：`Core principle` · `Operating model` · `Practical prompt skeleton` · `AI Agent implications` · `What not to copy blindly` · `Relationship to repository intelligence` · `Relations`
+章节路由：`Core principle` · `Operating model` · `Practical prompt skeleton` · `AI Agent implications` · `What not to copy blindly` · `与仓库级代码智能的关系` · `Relations`
 
 ## Core principle
 上下文窗口不是“越大越好”的垃圾桶，而是有限预算。
@@ -100,9 +100,9 @@ GitHub Copilot 团队的受控实验文章 [[github-copilot-cost-efficient-codin
 ### 4. File access should be explicit and deny noisy surfaces
 “读整个仓库”通常是上下文预算灾难。文章建议从明确文件开始，只允许读取 import/调用链相关文件，并 deny `.env`、secrets、`node_modules`、build、coverage、logs 等噪音目录。
 
-结合代码智能与软件工程实证研究，控制文件读取预算还有两条高杠杆机制：
-- **用 AST 符号签名图替代全量依赖文件正文**：如 [Aider RepoMap](https://aider.chat/2023/10/22/repomap.html) 所示，利用 Tree-sitter 提取跨文件类与函数调用签名并在引用图上按 PageRank 排序，在固定小预算（如 1k tokens）内即可向模型传达模块接口契约，仅对需要实际修改的文件加载完整实现源码。
-- **按“文件 → 类/函数骨架 → 目标行窗口”三级漏斗定位**：如 [Agentless（Xia et al., 2024）](https://arxiv.org/abs/2407.01489) 在 SWE-bench Lite 上验证的层级化定位流水线，先根据问题与仓库结构筛出候选文件，再查看 AST 签名压缩视图定位具体函数，最后只读取目标行窗口并生成紧凑 Diff 补丁，从而避免无界探索循环打爆上下文窗口。
+结合代码智能与软件工程实证研究，控制文件读取预算还有两条高杠杆机制（精确检索 vs. 向量索引、Aider RepoMap 与 Agentless 三级漏斗的完整机制与实证边界统一由 [[repository-level-code-intelligence-layer]] 主维护）：
+- **用符号签名骨架替代全量依赖文件正文**：在固定小预算内先传递核心类与函数签名，仅对需要实际修改的文件加载完整实现源码。
+- **按“精确锚点 → 结构骨架 → 目标行窗口”逐级收窄**：先锁定候选文件与目标函数，再只读局部窗口并生成紧凑 Diff，避免无界探索打爆上下文窗口。
 
 AI Agent 映射：子任务委派 / coding agent prompt 应明确：
 - 起始文件
@@ -156,9 +156,9 @@ Verification:
 
 这些更适合在项目或工具版本验证后进入 skill/reference，而不是直接变成全局规范。
 
-## Relationship to repository intelligence
+## 与仓库级代码智能的关系
 
-[[repository-level-code-intelligence-layer]] complements context budget management by changing the input source: instead of letting an AI coding assistant scan broad repository surfaces, first derive high-density repository signals such as core files, module communities, co-change risks, and decision notes.
+[[repository-level-code-intelligence-layer]] 从输入源头与本页互补：本页治理信息进入会话窗口后的预算、缓存兼容与输出裁剪；前者则先将代码库压缩为高密度的按需定位信号（精确检索、核心符号骨架、模块边界、共变风险与源码邻近决策记录），从根源上减少编码助手盲目扫描全仓的冲动。
 
 ## Relations
 

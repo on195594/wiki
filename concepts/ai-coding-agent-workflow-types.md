@@ -1,7 +1,7 @@
 ---
 title: AI Coding Agent Workflow Types
 created: 2026-04-30
-updated: 2026-12-02
+updated: 2026-12-07
 type: concept
 tags: [agent, ai-coding, workflow, tool, deployment, governance]
 sources:
@@ -240,4 +240,4 @@ Cloud agent 的自主性最高。用户描述任务，agent 在远端或托管�
 ## Relations
 
 - refines: [[hermes-agent-workflow-layering-and-adoption-order]], [[codex-agent-workflow-layering]]
-- related: [[ai-code-review-governance-and-convergence]], [[subagent-orchestration-patterns]], [[first-edit-economy-for-coding-agents]], [[agent-development-lifecycle]], [[hermes-ai-workflow-formalization-principles]], [[agent-self-validation-loops]]
+- related: [[ai-code-review-governance-and-convergence]], [[subagent-orchestration-patterns]], [[first-edit-economy-for-coding-agents]], [[agent-development-lifecycle]], [[hermes-ai-workflow-formalization-principles]], [[agent-self-validation-loops]], [[repository-level-code-intelligence-layer]]

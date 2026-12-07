@@ -4,6 +4,17 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-07] improve | 升级 AI 编程工程、仓库级代码智能与代码审查治理专题（P0+P1+P2）
+
+- **P0 仓库级代码检索与安全审查一手实证补强**：在 [[repository-level-code-intelligence-layer]] 补入精确正则检索（Agentic/Instant Grep）与预构建向量代码索引的取舍及“空结果可行动性”边界（Cursor 2025-11 语义搜索对照与 2026-07 官方论坛确认停用嵌入索引、Max Nardit 2026-11 对 Claude Code 的二手转述）及 RefactorPlatform（`arXiv:2609.04898v2` 单模型消融，LSP 诊断平均仅 `+3.7 pp`）实证，更新 `R_loc` / `P_sym` 裁决矩阵并刷新 `verified_at: 2026-12-07`；在 [[ai-code-review-governance-and-convergence]] 新增安全默认通过率停滞（Veracode 2026 `56%` / `arXiv:2609.23270v1`）、包名幻觉与 Slopsquatting 供应链投毒（Spracklen USENIX Security 2025、`arXiv:2605.17062v4` 前沿复现 `3.6%–5.0%` 与 `23` 个曾含恶意软件建议名、CSA 2026-04 非官方简报）及代码克隆膨胀（GitClear 2025/2026），刷新 `verified_at: 2026-12-07` 并补挂与 [[repository-level-code-intelligence-layer]] 的横向关联边。
+- **P1 SSOT 去重、安全拦截与中文风格统一**：在 [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]] 第 6 节与反合理化拦截表新增禁止无校验直接 `pip/npm install` 未知包门禁，按单点事实源精简与概念页重复的 METR / Watanabe / Tian / ImpossibleBench 详细数字为路由引用；在 [[ai-coding-assistant-context-budget-management]] 精简第 4 节与仓库代码智能页重叠的 RepoMap / Agentless 展开并将末尾英文小节与 `章节路由:` 统一为中文。
+- **P2 图谱闭环、目录同步与波次错峰**：为 [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]] 与 [[ai-coding-agent-workflow-types]] 补齐缺失的横向 `## Relations` 边；仅对本次完成整页复核的 [[repository-level-code-intelligence-layer]] 与 [[ai-code-review-governance-and-convergence]] 顺延 `review_by`（`2027-04-24` / `2027-05-01`）；只做局部去重与路由的三页保留 `verified_at: 2026-11-02` 与 `review_by: 2027-01-31`，不以调日期代替复核；同步更新 `_meta/topic-index.md` 摘要。
+
+## [2026-12-07] ingest | Agent 工单与异步交接
+
+- 新增 [[agent-ticketing-for-async-handoffs]]：按发起者与执行者区分四种工单，提炼最小交接记录，并区分工单状态、验收证据和执行授权。LangChain 原文为案例证据，登记公开来源，不归档全文或配图；同步任务入口、主题目录和自主度／子代理编排关联。
+- 来源反查命中新页，关系反查命中两条入边；Wiki 健康检查通过。
+
 ## [2026-12-03] improve | 多智能体编排专题 6 篇核心页补入 2025–2026 一手实证与安全治理边界
 
 - **拓扑权衡与框架演进**：[[agent-orchestration-production-tradeoffs]] 补入 Kim 等预印本 v3 的协调轮次拟合（$T = 2.72(n+0.5)^{1.724}$，区别于摘要总体拟合 $R^2 = 0.373$）、SWE-bench Verified `20` 题子集与 BrowseComp-Plus 强弱混配小样本观测，Anthropic Multi-Agent Research System 与 BenchAgent（6 种 MAS 中 5 种落后单代理；PAE 设置下 Claude Code 风格运行时工作流）对照；补记 MAF 1.0 GA（2026-04-02，汇合 AutoGen 与 Semantic Kernel）及 AutoGen 归档。

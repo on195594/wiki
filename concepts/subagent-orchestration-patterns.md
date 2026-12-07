@@ -1,7 +1,7 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-12-03
+updated: 2026-12-07
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
@@ -248,4 +248,4 @@ An earlier version cited a private search-workflow trial as validation. No publi
 ## Relations
 
 - depends_on: [[hermes-context-layer-operating-rules]], [[agent-context-engineering]]
-- related: [[agent-orchestration-production-tradeoffs]], [[agent-research-evidence-gate]], [[ai-coding-agent-workflow-types]], [[multiagent-systemic-failure-modes]], [[ai-assumption-challenger-before-execution]], [[hermes-agent-workflow-layering-and-adoption-order]], [[hermes-layer-routing-decision-checklist]], [[agent-self-validation-loops]], [[wiki-ingestion-workflow]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-security-architecture-and-prompt-injection-defense]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]], [[software-engineering-laws-teams]]
+- related: [[agent-orchestration-production-tradeoffs]], [[agent-ticketing-for-async-handoffs]], [[agent-research-evidence-gate]], [[ai-coding-agent-workflow-types]], [[multiagent-systemic-failure-modes]], [[ai-assumption-challenger-before-execution]], [[hermes-agent-workflow-layering-and-adoption-order]], [[hermes-layer-routing-decision-checklist]], [[agent-self-validation-loops]], [[wiki-ingestion-workflow]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-security-architecture-and-prompt-injection-defense]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]], [[software-engineering-laws-teams]]

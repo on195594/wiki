@@ -1,7 +1,7 @@
 ---
 title: AI Code Review Governance, Traceability, and Convergence
 created: 2026-11-02
-updated: 2026-12-02
+updated: 2026-12-07
 type: concept
 tags: [agent, ai-coding, workflow, governance, verification, evaluation]
 sources:
@@ -35,12 +35,19 @@ sources:
   - https://www.informs.org/content/download/255808/2414681/file/little_paper.pdf
   - https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/single-server-queue-in-heavy-traffic/81C55BC00A68FE6D5385638AA0B0AF37
   - https://academic.oup.com/jrsssb/article/24/2/383/7035157
+  - https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/
+  - https://arxiv.org/abs/2609.23270
+  - https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen
+  - https://arxiv.org/abs/2605.17062
+  - https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/04/CSA_research_note_slopsquatting-ai-supply-chain_20260419-csa-styled-1.pdf
+  - https://www.gitclear.com/ai_assistant_code_quality_2025_research
+  - https://www.gitclear.com/the_ai_code_quality_maintainability_gap
 status: stable
-description: 定义 AI 生成代码的分层审查、Gotel/NASA 双向追溯、Google/Meta 增量变异测试与风险分级收敛，并以微软/Google 审查原典及 Little 定律、Kingman 重负载公式约束审查容量边界。
+description: 定义 AI 生成代码的分层审查、Gotel/NASA 双向追溯、Google/Meta 增量变异测试、安全默认漏洞与 Slopsquatting 依赖准入门禁、克隆膨胀监控及风险分级收敛，并以 Little 定律、Kingman 重负载公式约束审查容量边界。
 aliases: [ai-code-review-governance, code-review-convergence, agentic-code-review, orchestration-tax, AI代码审查治理与收敛, 代码审查容量与追溯边界]
 volatility: medium
-review_by: 2027-01-31
-verified_at: 2026-11-02
+review_by: 2027-05-01
+verified_at: 2026-12-07
 ---
 # AI Code Review Governance, Traceability, and Convergence
 
@@ -81,6 +88,14 @@ Markus Eisele 在 [Code Review After Code Gets Cheap](https://www.oreilly.com/ra
 
 `[推论]` 审查结算、权限或高频回归路径时优先做**差分定向变异抽检**（如将 `> 100` 变为 `>= 100` 检验边界断言），仅对改变约定业务行为的存活变异补强断言。
 
+### 安全默认缺口、Slopsquatting 依赖准入与克隆膨胀监测
+
+除功能缺陷与断言强度外，2025–2026 年实证表明 AI 生成代码在**安全基线、依赖供应链与长期可维护性**三处存在结构性退化，须前置纳入确定性过滤层 $p_{\text{filter}}$（静态依赖图与共变影响面识别见 [[repository-level-code-intelligence-layer]]）：
+
+1. **默认安全通过率停滞不前**：[Veracode 2026 GenAI Code Security Report（2026-07）](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/) 在跨模型、语言与 CWE 类别的无定向提示测试中发现约 **`44%`** 的任务引入安全漏洞，平均安全通过率仅 **`56%`**（较早期 `55%` 几乎原地踏步）。[arXiv:2609.23270v1（2026-09）](https://arxiv.org/html/2609.23270v1) 的五模型配对评估进一步指出，单靠泛化安全提示词难以收口，需在金额、时间、幂等与访问控制等高危域提供结构化规格框架。
+2. **包名幻觉与 Slopsquatting 供应链投毒**：[Spracklen 等（USENIX Security 2025 杰出论文）](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) 在 16 个模型、57.6 万份 Python/JS 样本中测得商用模型包名幻觉率至少 `5.2%`、开源模型 `21.7%`（累计 `205,474` 个虚构包名）。2026 年前沿模型复现研究（[arXiv:2605.17062v4，2026-05，199,840 次生成并对照实时 PyPI/npm 复核](https://arxiv.org/abs/2605.17062)）证实前沿模型幻觉率已降至 **`3.6%–5.0%`**（生成级 `2.2%–3.4%`，开源与闭源差距消失），但 Python 仍高于 JS、`104` 个虚构包名被全部 5 个前沿模型共同幻觉，且至少 **`23` 个模型建议包名曾托管过恶意软件**。结合 [Cloud Security Alliance 研究简报（2026-04，注：非官方 AI 辅助研究稿）](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/04/CSA_research_note_slopsquatting-ai-supply-chain_20260419-csa-styled-1.pdf)，当 Coding Agent 自主执行 `pip/npm install` 时，人类原本扫视包名的隐式检查点消失，须将**依赖白名单、注册表存在性/发布时长校验与锁文件固定**设为合并与执行前置门禁。
+3. **代码克隆膨胀与重构萎缩（Maintainability Gap）**：[GitClear（2025）](https://www.gitclear.com/ai_assistant_code_quality_2025_research) 及 [2026 Maintainability Gap 研究摘要](https://www.gitclear.com/the_ai_code_quality_maintainability_gap) 追踪行业提交发现，代表重构复用的移动行（moved lines）占比从 2021 年的 `25%` 降至 2024 年不足 `10%`，复制粘贴行从 `8.3%` 升至 `12.3%`（2024 年首次反超重构行），含重复代码块的提交两年间增长约 `10×`。`[推论]` 在代码审查与 CI 观测中应把**新增重复块比率与未清理临时副本**作为长期退化警戒信号，防止仓库退化为只增不改的“永生 V1”债堆。
+
 ## 3. 分层防线、风险分级审批与审查收敛：以回滚率约束人类注意力
 
 Osmani、Lunt & Wang 在 [[claude-dev-solving-code-review-at-anthropic-2026-10-15]]（[原文正文](https://claude.dev/blog/solving-code-review-at-anthropic/)，收敛比例与均轮次沿用 2026-10-18 采集记录、未重核图表像素；2026-10-19 局部复核确认敏感路径与 CI 至少一人审，纠偏早期 raw 摘要表误并的两人审）给出约 `90%` 代码由 Agent 生成时的七层防线（内部复盘指标：monorepo 日均变更由 5 月约 `2,500` 增至 9 月逾 `30,000`；Claude Code 仓 6–9 月合并 PR 翻倍、回滚率降逾 `40%`；实质评论占比 `16% → 54%`；收敛改造后一轮通过率 `65% → 78%`、五轮以上 `8.9% → 1.5%`、均轮次 `2.08 → 1.32`）：
@@ -114,10 +129,10 @@ $$\rho_{\text{rev}} = \frac{\lambda_{\text{gen}}(1 - p_{\text{filter}})}{\mu_{\t
 
 ## 5. 全页证据与采用边界
 
-Anthropic 两篇工程实践（含 2026-11-16 验证机制自述）属同一团队内部复盘而非独立外部验证（无公开原始数据集或跨组织受控对照），O'Reilly 退款阈值与“编排税”属方法与容量框架而非通用实证常数；`CLAUDE.md`、`REVIEW.md`、`/code-review`、`/security-review` 及放行阈值均为来源特定实现。全页仅沉淀审查治理知识，不默认启用自动合并、多 Agent 辩论、必填 PR 模板、Hook、Skill 或权限变更。
+Anthropic 两篇工程实践（含 2026-11-16 验证机制自述）属同一团队内部复盘而非独立外部验证（无公开原始数据集或跨组织受控对照），O'Reilly 退款阈值与“编排税”属方法与容量框架而非通用实证常数；`CLAUDE.md`、`REVIEW.md`、`/code-review`、`/security-review` 及放行阈值均为来源特定实现。2026-12-07 增补的 Veracode、GitClear 属行业遥测报告，CSA Slopsquatting 简报自标为非官方 AI 辅助研究稿，Spracklen (2025) 与 `arXiv:2605.17062v4` 核对自公开摘要与论文记录，均未作本地复现。全页仅沉淀审查治理知识，不默认启用自动合并、多 Agent 辩论、必填 PR 模板、Hook、Skill 或权限变更。
 
 ## Relations
 
 - refines: [[hermes-ai-workflow-formalization-principles]]
 - depends_on: [[agent-self-validation-loops]], [[subagent-orchestration-patterns]]
-- related: [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-failure-closed-loop-evaluation]], [[ai-assumption-challenger-before-execution]], [[ai-coding-agent-workflow-types]], [[loop-engineering-hermes-agent-workflow]], [[ai-assistance-cognitive-substitution-and-skill-formation]]
+- related: [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-failure-closed-loop-evaluation]], [[ai-assumption-challenger-before-execution]], [[ai-coding-agent-workflow-types]], [[loop-engineering-hermes-agent-workflow]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[repository-level-code-intelligence-layer]]

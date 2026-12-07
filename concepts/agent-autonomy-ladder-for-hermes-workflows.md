@@ -1,7 +1,7 @@
 ---
 title: Agent Autonomy Ladder for AI Agent Workflows
 created: 2026-07-01
-updated: 2026-12-03
+updated: 2026-12-07
 type: concept
 tags: [agent, workflow, orchestration, multi-agent, subagent, governance]
 sources:
@@ -181,4 +181,4 @@ P2 需要单独审批、备份、diff、验证和回滚。
 
 - refines: [[subagent-orchestration-patterns]], [[loop-engineering-hermes-agent-workflow]]
 - depends_on: [[hermes-context-layer-operating-rules]]
-- related: [[agent-self-validation-loops]], [[agent-context-engineering]], [[ai-coding-agent-workflow-types]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[hermes-layer-routing-decision-checklist]], [[ai-agent-human-outcome-design-principle]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[agent-production-harness-and-cloud-runtime-boundaries]], [[agent-orchestration-production-tradeoffs]], [[multiagent-systemic-failure-modes]]
+- related: [[agent-ticketing-for-async-handoffs]], [[agent-self-validation-loops]], [[agent-context-engineering]], [[ai-coding-agent-workflow-types]], [[ai-task-delegation-patterns-from-local-cloud-hybrid-llms]], [[hermes-layer-routing-decision-checklist]], [[ai-agent-human-outcome-design-principle]], [[ai-assistance-cognitive-substitution-and-skill-formation]], [[agent-production-harness-and-cloud-runtime-boundaries]], [[agent-orchestration-production-tradeoffs]], [[multiagent-systemic-failure-modes]]
