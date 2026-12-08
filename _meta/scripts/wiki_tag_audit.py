@@ -45,7 +45,7 @@ def is_live_markdown(root: Path, path: Path) -> bool:
     return (
         path.suffix == ".md"
         and ".git" not in parts
-        and not (parts and parts[0] == "_backups")
+        and not (parts and parts[0] in {"_backups", ".wiki-state"})
         and ".bak." not in path.name
     )
 

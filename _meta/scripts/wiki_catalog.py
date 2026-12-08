@@ -57,6 +57,9 @@ def extract_relations(text: str) -> dict[str, list[str]]:
 
 
 def build_catalog(root: Path) -> dict[str, Any]:
+    # Deferred: wiki_alias_audit imports extract_relations from this module.
+    from wiki_alias_audit import parse_page_alias_record
+
     formal_files: list[Path] = []
     for path in sorted(root.rglob("*.md")):
         if is_live_file(root, path) and is_formal_page(root, path):
@@ -69,7 +72,8 @@ def build_catalog(root: Path) -> dict[str, Any]:
         p_rel = rel(root, path)
 
         tags_val = frontmatter_value(fm, "tags") or ""
-        aliases_val = frontmatter_value(fm, "aliases") or ""
+        # Same quote-aware parser as the alias audit, so `"Foo, Inc."` stays one alias.
+        alias_tokens = parse_page_alias_record(p_rel, text).aliases
 
         page_data: dict[str, Any] = {
             "path": p_rel,
@@ -78,7 +82,7 @@ def build_catalog(root: Path) -> dict[str, Any]:
             "description": frontmatter_value(fm, "description") or "",
             "status": frontmatter_value(fm, "status") or "",
             "tags": parse_inline_list(tags_val),
-            "aliases": parse_inline_list(aliases_val),
+            "aliases": [token.raw_text for token in alias_tokens if token.raw_text],
             "volatility": frontmatter_value(fm, "volatility"),
             "review_by": frontmatter_value(fm, "review_by"),
             "verified_at": frontmatter_value(fm, "verified_at"),

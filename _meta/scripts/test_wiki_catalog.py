@@ -88,6 +88,16 @@ A sample page.
         )
         self.assertFalse(check_catalog(self.root))
 
+    def test_catalog_skips_runtime_state_and_keeps_quoted_aliases(self) -> None:
+        page = "---\ntitle: {0}\ntype: concept\naliases: [\"Acme, Inc.\", 'O''Brien', 简称]\n---\n\n# {0}\n"
+        (self.root / "concepts").mkdir()
+        (self.root / "concepts" / "real.md").write_text(page.format("real"), encoding="utf-8")
+        (self.root / ".wiki-state").mkdir()
+        (self.root / ".wiki-state" / "demo.md").write_text(page.format("demo"), encoding="utf-8")
+        catalog = build_catalog(self.root)
+        self.assertEqual([p["path"] for p in catalog["pages"]], ["concepts/real.md"])
+        self.assertEqual(catalog["pages"][0]["aliases"], ["Acme, Inc.", "O'Brien", "简称"])
+
 
 if __name__ == "__main__":
     unittest.main()

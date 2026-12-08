@@ -45,6 +45,7 @@ ALLOWED_SOURCE_PREFIXES = (
     "repository:",
     "docs:",
 )
+LOCAL_SOURCE_PREFIXES = ("raw/", "concepts/", "queries/", "comparisons/", "operations/")
 REQUIRED_FORMAL_FIELDS = ("title", "created", "updated", "type", "tags", "sources", "status")
 ALLOWED_FORMAL_TYPES = {
     "entity",
@@ -72,7 +73,10 @@ def is_live_file(root: Path, path: Path) -> bool:
         return False
     if ".git" in parts or ".pytest_cache" in parts:
         return False
-    if parts and parts[0] == "_backups":
+    # Root .wiki-state/ is local runtime state, not Wiki content; the public
+    # content check separately reports it if tracked. Checking parts[0] also
+    # rejects the directory itself, so os.walk callers never descend into it.
+    if parts and parts[0] in {"_backups", ".wiki-state"}:
         return False
     if ".bak." in path.name:
         return False
@@ -195,6 +199,42 @@ def frontmatter_value(frontmatter: str, key: str) -> str | None:
         if items:
             return "[" + ", ".join(items) + "]"
     return value
+
+
+def parse_sources(frontmatter: str) -> list[str]:
+    """Accept the Wiki's inline lists and indented block lists, fail on ambiguity."""
+    matches = list(re.finditer(r"^sources:[ \t]*(.*)$", frontmatter, re.M))
+    if len(matches) != 1:
+        raise ValueError("expected exactly one sources field")
+    match = matches[0]
+    value = match.group(1).strip()
+    if not value:
+        block = re.split(r"^[^ \t\n]", frontmatter[match.end():], maxsplit=1, flags=re.M)[0]
+        lines = [line for line in block.splitlines() if line.strip()]
+        items = [re.fullmatch(r"[ \t]+-[ \t]+(\S.*)", line) for line in lines]
+        if not items or any(item is None for item in items):
+            raise ValueError("invalid sources block list")
+        result = []
+        for item in items:
+            scalar = item[1].strip()
+            if scalar[:1] in {"'", '"'}:
+                if len(scalar) < 2 or scalar[-1] != scalar[0]:
+                    raise ValueError("invalid quoted source item")
+                scalar = scalar[1:-1]
+            if not scalar or any(char in scalar for char in "[]{}\n"):
+                raise ValueError("invalid source item")
+            result.append(scalar)
+        return result
+    elif not (value.startswith("[") and value.endswith("]")):
+        raise ValueError("sources must be a list")
+    value = frontmatter_value(frontmatter, "sources") or ""
+    # Wiki source identifiers are plain strings or quoted strings. Unsupported
+    # YAML constructs fail explicitly rather than silently changing an edge.
+    token = r'''(?:'[^'\n]+'|"[^"\n]+"|[^\s,\[\]{}'"#]+)'''
+    if not re.fullmatch(r"\[\s*(?:" + token + r"(?:\s*,\s*" + token + r")*)?\s*\]", value):
+        raise ValueError("invalid or unsupported source list")
+    items = re.findall(token, value[1:-1])
+    return [item[1:-1] if item[:1] in {"'", '"'} else item for item in items]
 
 
 def is_allowed_source(source: str) -> bool:
@@ -415,6 +455,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         distribution[top] = distribution.get(top, 0) + 1
 
     links = WikilinkResolver(rel(root, p) for p in all_files if is_live_file(root, p))
+    relation_links = WikilinkResolver(rel(root, p) for p in formal)
 
     issues: dict[str, list[dict[str, Any]]] = {"P0": [], "P1": [], "P2": []}
     notes: list[str] = []
@@ -463,9 +504,11 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 add_issue(issues, "P1", "missing_h1", r, "Formal page missing H1 heading")
             if not re.search(r"^##\s+Summary\s*$", body, flags=re.M):
                 add_issue(issues, "P2", "missing_summary", r, "Formal page missing ## Summary")
+            frontmatter = extract_frontmatter(text)
             if not text.startswith("---\n"):
                 add_issue(issues, "P1", "missing_frontmatter", r, "Formal page missing YAML frontmatter")
-            frontmatter = extract_frontmatter(text)
+            elif frontmatter is None:
+                add_issue(issues, "P1", "unterminated_frontmatter", r, "Formal page opens YAML frontmatter without a closing '---' line, so required fields cannot be checked")
             page_sources: set[str] = set()
             if frontmatter is not None:
                 values = {field: frontmatter_value(frontmatter, field) for field in REQUIRED_FORMAL_FIELDS}
@@ -530,12 +573,19 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 if sources_value is None:
                     add_issue(issues, "P2", "missing_sources", r, "Formal page missing sources frontmatter")
                 else:
-                    page_sources = set(parse_inline_list(sources_value))
+                    try:
+                        page_sources = set(parse_sources(frontmatter))
+                    except ValueError as exc:
+                        add_issue(issues, "P1", "invalid_sources", r, f"sources cannot be parsed as a list ({exc}); quote items containing commas", value=sources_value)
                     for source in page_sources:
                         if "/tmp/" in source or source.startswith("/tmp/"):
                             add_issue(issues, "P2", "tmp_source", r, "Source uses non-durable /tmp path", source=source)
                         if not is_allowed_source(source):
                             add_issue(issues, "P2", "unexpected_source_form", r, "Source does not match SCHEMA.md allowed source forms", source=source)
+                        # In-repo path sources must exist; retired evidence is cited
+                        # as `repository:<commit>...` or a public URL, which stay unchecked.
+                        elif source.startswith(LOCAL_SOURCE_PREFIXES) and not (root / source.split("#", 1)[0]).exists():
+                            add_issue(issues, "P1", "missing_source_target", r, "Source path does not exist in the wiki; cite retired evidence by commit or public URL", source=source)
             for block in volatile_blocks(body):
                 block_number = block["block"]
                 if block["error"]:
@@ -571,6 +621,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 next_h = re.search(r"^##\s+", rel_body, flags=re.M)
                 if next_h:
                     rel_body = rel_body[:next_h.start()]
+                seen_keys: set[str] = set()
                 for line in rel_body.splitlines():
                     s = line.strip()
                     if not s or s.startswith("#"):
@@ -587,8 +638,17 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                     v = v.strip()
                     if k not in ALLOWED_RELATION_KEYS:
                         add_issue(issues, "P2", "unregistered_relation_key", r, f"Relations key '{k}' is outside allowed relation keys", key=k)
+                    if k in seen_keys:
+                        add_issue(issues, "P2", "duplicate_relation_key", r, f"Relations key '{k}' appears more than once; merge into one list", key=k)
+                    seen_keys.add(k)
                     if not RELATION_VALUE_PATTERN.fullmatch(v):
                         add_issue(issues, "P2", "invalid_relation_value", r, "Relations value must be '[]' or a comma-separated list of [[wikilinks]]", value=v)
+                        continue
+                    for target in re.findall(r"\[\[([^\]]+)\]\]", v):
+                        # Missing targets are already P0 broken_wikilink; here only
+                        # existing links that do not name exactly one formal page.
+                        if links.candidates(r, target) and relation_links.resolve(r, target) is None:
+                            add_issue(issues, "P2", "invalid_relation_target", r, "Relations target must resolve to exactly one formal page (not index, log, _meta or raw)", key=k, target=target)
 
     formal_paths = set(formal)
     def navigation_text(path: Path) -> str:
@@ -597,10 +657,10 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
     # Only the explicitly linked secondary directory counts as index coverage.
     # Arbitrary administrative pages must not hide an unreachable formal page.
     index_path = root / "index.md"
+    topic_path = root / "_meta/topic-index.md"
     navigation_paths = {index_path}
     if index_path.exists():
         entry = navigation_text(index_path)
-        topic_path = root / "_meta/topic-index.md"
         if re.search(r"(?<!!)\[[^\]]+\]\((?:\./)?_meta/topic-index\.md(?:#[^)]*)?\)", entry) or any(
             links.resolve("index.md", match.group(1)) == "_meta/topic-index.md"
             for match in re.finditer(r"\[\[([^\]]+)\]\]", entry)
@@ -672,7 +732,12 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         else:
             add_issue(issues, "P2", "orphan_formal_page", target_rel, "Formal page has no inbound links from another formal page")
 
+    # The linked topic directory is the full page list (SCHEMA.md Conventions);
+    # index.md holds task entries only, so it counts as coverage only when no
+    # topic directory is linked.
+    coverage_path = topic_path if topic_path in navigation_paths else index_path
     index_links: set[str] = set()
+    coverage_links: set[str] = set()
     if index_path.exists():
         for navigation in navigation_paths:
             if not navigation.exists():
@@ -682,6 +747,8 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 target = match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
                 if target:
                     index_links.add(target)
+                    if navigation == coverage_path:
+                        coverage_links.add(target)
                     if not links.candidates(rel(root, navigation), target):
                         add_issue(issues, "P0", "broken_index_target", rel(root, navigation), "Index target does not resolve", target=target)
     else:
@@ -691,7 +758,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
     for p in formal:
         r = rel(root, p)
         no_ext = r[:-3] if r.endswith(".md") else r
-        if p.stem in index_links or no_ext in index_links or navigation_paths & inbound[p]:
+        if p.stem in coverage_links or no_ext in coverage_links or coverage_path in inbound[p]:
             continue
         text = read_text(p)
         status_match = re.search(r"^status:\s*(.+)$", text, flags=re.M)
@@ -700,7 +767,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
             continue
         if r.startswith("queries/") and status == "draft":
             known_unindexed_drafts += 1
-            add_issue(issues, "P2", "known_unindexed_draft_query", r, "Draft query intentionally outside main index", status=status)
+            add_issue(issues, "P2", "known_unindexed_draft_query", r, "Draft query missing from the topic directory; list it there marked as draft", status=status)
         else:
             add_issue(issues, "P1", "unexpected_unindexed_formal_page", r, "Formal page missing from index", status=status)
 
@@ -727,6 +794,9 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 add_issue(issues, "P2", "unhashed_raw_source", r, f"Raw source has no entry in {RAW_HASH_MANIFEST}; run wiki_raw_hashes.py")
             elif recorded != hashlib.sha256(p.read_bytes()).hexdigest():
                 add_issue(issues, "P1", "raw_source_drift", r, "Raw source content no longer matches its recorded hash; pages citing it may no longer describe what it says")
+        present = {rel(root, p) for p in raw_files}
+        for r in sorted(set(recorded_hashes) - present):
+            add_issue(issues, "P1", "missing_raw_source", r, f"{RAW_HASH_MANIFEST} records a raw file that no longer exists; explain the removal, then drop the entry with wiki_maintain.py --fix")
 
     # ponytail: O(n^2) over formal pages — 5995 pairs at 110 pages is instant.
     # Around 1000 pages this becomes the slowest check; switch to MinHash/LSH
@@ -751,7 +821,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         )
 
     if known_unindexed_drafts:
-        notes.append(f"{known_unindexed_drafts} draft query page(s) are intentionally outside index.md.")
+        notes.append(f"{known_unindexed_drafts} draft query page(s) are missing from the topic directory (P2 reminder).")
     notes.append("Inline-code and fenced-code wikilink examples are ignored during link checks.")
     notes.append("Root core files and _meta/ pages are excluded from formal frontmatter/H1 requirements.")
     notes.append(f"Freshness dates are evaluated against the UTC date ({today.isoformat()}); expiry starts the day after review_by.")

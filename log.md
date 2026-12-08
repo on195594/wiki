@@ -4,6 +4,13 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-08] fix | 收紧健康检查与维护门禁契约
+
+- 健康检查、catalog、标签审计与反向查询在 `.git` 之外只额外跳过根 `.wiki-state/`，它不再进入正式页或 catalog；`.github/` 等其他隐藏目录仍受检，公开边界检查对误跟踪状态目录的 `tracked-runtime-state` 不变。
+- 新增 P1：`unterminated_frontmatter`、`missing_raw_source`（清单记录的 raw 已删除）、`missing_source_target`（`sources` 中的库内路径不存在，已存在的目录仍可引用；退役证据改用 `repository:<commit>` 或公开 URL）、`invalid_sources`（`sources` 改用反向查询同一套引号/块列表解析，`"raw/a,b.md"` 不再被逗号拆开）。新增 P2：`duplicate_relation_key`、`invalid_relation_target`（指向 index/log/`_meta`/raw 或歧义裸名）。
+- 主题目录被首页链接时，只有它计入正式页收录；缺席的 draft query 仍为 P2 提醒。catalog 的 `aliases` 复用别名审计的引号感知解析。
+- `wiki_maintain.py` 各模式互斥（`--check --fix` 改为用法错误），`--check` 同时检查未暂存与已暂存改动的 `git diff --check`；同步 [[wiki-health-check-runbook]]，补充离线回归测试。
+
 ## [2026-12-07] improve | 升级 AI 编程工程、仓库级代码智能与代码审查治理专题（P0+P1+P2）
 
 - **P0 仓库级代码检索与安全审查一手实证补强**：在 [[repository-level-code-intelligence-layer]] 补入精确正则检索（Agentic/Instant Grep）与预构建向量代码索引的取舍及“空结果可行动性”边界（Cursor 2025-11 语义搜索对照与 2026-07 官方论坛确认停用嵌入索引、Max Nardit 2026-11 对 Claude Code 的二手转述）及 RefactorPlatform（`arXiv:2609.04898v2` 单模型消融，LSP 诊断平均仅 `+3.7 pp`）实证，更新 `R_loc` / `P_sym` 裁决矩阵并刷新 `verified_at: 2026-12-07`；在 [[ai-code-review-governance-and-convergence]] 新增安全默认通过率停滞（Veracode 2026 `56%` / `arXiv:2609.23270v1`）、包名幻觉与 Slopsquatting 供应链投毒（Spracklen USENIX Security 2025、`arXiv:2605.17062v4` 前沿复现 `3.6%–5.0%` 与 `23` 个曾含恶意软件建议名、CSA 2026-04 非官方简报）及代码克隆膨胀（GitClear 2025/2026），刷新 `verified_at: 2026-12-07` 并补挂与 [[repository-level-code-intelligence-layer]] 的横向关联边。

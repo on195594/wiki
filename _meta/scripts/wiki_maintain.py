@@ -143,10 +143,11 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         if reviewed:
             print(f"INFO: {len(reviewed)} public-content candidates match the reviewed baseline.")
 
-    # 7. Git diff check
+    # 7. Git diff check: unstaged and staged tracked changes (untracked files
+    # are invisible to git diff until added).
     if not is_staged:
         print("[7/7] Checking git whitespace and format...")
-        if not check_git_diff(root):
+        if not (check_git_diff(root) & check_git_diff(root, staged=True)):
             all_ok = False
         else:
             print("PASS: Git diff format clean.")
@@ -413,6 +414,12 @@ def main() -> int:
         if any((args.check, args.snapshot_mode, args.staged, args.fix, args.freshness, args.install_hooks, args.force)):
             parser.error("--status-view cannot be combined with another maintenance mode or --force")
         return run_status_projection(args)
+    # One mode per run: `--check --fix` used to write and skip the check.
+    # `--check --snapshot-mode` is the internal staged-snapshot call.
+    if sum(map(bool, (args.check, args.staged, args.fix, args.freshness, args.install_hooks))) > 1:
+        parser.error("--check, --staged, --fix, --freshness and --install-hooks are mutually exclusive")
+    if args.snapshot_mode and any((args.staged, args.fix, args.freshness, args.install_hooks)):
+        parser.error("--snapshot-mode is only valid with --check")
 
     root = resolve_root(args.root)
 

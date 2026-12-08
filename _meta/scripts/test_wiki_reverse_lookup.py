@@ -36,6 +36,17 @@ class ReverseLookupTests(unittest.TestCase):
         )
         self.assertEqual(reverse.lookup(self.root, source='docs:missing'), [])
 
+    def test_private_dirs_are_pruned_before_symlink_or_permission_checks(self):
+        self.page('concepts/a.md')
+        outside = tempfile.TemporaryDirectory()
+        self.addCleanup(outside.cleanup)
+        (self.root / '.wiki-state').symlink_to(outside.name, target_is_directory=True)
+        (self.root / '.git').mkdir()
+        (self.root / '.git' / 'x.md').write_text('---\nsources: [docs:source]\n---\n')
+        (self.root / '.git').chmod(0)
+        self.addCleanup((self.root / '.git').chmod, 0o700)
+        self.assertEqual(reverse.lookup(self.root, source='docs:source'), ['concepts/a.md'])
+
     def test_inbound_canonical_links_and_dedup(self):
         self.page('concepts/old.md')
         self.page('concepts/new.md', body='## Relations\n- supersedes: [[old]], [[concepts/old.md#claim|label]], [[./old]]\n- conflicts_with: [[old]]\n- depends_on: [[old]]\n- related: []')

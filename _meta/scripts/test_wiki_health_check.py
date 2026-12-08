@@ -458,6 +458,77 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         self.add_formal("bad-value", body=body)
         self.assertIn("invalid_relation_value", self.issue_codes("P2"))
 
+    def test_relation_keys_are_unique_and_targets_are_single_formal_pages(self) -> None:
+        self.add_formal("target")
+        (self.root / "queries").mkdir()
+        (self.root / "queries" / "target.md").write_text((self.root / "concepts/target.md").read_text())
+        body = "# Relation targets\n\n" + "context " * 20 + "\n\n## Relations\n\n- related: [[{}]]\n"
+        page = self.add_formal("relating", body=body.format("concepts/target"))
+        self.assertFalse({"duplicate_relation_key", "invalid_relation_target"} & self.issue_codes("P2"))
+        for target in ("index", "_meta/raw-source-hashes.json", "target"):  # non-formal, non-formal, ambiguous
+            with self.subTest(target=target):
+                page.write_text(page.read_text().split("## Relations")[0] + f"## Relations\n\n- related: [[{target}]]\n")
+                self.assertIn("invalid_relation_target", self.issue_codes("P2"))
+        page.write_text(page.read_text().split("## Relations")[0]
+                        + "## Relations\n\n- related: [[concepts/target]]\n- related: [[queries/target]]\n")
+        codes = self.issue_codes("P2")
+        self.assertIn("duplicate_relation_key", codes)
+        self.assertNotIn("invalid_relation_target", codes)
+
+    def test_unterminated_frontmatter_is_p1(self) -> None:
+        path = self.add_formal("unterminated")
+        path.write_text(path.read_text().replace("---\n\n# unterminated", "\n# unterminated", 1))
+        self.assertIn("unterminated_frontmatter", self.issue_codes("P1"))
+
+    def test_missing_raw_and_source_targets_are_p1(self) -> None:
+        manifest = self.root / "_meta" / "raw-source-hashes.json"
+        manifest.write_text(json.dumps({"raw/articles/gone.md": "0" * 64}))
+        self.assertIn("missing_raw_source", self.issue_codes("P1"))
+        manifest.write_text("{}\n")
+        (self.root / "raw" / "articles").mkdir(parents=True)
+        (self.root / "raw" / "example,one.md").write_text("# Raw capture\n")
+        path = self.add_formal("cites-gone")
+        original = path.read_text()
+        for sources, expected in (
+            ("[raw/articles/gone.md]", True),
+            ('["concepts/gone.md#summary"]', True),
+            ('["concepts/cites-gone.md#summary"]', False),
+            ("[repository:0123abc:raw/articles/gone.md]", False),  # retired evidence by commit
+            ('["raw/example,one.md"]', False),  # quoted comma stays one existing path
+            ('\n  - "raw/example,one.md"', False),  # block list, same parser as reverse lookup
+            ("[raw/articles/]", False),  # an existing directory is still an accepted reference
+        ):
+            with self.subTest(sources=sources):
+                path.write_text(original.replace("sources: [docs:test]", f"sources: {sources}"))
+                self.assertEqual("missing_source_target" in self.issue_codes("P1"), expected)
+        path.write_text(original.replace("sources: [docs:test]", "sources: [docs:a, {docs:b}]"))
+        self.assertIn("invalid_sources", self.issue_codes("P1"))
+
+    def test_only_root_runtime_state_is_excluded_from_wiki_content(self) -> None:
+        state = self.root / ".wiki-state" / "demo.md"
+        state.parent.mkdir()
+        state.write_text("---\ntitle: demo\n---\n[[missing-from-state]]\n")
+        report = wiki_health_check.build_report(self.root)
+        self.assertEqual(report["counts"]["live_markdown"], 3)
+        self.assertTrue(report["pass"], report["issues"])
+        # Other hidden directories keep their public-content governance.
+        public = self.root / ".github" / "notes.md"
+        public.parent.mkdir()
+        public.write_text("[[missing-from-public]]\n")
+        self.assertIn("broken_wikilink", self.issue_codes("P0"))
+        for directory in (".git", ".pytest_cache", ".wiki-state", "concepts/.git"):
+            self.assertFalse(wiki_health_check.is_live_file(self.root, self.root / directory))
+
+    def test_topic_directory_is_the_coverage_list_when_linked(self) -> None:
+        self.add_formal("entry-only")
+        index = self.root / "index.md"
+        topic = self.root / "_meta" / "topic-index.md"
+        topic.write_text("# Topics\n\nFull formal page list.\n")
+        index.write_text(index.read_text() + "[Topics](_meta/topic-index.md)\n")
+        self.assertIn("unexpected_unindexed_formal_page", self.issue_codes("P1"))
+        topic.write_text(topic.read_text() + "- [Entry only](../concepts/entry-only.md)\n")
+        self.assertNotIn("unexpected_unindexed_formal_page", self.issue_codes("P1"))
+
 
 class WikilinkResolverTests(unittest.TestCase):
     def test_stem_and_path_resolution_contract(self) -> None:

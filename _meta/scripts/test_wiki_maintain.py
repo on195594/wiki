@@ -165,6 +165,33 @@ Text
                     self.assertEqual(check_all(self.root), expected_ok)
                 self.assertIn(finding, out.getvalue())
 
+    def test_working_tree_check_covers_staged_whitespace(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        (self.root / "page.md").write_text("trailing space \n", encoding="utf-8")
+        subprocess.run(["git", "add", "page.md"], cwd=self.root, check=True)
+        clean = {"issues": {"P0": [], "P1": [], "P2": []}, "pass": True}
+        with (
+            patch("wiki_maintain.run_unit_tests", return_value=True),
+            patch("wiki_maintain.check_catalog", return_value=True),
+            patch("wiki_maintain.build_health_report", return_value=clean),
+            patch("wiki_maintain.build_tag_report", return_value={}),
+            patch("wiki_maintain.scan_vault_aliases", side_effect=OSError("skipped")),
+            patch("wiki_maintain.build_public_content_report", return_value={"violations": [], "pending_candidates": [], "reviewed_candidates": []}),
+            patch("sys.stdout", new_callable=io.StringIO),
+            patch("sys.stderr", new_callable=io.StringIO) as err,
+        ):
+            check_all(self.root)
+        self.assertIn("git diff --cached --check", err.getvalue())
+
+    def test_maintenance_modes_are_exclusive(self) -> None:
+        script = str(SCRIPT_DIR / "wiki_maintain.py")
+        for args in (["--check", "--fix"], ["--fix", "--freshness"], ["--staged", "--check"], ["--snapshot-mode", "--fix"]):
+            with self.subTest(args=args):
+                result = subprocess.run([sys.executable, script, "--root", str(self.root), *args], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("valid with --check" if "--snapshot-mode" in args else "mutually exclusive", result.stderr)
+        self.assertEqual(list(self.root.iterdir()), [])  # nothing was written
+
     def test_status_view_delegates_without_running_other_modes(self) -> None:
         (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")
         before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
