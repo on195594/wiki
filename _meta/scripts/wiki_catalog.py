@@ -57,6 +57,8 @@ def extract_relations(text: str) -> dict[str, list[str]]:
 
 
 def build_catalog(root: Path) -> dict[str, Any]:
+    if not root.is_dir():
+        raise FileNotFoundError(f"wiki root is not a directory: {root}")
     # Deferred: wiki_alias_audit imports extract_relations from this module.
     from wiki_alias_audit import parse_page_alias_record
 
@@ -108,6 +110,8 @@ def write_catalog(root: Path, output_path: Path | None = None) -> Path:
 
 
 def check_catalog(root: Path, catalog_path: Path | None = None) -> bool:
+    if not root.is_dir():
+        raise FileNotFoundError(f"wiki root is not a directory: {root}")
     target = catalog_path or (root / DEFAULT_CATALOG_PATH)
     if not target.exists():
         return False
@@ -116,31 +120,34 @@ def check_catalog(root: Path, catalog_path: Path | None = None) -> bool:
     return current_catalog == on_disk
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate or verify OKF-aligned wiki catalog")
     parser.add_argument("--root", help="Wiki root directory")
     parser.add_argument("--check", action="store_true", help="Check that catalog.json is up-to-date")
     parser.add_argument("--output", help="Output catalog JSON path")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    root = resolve_root(args.root)
-    output_path = Path(args.output).resolve() if args.output else None
+    try:
+        root = resolve_root(args.root)
+        output_path = Path(args.output).resolve() if args.output else None
 
-    if args.check:
-        if check_catalog(root, output_path):
-            print("OK: catalog is up to date.")
-            return 0
-        else:
+        if args.check:
+            if check_catalog(root, output_path):
+                print("OK: catalog is up to date.")
+                return 0
             print("ERROR: catalog is missing or out-of-date. Run wiki_catalog.py without --check to update.")
             return 1
 
-    written = write_catalog(root, output_path)
-    try:
-        display_path = rel(root, written)
-    except ValueError:
-        display_path = str(written)
-    print(f"Generated catalog at {display_path}")
-    return 0
+        written = write_catalog(root, output_path)
+        try:
+            display_path = rel(root, written)
+        except ValueError:
+            display_path = str(written)
+        print(f"Generated catalog at {display_path}")
+        return 0
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from wiki_catalog import build_catalog, check_catalog, extract_relations, write_catalog
+from wiki_catalog import build_catalog, check_catalog, extract_relations, main, write_catalog
 
 
 class WikiCatalogTests(unittest.TestCase):
@@ -89,14 +91,28 @@ A sample page.
         self.assertFalse(check_catalog(self.root))
 
     def test_catalog_skips_runtime_state_and_keeps_quoted_aliases(self) -> None:
-        page = "---\ntitle: {0}\ntype: concept\naliases: [\"Acme, Inc.\", 'O''Brien', 简称]\n---\n\n# {0}\n"
+        page = (
+            '---\ntitle: "{0}: Quoted"\ndescription: \'Single\'\'Quoted\'\ntype: "concept"\n'
+            'status: "stable"\nupdated: "2026-10-01"\naliases: ["Acme, Inc.", \'O\'\'Brien\', 简称]\n---\n\n# {0}\n'
+        )
         (self.root / "concepts").mkdir()
         (self.root / "concepts" / "real.md").write_text(page.format("real"), encoding="utf-8")
         (self.root / ".wiki-state").mkdir()
         (self.root / ".wiki-state" / "demo.md").write_text(page.format("demo"), encoding="utf-8")
         catalog = build_catalog(self.root)
         self.assertEqual([p["path"] for p in catalog["pages"]], ["concepts/real.md"])
+        self.assertEqual(catalog["pages"][0]["title"], "real: Quoted")
+        self.assertEqual(catalog["pages"][0]["description"], "Single'Quoted")
+        self.assertEqual(catalog["pages"][0]["type"], "concept")
+        self.assertEqual(catalog["pages"][0]["status"], "stable")
+        self.assertEqual(catalog["pages"][0]["updated"], "2026-10-01")
         self.assertEqual(catalog["pages"][0]["aliases"], ["Acme, Inc.", "O'Brien", "简称"])
+
+    def test_cli_exit_codes_distinguish_drift_from_runtime_error(self) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
+            self.assertEqual(main(["--root", str(self.root / "nonexistent"), "--check"]), 2)
+            self.assertEqual(main(["--root", str(self.root / "nonexistent")]), 2)
 
 
 if __name__ == "__main__":

@@ -396,7 +396,7 @@ python3 "$REPO_ROOT/_meta/scripts/wiki_maintain.py" --root "$REPO_ROOT" --staged
     return pre_commit_path
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Wiki automated maintenance and quality gate CLI")
     parser.add_argument("--root", help="Wiki root directory")
     parser.add_argument("--check", action="store_true", help="Run all deterministic validation gates (default mode)")
@@ -408,7 +408,7 @@ def main() -> int:
     add_horizon_arguments(parser)
     parser.add_argument("--install-hooks", action="store_true", help="Install Git pre-commit hook")
     parser.add_argument("--force", action="store_true", help="Force overwrite existing hooks when installing")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.status_view:
         if any((args.check, args.snapshot_mode, args.staged, args.fix, args.freshness, args.install_hooks, args.force)):
@@ -421,30 +421,32 @@ def main() -> int:
     if args.snapshot_mode and any((args.staged, args.fix, args.freshness, args.install_hooks)):
         parser.error("--snapshot-mode is only valid with --check")
 
-    root = resolve_root(args.root)
+    try:
+        root = resolve_root(args.root)
+        if not root.is_dir():
+            raise FileNotFoundError(f"wiki root is not a directory: {root}")
 
-    if args.install_hooks:
-        try:
+        if args.install_hooks:
             install_git_hook(root, force=args.force)
             return 0
-        except Exception as exc:
-            print(f"ERROR: {exc}", file=sys.stderr)
-            return 1
 
-    if args.fix:
-        success = fix_all(root)
+        if args.fix:
+            success = fix_all(root)
+            return 0 if success else 1
+
+        if args.freshness:
+            report_freshness(root, args.days, args.format)
+            return 0
+
+        if args.staged:
+            success = check_staged(root)
+            return 0 if success else 1
+
+        success = check_all(root, is_staged=args.snapshot_mode)
         return 0 if success else 1
-
-    if args.freshness:
-        report_freshness(root, args.days, args.format)
-        return 0
-
-    if args.staged:
-        success = check_staged(root)
-        return 0 if success else 1
-
-    success = check_all(root, is_staged=args.snapshot_mode)
-    return 0 if success else 1
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

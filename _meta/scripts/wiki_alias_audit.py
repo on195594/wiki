@@ -129,11 +129,11 @@ def iter_markdown_files(root: Path) -> list[Path]:
     paths: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(
-            d for d in dirnames if not d.startswith(".") and d not in {"__pycache__", "_backups"}
+            d for d in dirnames if d != "__pycache__" and is_live_file(root, Path(dirpath) / d)
         )
         for fname in sorted(filenames):
             path = Path(dirpath) / fname
-            if fname.endswith(".md") and not fname.startswith(".") and is_live_file(root, path):
+            if fname.endswith(".md") and is_live_file(root, path):
                 paths.append(path)
     paths.sort(key=lambda p: p.relative_to(root).as_posix())
     return paths
@@ -425,9 +425,16 @@ def audit_formal_aliases(
             # Cross-page formal filename stem collision (exempting explicit supersedes redirect)
             for other in formal_stems.get(norm_key, ()):
                 superseded_redirect = (
-                    page.status != "closed"
-                    and other.status == "closed"
-                    and other.path in superseded_paths[page.path]
+                    (
+                        page.status != "closed"
+                        and other.status == "closed"
+                        and other.path in superseded_paths[page.path]
+                    )
+                    or (
+                        page.status == "closed"
+                        and other.status != "closed"
+                        and page.path in superseded_paths[other.path]
+                    )
                 )
                 if not superseded_redirect:
                     sev: Severity = (

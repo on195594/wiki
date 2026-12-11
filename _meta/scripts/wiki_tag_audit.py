@@ -19,6 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from wiki_health_check import is_live_file
 from wiki_root import resolve_root
 
 CORE_FILES = {"index.md", "log.md", "SCHEMA.md"}
@@ -38,16 +39,7 @@ def is_formal_page(root: Path, path: Path) -> bool:
 
 
 def is_live_markdown(root: Path, path: Path) -> bool:
-    try:
-        parts = path.relative_to(root).parts
-    except ValueError:
-        return False
-    return (
-        path.suffix == ".md"
-        and ".git" not in parts
-        and not (parts and parts[0] in {"_backups", ".wiki-state"})
-        and ".bak." not in path.name
-    )
+    return path.suffix == ".md" and is_live_file(root, path)
 
 
 def read_text(path: Path) -> str:

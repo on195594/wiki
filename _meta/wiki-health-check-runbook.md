@@ -1,7 +1,7 @@
 ---
 title: Wiki health check runbook
 created: 2026-05-11
-updated: 2026-12-08
+updated: 2026-12-11
 type: meta
 status: current
 ---
@@ -10,11 +10,11 @@ status: current
 
 ## Summary
 
-Use the repository-local scripts for deterministic structure, tag, alias, catalog, public-boundary, provenance and raw-integrity checks. The scripts do not modify Agent runtime layers. Check-mode commands (`wiki_maintain.py --check`, `wiki_health_check.py`, `wiki_catalog.py --check`, `wiki_tag_audit.py`, `wiki_alias_audit.py`, `wiki_public_content_check.py` and `wiki_reverse_lookup.py`) and the advisory `wiki_maintain.py --status-view` / `wiki_status_projection.py` are read-only; write modes (`wiki_maintain.py --fix`, `wiki_catalog.py`, `wiki_raw_hashes.py` and `wiki_maintain.py --install-hooks`) update only `_meta/catalog.json`, `_meta/raw-source-hashes.json` or the local Git pre-commit hook. `wiki_maintain.py` runs one mode per invocation; combining `--check`, `--staged`, `--fix`, `--freshness` or `--install-hooks` is a usage error, so run `--fix` and then `--check` separately.
+Use the repository-local scripts for deterministic structure, tag, alias, catalog, public-boundary, provenance and raw-integrity checks. The scripts do not modify Agent runtime layers. Check-mode commands (`wiki_maintain.py --check`, `wiki_health_check.py`, `wiki_catalog.py --check`, `wiki_tag_audit.py`, `wiki_alias_audit.py`, `wiki_public_content_check.py` and `wiki_reverse_lookup.py`) and the advisory `wiki_maintain.py --status-view` / `wiki_status_projection.py` are read-only; write modes (`wiki_maintain.py --fix`, `wiki_catalog.py`, `wiki_raw_hashes.py` and `wiki_maintain.py --install-hooks`) update only `_meta/catalog.json`, `_meta/raw-source-hashes.json` or the local Git pre-commit hook. `wiki_maintain.py` runs one mode per invocation; combining `--check`, `--staged`, `--fix`, `--freshness`, `--status-view` or `--install-hooks` is a usage error, so run `--fix` and then `--check` separately.
 
 ## Root resolution
 
-All maintenance scripts resolve the repository root in this order:
+All maintenance and benchmark scripts resolve the repository root via `_meta/scripts/wiki_root.py` in this order:
 
 1. explicit `--root`;
 2. existing `OBSIDIAN_VAULT_PATH`;
@@ -55,10 +55,10 @@ python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --freshness --days 30
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --status-view --as-of 2026-12-01 --format markdown
 python3 _meta/scripts/wiki_status_projection.py --root "$WIKI_ROOT" --as-of 2026-12-01 --days 30 --cliff-days 120 --cliff-threshold 10 --format markdown
 
-# 安装本地 Git pre-commit 钩子：
+# 安装本地 Git pre-commit 钩子（已有自定义钩子时显式加 --force 覆盖；设置 SKIP_WIKI_CHECKS=1 可单次跳过本地 pre-commit 门禁）：
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --install-hooks
 
-# 单独调用细分工具：
+# 单独调用细分工具（wiki_catalog.py 可用 --output 指定外部输出路径）：
 python3 _meta/scripts/wiki_health_check.py --root "$WIKI_ROOT"
 python3 _meta/scripts/wiki_health_check.py --root "$WIKI_ROOT" --format markdown
 python3 _meta/scripts/wiki_catalog.py --root "$WIKI_ROOT" --check
@@ -70,14 +70,14 @@ python3 -m unittest discover -s _meta/scripts -p 'test_*.py' -v
 git diff --check
 ```
 
-`wiki_health_check.py` and `wiki_tag_audit.py` are read-only. `wiki_public_content_check.py` scans every repository file outside `.git` and `__pycache__`; it does not exempt code blocks, `raw/` or `_meta/`. A bare `git diff --check` covers only unstaged changes; `wiki_maintain.py --check` also runs `git diff --cached --check`, and `--staged` checks the index. Untracked files are not covered until added. CI separately checks the event commit range so a clean checkout cannot hide whitespace errors already committed.
+`wiki_health_check.py` and `wiki_tag_audit.py` are read-only. `wiki_public_content_check.py` scans every repository file outside `.git`, `__pycache__` and untracked root `.wiki-state` (reporting `tracked-runtime-state` if `.wiki-state` is tracked); it does not exempt code blocks, `raw/` or `_meta/`. A bare `git diff --check` covers only unstaged changes; `wiki_maintain.py --check` also runs `git diff --cached --check`, and `--staged` checks the index. Untracked files are not covered until added. CI separately checks the event commit range so a clean checkout cannot hide whitespace errors already committed.
 
 `wiki_maintain.py --check` preserves the health check's severity contract: P0/P1 fail, while P2 findings remain visible warnings. Public-content candidates are also reported for review without failing the check by themselves. A passing command establishes only the checks' coverage, not factual accuracy or completion of candidate review.
 
 The alias audit checks non-`_meta/`, non-`raw/` formal pages; aliases are compared after trimming and case folding. P1 blocks local `--check`, the staged gate and CI; P2 is printed but does not block. The standalone alias audit accepts `--format text|markdown|json`.
 
 - P1: `alias_malformed_syntax`, `alias_empty_or_untrimmed`, `alias_non_string` (unquoted boolean/null/number), `alias_repeats_self_stem`, `alias_collides_with_tag`, `alias_ascii_not_kebab`, `alias_collides_with_formal_stem` between non-`closed` pages, and `shared_alias_active` (two or more non-`closed` pages).
-- P2: `alias_split_fragment` (likely unquoted comma split such as `Inc.` or a year in a multi-item inline list), `alias_duplicate_in_page`, `alias_collides_with_formal_stem` involving a `closed` page, `alias_collides_with_raw_stem`, `shared_alias_closed`, and `shared_alias_unlinked_closed` (shared with a `closed` page that the current page does not `supersedes`). A current page that declares `supersedes` for the closed page is exempt.
+- P2: `alias_split_fragment` (likely unquoted comma split such as `Inc.` or a year in a multi-item inline list), `alias_duplicate_in_page`, `alias_collides_with_formal_stem` involving a `closed` page, `alias_collides_with_raw_stem`, `shared_alias_closed`, and `shared_alias_unlinked_closed` (shared with a `closed` page that the current page does not `supersedes`). When an active page declares `supersedes` for a `closed` page, both directions of alias/stem succession overlap between that pair are exempt.
 - Entries hit by `alias_split_fragment`, `alias_repeats_self_stem` or `alias_collides_with_tag` skip later collision checks, so one typo yields one finding.
 
 `--freshness` scans both page-level `review_by` and supported local `[!volatile]` deadlines, including claims on pages without a page-level deadline. Local results add `block` (one-based callout number, excluding code examples) and `source` in JSON; text output shows the block number. Page-level result fields remain unchanged. The due date is valid through that UTC day. The scan reports deadlines only; use `--check` for malformed metadata and review sources to establish factual currency.
@@ -126,7 +126,7 @@ Repeat for `catalog` and `relations`. Each packet’s `input_sha256` identifies 
 python3 _meta/scripts/wiki_retrieval_benchmark.py --packet /tmp/wiki-retrieval-eval/keyword.json --answers /tmp/wiki-retrieval-eval/keyword-answers.json --repeat-answers /tmp/wiki-retrieval-eval/keyword-repeat-answers.json
 ```
 
-The public Q5/Q8 subset is retained in `_meta/retrieval-benchmark-q5-q8.json`; the benchmark page records its source scope, separate score corrections and offline verification command. Q5/Q8 `claim_checks` in the case file are post-run review-only annotations, not retrieval seeds or blind-answer inputs; historical questions and gold sets remain unchanged.
+The public Q5/Q8 subset is retained in `_meta/retrieval-benchmark-q5-q8.json` (runnable via `wiki_retrieval_benchmark.py --cases _meta/retrieval-benchmark-q5-q8.json`); the benchmark page records its source scope, separate score corrections and offline verification command (`python3 _meta/scripts/wiki_navigation_ablation.py --root "$WIKI_ROOT"` recomputes the offline development-set ablation tables). Q5/Q8 `claim_checks` in the case file are post-run review-only annotations, not retrieval seeds or blind-answer inputs; historical questions and gold sets remain unchanged.
 
 This verifies citation identity and computes two-run fixed-packet citation Jaccard, with both-empty pairs reported as N/A. It does not grade factual support or answer completeness. Read the cited spans separately; record missing answer requirements and unsupported claims even when every ID is valid. The byte count covers the serialized evidence records, not prompt framing, model tokens or network cost. The candidate graph is an experimental retrieval strategy, not an implementation of the full production Freshness Gate.
 
@@ -136,7 +136,7 @@ This verifies citation identity and computes two-run fixed-packet citation Jacca
 - **Candidate**: possible personal instance record; candidates do not fail the command by themselves. `pending_candidates` are new or changed findings that still need review; `reviewed_candidates` match the recorded baseline. `candidates` remains the total (the full list in JSON). Pre-commit warns only about pending candidates.
 - **PASS**: no blocking rule matched. It does not mean candidates were adjudicated, attachments were reviewed, or the repository is absolutely safe.
 - Reports contain only repository-relative paths and rule names, never matched values.
-- Root `.wiki-state/` is local runtime state, not a knowledge source. Git ignores it in every clone; if it is tracked (including a forced add) or present in a staged export, the scanner reports `tracked-runtime-state` without reading or reporting its contents. The health check, catalog, tag audit and reverse lookup skip root `.wiki-state/` (as they skip `.git`), so files there never become formal pages or catalog entries; other hidden directories such as `.github/` stay in scope.
+- Root `.wiki-state/` is local runtime state, not a knowledge source. Git ignores it in every clone; if it is tracked (including a forced add) or present in a staged export, the scanner reports `tracked-runtime-state` without reading or reporting its contents. The health check, catalog, tag audit, alias audit, status projection and reverse lookup skip root `.wiki-state/` (as they skip `.git`), so files there never become formal pages or catalog entries; other hidden directories such as `.github/` stay in scope.
 - Files containing NUL bytes and files that do not decode as UTF-8 are candidates marked `unreviewed-binary-or-non-utf8`; they cannot be counted as reviewed until inspected with an appropriate tool.
 - Generic product paths, configurable examples and obvious credential placeholders are allowed. A synthetic example does not prove deployment or authorization.
 ### Baseline candidate adjudication (2026-11-19)
@@ -194,7 +194,7 @@ python3 _meta/scripts/wiki_raw_hashes.py --root "$WIKI_ROOT"
 
 ## External-link check
 
-`_meta/scripts/wiki_link_check.sh` uses `lychee` and the repository's `_meta/lychee.toml`. It needs network access and is separate from deterministic health checks. The weekly scheduled CI workflow also runs it as a separate `external-links` job (lychee pinned in `.github/workflows/wiki-checks.yml`); inspect failed requests to distinguish dead links from network restrictions, rate limits or temporary service failures. The current configuration accepts HTTP 429 to avoid blocking on rate limits, so a passing run does not establish every URL's liveness. Install a supported `lychee` version through the operator's package or release-verification process; the repository does not claim a machine-local installation.
+`_meta/scripts/wiki_link_check.sh` extracts deduplicated `source_url` entries via `_meta/scripts/wiki_raw_source_urls.py` and runs `lychee` with `_meta/lychee.toml`. It needs network access and is separate from deterministic health checks. The weekly scheduled and manually dispatched CI workflow runs the equivalent `external-links` job (`wiki_raw_source_urls.py` plus `lycheeverse/lychee-action` pinned in `.github/workflows/wiki-checks.yml`); inspect failed requests to distinguish dead links from network restrictions, rate limits or temporary service failures. The current configuration accepts HTTP 429 to avoid blocking on rate limits, so a passing run does not establish every URL's liveness. Install a supported `lychee` version through the operator's package or release-verification process; the repository does not claim a machine-local installation.
 
 Both entrypoints cover `entities/`, `concepts/`, `queries/`, `comparisons/`, `operations/` and the deduplicated HTTP(S) `source_url` values in `raw/**/*.md` frontmatter. They do not crawl links embedded in the raw captures themselves. Source liveness is not a check of provenance accuracy or redistribution rights.
 
@@ -206,17 +206,18 @@ Extra arguments are passed through to `lychee`.
 
 ## Minimal CI
 
-`.github/workflows/wiki-checks.yml` runs on pull requests and pushes to `main` with read-only repository permission. It uses only repository scripts and the Python standard library:
+`.github/workflows/wiki-checks.yml` runs on pull requests, pushes to `main`, manual `workflow_dispatch`, and a weekly cron schedule with read-only repository permission. Its `deterministic` job uses only repository scripts and the Python standard library, running in this order:
 
-1. unit tests;
-2. Wiki health check;
-3. catalog synchronization check (`wiki_catalog.py --check`);
-4. tag audit;
-5. formal-page alias audit;
-6. public-content check;
-7. `git diff --check` over the pull-request merge base or pushed commit range.
+1. unit tests (`unittest discover`);
+2. catalog synchronization check (`wiki_catalog.py --check`);
+3. Wiki health check (`wiki_health_check.py`);
+4. advisory freshness scan (`wiki_maintain.py --freshness --days 30 --format markdown` appended to `$GITHUB_STEP_SUMMARY`);
+5. tag audit (`wiki_tag_audit.py`);
+6. formal-page alias audit (`wiki_alias_audit.py`);
+7. public-content check (`wiki_public_content_check.py`);
+8. `git diff --check` over the pull-request merge base or pushed commit range.
 
-The deterministic job does not use secrets, `pull_request_target`, write permissions, metadata/raw-hash writers, network link checks or AI review. The whitespace step runs only for push and pull_request events because it needs a commit range. External-link liveness is network-dependent, so it runs in a separate `external-links` job on the weekly schedule or manual dispatch only, and as the operator command above.
+The deterministic job does not use secrets, `pull_request_target`, write permissions, metadata/raw-hash writers, network link checks or AI review. The whitespace step runs only for `push` and `pull_request` events because it needs a commit range. External-link liveness is network-dependent, so it runs in a separate `external-links` job on the weekly schedule or manual dispatch only, and as the operator command above.
 
 ## Exit codes
 
@@ -228,11 +229,11 @@ For the Python checks:
 
 ## Health-check scope
 
-The structural health check covers core files, frontmatter, type/status/tag enums, wikilinks, relative Markdown links, index coverage, semantic inbound links, log order, raw references, raw hashes, duplicate-page signals, freshness metadata and Relations syntax. Frontmatter that opens without a closing `---` is P1 `unterminated_frontmatter`. Manifest entries for deleted raw files (`missing_raw_source`) and in-repo `sources` paths that do not exist (`missing_source_target`; an existing directory is accepted) are P1, and `sources` is parsed by the same quote- and block-list-aware parser as `wiki_reverse_lookup.py`, so a list it cannot parse is P1 `invalid_sources`; cite retired evidence as `repository:<commit>...` or a public URL, which are not resolved. A repeated Relations key (`duplicate_relation_key`) or a relation link that exists but does not resolve to exactly one formal page (`invalid_relation_target`, e.g. `[[index]]` or an ambiguous bare name) is P2 like the other Relations findings; `_meta/catalog.json` still merges repeated keys. It checks local Markdown heading slugs and Obsidian heading names from Wiki pages (`broken_heading_anchor`); this does not cover Obsidian block IDs, browser text fragments or links originating inside raw captures. It does not replace content review for public suitability, source quality, contradictions or current product behavior.
+The structural health check covers core files, YAML 1.2 frontmatter syntax (`invalid_frontmatter_yaml`, with scalar outer-quote stripping), lowercase-kebab formal filenames (`invalid_formal_filename`), required fields (including non-empty `title` and `YYYY-MM-DD` `created` / `updated` via `malformed_created` / `malformed_updated`), type/status/tag enums and directory-to-type alignment (`formal_type_directory_mismatch`), wikilinks (including `>= 2` outbound wikilinks via P2 `insufficient_wikilinks` and P2 `backticked_formal_wikilink`), relative Markdown links, index coverage (including `_meta/topic-index.md` `Indexed pages: <N>` verification via P1 `topic_index_count_mismatch`), semantic inbound links, log order, active non-`log.md` references for all `raw/` files including `raw/assets/` (`unreferenced_raw_source`), raw hashes, duplicate-page signals, freshness metadata, Relations syntax and `## Related` synchronization (`related_missing_from_relations`). Frontmatter that opens without a closing `---` is P1 `unterminated_frontmatter`. Manifest entries for deleted raw files (`missing_raw_source`) and in-repo `sources` paths under `raw/`, `entities/`, `concepts/`, `queries/`, `comparisons/` or `operations/` that do not exist (`missing_source_target`; an existing directory is accepted) are P1, and `sources` is parsed by the same quote- and block-list-aware parser as `wiki_reverse_lookup.py`, so a list it cannot parse is P1 `invalid_sources`; cite retired evidence as `repository:<commit>...` or a public URL, which are not resolved. A repeated Relations key (`duplicate_relation_key`) or a relation link that exists but does not resolve to exactly one formal page (`invalid_relation_target`, e.g. `[[index]]` or an ambiguous bare name) is P2 like the other Relations findings; `_meta/catalog.json` still merges repeated keys. It checks local Markdown heading slugs and Obsidian heading names from Wiki pages (`broken_heading_anchor`); this does not cover Obsidian block IDs, browser text fragments or links originating inside raw captures. It does not replace content review for public suitability, source quality, contradictions or current product behavior.
 
 Index coverage recognizes both wikilinks and standard relative Markdown links. When `index.md` links `_meta/topic-index.md`, only the topic directory counts as coverage, because it is the full page list and `index.md` holds task entries; otherwise `index.md` alone counts, and an unlinked topic directory does not establish coverage. Closed `queries/` pages may be omitted; a missing draft query is a P2 reminder, and whether listed drafts are marked as drafts is a review item, not a scripted check. Administrative navigation links do not count as semantic inbound links from another formal page. Catalog relations still come only from explicit `## Relations`; ordinary navigation links are not inferred as typed relations.
 
-The health check, alias audit, status projection and reverse lookup resolve wikilinks through `wiki_health_check.WikilinkResolver`. A bare name matches Markdown filename stems: it is not broken if any page matches, but it counts as an inbound link or relation target only when exactly one page matches. A path (containing `/` or ending in `.md`) is tried from the repository root, then from the linking page's directory (directory only after `./` or `../`), as `<target>.md` then `<target>`. Broken-link checks use all live files; the alias audit and status projection resolve `## Relations` against formal pages only; `wiki_reverse_lookup.py` uses all live Markdown and rejects any target with more than one match.
+The health check, alias audit, status projection, retrieval benchmark and reverse lookup resolve wikilinks through `wiki_health_check.WikilinkResolver`. A bare name matches Markdown filename stems: it is not broken if any page matches, but it counts as an inbound link or relation target only when exactly one page matches. A path (containing `/` or ending in `.md`) is tried from the repository root, then from the linking page's directory (directory only after `./` or `../`), as `<target>.md` then `<target>`. Broken-link checks use all live files; the alias audit, status projection and retrieval benchmark resolve `## Relations` against formal pages only; `wiki_reverse_lookup.py` uses all live Markdown and rejects any target with more than one match.
 
 ## Content-change readback
 

@@ -57,7 +57,8 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         review_line = f"review_by: {review_by}\n" if review_by else ""
         page_body = body or (
             f"# {name}\n\n## Summary\n\nThis formal fixture contains enough stable explanatory text "
-            "to avoid unrelated tiny-file findings while exercising one health rule only.\n"
+            "to avoid unrelated tiny-file findings while exercising one health rule only. "
+            "Baseline links: [[index]] and [[SCHEMA]].\n"
         )
         path.write_text(
             f"---\ntitle: {name}\ncreated: 2026-01-01\nupdated: 2026-01-01\n"
@@ -174,7 +175,7 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         body = (
             "# Multiple local claims\n\n## Summary\n\n"
             + "context " * 20
-            + "\n\n"
+            + " [[index]] [[SCHEMA]]\n\n"
             + self.volatile_block()
             + "\n"
             + self.volatile_block(verified_at="2026-09-01", review_by="2026-09-08", source="docs:missing")
@@ -528,6 +529,119 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         self.assertIn("unexpected_unindexed_formal_page", self.issue_codes("P1"))
         topic.write_text(topic.read_text() + "- [Entry only](../concepts/entry-only.md)\n")
         self.assertNotIn("unexpected_unindexed_formal_page", self.issue_codes("P1"))
+        topic.write_text(
+            "# Topics\n\n> Last updated: 2026-01-01 | Indexed pages: 2\n\n"
+            "- [Entry only](../concepts/entry-only.md)\n"
+        )
+        self.assertIn("topic_index_count_mismatch", self.issue_codes("P1"))
+        topic.write_text(topic.read_text().replace("Indexed pages: 2", "Indexed pages: 1"))
+        self.assertNotIn("topic_index_count_mismatch", self.issue_codes("P1"))
+
+    def test_yaml_dates_type_directory_filename_and_entities_sources(self) -> None:
+        (self.root / "entities").mkdir()
+        entity = self.root / "entities" / "valid-entity.md"
+        entity.write_text(
+            '---\ntitle: "Valid: Entity"\ncreated: "2026-01-01"\nupdated: \'2026-01-02\'\n'
+            "type: entity\ntags: [known-tag]\nsources: [docs:test]\nstatus: stable\n---\n\n"
+            "# Entity\n\n## Summary\n\n" + "context " * 20 + " [[index]] [[SCHEMA]]\n",
+            encoding="utf-8",
+        )
+        peer = self.add_formal("cites-entity")
+        peer.write_text(
+            peer.read_text(encoding="utf-8")
+            .replace("sources: [docs:test]", "sources: [entities/valid-entity.md]")
+            .replace("[[SCHEMA]]", "[[valid-entity]]"),
+            encoding="utf-8",
+        )
+        with (self.root / "index.md").open("a", encoding="utf-8") as idx:
+            idx.write("- [[valid-entity]]\n")
+        self.assertTrue(wiki_health_check.build_report(self.root)["pass"])
+
+        # Missing entities/ source target is P1 missing_source_target (not P2 unexpected_source_form)
+        peer_orig = peer.read_text(encoding="utf-8")
+        peer.write_text(peer_orig.replace("entities/valid-entity.md", "entities/missing.md"), encoding="utf-8")
+        self.assertIn("missing_source_target", self.issue_codes("P1"))
+        self.assertNotIn("unexpected_source_form", self.issue_codes("P2"))
+        peer.write_text(peer_orig, encoding="utf-8")
+
+        # Unquoted colon in plain YAML scalar, empty title, bad dates, and type/directory mismatch
+        bad = self.add_formal("bad-meta")
+        bad.write_text(
+            "---\ntitle: Unquoted: Colon\ncreated: 2026-02-30\nupdated: not-a-date\n"
+            "type: query\ntags: [known-tag]\nsources: [docs:test]\nstatus: stable\n---\n\n"
+            "# Bad\n\n## Summary\n\n" + "context " * 20 + " [[index]] [[SCHEMA]]\n",
+            encoding="utf-8",
+        )
+        p1 = self.issue_codes("P1")
+        self.assertTrue(
+            {"invalid_frontmatter_yaml", "malformed_created", "malformed_updated", "formal_type_directory_mismatch"} <= p1
+        )
+        bad.write_text(bad.read_text(encoding="utf-8").replace("title: Unquoted: Colon", "title:"), encoding="utf-8")
+        self.assertIn("missing_frontmatter_field", self.issue_codes("P1"))
+
+        # Uppercase or non-kebab formal filename
+        bad_name = self.root / "concepts" / "Bad_Name.md"
+        bad.rename(bad_name)
+        self.assertIn("invalid_formal_filename", self.issue_codes("P1"))
+
+    def test_wikilink_density_backticked_links_related_sync_and_raw_assets(self) -> None:
+        peer = self.add_formal("peer-target")
+        sparse = self.add_formal(
+            "sparse-links",
+            body=(
+                "# Sparse\n\n## Summary\n\n"
+                + "context " * 20
+                + " A backticked formal link `[[peer-target]]` "
+                "and a literal placeholder `[[page-name]]`.\n\n"
+                "## Related\n\n- [[peer-target]]\n\n"
+                "## Relations\n\n- related: []\n"
+            ),
+        )
+        peer.write_text(peer.read_text(encoding="utf-8") + "\n[[sparse-links]]\n", encoding="utf-8")
+        p2 = {
+            item["code"]
+            for item in wiki_health_check.build_report(self.root)["issues"]["P2"]
+            if item["path"] == "concepts/sparse-links.md"
+        }
+        self.assertEqual(
+            p2,
+            {"insufficient_wikilinks", "backticked_formal_wikilink", "related_missing_from_relations"},
+        )
+
+        # Adding peer-target to ## Relations and unwrapping prose link clears all three P2 findings
+        fm_prefix = sparse.read_text(encoding="utf-8").split("# Sparse", 1)[0]
+        sparse.write_text(
+            fm_prefix
+            + "# Sparse\n\n## Summary\n\n"
+            + "context " * 20
+            + " Two real links [[index]] and [[peer-target]], plus placeholder `[[page-name]]`.\n\n"
+            "## Related\n\n- [[peer-target]]\n\n"
+            "## Relations\n\n- related: [[peer-target]]\n",
+            encoding="utf-8",
+        )
+        p2_after = {
+            item["code"]
+            for item in wiki_health_check.build_report(self.root)["issues"]["P2"]
+            if item["path"] == "concepts/sparse-links.md"
+        }
+        self.assertEqual(p2_after, set())
+
+        # log.md alone does not satisfy active raw reference; raw/assets/* is also checked
+        asset = self.root / "raw" / "assets" / "chart.png"
+        asset.parent.mkdir(parents=True)
+        asset.write_bytes(b"\x89PNG\r\n")
+        (self.root / "_meta" / "raw-source-hashes.json").write_text(
+            json.dumps({"raw/assets/chart.png": hashlib.sha256(b"\x89PNG\r\n").hexdigest()}),
+            encoding="utf-8",
+        )
+        with (self.root / "log.md").open("a", encoding="utf-8") as log_f:
+            log_f.write("\nHistorical mention: raw/assets/chart.png\n")
+        self.assertIn("unreferenced_raw_source", self.issue_codes("P1"))
+        peer.write_text(
+            peer.read_text(encoding="utf-8").replace("sources: [docs:test]", "sources: [raw/assets/chart.png]"),
+            encoding="utf-8",
+        )
+        self.assertNotIn("unreferenced_raw_source", self.issue_codes("P1"))
 
 
 class WikilinkResolverTests(unittest.TestCase):

@@ -4,6 +4,12 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-11] fix | 对齐治理规范、健康检查与维护脚本契约
+
+- **健康检查与 YAML 1.2 受控子集校验**：`_meta/scripts/wiki_health_check.py` 新增正式页 YAML 1.2 受控子集语法校验（P1 `invalid_frontmatter_yaml`）与标量外层引号剥离（同步避免外层引号写入 `_meta/catalog.json`）；补齐正式页小写连字符文件名（P1 `invalid_formal_filename`）、非空 `title`、`created` / `updated` 日期格式（P1 `malformed_created` / `malformed_updated`）、`type` 与所在目录一一对应（P1 `formal_type_directory_mismatch`）、`entities/` 本地来源路径校验、`_meta/topic-index.md` 的 `Indexed pages` 计数核对（P1 `topic_index_count_mismatch`），以及排除 `log.md` 历史提及并覆盖 `raw/assets/` 全量原始文件的活跃引用校验（P1 `unreferenced_raw_source`）；新增正式页至少 2 个出向双链（P2 `insufficient_wikilinks`）、正文正式页双链反引号包裹（P2 `backticked_formal_wikilink`）与 `## Related` 到 `## Relations` 同步校验（P2 `related_missing_from_relations`）。
+- **根目录解析、退出码与范围对齐**：`wiki_navigation_ablation.py` 接入 `wiki_root.resolve_root`（`--root` → `OBSIDIAN_VAULT_PATH` → 脚本所在仓库根）；`wiki_catalog.py`、`wiki_maintain.py`、`wiki_navigation_ablation.py` 与 `wiki_raw_source_urls.py` 在 CLI/运行时错误上统一返回退出码 `2`；`wiki_alias_audit.py` 与 `wiki_status_projection.py` 统一复用 `is_live_file`（仅跳过 `.git`、`.pytest_cache`、根 `_backups` 与根 `.wiki-state`，保留 `.github/` 等隐藏目录受检），补齐 `closed` 页与 `supersedes` 后继页双向词干重叠豁免及 `source_policy: normative` 动态排除；`wiki_retrieval_benchmark.py` 改为通过 `WikilinkResolver` 解析含路径前缀的 `## Relations` 目标并支持 `--cases` 指定题集。
+- **规范与运维手册同步**：校准 `SCHEMA.md`、`[[wiki-health-check-runbook]]`、`[[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]`、`[[hermes-retrieval-priority-and-answer-path]]`、`[[hermes-wiki-page-writing-standards]]` 与 `[[wiki-ingestion-workflow]]` 中的脚本引用、来源前缀、目录清单与 CI 步骤描述，并补充离线回归单测（108 项单测全绿）。
+
 ## [2026-12-08] fix | 收紧健康检查与维护门禁契约
 
 - 健康检查、catalog、标签审计与反向查询在 `.git` 之外只额外跳过根 `.wiki-state/`，它不再进入正式页或 catalog；`.github/` 等其他隐藏目录仍受检，公开边界检查对误跟踪状态目录的 `tracked-runtime-state` 不变。

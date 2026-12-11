@@ -281,6 +281,27 @@ Text
             success = fix_all(self.root)
         self.assertFalse(success)
 
+    def test_runtime_errors_exit_with_code_2(self) -> None:
+        script = str(SCRIPT_DIR / "wiki_maintain.py")
+        missing = subprocess.run(
+            [sys.executable, script, "--root", str(self.root / "nonexistent"), "--check"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("ERROR:", missing.stderr)
+
+        hooks_dir = self.root / ".git" / "hooks"
+        hooks_dir.mkdir(parents=True)
+        (hooks_dir / "pre-commit").write_text("#!/bin/sh\necho custom hook\n", encoding="utf-8")
+        collision = subprocess.run(
+            [sys.executable, script, "--root", str(self.root), "--install-hooks"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(collision.returncode, 2)
+        self.assertIn("ERROR:", collision.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

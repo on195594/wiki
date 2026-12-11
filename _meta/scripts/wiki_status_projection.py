@@ -50,6 +50,10 @@ NORMATIVE_RULE_OWNERS: frozenset[str] = frozenset({
     "concepts/wiki-ingestion-workflow.md",
     "concepts/hermes-wiki-page-writing-standards.md",
     "concepts/hermes-wiki-lint-and-health-check-standards.md",
+    "concepts/hermes-knowledge-freshness-and-claim-evidence.md",
+    "concepts/hermes-retrieval-priority-and-answer-path.md",
+    "concepts/hermes-knowledge-architecture.md",
+    "concepts/hermes-knowledge-base-operating-flow.md",
     "operations/agent-shared-wiki-index.md",
 })
 
@@ -96,6 +100,7 @@ class FormalPageSnapshot:
     relations: Mapping[str, tuple[str, ...]]
     volatile_blocks: tuple[LocalVolatileBlock, ...]
     raw_markdown: str
+    source_policy: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -221,6 +226,7 @@ def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
     lines = markdown.splitlines()
     fm_end = 0
     status = ""
+    source_policy: str | None = None
     volatility: str | None = None
     verified_at: str | None = None
     review_by: str | None = None
@@ -243,6 +249,8 @@ def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
             val = rest.strip()
             if key == "status":
                 status = _unquote(val)
+            elif key == "source_policy":
+                source_policy = _unquote(val) or None
             elif key == "volatility":
                 volatility = _unquote(val) or None
             elif key == "verified_at":
@@ -278,6 +286,7 @@ def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
         relations={k: tuple(v) for k, v in extract_relations(markdown).items()},
         volatile_blocks=local_blocks,
         raw_markdown=markdown,
+        source_policy=source_policy,
     )
 
 
@@ -420,7 +429,7 @@ def build_status_projection(
             explicit_prefix = stripped.lstrip("-*0123456789. ").startswith(("[缺口:", "[冲突:"))
             for kind, pattern in GAP_PATTERNS:
                 if (
-                    p.path in NORMATIVE_RULE_OWNERS
+                    (p.source_policy == "normative" or p.path in NORMATIVE_RULE_OWNERS)
                     and not explicit_prefix
                     and not (kind == "paywall_or_scope_limit" and PAYWALL_RE.search(orig_line))
                 ):

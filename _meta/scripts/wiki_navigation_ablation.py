@@ -1,12 +1,16 @@
 """Recompute the offline development-set tables in the cross-source navigation benchmark."""
 
+import argparse
 import hashlib
 import json
 import math
 import re
 import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from wiki_root import resolve_root
 
 
 def tok(t):
@@ -58,11 +62,11 @@ def p95(values):
     return statistics.quantiles(values, n=100, method="inclusive")[94]
 
 
-def main():
-    root, bench = (
-        Path(__file__).resolve().parents[2],
-        "queries/wiki-cross-source-evidence-navigation-benchmark.md",
-    )
+def run_ablation(root: Path) -> None:
+    root = root.expanduser().resolve()
+    if not root.is_dir():
+        raise FileNotFoundError(f"wiki root is not a directory: {root}")
+    bench = "queries/wiki-cross-source-evidence-navigation-benchmark.md"
     pages = {
         Path(p["path"]).stem: p
         for p in json.loads((root / "_meta/catalog.json").read_text())["pages"]
@@ -285,5 +289,17 @@ def main():
                 )
 
 
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", help="Wiki root directory")
+    args = parser.parse_args(argv)
+    try:
+        run_ablation(resolve_root(args.root))
+        return 0
+    except (OSError, UnicodeError, ValueError, KeyError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

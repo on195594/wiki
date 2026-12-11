@@ -1,7 +1,7 @@
 ---
 title: Wiki Ingestion Workflow
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-11
 type: concept
 tags: [knowledge-base, workflow, research, automation]
 sources: [repository:SCHEMA.md, concepts/hermes-wiki-page-writing-standards.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/organizer_system.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/analyzer_system.md, docs:https://www.cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf, docs:https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/on-the-logic-of-theory-change-partial-meet-contraction-and-revision-functions/7ED837BAD5FB6D9A7C77906D73527F9C, docs:https://www.semanticscholar.org/paper/Propositional-Knowledge-Base-Revision-and-Minimal-Katsuno-Mendelzon/779753587493e4574e29994a0c605bd467ae6732]
@@ -43,8 +43,8 @@ verified_at: 2026-11-02
    - 外部变化可能导致错误行动的知识按需添加 volatility/review_by，真实核验才填写 verified_at
    - NEW / CONFIRM / UPDATE 中若局部 `[!volatile]` claim 写入 `> source: X`，必须同时满足 `X ∈ page.frontmatter.sources`，否则该次 ingest 不算闭环；已有来源不重复添加，也不因此刷新整页 `verified_at`
    - 定量指标保留口径与期间（非同口径不折算合并），证据缺口区分单源未披露与跨源确认缺失；若触达后页面超 `15 KB`，按 [[hermes-wiki-page-writing-standards]] 在 `## Summary` 末尾维护二级标题章节路由行
-6. 为页面补充正文 `[[wikilinks]]`（正式页链接不用反引号包裹）与按需 `## Relations`（同类关系键合并为单行逗号分隔列表、省略空 `[]` 占位、`depends_on` / `refines` 仅指向正式知识页）
-7. 更新 `_meta/topic-index.md` 的条目与 `Indexed pages` 计数，任务入口变化时再同步 [index.md](../index.md)（使用标准相对 Markdown 链接；`status: draft` 标注草稿，已关闭的历史 plan/audit 不必进入主索引）
+6. 为页面补充正文 `[[wikilinks]]`（正式页链接不用反引号包裹）与按需 `## Relations`（同类关系键合并为单行逗号分隔列表、省略空 `[]` 占位、`depends_on` / `refines` 仅指向正式知识页；由 `_meta/scripts/wiki_health_check.py` 校验）
+7. 更新 `_meta/topic-index.md` 的条目与 `Indexed pages` 计数（由 `_meta/scripts/wiki_health_check.py` 核对计数），任务入口变化时再同步 [index.md](../index.md)（使用标准相对 Markdown 链接；`status: draft` 标注草稿，已关闭的历史 plan/audit 不必进入主索引）
 8. 在 [log.md](../log.md) 顶部按日期倒序记录公共仓库的 durable delta、证据边界和验证结果
 9. 按 [[wiki-health-check-runbook]] 的 Safe metadata synchronization 执行同步与检查；先审查 raw 新增/删除，不能用同步清单掩盖误删。
 

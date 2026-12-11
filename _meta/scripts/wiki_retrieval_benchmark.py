@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from wiki_catalog import build_catalog
-from wiki_health_check import extract_frontmatter, strip_code
+from wiki_health_check import WikilinkResolver, extract_frontmatter, strip_code
 from wiki_reverse_lookup import sources
 from wiki_root import resolve_root
 
@@ -58,7 +58,16 @@ def prepare(root: Path, cases: list[dict], strategy: str, limit: int = 4, budget
     tokens = {p: terms(strip_code(t)) for p, t in texts.items()}
     weights = {t: math.log(1 + len(pages) / (1 + sum(t in ts for ts in tokens.values())))
                for t in set().union(*(terms(c["question"]) for c in cases))}
-    by_slug = {Path(p).stem: p for p in pages}
+    resolver = WikilinkResolver(pages)
+    incoming_safety = {
+        other: {
+            resolved
+            for k in ("supersedes", "conflicts_with")
+            for target in entry["relations"].get(k, [])
+            if (resolved := resolver.resolve(other, target)) in pages
+        }
+        for other, entry in pages.items()
+    }
     inputs = dict(texts)
     results = []
     for case in cases:
@@ -73,10 +82,14 @@ def prepare(root: Path, cases: list[dict], strategy: str, limit: int = 4, budget
             for p in ranked[:2]:
                 rels = pages[p]["relations"]
                 for kind in ("depends_on", "refines", "conflicts_with"):
-                    pool.update(by_slug[s] for s in rels.get(kind, []) if s in by_slug)
+                    pool.update(
+                        resolved
+                        for s in rels.get(kind, [])
+                        if (resolved := resolver.resolve(p, s)) in pages
+                    )
                 # Incoming replacement and conflict edges are safety candidates.
-                for other, entry in pages.items():
-                    if any(Path(p).stem in entry["relations"].get(k, []) for k in ("supersedes", "conflicts_with")):
+                for other, targets in incoming_safety.items():
+                    if p in targets:
                         pool.add(other)
             candidates = sorted(pool, key=lambda p: (-score(q, texts[p], weights), p))[:limit]
         evidence = []
@@ -137,24 +150,30 @@ def citation_consistency(packet: dict, first: list[dict], second: list[dict]) ->
             "empty_pairs": len(values) - len(valid), "scope": "two answers to the same fixed evidence packet; not retrieval stability or correctness"}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root")
+    parser.add_argument("--cases", type=Path, help="Benchmark cases JSON path (defaults to _meta/retrieval-benchmark.json)")
     parser.add_argument("--strategy", choices=STRATEGIES, default="keyword")
     parser.add_argument("--answers", type=Path, help="Validate saved answers against a packet")
     parser.add_argument("--packet", type=Path)
     parser.add_argument("--repeat-answers", type=Path, help="Compare a second isolated answer run")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.answers or args.packet or args.repeat_answers:
             if not (args.answers and args.packet):
                 raise ValueError("--answers and --packet must be supplied together")
-            result = validate_answers(json.loads(args.packet.read_text()), json.loads(args.answers.read_text()))
+            result = validate_answers(json.loads(args.packet.read_text(encoding="utf-8")), json.loads(args.answers.read_text(encoding="utf-8")))
             if args.repeat_answers:
-                result["citation_consistency"] = citation_consistency(json.loads(args.packet.read_text()), json.loads(args.answers.read_text()), json.loads(args.repeat_answers.read_text()))
+                result["citation_consistency"] = citation_consistency(
+                    json.loads(args.packet.read_text(encoding="utf-8")),
+                    json.loads(args.answers.read_text(encoding="utf-8")),
+                    json.loads(args.repeat_answers.read_text(encoding="utf-8")),
+                )
         else:
             root = resolve_root(args.root)
-            cases = json.loads((root / "_meta/retrieval-benchmark.json").read_text())["cases"]
+            cases_path = args.cases if args.cases is not None else (root / "_meta/retrieval-benchmark.json")
+            cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
             result = prepare(root, cases, args.strategy)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

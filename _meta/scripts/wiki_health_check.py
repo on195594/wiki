@@ -38,6 +38,7 @@ RAW_HASH_MANIFEST = "_meta/raw-source-hashes.json"
 NEAR_DUPLICATE_THRESHOLD = 0.45
 ALLOWED_SOURCE_PREFIXES = (
     "raw/",
+    "entities/",
     "concepts/",
     "queries/",
     "comparisons/",
@@ -45,7 +46,7 @@ ALLOWED_SOURCE_PREFIXES = (
     "repository:",
     "docs:",
 )
-LOCAL_SOURCE_PREFIXES = ("raw/", "concepts/", "queries/", "comparisons/", "operations/")
+LOCAL_SOURCE_PREFIXES = ("raw/", "entities/", "concepts/", "queries/", "comparisons/", "operations/")
 REQUIRED_FORMAL_FIELDS = ("title", "created", "updated", "type", "tags", "sources", "status")
 ALLOWED_FORMAL_TYPES = {
     "entity",
@@ -54,6 +55,14 @@ ALLOWED_FORMAL_TYPES = {
     "query",
     "operation",
 }
+DIRECTORY_FORMAL_TYPES = {
+    "entities": "entity",
+    "concepts": "concept",
+    "comparisons": "comparison",
+    "queries": "query",
+    "operations": "operation",
+}
+FORMAL_FILENAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 ALLOWED_FORMAL_STATUSES = {"draft", "stable", "active", "closed", "current"}
 ALLOWED_RELATION_KEYS = {"depends_on", "refines", "conflicts_with", "supersedes", "related"}
 RELATION_VALUE_PATTERN = re.compile(r"^(\[\]|\[\[[^\]]+\]\](?:\s*,\s*\[\[[^\]]+\]\])*)$")
@@ -182,6 +191,138 @@ def parse_inline_list(value: str) -> list[str]:
     return [value.strip().strip("'\"")]
 
 
+def unquote_yaml_scalar(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == "'":
+        i = 1
+        while i < len(value):
+            if value[i] == "'":
+                if i + 1 < len(value) and value[i + 1] == "'":
+                    i += 2
+                    continue
+                if i == len(value) - 1:
+                    return value[1:-1].replace("''", "'")
+                break
+            i += 1
+    elif len(value) >= 2 and value[0] == '"':
+        i = 1
+        while i < len(value):
+            if value[i] == "\\" and i + 1 < len(value):
+                i += 2
+                continue
+            if value[i] == '"':
+                if i == len(value) - 1:
+                    escapes = {"b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t"}
+                    return re.sub(r'\\(["\\/bfnrt])', lambda m: escapes.get(m.group(1), m.group(1)), value[1:-1])
+                break
+            i += 1
+    return value
+
+
+def _check_yaml_scalar(val: str) -> str | None:
+    val = val.strip()
+    if not val:
+        return None
+    if val[0] == "'":
+        i = 1
+        while i < len(val):
+            if val[i] == "'":
+                if i + 1 < len(val) and val[i + 1] == "'":
+                    i += 2
+                    continue
+                rest = val[i + 1 :].strip()
+                if rest and not rest.startswith("#"):
+                    return f"trailing characters after single-quoted scalar: {val!r}"
+                return None
+            i += 1
+        return f"unterminated single-quoted scalar: {val!r}"
+    if val[0] == '"':
+        i = 1
+        while i < len(val):
+            if val[i] == "\\" and i + 1 < len(val):
+                i += 2
+                continue
+            if val[i] == '"':
+                rest = val[i + 1 :].strip()
+                if rest and not rest.startswith("#"):
+                    return f"trailing characters after double-quoted scalar: {val!r}"
+                return None
+            i += 1
+        return f"unterminated double-quoted scalar: {val!r}"
+    if val[0] == "[":
+        in_q = ""
+        esc = False
+        depth = 0
+        end_idx = -1
+        for idx, ch in enumerate(val):
+            if esc:
+                esc = False
+                continue
+            if in_q:
+                if in_q == '"' and ch == "\\":
+                    esc = True
+                elif ch == in_q:
+                    in_q = ""
+                continue
+            if ch in ("'", '"'):
+                in_q = ch
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    end_idx = idx
+                    break
+        if depth != 0 or end_idx < 0:
+            return f"unterminated flow sequence: {val!r}"
+        rest = val[end_idx + 1 :].strip()
+        if rest and not rest.startswith("#"):
+            return f"trailing characters after flow sequence: {val!r}"
+        return None
+    if val[0] in "{}|>!*&%@`":
+        return f"unsupported YAML indicator at start of scalar: {val!r}"
+    plain = re.split(r"[ \t]+#", val, maxsplit=1)[0].rstrip()
+    if re.search(r":[ \t]", plain) or plain.endswith(":"):
+        return f"unquoted colon in plain YAML scalar: {val!r}"
+    return None
+
+
+def validate_frontmatter_yaml(frontmatter: str) -> list[str]:
+    """Validate formal-page frontmatter against the supported YAML 1.2 subset."""
+    errors: list[str] = []
+    in_block_seq = False
+    for lineno, raw_line in enumerate(frontmatter.splitlines(), 1):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if raw_line.startswith((" ", "\t")):
+            if not in_block_seq:
+                errors.append(f"line {lineno}: unexpected indentation outside block sequence")
+                continue
+            m_item = re.fullmatch(r"[ \t]+-[ \t]*(.*)", raw_line)
+            if not m_item:
+                errors.append(f"line {lineno}: invalid block sequence item")
+                continue
+            err = _check_yaml_scalar(m_item.group(1))
+            if err:
+                errors.append(f"line {lineno}: {err}")
+            continue
+        m_kv = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_-]*):(?:[ \t]+(.*)|[ \t]*)", raw_line)
+        if not m_kv:
+            errors.append(f"line {lineno}: invalid mapping entry")
+            in_block_seq = False
+            continue
+        val = (m_kv.group(2) or "").strip()
+        if not val or val.startswith("#"):
+            in_block_seq = True
+            continue
+        in_block_seq = False
+        err = _check_yaml_scalar(val)
+        if err:
+            errors.append(f"line {lineno}: {err}")
+    return errors
+
+
 def frontmatter_value(frontmatter: str, key: str) -> str | None:
     match = re.search(rf"^{re.escape(key)}:[ \t]*(.*)$", frontmatter, flags=re.M)
     if not match:
@@ -198,7 +339,7 @@ def frontmatter_value(frontmatter: str, key: str) -> str | None:
             items.append(item.group(1).strip())
         if items:
             return "[" + ", ".join(items) + "]"
-    return value
+    return unquote_yaml_scalar(value)
 
 
 def parse_sources(frontmatter: str) -> list[str]:
@@ -499,6 +640,15 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         elif len(stripped) < TINY_THRESHOLD:
             add_issue(issues, "P2", "tiny_file", r, f"Tiny file below {TINY_THRESHOLD} non-whitespace characters", chars=len(stripped))
         if is_formal_page(root, p):
+            if not FORMAL_FILENAME_PATTERN.fullmatch(p.name):
+                add_issue(
+                    issues,
+                    "P1",
+                    "invalid_formal_filename",
+                    r,
+                    "Formal page filename must use lowercase ASCII letters, digits, and hyphens",
+                    filename=p.name,
+                )
             body = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, flags=re.S)
             if not re.search(r"^#\s+\S", body, flags=re.M):
                 add_issue(issues, "P1", "missing_h1", r, "Formal page missing H1 heading")
@@ -511,9 +661,19 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 add_issue(issues, "P1", "unterminated_frontmatter", r, "Formal page opens YAML frontmatter without a closing '---' line, so required fields cannot be checked")
             page_sources: set[str] = set()
             if frontmatter is not None:
+                yaml_errors = validate_frontmatter_yaml(frontmatter)
+                if yaml_errors:
+                    add_issue(
+                        issues,
+                        "P1",
+                        "invalid_frontmatter_yaml",
+                        r,
+                        "Formal page frontmatter is not valid YAML 1.2 mapping syntax",
+                        detail="; ".join(yaml_errors),
+                    )
                 values = {field: frontmatter_value(frontmatter, field) for field in REQUIRED_FORMAL_FIELDS}
                 for field, value in values.items():
-                    if value is None:
+                    if value is None or (field == "title" and not value):
                         add_issue(
                             issues,
                             "P1",
@@ -522,6 +682,24 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                             "Formal page missing required frontmatter field",
                             field=field,
                         )
+                if values["created"] is not None and parse_review_by(values["created"]) is None:
+                    add_issue(
+                        issues,
+                        "P1",
+                        "malformed_created",
+                        r,
+                        "created is not a YYYY-MM-DD date",
+                        value=values["created"],
+                    )
+                if values["updated"] is not None and parse_review_by(values["updated"]) is None:
+                    add_issue(
+                        issues,
+                        "P1",
+                        "malformed_updated",
+                        r,
+                        "updated is not a YYYY-MM-DD date",
+                        value=values["updated"],
+                    )
                 type_value = values["type"]
                 if type_value is not None and type_value not in ALLOWED_FORMAL_TYPES:
                     add_issue(
@@ -532,6 +710,19 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                         "Formal page type is outside the SCHEMA.md enum",
                         value=type_value,
                     )
+                elif type_value in ALLOWED_FORMAL_TYPES and "/" in r:
+                    top_dir = Path(r).parts[0]
+                    expected_type = DIRECTORY_FORMAL_TYPES.get(top_dir)
+                    if expected_type is not None and type_value != expected_type:
+                        add_issue(
+                            issues,
+                            "P1",
+                            "formal_type_directory_mismatch",
+                            r,
+                            f"Formal page in '{top_dir}/' must declare type '{expected_type}'",
+                            value=type_value,
+                            expected=expected_type,
+                        )
                 status_value = values["status"]
                 if status_value is not None and status_value not in ALLOWED_FORMAL_STATUSES:
                     add_issue(
@@ -615,6 +806,34 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 if fields["source"] not in page_sources:
                     add_issue(issues, "P1", "volatile_source_not_declared", r, "Local source must also appear in page frontmatter sources", block=block_number, source=fields["source"])
             clean_body = strip_code(body)
+            clean_prose = re.sub(r"<!--.*?-->", "", clean_body, flags=re.S)
+            outbound_wikilinks = [
+                m.group(1).split("|", 1)[0].split("#", 1)[0].strip()
+                for m in re.finditer(r"\[\[([^\]]+)\]\]", clean_prose)
+            ]
+            if sum(1 for target in outbound_wikilinks if target) < 2:
+                add_issue(
+                    issues,
+                    "P2",
+                    "insufficient_wikilinks",
+                    r,
+                    "Formal page has fewer than 2 outbound [[wikilinks]]",
+                    count=sum(1 for target in outbound_wikilinks if target),
+                )
+            no_fenced = re.sub(r"<!--.*?-->", "", strip_code(body, strip_inline=False), flags=re.S)
+            for code_match in re.finditer(r"(`+)(.+?)\1", no_fenced, flags=re.S):
+                for wl_match in re.finditer(r"\[\[([^\]]+)\]\]", code_match.group(2)):
+                    raw_target = wl_match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
+                    if raw_target and relation_links.resolve(r, raw_target) is not None:
+                        add_issue(
+                            issues,
+                            "P2",
+                            "backticked_formal_wikilink",
+                            r,
+                            "Formal-page [[wikilink]] in prose is wrapped in inline backticks",
+                            target=wl_match.group(1),
+                        )
+            declared_relation_targets: set[str] = set()
             rel_match = re.search(r"^##\s+Relations\s*$", clean_body, flags=re.M)
             if rel_match:
                 rel_body = clean_body[rel_match.end():]
@@ -645,10 +864,31 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                         add_issue(issues, "P2", "invalid_relation_value", r, "Relations value must be '[]' or a comma-separated list of [[wikilinks]]", value=v)
                         continue
                     for target in re.findall(r"\[\[([^\]]+)\]\]", v):
+                        resolved_rel = relation_links.resolve(r, target)
+                        if resolved_rel is not None:
+                            declared_relation_targets.add(resolved_rel)
                         # Missing targets are already P0 broken_wikilink; here only
                         # existing links that do not name exactly one formal page.
-                        if links.candidates(r, target) and relation_links.resolve(r, target) is None:
+                        elif links.candidates(r, target):
                             add_issue(issues, "P2", "invalid_relation_target", r, "Relations target must resolve to exactly one formal page (not index, log, _meta or raw)", key=k, target=target)
+            related_match = re.search(r"^##[ \t]+Related[ \t]*$", clean_prose, flags=re.M)
+            if related_match:
+                related_body = clean_prose[related_match.end():]
+                next_rel_h = re.search(r"^##\s+", related_body, flags=re.M)
+                if next_rel_h:
+                    related_body = related_body[:next_rel_h.start()]
+                for target in re.findall(r"\[\[([^\]]+)\]\]", related_body):
+                    raw_target = target.split("|", 1)[0].split("#", 1)[0].strip()
+                    resolved_related = relation_links.resolve(r, raw_target)
+                    if resolved_related is not None and resolved_related not in declared_relation_targets:
+                        add_issue(
+                            issues,
+                            "P2",
+                            "related_missing_from_relations",
+                            r,
+                            "Formal page linked in '## Related' must also be declared in '## Relations'",
+                            target=target,
+                        )
 
     formal_paths = set(formal)
     def navigation_text(path: Path) -> str:
@@ -755,10 +995,12 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         add_issue(issues, "P0", "missing_index", "index.md", "Missing index.md")
 
     known_unindexed_drafts = 0
+    indexed_formal_count = 0
     for p in formal:
         r = rel(root, p)
         no_ext = r[:-3] if r.endswith(".md") else r
         if p.stem in coverage_links or no_ext in coverage_links or coverage_path in inbound[p]:
+            indexed_formal_count += 1
             continue
         text = read_text(p)
         status_match = re.search(r"^status:\s*(.+)$", text, flags=re.M)
@@ -771,17 +1013,30 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         else:
             add_issue(issues, "P1", "unexpected_unindexed_formal_page", r, "Formal page missing from index", status=status)
 
+    if coverage_path == topic_path and topic_path.exists():
+        count_match = re.search(r"\bIndexed pages:\s*(\d+)\b", strip_code(read_text(topic_path)))
+        if count_match and int(count_match.group(1)) != indexed_formal_count:
+            add_issue(
+                issues,
+                "P1",
+                "topic_index_count_mismatch",
+                rel(root, topic_path),
+                "Topic index 'Indexed pages' count does not match actual indexed formal pages",
+                declared=int(count_match.group(1)),
+                actual=indexed_formal_count,
+            )
+
     non_raw_corpus: list[tuple[str, str]] = []
     for p in live_md:
         r = rel(root, p)
-        if not r.startswith("raw/"):
+        if not r.startswith("raw/") and r != "log.md":
             non_raw_corpus.append((r, read_text(p)))
-    for raw in raw_md:
+    for raw in raw_files:
         r = rel(root, raw)
-        no_ext = r[:-3] if r.endswith(".md") else r
-        needles = [raw.stem, r, no_ext, f"[[{raw.stem}]]", f"[[{no_ext}]]"]
+        no_ext = r[:-len(raw.suffix)] if raw.suffix else r
+        needles = [raw.name, raw.stem, r, no_ext, f"[[{raw.stem}]]", f"[[{no_ext}]]"]
         if not any(any(needle in text for needle in needles) for _, text in non_raw_corpus):
-            add_issue(issues, "P1", "unreferenced_raw_source", r, "Raw source page has no non-raw reference")
+            add_issue(issues, "P1", "unreferenced_raw_source", r, "Raw source file has no active non-log Wiki reference")
 
     recorded_hashes = load_raw_hashes(root)
     if recorded_hashes is None:

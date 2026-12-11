@@ -1,7 +1,7 @@
 ---
 title: AI Agent Retrieval Priority and Answer Path
 created: 2026-04-16
-updated: 2026-12-02
+updated: 2026-12-11
 type: concept
 tags: [agent, knowledge-base, workflow, tool, configuration]
 sources: [repository:SCHEMA.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
@@ -68,7 +68,7 @@ verified_at: 2026-11-02
 ## Answer path
 标准回答路径如下：
 1. 识别问题类型与跨源复杂度：区分单源简单查找、跨源综合/冲突裁决、执行方法、历史回忆与实时事实
-2. 先 `locate` 候选主维护页（匹配 `_meta/catalog.json` 的标题、description、aliases 与小节标题）；单源简单查找直接读取目标段落或权威源，跨源或依赖型问题再 `expand` 关系出边、正式页入边与段落级 `sources` 证据，并执行 Freshness Gate（见 [[hermes-knowledge-freshness-and-claim-evidence]]）
+2. 先 `locate` 候选主维护页（匹配 `_meta/catalog.json` 的标题、description、aliases、tags，以及候选页小节标题）；单源简单查找直接读取目标段落或权威源，跨源或依赖型问题再 `expand` 关系出边、正式页入边与段落级 `sources` 证据，并执行 Freshness Gate（见 [[hermes-knowledge-freshness-and-claim-evidence]]）
 3. 用 `memory` 修正回答约束与用户偏好
 4. 若涉及具体操作，再加载相关 `skills`
 5. 若用户引用“上次做过的事”，再查 `sessions / session_search`

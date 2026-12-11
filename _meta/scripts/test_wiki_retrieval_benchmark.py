@@ -175,6 +175,35 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_answers(packet, [])
 
+    def test_path_qualified_relations_and_custom_cases_flag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "concepts").mkdir()
+            (root / "queries").mkdir()
+            (root / "concepts/seed.md").write_text(
+                "---\ntitle: alpha beta\nsources: []\n---\n# Seed\n\n## Relations\n- depends_on: [[queries/dep]]\n",
+                encoding="utf-8",
+            )
+            (root / "queries/dep.md").write_text(
+                "---\ntitle: Dep\nsources: []\n---\n# Dep\nalpha beta gamma\n",
+                encoding="utf-8",
+            )
+            (root / "queries/successor.md").write_text(
+                "---\ntitle: Successor\nsources: []\n---\n# Successor\n\n## Relations\n- supersedes: [[concepts/seed.md]]\n",
+                encoding="utf-8",
+            )
+            cases_file = root / "custom-cases.json"
+            cases_file.write_text(
+                json.dumps({"cases": [{"id": "C1", "question": "alpha beta gamma", "gold_pages": ["queries/dep.md"], "gold_raw": []}]}),
+                encoding="utf-8",
+            )
+            out = io.StringIO()
+            with patch("sys.stdout", out):
+                rc = main(["--root", str(root), "--cases", str(cases_file), "--strategy", "relations"])
+            self.assertEqual(rc, 0)
+            payload = json.loads(out.getvalue())
+            self.assertEqual(set(payload["cases"][0]["candidates"]), {"concepts/seed.md", "queries/dep.md", "queries/successor.md"})
+
 
 if __name__ == "__main__":
     unittest.main()

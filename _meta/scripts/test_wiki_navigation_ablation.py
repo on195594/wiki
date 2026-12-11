@@ -1,5 +1,12 @@
+import contextlib
+import io
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import wiki_navigation_ablation
 from wiki_navigation_ablation import progressive_costs
 
 
@@ -34,3 +41,26 @@ class ProgressiveReadTest(unittest.TestCase):
             ],
         )
         self.assertEqual(visible, ["## Other\n", "## Needle\n"])
+
+    def test_root_resolution_order_and_cli_error_exit_code(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env_root = Path(tmp) / "env-wiki"
+            explicit_root = Path(tmp) / "explicit-wiki"
+            env_root.mkdir()
+            explicit_root.mkdir()
+            captured: list[Path] = []
+
+            with (
+                patch.dict(os.environ, {"OBSIDIAN_VAULT_PATH": str(env_root)}, clear=False),
+                patch.object(wiki_navigation_ablation, "run_ablation", side_effect=captured.append),
+            ):
+                self.assertEqual(wiki_navigation_ablation.main([]), 0)
+                self.assertEqual(wiki_navigation_ablation.main(["--root", str(explicit_root)]), 0)
+
+            self.assertEqual(captured, [env_root.resolve(), explicit_root.resolve()])
+
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = wiki_navigation_ablation.main(["--root", str(Path(tmp) / "missing")])
+            self.assertEqual(rc, 2)
+            self.assertIn("ERROR:", err.getvalue())

@@ -105,7 +105,7 @@ class TestWikiAliasAudit(unittest.TestCase):
                 "---\n"
                 "title: Legacy Plan\n"
                 "status: closed\n"
-                "aliases: [freshness-plan, 旧新鲜度方案]\n"
+                "aliases: [freshness-plan, current-freshness-rule, 旧新鲜度方案]\n"
                 "---\n# Legacy\n",
             )
             _write(
@@ -238,6 +238,17 @@ class TestWikiAliasAudit(unittest.TestCase):
                 rc_err = alias_mod.main(["--root", str(root_a / "missing")])
             self.assertEqual(rc_err, 2)
 
+    def test_hidden_directories_stay_in_scope_except_git_and_root_wiki_state(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root, "SCHEMA.md", MINIMAL_SCHEMA)
+            _write(root, ".github/notes.md", "---\nstatus: stable\naliases: [agent]\n---\n")
+            _write(root, ".wiki-state/runtime.md", "---\nstatus: stable\naliases: [agent]\n---\n")
+            report = alias_mod.scan_vault_aliases(root)
+            self.assertEqual([(f.path, f.code) for f in report.findings], [(".github/notes.md", "alias_collides_with_tag")])
+            proj = proj_mod.project_vault_status(root, as_of=date(2026, 12, 1))
+            self.assertEqual(proj.total_formal_pages, 1)
+
 
 class TestWikiStatusProjection(unittest.TestCase):
     def test_explicit_relations_disambiguate_same_stem_without_inventing_edges(self) -> None:
@@ -260,9 +271,13 @@ class TestWikiStatusProjection(unittest.TestCase):
 
     def test_sample_scope_candidate_uses_prose_not_normative_examples(self) -> None:
         text = "---\nstatus: stable\n---\n\n样本范围仅覆盖英语任务，不能外推到中文。\n"
-        snapshots = [proj_mod.parse_formal_snapshot(path, text) for path in (
-            "concepts/real-evaluation.md", "concepts/hermes-wiki-lint-and-health-check-standards.md",
-        )]
+        normative_custom = "---\nstatus: active\nsource_policy: normative\n---\n\n样本范围仅覆盖英语任务，且提及 NOT_RUN 词汇。\n"
+        snapshots = [
+            *(proj_mod.parse_formal_snapshot(path, text) for path in (
+                "concepts/real-evaluation.md", "concepts/hermes-wiki-lint-and-health-check-standards.md",
+            )),
+            proj_mod.parse_formal_snapshot("operations/custom-governance-contract.md", normative_custom),
+        ]
         report = proj_mod.build_status_projection(snapshots, as_of=date(2026, 12, 1))
         self.assertEqual([(g.path, g.kind) for g in report.prose_gaps], [
             ("concepts/real-evaluation.md", "paywall_or_scope_limit"),
