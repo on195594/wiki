@@ -4,6 +4,12 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-15] update | 持续任务的身份、调度与评测
+
+- [会话路由](concepts/chat-to-agent-session-routing.md)区分多人线程中的私有上下文、执行身份和披露受众；[生产运行时](concepts/agent-production-harness-and-cloud-runtime-boundaries.md)补充续接时的授权复核、撤权与取消。
+- [工作流分层](concepts/hermes-agent-workflow-layering-and-adoption-order.md)区分规则、定时判断与有界目标循环；[失败闭环](concepts/agent-failure-closed-loop-evaluation.md)以搜索占位符和截断写入说明评测器自检。
+- [LangChain 工程自述](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent)仅作为案例；受众审查、任务约束及回归断言为设计提炼。来源反查命中上述四页，主题目录仍为 143 页。
+
 ## [2026-12-14] add | 智能体中心与能力中心的跨端选型
 
 - 新增 [架构对照](comparisons/agent-centric-vs-capability-centric-architecture.md)，用合成试算案例区分外部客户端的自主分析、应用托管的会话和独立计算规则；从架构任务入口、主题目录和 Harness 薄宿主小节接入。

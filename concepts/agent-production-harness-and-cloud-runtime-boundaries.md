@@ -1,10 +1,11 @@
 ---
 title: Agent 生产级 Harness 与云端运行时边界
 created: 2026-11-02
-updated: 2026-12-14
+updated: 2026-12-15
 type: concept
 tags: [agent, harness, lifecycle, deployment, orchestration, governance, verification, linux]
 sources:
+  - https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
   - raw/articles/stencil-the-harness-playbook-2026-09-05.md
   - raw/articles/tetral-next-scaling-problem-2026-09-06.md
   - raw/articles/microsoft-devblogs-agent-harness-production-ready-2026-08-27.md
@@ -47,7 +48,7 @@ status: stable
 volatility: medium
 verified_at: 2026-12-03
 review_by: 2027-04-03
-description: 定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。
+description: 定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复、持续任务的授权复核，以及 Agent-as-Code 的 PR 控制面。
 aliases: [production-agent-harness, cloud-agent-runtime-boundaries, harness-execution-boundary, 生产级Harness边界, 云端长程运行时恢复]
 ---
 
@@ -55,11 +56,11 @@ aliases: [production-agent-harness, cloud-agent-runtime-boundaries, harness-exec
 
 ## Summary
 
-本页作为 [[agent-development-lifecycle]] 在 Build / Deploy / Govern 交界处的架构子主题，综合 Stencil [[stencil-the-harness-playbook-2026-09-05]]、Tetral [[tetral-next-scaling-problem-2026-09-06]]、Microsoft Agent Framework [[microsoft-devblogs-agent-harness-production-ready-2026-08-27]] 与 ABC Legal [[claude-abc-legal-managed-agents-2026-08-17]] 四个工程案例及持久化执行与崩溃恢复实证，定义 Agent 走向生产必须立住的四条边界：
+本页作为 [[agent-development-lifecycle]] 在 Build / Deploy / Govern 交界处的架构子主题，综合 Stencil [[stencil-the-harness-playbook-2026-09-05]]、Tetral [[tetral-next-scaling-problem-2026-09-06]]、Microsoft Agent Framework [[microsoft-devblogs-agent-harness-production-ready-2026-08-27]] 与 ABC Legal [[claude-abc-legal-managed-agents-2026-08-17]] 等工程案例及持久化执行与崩溃恢复实证，定义 Agent 走向生产必须立住的四条边界：
 
 1. **有状态执行边界（`D_replay`）**：单一权威会话状态、控制面与执行面分离、有界工作单元，并在事件溯源确定性重放与图超步状态快照间显式选型。
 2. **共享定义与薄宿主分离**：指令、工具、权限与生命周期收敛于单一 factory，由 CLI、托管服务与评测器作为薄宿主消费。
-3. **长程运行时与沙箱计算分离（`I_idem`）**：逐一核对意图提交、外部副作用、结果确认、重试身份与代际隔离五个故障窗口，以预落盘幂等键与崩溃对账约束跨系统写操作。
+3. **长程运行时与沙箱计算分离（`I_idem`）**：逐一核对意图提交、外部副作用、结果确认、重试身份与代际隔离五个故障窗口，以预落盘幂等键与崩溃对账约束跨系统写操作。恢复任务时按当前权限重新鉴权，不从检查点恢复旧授权。
 4. **Agent-as-Code 与 PR 控制面**：prompt、工具列表与配置变更全量纳入 Git 与人工 PR 审批，禁止模型在线直接改写生产规则。
 
 章节路由：`1. Harness 作为有状态执行边界` · `2. 共享 Agent 定义与薄宿主分层` · `3. 云端长程 Agent：运行时与计算机分离及故障窗口` · `4. Agent-as-Code 与 PR 变更控制面` · `5. 证据边界与适用限制` · `Relations`
@@ -157,6 +158,17 @@ Kleppmann（2016，[*How to do distributed locking*](https://martin.kleppmann.co
 ### 凭据隔离与 Tool Gate 授权分离
 
 连接服务隔离保存模型与 MCP 凭据，Tool Gate 在调度前按参数值级策略审批并记录决定（困惑副手边界见 [[agent-skill-provider-governance-boundary]]，内核与微虚拟机沙箱隔离见 [[agent-execution-sandboxing-and-browser-isolation]]，候选产物复核与编排边界见 [[subagent-orchestration-patterns]]）。
+
+### 持续任务：恢复进度，不恢复旧权限
+
+[LangChain 工程案例（2026-12-14）](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent)：定时检查绑定发起人和原线程，每次触发都核验发起人的访问权。短期令牌临近过期时，工作进程在 Agent 暂停后换取新令牌，再从断点继续；发起人失去访问权时，系统终止调度。长期聊天机器人令牌留在 Agent 外部，避免随输入进入检查点与追踪记录。
+
+[设计推论] 对代用户执行的任务，按以下时点处理：
+
+1. **创建**：记录发起人、业务空间、获准动作、交付目标、截止或停止条件与取消方式。保存授权引用而非长期凭证；会话与受众分离见 [[chat-to-agent-session-routing]]。
+2. **触发或续接**：只在原任务范围与当前权限的交集内执行。凭证过期可重新获取；授权撤销就停止受影响的工作，不换用更高权限的服务身份。若暂时无法鉴权，暂停并记录异常，不据此判定永久撤权。
+3. **执行与交付**：写入、发帖前复核取消状态、权限和受众。若权限已收窄，不把旧检查点中的受限结果重新交给模型或发给用户。
+4. **结束与重试**：达标、到期或取消后阻止新触发；已在途的副作用仍需对账。即使在最后一次执行前移除调度，也不能证明发帖恰好一次，超时后按本节的故障窗口核对结果再决定是否重发。
 
 ## 4. Agent-as-Code 与 PR 变更控制面
 

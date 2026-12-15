@@ -670,7 +670,7 @@
       "path": "concepts/agent-failure-closed-loop-evaluation.md",
       "type": "concept",
       "title": "Agent 失败闭环评估",
-      "description": "说明如何把可复发 Agent 失败转化为成对差分防回归工件，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。",
+      "description": "说明如何把可复发 Agent 失败转化为成对差分防回归工件，用静默失败案例校准评测器，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。",
       "status": "stable",
       "tags": [
         "agent",
@@ -687,7 +687,7 @@
       "volatility": "medium",
       "review_by": "2027-02-14",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-15",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -925,7 +925,7 @@
       "path": "concepts/agent-production-harness-and-cloud-runtime-boundaries.md",
       "type": "concept",
       "title": "Agent 生产级 Harness 与云端运行时边界",
-      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复，以及 Agent-as-Code 的 PR 控制面。",
+      "description": "定义生产级 Agent Harness 的有状态执行边界、事件溯源确定性重放/边缘 Fiber/图超步检查点对照、71–98% 推理等待态计费与冷启动经济学、跨版本钉扎与静默语义损坏防御、五窗口预落盘幂等对账恢复、持续任务的授权复核，以及 Agent-as-Code 的 PR 控制面。",
       "status": "stable",
       "tags": [
         "agent",
@@ -947,7 +947,7 @@
       "volatility": "medium",
       "review_by": "2027-04-03",
       "verified_at": "2026-12-03",
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "relations": {
         "refines": [
           "agent-development-lifecycle"
@@ -1817,7 +1817,7 @@
       "path": "concepts/chat-to-agent-session-routing.md",
       "type": "concept",
       "title": "Chat to Agent Session Routing",
-      "description": "聊天平台到有状态 AI Agent 运行时的会话路由、容器键隔离与幂等接收器（Idempotent Receiver）设计原则。",
+      "description": "区分聊天回复地址、私有会话、执行身份与披露受众，说明多人同线程的权限隔离、显式投递、回复目标绑定与接收去重。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1834,7 +1834,7 @@
       "volatility": "low",
       "review_by": "2027-10-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-15",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
@@ -2634,7 +2634,7 @@
       "path": "concepts/hermes-agent-workflow-layering-and-adoption-order.md",
       "type": "concept",
       "title": "AI Agent Workflow Layering and Adoption Order",
-      "description": "定义 AI Agent 采用 Agent 工作流分层时的优先顺序、CodeAct/Code Mode 程序化工具编排损益判据与落地边界。",
+      "description": "说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环。",
       "status": "stable",
       "tags": [
         "agent",
@@ -2652,7 +2652,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-15",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -2666,7 +2666,12 @@
           "ai-coding-assistant-context-budget-management",
           "how-i-should-use-hermes-for-ai-coding-with-typed-boundaries",
           "mcp-stateless-architecture-and-authorization-boundaries",
-          "agent-tool-and-interoperability-paradigms"
+          "agent-tool-and-interoperability-paradigms",
+          "public-info-monitoring-automation-methodology",
+          "agent-autonomy-ladder-for-hermes-workflows",
+          "loop-engineering-hermes-agent-workflow",
+          "agent-production-harness-and-cloud-runtime-boundaries",
+          "chat-to-agent-session-routing"
         ]
       }
     },

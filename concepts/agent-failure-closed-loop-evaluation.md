@@ -1,12 +1,12 @@
 ---
 title: Agent 失败闭环评估
 created: 2026-05-20
-updated: 2026-12-01
+updated: 2026-12-15
 type: concept
 tags: [agent, evaluation, monitoring, closeout, workflow]
-sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md]
+sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md, https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent]
 status: stable
-description: 说明如何把可复发 Agent 失败转化为成对差分防回归工件，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。
+description: 说明如何把可复发 Agent 失败转化为成对差分防回归工件，用静默失败案例校准评测器，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。
 aliases: [failure-loop-evaluation, 失败防回归闭环, 故障闭环评测]
 volatility: medium
 review_by: 2027-02-14
@@ -17,7 +17,7 @@ verified_at: 2026-11-02
 
 ## Summary
 
-本页定义如何把可复发的 Agent 失败从线上/会话故障信号转化为中立审计证据、三路根因分流（执行缺陷 vs. 规约缺口 vs. 评测器失准）、最小修复以及**成对差分防回归评估工件**（`Fail-to-Pass` 复现用例 + `Pass-to-Pass` 邻近反例）。
+本页定义如何把可复发的 Agent 失败从线上/会话故障信号转化为中立审计证据、三路根因分流（执行缺陷 vs. 规约缺口 vs. 评测器失准）、最小修复以及**成对差分防回归评估工件**（`Fail-to-Pass` 复现用例 + `Pass-to-Pass` 邻近反例）。若工具报告成功但结果不可信，先看「评测器自检」中的占位符与截断写入案例。
 
 ## 定义与成对差分回归编译器（Failure-to-Regression Compiler）
 
@@ -70,6 +70,17 @@ Agent 失败闭环评估是指：当 AI Agent 工作流出现可复发失败或�
 - out-of-scope behavior
 - unverifiable artifact
 - active-layer boundary violation
+
+### 评测器自检：工具成功，任务却失败了
+
+[LangChain 工程自述（Vishnu Suresh、Tom Nguyen，2026-12-14）](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent)介绍了 61 个贴近实际使用的评测任务。团队在固定后端快照上对比新旧版本，用轨迹判断核对行为、用代码检查实际改动；运行前先验证每题的检查器能接受正确答案、拒绝看似合理的错误答案。任务数量是该案例的规模，不是通用门槛。
+
+以下故障来自原文；**检查方法为 Wiki 提炼**：
+
+- **搜索成功，模型却没读到结果。** 结果过大，被替换成占位符，模型仍然作答。对同一条轨迹，检查器应接受“结果未进入模型可读上下文”，拒绝“搜索工具报错”。检查实际送入模型的内容，不能只看调用状态。
+- **写入成功，文件却只有半份。** 输出在工具参数中途截断，解析器补齐语法后仍执行了写入。用完整与截断输入做对照：前者应回读到预期全文；后者不应改动原文件。仅验证参数可解析或写入返回成功，会放过内容丢失。
+
+自检检验的是**评分标准能否区分对错**；前述成对回归检验的是**修复能否消除故障并保留合法行为**。前者不能替代后者。
 
 ## 根因分类与自动归因边界
 

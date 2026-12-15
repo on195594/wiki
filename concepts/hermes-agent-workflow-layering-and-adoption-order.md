@@ -1,10 +1,11 @@
 ---
 title: AI Agent Workflow Layering and Adoption Order
 created: 2026-04-17
-updated: 2026-12-03
+updated: 2026-12-15
 type: concept
 tags: [agent, mcp, automation, workflow, configuration, decision]
 sources:
+  - https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
   - raw/articles/openai-codex-best-practices-2026-04-17.md
   - raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md
   - https://arxiv.org/abs/2402.01030
@@ -16,7 +17,7 @@ sources:
 status: stable
 volatility: medium
 review_by: 2027-01-24
-description: 定义 AI Agent 采用 Agent 工作流分层时的优先顺序、CodeAct/Code Mode 程序化工具编排损益判据与落地边界。
+description: 说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环。
 aliases: [agent-workflow-layering-and-adoption-order, Agent工作流分层与落地顺序, 程序化工具编排采用边界]
 verified_at: 2026-11-02
 ---
@@ -25,7 +26,7 @@ verified_at: 2026-11-02
 
 ## Summary
 
-本页从 [[codex-agent-workflow-layering]]（及 [[openai-codex-best-practices-2026-04-17]]）等来源提炼可移植的职责分层：指令与任务边界、长期知识、方法、工具、确定性编排、验证和可选调度。它是设计参考，不说明任一 Agent 已具备全部能力；先复用现有组件，有真实缺口才扩展。
+本页从 [[codex-agent-workflow-layering]]（及 [[openai-codex-best-practices-2026-04-17]]）等来源提炼可移植的职责分层：指令与任务边界、长期知识、方法、工具、确定性编排、验证和可选调度。它是设计参考，不说明任一 Agent 已具备全部能力；先复用现有组件，有真实缺口才扩展。持续任务先看「8. Scheduling layer: cron」：需要按时触发，不代表每轮都要调用模型。
 
 ## Capability-based layer mapping
 ### 1. Instruction layer
@@ -127,6 +128,18 @@ AI Agent 的外部实时能力由两部分组成：
 
 如果 workflow 还依赖人工纠偏，就不该直接升到 cron；应先让 skill 成熟。
 
+#### “帮我盯着”需要哪种执行方式？
+
+[LangChain 的持续任务案例（2026-12-14）](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent)把阈值提醒交给确认后创建的告警规则，把每轮都要判断的问题交给定时检查，遇到开放目标则先向用户追问衡量指标。
+
+[设计推论] 同样是跟踪客服工单，按所需判断选择最简单的方式，三者不是必须逐级升级的阶段：
+
+- **条件已确定 → 规则或脚本。** “转人工率超过约定阈值就提醒”：按固定口径计算和比较，不唤醒模型。数据缺失不能当作未超阈值，异常与业务提醒分开，见 [[public-info-monitoring-automation-methodology]]。
+- **问题固定、答案需要解释 → 定时 Agent。** “每周判断主要转人工原因有没有变化”：程序先汇总数据，模型只解释差异。保留上次成功结果，区分按变化通知与固定交付；失败不能覆盖成功基线。
+- **只给出期望结果 → 先澄清，再决定是否启动有界循环。** “减少不必要的转人工”：先约定基线、目标、不得恶化的指标、预算、验收与停止条件。未获修改授权时只提交建议，不自动改线上系统。自主度和终止条件见 [[agent-autonomy-ladder-for-hermes-workflows]]、[[loop-engineering-hermes-agent-workflow]]。
+
+调度器只决定何时触发。发起人授权、任务取消与重试见 [[agent-production-harness-and-cloud-runtime-boundaries]]；投递受众与静默条件见 [[chat-to-agent-session-routing]]。
+
 ## What this means for AI Agent today
 ### Inspect actual capabilities first
 
@@ -205,4 +218,4 @@ AI Agent 下一阶段更重要的是“层间路由正确”，不是“层数�
 ## Relations
 
 - depends_on: [[hermes-memory-skills-wiki-boundaries]], [[hermes-knowledge-architecture]]
-- related: [[codex-agent-workflow-layering]], [[deterministic-analytics-llm-reasoning-boundary]], [[ai-agent-tool-selection-architecture]], [[typed-ai-agent-boundaries]], [[ai-coding-assistant-context-budget-management]], [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]]
+- related: [[codex-agent-workflow-layering]], [[deterministic-analytics-llm-reasoning-boundary]], [[ai-agent-tool-selection-architecture]], [[typed-ai-agent-boundaries]], [[ai-coding-assistant-context-budget-management]], [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]], [[mcp-stateless-architecture-and-authorization-boundaries]], [[agent-tool-and-interoperability-paradigms]], [[public-info-monitoring-automation-methodology]], [[agent-autonomy-ladder-for-hermes-workflows]], [[loop-engineering-hermes-agent-workflow]], [[agent-production-harness-and-cloud-runtime-boundaries]], [[chat-to-agent-session-routing]]

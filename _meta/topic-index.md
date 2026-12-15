@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-14
+updated: 2026-12-15
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-14 | Indexed pages: 143
+> Last updated: 2026-12-15 | Indexed pages: 143
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -19,7 +19,7 @@ status: current
 
 ### 1. 智能体架构、边界与运行时 (Agent Architecture, Boundaries & Runtime)
 - [Agent Development Lifecycle](../concepts/agent-development-lifecycle.md) — Agent 开发生命周期（Build → Test → Deploy → Monitor）与横切治理：防范隐性技术债、阶段交接与规则重基线。
-- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 生产级 Harness 边界：事件溯源重放/边缘 Fiber/图快照对照、等待态经济学、跨版本钉扎、预落盘幂等对账恢复及 Agent-as-Code PR 控制面；薄宿主小节链接跨端研究选型。
+- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 对照重放与快照、等待成本和版本钉扎，说明长程任务的授权复核、幂等对账及 PR 控制；薄宿主小节链接跨端研究选型。
 - [Agent Harness 搜索正则化](../concepts/agent-harness-search-regularization.md) — 约束 Harness 候选搜索与采纳：结合 RRSI 两侧正则化对照、模型换代支架半衰期、仓库级渐进披露及防污染留出集检验迁移；RRSI 数值只限其评测条件。
 - [Agent Resource Optimization](../concepts/agent-resource-optimization.md) — 预算与能力约束下的资源优化：整数规划、跨模型路由、前缀 KV-Cache 经济学与按步推理深度路由。
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
@@ -77,19 +77,19 @@ status: current
 - [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — Codex 工作流分层职责：prompt、planning、`AGENTS.md`、配置文件、skills、MCP 与自动化各司其职。
 - [First-edit Economy for Coding Agents](../concepts/first-edit-economy-for-coding-agents.md) — 编码代理的首次编辑经济性：在有明确锚点与便宜验证时减少宽泛探索，小步编辑并立即验证。
 - [Google SRE Gemini CLI Incident Response Pattern](../concepts/google-sre-gemini-cli-incident-response.md) — 受控 Agent 接入生产事故响应：结合错误预算燃烧率、遥测算子下推、闭集 Playbook 与枢轴审批实现先止血闭环。
-- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — Agent 工作流各层（指令、知识、skills、MCP、Code Mode、验证、cron）的职责划分与推荐落地顺序。
+- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 工作流分层与落地顺序；按判断需求选择规则告警、定时 Agent 或有界目标循环。
 - [AI Agent Workflow Formalization Principles](../concepts/hermes-ai-workflow-formalization-principles.md) — 将自然语言意图收敛为可验证规格、窄接口、可执行技能与可回滚边界；代码审查收敛治理见子页。
 - [AI Code Review Governance, Traceability, and Convergence](../concepts/ai-code-review-governance-and-convergence.md) — AI 生成代码的分层审查治理：双向追溯、增量变异测试、安全默认与 Slopsquatting 依赖准入、克隆膨胀监测及人类审查队列容量约束。
 - [AI Agent Python Engineering Capability Checklist](../concepts/hermes-python-engineering-capability-checklist.md) — Python 工程检查清单：流式内存预算、异步取消清理与队列背压、Pydantic v2 严格解析及自由线程 GIL 门禁。
 - [Loop Engineering for AI Agent Workflows](../concepts/loop-engineering-hermes-agent-workflow.md) — 用类型化信号、确定性调度器、Lyapunov 势函数、执行停止与有效终止之分、代理状态预算及静默失败接缝缩减组织有界计划—执行—验证—修正闭环，保留审批边界。
 - [多智能体系统性失效模式](../concepts/multiagent-systemic-failure-modes.md) — 剖析多智能体同错共振、选择性复核反转、竞争式辩论坍塌与辩论翻转、少数派证据丢失、共谋与 `ASI08` 级联失效，严格区分群体共识与独立证据。
 - [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A（AAIF）不透明代理编排模式，界定框架交接原语、并发读写不交条件与 A2ABreak v3 委托隔离门禁。
-- [Chat to Agent Session Routing](../concepts/chat-to-agent-session-routing.md) — 聊天平台到有状态 Agent 运行时的会话路由、容器键隔离、回复目标闭包与幂等接收器去重边界。
+- [Chat to Agent Session Routing](../concepts/chat-to-agent-session-routing.md) — 区分回复地址、私有会话、执行身份与受众，说明多人线程隔离、显式发言与静默、回复目标绑定和接收去重。
 
 ### 4. 评测、验证与知识治理 (Evaluation, Verification & Governance)
 - [ACA 源码：有效参数与评估预算](../concepts/fixed-budget-optimizer-selection-aca-case.md) — 仅依据固定 GitHub 提交解析 ACA 参数校验与移动算子，说明如何核对生效种群、评估预算与坐标尺度。
 - [Agent Evaluation Rubric Calibration](../concepts/agent-evaluation-rubric-calibration.md) — 评分器选择、锁定 Rubric 与动态验证器设计，结合裁判偏差诊断与统计校准将分数限定为诊断指针。
-- [Agent 失败闭环评估](../concepts/agent-failure-closed-loop-evaluation.md) — 将可复发失败按三路根因分流，并编译为含复现用例与邻近反例的成对差分防回归工件。
+- [Agent 失败闭环评估](../concepts/agent-failure-closed-loop-evaluation.md) — 从失败信号到成对差分防回归；以搜索占位符和截断写入说明如何自检评测器。
 - [Agent Research Evidence Gate](../concepts/agent-research-evidence-gate.md) — 研究型 Agent 综合前的证据闸门与有界补证/弃答状态机，以五维裁决边界防范校准失真与回声室。
 - [Agent Self-Validation Loops](../concepts/agent-self-validation-loops.md) — 基于可观察环境反馈的自我验证闭环：结合确定性 Hook、进程外判分与防测试篡改护栏组织有界迭代。
 - [Agent Skill Provider Governance Boundary](../concepts/agent-skill-provider-governance-boundary.md) — 多源 Skill 统一供给治理契约：命名空间遮蔽防御、最小权限及逐次参数授权，分离暴露门控与执行授权。
