@@ -1,7 +1,7 @@
 ---
 title: Wiki Index
 created: 2026-04-16
-updated: 2026-12-07
+updated: 2026-12-14
 type: meta
 status: current
 description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智能体架构、上下文工程、评测验证、安全治理、软件工程法则与投资/LifeOS 方法论；检索知识、核验时效或沉淀复用结论时从此路由。
@@ -12,7 +12,7 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 > 可跨用户、跨项目复用的公开知识目录。
 > 这里记录正式知识页面，不记录个人运行状态、私有会话或任务台账。
 > 使用知识前按 [AI Agent Retrieval Priority and Answer Path](concepts/hermes-retrieval-priority-and-answer-path.md) 执行 Freshness Gate；摄取分类见 [Wiki Ingestion Workflow](concepts/wiki-ingestion-workflow.md)。
-> Last updated: 2026-12-07
+> Last updated: 2026-12-14
 
 ## 按任务进入
 
@@ -28,7 +28,7 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 | 检查链接、来源与结构 | [健康检查规范](concepts/hermes-wiki-lint-and-health-check-standards.md) · [健康检查操作指南](_meta/wiki-health-check-runbook.md) |
 | 接入 AI Agent | [Agent 按需检索入口](operations/agent-shared-wiki-index.md) |
 | 组织 AI 编程任务 | [工作流入口选择](concepts/ai-coding-agent-workflow-types.md) · [类型边界与验证](queries/how-i-should-use-hermes-for-ai-coding-with-typed-boundaries.md) |
-| 评估 Agent 架构方案 | [编排取舍](concepts/agent-orchestration-production-tradeoffs.md) · [评测框架](concepts/production-ai-agent-evaluation-framework.md) |
+| 评估 Agent 架构方案 | [智能体中心与能力中心：跨端接手还是共享结果](comparisons/agent-centric-vs-capability-centric-architecture.md) · [编排取舍](concepts/agent-orchestration-production-tradeoffs.md) · [评测框架](concepts/production-ai-agent-evaluation-framework.md) |
 | 设计人机协同：异步交接、自主度授权与主动打断 | [Agent 工单与异步交接](concepts/agent-ticketing-for-async-handoffs.md) · [人类结果与主动打断设计原则](concepts/ai-agent-human-outcome-design-principle.md) · [Agent 自主度阶梯](concepts/agent-autonomy-ladder-for-hermes-workflows.md) · [执行前假设挑战者](concepts/ai-assumption-challenger-before-execution.md) · [认知替代与技能形成](concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) |
 | 装配 Agent 上下文、控制长对话漂移与设计状态压缩 | [Agent 上下文工程总纲](concepts/agent-context-engineering.md) · [静态提示词、工具与示例](concepts/agent-context-prompt-tools-and-examples.md) · [历史、状态折叠与有界加工](concepts/agent-context-history-state-and-bounded-processing.md) · [上下文设计优先级](concepts/hermes-context-engineering-design-priorities.md) · [上下文层操作规则](concepts/hermes-context-layer-operating-rules.md) |
 | 选择工具与跨代理互操作协议 | [工具与跨边界互操作范式对照](comparisons/agent-tool-and-interoperability-paradigms.md) · [MCP 无状态架构与授权安全边界](concepts/mcp-stateless-architecture-and-authorization-boundaries.md) · [工具选择架构](concepts/ai-agent-tool-selection-architecture.md) |

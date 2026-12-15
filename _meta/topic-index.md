@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-07
+updated: 2026-12-14
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-07 | Indexed pages: 142
+> Last updated: 2026-12-14 | Indexed pages: 143
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -19,7 +19,7 @@ status: current
 
 ### 1. 智能体架构、边界与运行时 (Agent Architecture, Boundaries & Runtime)
 - [Agent Development Lifecycle](../concepts/agent-development-lifecycle.md) — Agent 开发生命周期（Build → Test → Deploy → Monitor）与横切治理：防范隐性技术债、阶段交接与规则重基线。
-- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 生产级 Harness 边界：事件溯源重放/边缘 Fiber/图快照对照、等待态经济学、跨版本钉扎、预落盘幂等对账恢复及 Agent-as-Code PR 控制面。
+- [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 生产级 Harness 边界：事件溯源重放/边缘 Fiber/图快照对照、等待态经济学、跨版本钉扎、预落盘幂等对账恢复及 Agent-as-Code PR 控制面；薄宿主小节链接跨端研究选型。
 - [Agent Harness 搜索正则化](../concepts/agent-harness-search-regularization.md) — 约束 Harness 候选搜索与采纳：结合 RRSI 两侧正则化对照、模型换代支架半衰期、仓库级渐进披露及防污染留出集检验迁移；RRSI 数值只限其评测条件。
 - [Agent Resource Optimization](../concepts/agent-resource-optimization.md) — 预算与能力约束下的资源优化：整数规划、跨模型路由、前缀 KV-Cache 经济学与按步推理深度路由。
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
@@ -145,6 +145,7 @@ status: current
 - [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — Agent 共享 Wiki 可移植接入入口：目录初筛、先读开头定向再分段读取、只读默认与授权写入边界。
 
 ## Comparisons
+- [智能体中心与能力中心：跨端接手研究，还是只共享结果？](../comparisons/agent-centric-vs-capability-centric-architecture.md) — 对比由客户端自行分析和由应用托管研究，说明 Web/MCP 如何共用独立计算规则；以 Pi Durable 1.10.0 为例区分工具可见性、授权与重放。
 - [Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构对照](../comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md) — 对照有界语料批处理蒸馏与受治理持久 Markdown Wiki 的并发一致性、门禁、缺口消解及阅读经济学。
 - [Agent 记忆写入范式与长期评测基准对照](../comparisons/agent-memory-architectures-and-evaluation-benchmarks.md) — 横向比较五类 Agent 记忆写入范式及其状态隔离边界，汇总 LongMemEval、MemoryArena 等基准审计陷阱。
 - [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 横向对照 CLI、Skills、无状态 MCP、Code Mode/PTC 与 A2A 协议的上下文经济学、可靠性与安全选型矩阵。

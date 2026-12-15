@@ -1,7 +1,7 @@
 ---
 title: Agent 生产级 Harness 与云端运行时边界
 created: 2026-11-02
-updated: 2026-12-03
+updated: 2026-12-14
 type: concept
 tags: [agent, harness, lifecycle, deployment, orchestration, governance, verification, linux]
 sources:
@@ -105,6 +105,8 @@ Stencil [[stencil-the-harness-playbook-2026-09-05]] 指出，Agent Harness 是�
 - **宿主环境策略隔离**：托管宿主默认关闭容器本地文件与 shell，代码执行仅在外部强隔离沙箱成立时启用（子进程 `LocalCodeAct` 非安全沙箱）。
 - **评测回流与按需采用**：先跑确定性本地检查再加模型评分，真实 trace 故障回流下一轮 eval 而非在线改 Agent；`[推论]` 仅在确有多运行载体时引入 factory/thin-host，单入口脚本保持最简形态。
 
+共享 Agent 定义并不意味着每次操作都要调用模型。判断何时只需复用业务函数、何时需要跨端继续同一项研究，见 [[agent-centric-vs-capability-centric-architecture]]。
+
 ## 3. 云端长程 Agent：运行时与计算机分离及故障窗口
 
 Tetral [[tetral-next-scaling-problem-2026-09-06]] 将无状态 Agent 循环与按需沙箱分离（Gateway 持凭据、Bridge 管 PostgreSQL 状态与回执、Queue/Inbox 持久投递、Sandbox 隔离执行；跨 thread 并行不共享上下文，会话路由见 [[chat-to-agent-session-routing]]）。
@@ -168,4 +170,4 @@ Stencil 插件/延迟细节、Tetral 个人 k3s Alpha 拓扑、ABC Legal 报告�
 
 - refines: [[agent-development-lifecycle]]
 - depends_on: [[stateful-agent-environments-and-grounded-verification]], [[local-first-sync-confirmed-mirror-outbox-conflict-policy]]
-- related: [[agent-orchestration-production-tradeoffs]], [[hermes-model-specific-harness-profiles]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[subagent-orchestration-patterns]], [[chat-to-agent-session-routing]], [[google-sre-gemini-cli-incident-response]], [[agent-skill-provider-governance-boundary]], [[agent-security-architecture-and-prompt-injection-defense]], [[agent-execution-sandboxing-and-browser-isolation]], [[agentic-programming-system-engineering]], [[agent-autonomy-ladder-for-hermes-workflows]]
+- related: [[agent-centric-vs-capability-centric-architecture]], [[agent-orchestration-production-tradeoffs]], [[hermes-model-specific-harness-profiles]], [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-experience-consolidation-loops]], [[subagent-orchestration-patterns]], [[chat-to-agent-session-routing]], [[google-sre-gemini-cli-incident-response]], [[agent-skill-provider-governance-boundary]], [[agent-security-architecture-and-prompt-injection-defense]], [[agent-execution-sandboxing-and-browser-isolation]], [[agentic-programming-system-engineering]], [[agent-autonomy-ladder-for-hermes-workflows]]

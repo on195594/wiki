@@ -1,8 +1,42 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 142,
+  "total_pages": 143,
   "pages": [
+    {
+      "path": "comparisons/agent-centric-vs-capability-centric-architecture.md",
+      "type": "comparison",
+      "title": "智能体中心与能力中心：跨端接手研究，还是只共享结果？",
+      "description": "用跨端研究与试算案例区分执行过程、领域规则和结果的归属，比较智能体中心与能力中心架构，并以 Pi Durable 1.10.0 说明工具隔离和恢复边界。",
+      "status": "stable",
+      "tags": [
+        "agent",
+        "architecture",
+        "comparison",
+        "harness",
+        "mcp",
+        "decision"
+      ],
+      "aliases": [
+        "agent-centric",
+        "capability-centric",
+        "双入口研究系统",
+        "研究运行时与领域能力"
+      ],
+      "volatility": "low",
+      "review_by": null,
+      "verified_at": null,
+      "updated": "2026-12-14",
+      "relations": {
+        "refines": [
+          "agent-production-harness-and-cloud-runtime-boundaries"
+        ],
+        "related": [
+          "deterministic-analytics-llm-reasoning-boundary",
+          "mcp-stateless-architecture-and-authorization-boundaries"
+        ]
+      }
+    },
     {
       "path": "comparisons/agent-memory-architectures-and-evaluation-benchmarks.md",
       "type": "comparison",
@@ -913,7 +947,7 @@
       "volatility": "medium",
       "review_by": "2027-04-03",
       "verified_at": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-14",
       "relations": {
         "refines": [
           "agent-development-lifecycle"
@@ -923,6 +957,7 @@
           "local-first-sync-confirmed-mirror-outbox-conflict-policy"
         ],
         "related": [
+          "agent-centric-vs-capability-centric-architecture",
           "agent-orchestration-production-tradeoffs",
           "hermes-model-specific-harness-profiles",
           "agent-closed-loop-learning-from-corrections-to-rules",

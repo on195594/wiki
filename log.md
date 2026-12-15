@@ -4,6 +4,12 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-14] add | 智能体中心与能力中心的跨端选型
+
+- 新增 [架构对照](comparisons/agent-centric-vs-capability-centric-architecture.md)，用合成试算案例区分外部客户端的自主分析、应用托管的会话和独立计算规则；从架构任务入口、主题目录和 Harness 薄宿主小节接入。
+- 工具可见性、会话元数据、单写进程和提交去重仅依据 Pi Durable 1.10.0 的公开文档与源码；选型建议是设计推论，不代表端到端验证。
+- 验证：来源和关系反查均指向新增对照页；108 项维护测试通过，健康检查与公开边界检查均无问题。
+
 ## [2026-12-11] fix | 对齐治理规范、健康检查与维护脚本契约
 
 - **健康检查与 YAML 1.2 受控子集校验**：`_meta/scripts/wiki_health_check.py` 新增正式页 YAML 1.2 受控子集语法校验（P1 `invalid_frontmatter_yaml`）与标量外层引号剥离（同步避免外层引号写入 `_meta/catalog.json`）；补齐正式页小写连字符文件名（P1 `invalid_formal_filename`）、非空 `title`、`created` / `updated` 日期格式（P1 `malformed_created` / `malformed_updated`）、`type` 与所在目录一一对应（P1 `formal_type_directory_mismatch`）、`entities/` 本地来源路径校验、`_meta/topic-index.md` 的 `Indexed pages` 计数核对（P1 `topic_index_count_mismatch`），以及排除 `log.md` 历史提及并覆盖 `raw/assets/` 全量原始文件的活跃引用校验（P1 `unreferenced_raw_source`）；新增正式页至少 2 个出向双链（P2 `insufficient_wikilinks`）、正文正式页双链反引号包裹（P2 `backticked_formal_wikilink`）与 `## Related` 到 `## Relations` 同步校验（P2 `related_missing_from_relations`）。
