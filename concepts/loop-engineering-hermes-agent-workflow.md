@@ -1,14 +1,14 @@
 ---
 title: Loop Engineering for AI Agent Workflows
 created: 2026-06-10
-updated: 2026-12-03
+updated: 2026-12-24
 type: concept
 tags: [agent, ai-coding, workflow, automation, subagent, orchestration, closeout]
 sources:
   - raw/articles/builderio-agentic-software-factory-one-bug-2026-09-29.md
   - raw/articles/addyosmani-loop-engineering-2026-06-08.md
   - raw/articles/towardsdatascience-rag-workflow-loop-dispatcher-2026-08-14.md
-  - raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md
+  - https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/
   - docs:https://www.langchain.com/blog/the-art-of-loop-engineering
   - https://www.semanticscholar.org/paper/A-model-for-types-and-levels-of-human-interaction-Parasuraman-Sheridan/14ae6f2231e09e226b99002aa04b5c70f3c59f2b
   - https://people.orie.cornell.edu/pfrazier/pub/frazier_dp_weor.pdf
@@ -39,7 +39,7 @@ AI Agent 中的 agent loop 应被设计为可审计闭环：自动或半自动�
 
 ## Task-level efficiency evidence
 
-GitHub Copilot 的工程案例 [[github-copilot-cost-efficient-coding-2026-09-02]] 补充了一条可复用但需本地验证的规则：优化完整任务交付，而不是孤立的单次工具调用。压缩某次输出如果导致 Agent 回读原文、重跑命令、增加轮次或携带更多历史上下文，局部 Token 节省可能转化为更高的总成本。
+[GitHub Copilot 的工程案例](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/) 补充了一条可复用但需本地验证的规则：优化完整任务交付，而不是孤立的单次工具调用。压缩某次输出如果导致 Agent 回读原文、重跑命令、增加轮次或携带更多历史上下文，局部 Token 节省可能转化为更高的总成本。
 
 可复用的最小控制集：
 - 源代码、`git diff`、`git show` 和任意脚本结果默认保持原样；搜索结果可无损重排但不得丢匹配项；只对可预测的安装、构建、测试和进度噪声做选择性压缩。

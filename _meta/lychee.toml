@@ -1,6 +1,6 @@
 # External link liveness for the wiki's own provenance claims.
 #
-# Check links in formal pages plus raw Markdown frontmatter source_url values.
+# Check links in formal pages plus raw provenance URLs extracted by wiki_raw_source_urls.py.
 # Do not scan raw bodies: incidental links in captured third-party prose would
 # bury failures of the actual source URLs.
 #

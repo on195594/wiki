@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from wiki_retrieval_benchmark import STRATEGIES, citation_consistency, main, passages, prepare, ratio, validate_answers
+from wiki_retrieval_benchmark import STRATEGIES, citation_consistency, main, pack_evidence, passages, prepare, ratio, validate_answers
 
 
 class RetrievalBenchmarkTests(unittest.TestCase):
@@ -35,6 +35,36 @@ class RetrievalBenchmarkTests(unittest.TestCase):
             self.assertEqual(set(expanded["candidates"]), {f"concepts/{name}.md" for name in nodes if name != "unrelated"})
             # Preserve the documented hybrid protocol; this is not a graph-only ablation.
             self.assertEqual(expanded["candidates"][0], "concepts/dependency.md")
+
+    def test_paragraphs_keep_source_ranges_and_fences(self) -> None:
+        text = "---\nsources: []\n---\n# Title\n\nFirst\n\n## Second\n\nNext\n\n```\n\n## Code\n```\n"
+        chunks = passages("a.md", text, paragraphs=True)
+        self.assertEqual([c["id"] for c in chunks], ["a.md:L4-L6", "a.md:L8-L10", "a.md:L12-L15"])
+        self.assertEqual(chunks[1]["text"], "## Second\n\nNext")
+        self.assertEqual(chunks[2]["text"], "```\n\n## Code\n```")
+
+    def test_diversity_prioritizes_first_fitting_path(self) -> None:
+        ranked = [{"path": key, "id": str(i), "text": "证据"} for i, key in enumerate("aab")]
+        budget = 2 * len(json.dumps(ranked[0], ensure_ascii=False).encode())
+        self.assertEqual(pack_evidence(ranked, budget, diverse=False), (ranked[:2], budget))
+        self.assertEqual(pack_evidence(ranked, budget, diverse=True), (ranked[::2], budget))
+        self.assertEqual(pack_evidence(ranked, 2 * budget, diverse=True)[0], [ranked[i] for i in (0, 2, 1)])
+
+    def test_packed_formal_recall_excludes_oversized_candidate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "concepts").mkdir()
+            for name, body in (("one", "word " * 100), ("two", "word")):
+                (root / f"concepts/{name}.md").write_text(f"---\ntitle: word\nsources: []\n---\n{body}\n")
+            case = {"id": "one", "question": "word", "gold_pages": ["concepts/one.md"], "gold_raw": []}
+            for mode in ("windows", "paragraphs", "diverse"):
+                packet = prepare(root, [case], "catalog", budget=150, packing=mode)
+                row = packet["cases"][0]
+                self.assertEqual(row["formal_retrieval"]["recall"], 1.0)
+                self.assertEqual(row["formal_evidence_retrieval"]["recall"], 0.0)
+                self.assertEqual([e["path"] for e in row["evidence"]], ["concepts/two.md"])
+                self.assertIsNone(row["raw_retrieval"]["recall"])
+                self.assertLessEqual(row["evidence_bytes"], 150)
 
     def test_case_order_does_not_change_evidence_or_run_source_union(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

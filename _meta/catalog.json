@@ -260,7 +260,7 @@
       "volatility": "medium",
       "review_by": "2027-03-30",
       "verified_at": "2026-11-30",
-      "updated": "2026-12-11",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -639,7 +639,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-02",
+      "updated": "2026-12-24",
       "relations": {
         "supersedes": [
           "hermes-agent-experience-consolidation-capability-assessment"
@@ -687,7 +687,7 @@
       "volatility": "medium",
       "review_by": "2027-02-14",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-15",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -995,7 +995,7 @@
       "volatility": "medium",
       "review_by": "2027-02-14",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -1713,7 +1713,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-07",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "llm-context-engineering-layer",
@@ -2608,7 +2608,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "system-governance-operating-model"
@@ -2652,7 +2652,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-15",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -2741,7 +2741,7 @@
       "volatility": "medium",
       "review_by": "2027-02-07",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer"
@@ -2781,7 +2781,7 @@
       "volatility": "medium",
       "review_by": "2027-02-07",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-context-engineering-design-priorities",
@@ -2821,7 +2821,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "related": [
           "hermes-knowledge-freshness-and-claim-evidence",
@@ -2858,7 +2858,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2896,7 +2896,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture",
@@ -3095,7 +3095,7 @@
       "volatility": "low",
       "review_by": "2027-10-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -3222,7 +3222,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-11",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -3298,7 +3298,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-wiki-page-writing-standards"
@@ -3338,7 +3338,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-11",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -3717,7 +3717,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "agent-self-validation-loops",
@@ -4078,7 +4078,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-03",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -4605,7 +4605,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-11",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -5521,7 +5521,7 @@
       "path": "queries/wiki-cross-source-evidence-navigation-benchmark.md",
       "type": "query",
       "title": "Wiki 跨源证据导航离线评测方案与拓扑基线",
-      "description": "保存 Q1–Q8 与 H1–H4 开发集检索基线、Q5/Q8 公开证据包、受控双入边度阻尼消融及基于底层工具事件的 Top-4/Top-6 渐进读取评测规程（端到端问答仍为 NOT_RUN）。",
+      "description": "比较候选召回和实际证据覆盖，保留 Q1–Q8 与 H1–H4 基线、五道新题、Q5/Q8 历史包、双入边消融及 Top-4/Top-6 渐进读取规程（端到端问答仍为 NOT_RUN）。",
       "status": "stable",
       "tags": [
         "agent",
@@ -5541,7 +5541,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-06",
-      "updated": "2026-12-02",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "hermes-knowledge-freshness-and-claim-evidence",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit unique HTTP(S) source URLs from raw Markdown frontmatter, not bodies."""
+"""Emit HTTP(S) provenance URLs without crawling captured prose."""
 
 from __future__ import annotations
 
@@ -8,8 +8,24 @@ import re
 import sys
 from pathlib import Path
 
-from wiki_health_check import extract_frontmatter, is_live_file
+from wiki_health_check import is_live_file
+from wiki_markdown import FRONTMATTER, extract_frontmatter, frontmatter_value, parse_sources, source_key
 from wiki_root import resolve_root
+
+
+def provenance_urls(text: str) -> list[str]:
+    fm = extract_frontmatter(text) or ""
+    primary = frontmatter_value(fm, "source_url")
+    if primary is not None:
+        candidates = [primary]
+    elif frontmatter_value(fm, "sources") is not None:
+        candidates = parse_sources(fm)
+    else:
+        # Two legacy shapes: a first-line field or the opening Provenance section.
+        header = FRONTMATTER.sub("", text, count=1).lstrip()
+        match = re.match(r"(?:# [^\n]+\n\s*## Provenance\n\s*- )?Source URL:[ \t]*(\S+)[ \t]*(?:\n|$)", header)
+        candidates = [match[1]] if match else []
+    return [url for item in candidates if re.fullmatch(r"https?://[^\s<>]+", url := source_key(item), re.I)]
 
 
 def source_urls(root: Path) -> list[str]:
@@ -22,16 +38,7 @@ def source_urls(root: Path) -> list[str]:
     for path in raw_dir.rglob("*.md"):
         if not is_live_file(root, path):
             continue
-        frontmatter = extract_frontmatter(path.read_text(encoding="utf-8"))
-        if frontmatter is None:
-            continue
-        source = re.search(r"^source_url:[ \t]*(\S[^\r\n]*)$", frontmatter, flags=re.M)
-        if source:
-            url = source[1].strip()
-            if len(url) >= 2 and url[0] in "\"'" and url[0] == url[-1]:
-                url = url[1:-1]
-            if re.fullmatch(r"https?://[^\s<>]+", url, flags=re.I):
-                urls.add(url)
+        urls.update(provenance_urls(path.read_text(encoding="utf-8")))
     return sorted(urls)
 
 

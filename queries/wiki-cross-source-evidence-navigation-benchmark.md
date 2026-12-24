@@ -1,15 +1,15 @@
 ---
 title: Wiki 跨源证据导航离线评测方案与拓扑基线
 created: 2026-11-02
-updated: 2026-12-02
+updated: 2026-12-24
 type: query
 tags: [agent, knowledge-base, evaluation, verification, architecture, workflow]
-sources: [repository:_meta/catalog.json, repository:_meta/retrieval-benchmark.json, repository:_meta/retrieval-benchmark-q5-q8.json, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/production-agent-evaluation-baselines.md, concepts/production-ai-agent-evaluation-framework.md, concepts/hermes-retrieval-priority-and-answer-path.md, concepts/agentic-graphrag-pattern-selection.md, concepts/agent-research-evidence-gate.md, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-harness-search-regularization.md, operations/agent-shared-wiki-index.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, raw/articles/langchain-model-router-in-harness-2026-10-01.md, raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://github.com/open-telemetry/semantic-conventions-genai, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2608.06790v1, https://arxiv.org/html/2611.28341v1, https://arxiv.org/abs/2610.34817, https://pubmed.ncbi.nlm.nih.gov/3450848/, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf, concepts/mcp-stateless-architecture-and-authorization-boundaries.md, concepts/agent-skill-provider-governance-boundary.md, concepts/agent-security-architecture-and-prompt-injection-defense.md, comparisons/agent-tool-and-interoperability-paradigms.md, concepts/hermes-agent-workflow-layering-and-adoption-order.md, concepts/google-sre-gemini-cli-incident-response.md, comparisons/hermes-vs-google-sre-agentic-incident-response.md, concepts/agent-autonomy-ladder-for-hermes-workflows.md, concepts/hermes-lifeos-layer-boundary-contract.md, concepts/hermes-lifeos-executable-architecture.md, concepts/companyos-to-lifeos-filesystem-philosophy.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, concepts/company-analysis/free-cash-flow-and-valuation-basis.md, concepts/company-analysis/earnings-quality-and-cash-conversion.md, concepts/investment-risk-control-framework.md, queries/pre-trade-risk-checklist.md, concepts/ordinary-investor-investment-system.md, concepts/agent-production-harness-and-cloud-runtime-boundaries.md, raw/articles/microsoft-devblogs-agent-skills-python-provider-2026-05-24.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, raw/articles/google-sre-gemini-cli-outages-2026-01-22.md, raw/articles/towardsdatascience-tool-calling-agent-debugging-2026-08-06.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/yibie-companyos-lifeos-filesystem-philosophy-2026-02-12.md, raw/articles/reverse-linear-sync-engine-2026-09-06.md, raw/articles/dtdt666-ordinary-investor-how-to-invest-2026-03-10.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb, docs:https://arxiv.org/abs/2609.24972v2, https://arxiv.org/abs/2507.02825]
+sources: [repository:_meta/catalog.json, repository:_meta/retrieval-benchmark.json, repository:_meta/retrieval-benchmark-q5-q8.json, repository:_meta/retrieval-packing-cases.json, repository:_meta/scripts/wiki_retrieval_benchmark.py, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/production-agent-evaluation-baselines.md, concepts/production-ai-agent-evaluation-framework.md, concepts/hermes-retrieval-priority-and-answer-path.md, concepts/agentic-graphrag-pattern-selection.md, concepts/agent-research-evidence-gate.md, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-harness-search-regularization.md, operations/agent-shared-wiki-index.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, raw/articles/nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026.md, https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/, raw/articles/langchain-model-router-in-harness-2026-10-01.md, raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, raw/articles/motherduck-jev-for-analytics-2026-09-29.md, raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, raw/articles/towardsdatascience-hybrid-ai-deterministic-analytics-2026-05-22.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://github.com/open-telemetry/semantic-conventions-genai, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2608.06790v1, https://arxiv.org/html/2611.28341v1, https://arxiv.org/abs/2610.34817, https://pubmed.ncbi.nlm.nih.gov/3450848/, https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/, https://biomedical-sciences.ed.ac.uk/sites/default/files/2024-08/Hurlbert%20article%201984.pdf, concepts/mcp-stateless-architecture-and-authorization-boundaries.md, concepts/agent-skill-provider-governance-boundary.md, concepts/agent-security-architecture-and-prompt-injection-defense.md, comparisons/agent-tool-and-interoperability-paradigms.md, concepts/hermes-agent-workflow-layering-and-adoption-order.md, concepts/google-sre-gemini-cli-incident-response.md, comparisons/hermes-vs-google-sre-agentic-incident-response.md, concepts/agent-autonomy-ladder-for-hermes-workflows.md, concepts/hermes-lifeos-layer-boundary-contract.md, concepts/hermes-lifeos-executable-architecture.md, concepts/companyos-to-lifeos-filesystem-philosophy.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, concepts/company-analysis/free-cash-flow-and-valuation-basis.md, concepts/company-analysis/earnings-quality-and-cash-conversion.md, concepts/investment-risk-control-framework.md, queries/pre-trade-risk-checklist.md, concepts/ordinary-investor-investment-system.md, concepts/agent-production-harness-and-cloud-runtime-boundaries.md, raw/articles/microsoft-devblogs-agent-skills-python-provider-2026-05-24.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, raw/articles/google-sre-gemini-cli-outages-2026-01-22.md, raw/articles/towardsdatascience-tool-calling-agent-debugging-2026-08-06.md, raw/articles/machinelearningmastery-agent-regression-tests-2026-08-17.md, raw/articles/yibie-companyos-lifeos-filesystem-philosophy-2026-02-12.md, raw/articles/reverse-linear-sync-engine-2026-09-06.md, raw/articles/dtdt666-ordinary-investor-how-to-invest-2026-03-10.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb, docs:https://arxiv.org/abs/2609.24972v2, https://arxiv.org/abs/2507.02825]
 status: stable
 volatility: medium
 verified_at: 2026-11-06
 review_by: 2027-03-02
-description: 保存 Q1–Q8 与 H1–H4 开发集检索基线、Q5/Q8 公开证据包、受控双入边度阻尼消融及基于底层工具事件的 Top-4/Top-6 渐进读取评测规程（端到端问答仍为 NOT_RUN）。
+description: 比较候选召回和实际证据覆盖，保留 Q1–Q8 与 H1–H4 基线、五道新题、Q5/Q8 历史包、双入边消融及 Top-4/Top-6 渐进读取规程（端到端问答仍为 NOT_RUN）。
 aliases: [cross-source-evidence-benchmark, evidence-navigation-benchmark, wiki-evidence-navigation-eval, 跨源证据导航评测基线, 双入口拓扑可达与度阻尼消融]
 ---
 
@@ -21,6 +21,8 @@ aliases: [cross-source-evidence-benchmark, evidence-navigation-benchmark, wiki-e
 
 1. **静态图拓扑可达性（按 `_meta/catalog.json` 实测）**：从双种子入口沿 `## Relations` 一跳双向展开后，完整可达正式页集合与 `raw/` 原始证据集合的重合度（Jaccard）及候选黄金集召回率，用于检测断链、孤岛与候选膨胀。
 2. **固定证据包引用一致性（2026-11-06 受控运行）**：第 5 节记录三策略固定证据包重复作答（8 题 × 3 策略 × 2 次，参考 [[langchain-agent-memory-openwiki-graphs-2026-10-28]] 与 [[langchain-self-correcting-memory-openwiki-2026-08-26]]）；完整多跳 Agent 自由检索端到端评测仍为 **NOT_RUN**（执行规程与底层工具事件门禁见第 7 节）。
+
+判断检索丢失发生在哪一步时，先看第 5 节的[证据选择对照](#证据选择对照)。正式页进入候选、片段进入证据包和片段支持回答需要分别核对。
 
 章节路由：`1. 评测口径与证据边界` · `2. 8 组双入口候选问题（Q1–Q8）` · `3. 静态图谱一跳双向可达性基线（2026-11-26 实测）` · `4. 黄金断言与章节级证据映射表（Q1–Q8 Claim-to-Section Grounding Map）` · `5. 固定证据包真实问答基线（2026-11-06）` · `6. Q5/Q8 有界核验、评分纠正与补证路径（2026-11-09）` · `7. 自由检索端到端评测执行规程（NOT_RUN）` · `Relations`
 
@@ -195,6 +197,29 @@ PY
 - **暂不改默认策略**：关系组提升了候选正式页召回，但未改善黄金 raw 召回且固定包引用 Jaccard 低于关键词组。
 - **典型召回与入包缺口**：catalog 在 Q1/Q2 混入投资页、Q4 漏 Python 清单页；关键词 Q5 黄金正式页 `0` 命中但包内他页仍支撑有限回答；Q3/Q4/Q6 证实候选页命中不等于必要 12 行段落入包，后续优化须用独立留出题防过拟合。
 
+### 证据选择对照
+
+本节记录的是 2026-12-24 [移除三份全文快照](../log.md#2026-12-24-fix--三篇第三方全文改引发布页)之前的语料。三个来源现在通过发布页核对，离线检索不再读取这些全文。复算时应单独记录新的输入指纹。
+
+2026-12-24 的离线比较保留默认 12 行窗口。改按自然段切分并先选不同路径后，旧题的正式页覆盖提高，但在五道新题上，目录检索与关系检索各少带入一份参考原始材料。需要原文支持的任务仍须检查具体片段。
+
+对每种检索策略，固定候选顺序、最多 4 页、每页至多 2 段、原始材料合计至多 3 段及 9,000 字节预算。`windows` 为原有基线，`paragraphs` 按空行与标题分段，保留标题与首段、完整围栏代码块。`diverse` 在同一批自然段中先取各路径首个能放下的片段，再按原顺序补取同一路径的其他片段。超出预算的片段整段跳过。
+
+下表按题累计去重后的路径命中次数。候选列只计正式页，三个片段选择列均按“实际入包正式页 / 实际入包 raw”排列。Q1–Q8 的参考总数为 37 / 23，[五道新题](../_meta/retrieval-packing-cases.json)为 10 / 7，其中 P2 没有指定 raw。各行记录本次运行 `input_sha256` 前 12 位，三种选择方式的来源并集和候选顺序逐题核对一致。
+
+| 题集 | 检索策略 | 候选命中 | windows | paragraphs | diverse | 来源指纹前缀 |
+|---|---|---:|---:|---:|---:|---|
+| Q1–Q8 | keyword | 19 | 16 / 1 | 19 / 2 | 19 / 3 | `e6dcb4899d12` |
+| Q1–Q8 | catalog | 20 | 16 / 3 | 18 / 5 | 19 / 5 | `6c65cb326787` |
+| Q1–Q8 | relations | 19 | 13 / 3 | 16 / 4 | 16 / 4 | `c81859e20277` |
+| P1–P5 | keyword | 7 | 6 / 1 | 6 / 2 | 6 / 2 | `57c6c4589864` |
+| P1–P5 | catalog | 8 | 7 / 2 | 7 / 2 | 8 / 1 | `285e6316bbca` |
+| P1–P5 | relations | 7 | 6 / 2 | 7 / 1 | 7 / 1 | `27fbe737cb2f` |
+
+例如 Q5 的 catalog 候选命中 4 页，三种方式分别送入其中 1、2、3 页。新题 P3 的 catalog 在优先不同路径后多带入一篇正式页，却丢失了自然段模式下命中的 raw。应分别观察各题和证据类型。
+
+新题在首次运行前固定，未经过独立人工裁定。此后只作回归测试。复算使用 `PYTHONHASHSEED=0`、Python 3.13 和[操作指南中的三种模式](../_meta/wiki-health-check-runbook.md#bounded-retrieval-benchmark)。本次只验证路径、行号和字节预算，未调用模型或重评历史回答。正式语料变化后应记录新运行的指纹。
+
 ### 下一阶段纯净消融协议：同评分函数下的度阻尼类型化展开（`relations_damped`，NOT_RUN）
 
 首轮 Q5 `relations` 的前 4 个候选命中黄金页 `0/5`。实际种子是 catalog 前二的自治等级页与统计功效页，不是第 3 节手选编排页；仅凭最终候选不能区分黄金页未入池还是被重排挤出。参照 [[hermes-retrieval-priority-and-answer-path]] 与 [[agentic-graphrag-pattern-selection]] 中 [HippoRAG 2（ICML 2025, arXiv:2502.14802v2）](https://arxiv.org/html/2502.14802v2)、[MemGraphRAG（KDD 2026, arXiv:2606.00610v1）](https://arxiv.org/html/2606.00610v1) 的枢纽抑制机制，后续消融在固定预算（4 页 / `9,000` 字节）与**同一正文词项稀有度函数** $S_{\text{lex}}(q, v)$ 下对照四分支（记录截断前黄金页排名以区分未入池与被挤出）：
@@ -236,7 +261,7 @@ Q5 keyword 虽黄金页命中 `0/5`，包内 `production-ai-agent-evaluation-fra
 ### Q5：纠正覆盖满分，补齐证据门与资源路由定位
 
 - **历史覆盖分纠正**：keyword 的 `first`、`repeat` 两个 Q5 回答因缺任务上下文资源路由与研究证据门裁决，覆盖分均由 **2 纠为 1**（支持性仍为 2，记入附件 `review.coverage_corrections`，Tool Gate 执行授权不等于研究证据门）。
-- **可接受替代源与推论边界**：`claim_checks` 补记 [[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]]（协作条件）与 [[machinelearningmastery-multi-agent-research-assistant-2026-05-21]]（证据门直接源，不改历史分母）；[[agent-research-evidence-gate]]“补证复判仍不足则停”属本地加固推论，[[langchain-model-router-in-harness-2026-10-01]] 的 `64%` 仅为会话 LLM 中位成本降幅（合并率无显著差异不证明质量等价）。
+- **可接受替代源与推论边界**。事后核对协作条件时可参见 [[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]]。研究证据门回查 [Awan 的 Python 研究助手教程](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/)。教程在第二次评判仍弱时补取资料后直接写报告，[[agent-research-evidence-gate]] 提出的补证复判和停止规则属于本库推论。两项补证均不改变历史分母。[[langchain-model-router-in-harness-2026-10-01]] 的 `64%` 仅为会话 LLM 中位成本降幅，合并率无显著差异不能证明质量等价。
 
 ### Q8：已有证据漏用与概率性标签仍须分开核对
 

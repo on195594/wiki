@@ -1,7 +1,7 @@
 ---
 title: Agent Experience Consolidation Loops
 created: 2026-05-11
-updated: 2026-12-02
+updated: 2026-12-24
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, closeout]
 sources:
@@ -10,7 +10,7 @@ sources:
   - raw/articles/xudong-han-self-evolving-agent-alloomi-2026-08-13.md
   - raw/articles/claude-warp-self-improving-agent-skills-2026-08-26.md
   - raw/papers/arxiv-2608-27454-wikiskill.md
-  - raw/articles/anthropic-components-of-agent-memory-2026-11-07.md
+  - https://www.anthropic.com/research/components-of-agent-memory
   - docs:https://arxiv.org/abs/2504.13171
   - https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf
   - https://pubmed.ncbi.nlm.nih.gov/7624455/
@@ -54,7 +54,11 @@ Agent experience consolidation loop 是让 Agent 从历史任务、失败、成�
 
 ## Online capture and offline consolidation
 
-[[anthropic-components-of-agent-memory-2026-11-07]] 明确了跨会话知识（广义 memory，不含权重更新）的时间分工：在线执行时轻量捕获显著观察；离线 dreaming 再回看原始记录以纠偏、重组知识表示或调整后续注入。其理论与计算映射包括三层：
+Anthropic 工程团队在 [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)（2026-11-06）中讨论了智能体怎样跨会话复用经验。智能体在执行时记下重要观察，离线整理时对照原始交互轨迹（transcript）纠错，再按任务需要把经验组织成笔记或可追溯的知识页，选择下次要加载的内容。这里的记忆不涉及更新模型权重。
+
+在合同比对案例中，多名智能体编辑同一张表时覆盖了彼此的记录。改为每份合同由一名写入者负责，并保留条款原句后，简报包含了更多可核对的事实。这次调整同时改变了分工和摘录方式，无法单独估计每项改动的贡献。
+
+以下三个视角有助于理解在线记录和离线整理的分工。
 
 - **互补学习系统（CLS）**：McClelland、McNaughton & O'Reilly（1995，[论文 PDF](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf)，[PubMed 7624455](https://pubmed.ncbi.nlm.nih.gov/7624455/)）指出海马体以快速稀疏正交表征完成单次情景编码防覆盖，新皮层通过慢速交错回放提取跨样本语义与程序规律；单次轨迹大步长直写共享层会触发灾难性干扰（见 [[agent-knowledge-evolution-and-meta-skills]]）。
 - **离线睡眠计算（Sleep-time Compute）**：Lin、Snell 等（2025，[arXiv:2504.13171](https://arxiv.org/abs/2504.13171)）在交互间隙预整理上下文，于 Stateful GSM-Symbolic / AIME 上将同准确率测试期推理算力削减约 `5×`，在 Multi-Query GSM-Symbolic（单上下文 10 查询、测试期单价按睡眠期 10 倍计）下将题均成本降低 `2.5×`（至约 `40%`），收益取决于**未来查询可预测性**（测试期节省不等于含离线预计算的总成本同幅下降）。
@@ -62,7 +66,7 @@ Agent experience consolidation loop 是让 Agent 从历史任务、失败、成�
 
 ### Hypothesis testing and rule verification across model generations (CL-Bench 1.0)
 
-[[anthropic-components-of-agent-memory-2026-11-07]]（Figure 3 & 5）在 CL-Bench 1.0 数据库长程问答（30 道连续独立会话题，共享持久记忆目录）中对比了无状态基线与启用记忆目录的均值奖励：
+[同文图 3 和图 5](https://www.anthropic.com/research/components-of-agent-memory)在 CL-Bench 1.0 数据库长程问答（30 道连续独立会话题，共享持久记忆目录）中对比了无状态基线与启用记忆目录的均值奖励：
 - **仅存未验证猜测（`Sonnet 4.6`：`0.330` $\to$ `0.364`）**：模型答错后散落未检验猜想且主动读记忆不足半数回合；显式提示“先读记忆并验证假设”后升至 `0.641`（`+76%`）。
 - **确认标记与状态区分（`Sonnet 5`：`0.306` $\to$ `0.610`；`Opus 4.7`：`0.383` $\to$ `0.700`）**：`Sonnet 5` 约 `9/10` 回合主动读记忆并按判分器确认纠错；`Opus 4.7` 聚合成单一参考文档并区分 `checked` 与 `unconfirmed`。
 - **规则+证据+陷阱闭环与刚性禁令反噬（`Opus 5`：`0.564` $\to$ `0.828`；`Sonnet 5.5`：`0.644` $\to$ `0.833`；`Opus 5.5`：`0.655` $\to$ `0.838`）**：高分条目同时记录可复用规则、如何确认规则成立的依据、历史答案与陷阱警告；人为强制“只准记失败（`record only failures`）”反而使 `Opus 5` / `Opus 4.7` / `Sonnet 4.6` 增益变化 `-0.234` / `-0.150` / `-0.020`。

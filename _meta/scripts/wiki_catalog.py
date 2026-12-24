@@ -3,65 +3,21 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
 
-from wiki_health_check import (
-    ALLOWED_RELATION_KEYS,
-    extract_frontmatter,
-    frontmatter_value,
-    is_formal_page,
-    is_live_file,
-    parse_inline_list,
-    rel,
-    strip_code,
-)
+from wiki_alias_audit import parse_aliases
+from wiki_health_check import is_formal_page, is_live_file, rel
+from wiki_markdown import checked_frontmatter, extract_relations, frontmatter_value, parse_inline_list
 from wiki_root import resolve_root
 
 DEFAULT_CATALOG_PATH = "_meta/catalog.json"
 
 
-def extract_relations(text: str) -> dict[str, list[str]]:
-    clean_body = strip_code(text)
-    match = re.search(r"^##\s+Relations\s*$", clean_body, flags=re.M)
-    if not match:
-        return {}
-    section = clean_body[match.end() :]
-    next_heading = re.search(r"^##\s+", section, flags=re.M)
-    if next_heading:
-        section = section[: next_heading.start()]
-
-    relations: dict[str, list[str]] = {}
-    for line in section.splitlines():
-        line = line.strip()
-        if not line.startswith("- "):
-            continue
-        line_content = line[2:].strip()
-        if ":" not in line_content:
-            continue
-        k, v = line_content.split(":", 1)
-        k = k.strip()
-        v = v.strip()
-        if k in ALLOWED_RELATION_KEYS:
-            if v == "[]":
-                relations.setdefault(k, [])
-            else:
-                links = [l.strip() for l in re.findall(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]", v)]
-                existing = relations.setdefault(k, [])
-                for link in links:
-                    if link not in existing:
-                        existing.append(link)
-    return relations
-
-
 def build_catalog(root: Path) -> dict[str, Any]:
     if not root.is_dir():
         raise FileNotFoundError(f"wiki root is not a directory: {root}")
-    # Deferred: wiki_alias_audit imports extract_relations from this module.
-    from wiki_alias_audit import parse_page_alias_record
-
     formal_files: list[Path] = []
     for path in sorted(root.rglob("*.md")):
         if is_live_file(root, path) and is_formal_page(root, path):
@@ -70,12 +26,14 @@ def build_catalog(root: Path) -> dict[str, Any]:
     pages: list[dict[str, Any]] = []
     for path in formal_files:
         text = path.read_text(encoding="utf-8")
-        fm = extract_frontmatter(text) or ""
         p_rel = rel(root, path)
+        fm = checked_frontmatter(text, p_rel)
 
         tags_val = frontmatter_value(fm, "tags") or ""
         # Same quote-aware parser as the alias audit, so `"Foo, Inc."` stays one alias.
-        alias_tokens = parse_page_alias_record(p_rel, text).aliases
+        alias_tokens, error = parse_aliases(fm)
+        if error:
+            raise ValueError(f"{p_rel}: {error}")
 
         page_data: dict[str, Any] = {
             "path": p_rel,
@@ -89,7 +47,7 @@ def build_catalog(root: Path) -> dict[str, Any]:
             "review_by": frontmatter_value(fm, "review_by"),
             "verified_at": frontmatter_value(fm, "verified_at"),
             "updated": frontmatter_value(fm, "updated") or "",
-            "relations": extract_relations(text),
+            "relations": extract_relations(text, p_rel),
         }
         pages.append(page_data)
 

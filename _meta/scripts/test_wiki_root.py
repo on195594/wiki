@@ -32,9 +32,20 @@ class WikiRootResolutionTests(unittest.TestCase):
             self.assertEqual(resolve_root(None, environ=env, script_file=self.script), self.env_root)
             self.assertEqual(resolve_root(None, environ={}, script_file=self.script), self.repo)
 
+    def test_raw_legacy_provenance_only(self) -> None:
+        from wiki_raw_source_urls import provenance_urls
+
+        url = "https://example.org/article"
+        for text in (f"---\nsources: [docs:{url}]\n---\n", f"Source URL: {url}\n",
+                     f"---\ntitle: Source\n---  \nSource URL: {url}\n",
+                     f"---\ntitle: Source\n---\n\n# Source\n\n## Provenance\n\n- Source URL: {url}\n"):
+            self.assertEqual(provenance_urls(text + "https://example.org/incidental"), [url])
+        self.assertEqual(provenance_urls("# Article\n\nText\nSource URL: https://example.org/body"), [])
+        self.assertEqual(provenance_urls(f"---\nsource_url: file:///bad\nsources: [{url}]\n---\n"), [])
+
     def test_link_check_uses_same_priority(self) -> None:
         script = self.script.with_name("wiki_link_check.sh")
-        for name in (script.name, "wiki_raw_source_urls.py", "wiki_health_check.py", "wiki_root.py"):
+        for name in (script.name, "wiki_raw_source_urls.py", "wiki_health_check.py", "wiki_markdown.py", "wiki_raw_hashes.py", "wiki_root.py"):
             shutil.copy2(Path(__file__).with_name(name), script.with_name(name))
         (self.repo / "raw").mkdir()
         (self.repo / "raw" / "source.md").write_text(

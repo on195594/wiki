@@ -11,12 +11,13 @@ import sys
 from pathlib import Path
 
 from wiki_catalog import build_catalog
-from wiki_health_check import WikilinkResolver, extract_frontmatter, strip_code
-from wiki_reverse_lookup import sources
+from wiki_health_check import WikilinkResolver
+from wiki_markdown import extract_frontmatter, parse_sources, strip_code
 from wiki_root import resolve_root
 
 BENCHMARK_PAGE = "queries/wiki-cross-source-evidence-navigation-benchmark.md"
 STRATEGIES = ("keyword", "catalog", "relations")
+PACKING = ("windows", "paragraphs", "diverse")
 
 
 def terms(text: str) -> set[str]:
@@ -31,17 +32,44 @@ def score(query: set[str], text: str, weights: dict[str, float]) -> float:
     return sum(weights.get(t, 1.0) for t in query & terms(text))
 
 
-def passages(path: str, text: str) -> list[dict]:
+def paragraph_spans(lines: list[str], start: int):
+    """Keep a heading with its first paragraph and preserve complete fenced blocks."""
+    fence = ""
+    has_body = False
+    for i in range(start, len(lines)):
+        line = lines[i]
+        if fence:
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*", line):
+                fence = ""
+            continue
+        heading = re.match(r"^ {0,3}#{1,6}\s", line)
+        if has_body and (not line.strip() or heading):
+            yield start, i
+            start, has_body = i, False
+        if not line.strip():
+            if start == i:
+                start += 1
+        elif not heading:
+            has_body = True
+            if opening := re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+                fence = opening[1]
+    if has_body:
+        yield start, len(lines)
+
+
+def passages(path: str, text: str, *, paragraphs: bool = False) -> list[dict]:
     """Stable line spans within an input hash, with enough local context to cite."""
     lines = text.splitlines()
     start = 0
     if lines and lines[0] == "---":
         start = next((i + 1 for i in range(1, len(lines)) if lines[i] == "---"), 0)
     result = []
-    for i in range(start, len(lines), 12):
-        content = "\n".join(lines[i:i + 12])
+    spans = paragraph_spans(lines, start) if paragraphs else (
+        (i, min(i + 12, len(lines))) for i in range(start, len(lines), 12)
+    )
+    for i, end in spans:
+        content = "\n".join(lines[i:end])
         if content.strip():
-            end = min(i + 12, len(lines))
             result.append({"id": f"{path}:L{i + 1}-L{end}", "path": path, "text": content})
     return result
 
@@ -51,7 +79,27 @@ def ratio(found: set[str], gold: set[str]) -> dict:
             "recall": len(found & gold) / len(gold) if gold else None}
 
 
-def prepare(root: Path, cases: list[dict], strategy: str, limit: int = 4, budget: int = 9000) -> dict:
+def pack_evidence(ranked: list[dict], budget: int, *, diverse: bool) -> tuple[list[dict], int]:
+    """In diverse mode give each distinct path its first fitting span before repeats."""
+    selected, deferred, seen = [], [], set()
+    used = 0
+    for group in (ranked, deferred):
+        for item in group:
+            if diverse and group is ranked and item["path"] in seen:
+                deferred.append(item)
+                continue
+            size = len(json.dumps(item, ensure_ascii=False).encode())
+            if used + size <= budget:
+                selected.append(item)
+                seen.add(item["path"])
+                used += size
+    return selected, used
+
+
+def prepare(root: Path, cases: list[dict], strategy: str, limit: int = 4, budget: int = 9000,
+            *, packing: str = "windows") -> dict:
+    if packing not in PACKING:
+        raise ValueError(f"unknown packing mode: {packing}")
     pages = {p["path"]: p for p in build_catalog(root)["pages"] if p["path"] != BENCHMARK_PAGE}
     texts = {p: (root / p).read_text(encoding="utf-8") for p in pages}
     metadata = {p: " ".join([v["title"], v["description"], *v["aliases"], *v["tags"]]) for p, v in pages.items()}
@@ -95,31 +143,28 @@ def prepare(root: Path, cases: list[dict], strategy: str, limit: int = 4, budget
         evidence = []
         source_paths = set()
         for p in candidates:
-            chunks = passages(p, texts[p])
+            chunks = passages(p, texts[p], paragraphs=packing != "windows")
             evidence.extend(sorted(chunks, key=lambda x: (-score(q, x["text"], weights), x["id"]))[:2])
-            source_paths.update(s for s in sources(extract_frontmatter(texts[p]) or "") if s.startswith("raw/") and (root / s).is_file())
+            source_paths.update(s for s in parse_sources(extract_frontmatter(texts[p]) or "") if s.startswith("raw/") and (root / s).is_file())
         raw_chunks = []
         for p in sorted(source_paths):
             inputs[p] = (root / p).read_text(encoding="utf-8")
-            raw_chunks.extend(passages(p, inputs[p]))
+            raw_chunks.extend(passages(p, inputs[p], paragraphs=packing != "windows"))
         evidence.extend(sorted(raw_chunks, key=lambda x: (-score(q, x["text"], weights), x["id"]))[:3])
         # Same selection and byte budget for all three strategies. No mid-span truncation.
         evidence.sort(key=lambda x: (-score(q, x["text"], weights), x["id"]))
-        selected, used = [], 0
-        for e in evidence:
-            size = len(json.dumps(e, ensure_ascii=False).encode())
-            if used + size <= budget:
-                selected.append(e)
-                used += size
+        selected, used = pack_evidence(evidence, budget, diverse=packing == "diverse")
+        packed = {e["path"] for e in selected}
         results.append({"id": case["id"], "question": case["question"], "candidates": candidates,
                         "evidence": selected, "evidence_bytes": used,
                         "formal_retrieval": ratio(set(candidates), set(case["gold_pages"])),
-                        "raw_retrieval": ratio({e["path"] for e in selected if e["path"].startswith("raw/")}, set(case["gold_raw"]))})
+                        "formal_evidence_retrieval": ratio(packed.intersection(candidates), set(case["gold_pages"])),
+                        "raw_retrieval": ratio({p for p in packed if p.startswith("raw/")}, set(case["gold_raw"]))})
     # Run-level source union, not a per-case/prompt/protocol fingerprint.
     # Only each case's source_paths feeds its raw_chunks; inputs is bookkeeping.
     hashes = {p: hashlib.sha256(t.encode()).hexdigest() for p, t in sorted(inputs.items())}
     fingerprint = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
-    return {"strategy": strategy, "input_sha256": fingerprint, "input_hashes": hashes,
+    return {"strategy": strategy, "packing": packing, "input_sha256": fingerprint, "input_hashes": hashes,
             "page_limit": limit, "evidence_byte_budget": budget, "cases": results}
 
 
@@ -155,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root")
     parser.add_argument("--cases", type=Path, help="Benchmark cases JSON path (defaults to _meta/retrieval-benchmark.json)")
     parser.add_argument("--strategy", choices=STRATEGIES, default="keyword")
+    parser.add_argument("--packing", choices=PACKING, default="windows",
+                        help="12-line baseline, natural paragraphs, or paragraphs with distinct paths first")
     parser.add_argument("--answers", type=Path, help="Validate saved answers against a packet")
     parser.add_argument("--packet", type=Path)
     parser.add_argument("--repeat-answers", type=Path, help="Compare a second isolated answer run")
@@ -174,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
             root = resolve_root(args.root)
             cases_path = args.cases if args.cases is not None else (root / "_meta/retrieval-benchmark.json")
             cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
-            result = prepare(root, cases, args.strategy)
+            result = prepare(root, cases, args.strategy, packing=args.packing)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as exc:

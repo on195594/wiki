@@ -1,10 +1,10 @@
 ---
 title: Progressive Knowledge System Growth
 created: 2026-05-11
-updated: 2026-12-03
+updated: 2026-12-24
 type: concept
 tags: [knowledge-base, workflow, note]
-sources: [raw/articles/makeuseof-obsidian-perfect-vault-one-thing-2026-05-08.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, concepts/software-engineering-laws/software-engineering-laws-architecture.md]
+sources: [raw/articles/makeuseof-obsidian-perfect-vault-one-thing-2026-05-08.md, https://www.anthropic.com/research/components-of-agent-memory, concepts/software-engineering-laws/software-engineering-laws-architecture.md]
 status: stable
 description: 说明个人知识系统应通过渐进生长和真实使用扩展，而不是预先重构成复杂体系。
 volatility: low
@@ -30,7 +30,7 @@ aliases: [progressive-vault-growth, incremental-knowledge-growth, 知识系统�
 
 可用以下系统设计经验与案例理解这一风险；它们不是普遍可靠性定理：
 1. **Gall 定律（Gall's Law）与自底向上生长**：John Gall（1975，*Systemantics*，见 [[software-engineering-laws-architecture]]）以经验法则强调，复杂系统宜从能工作的简单系统逐步演化，而非从零一次性设计全部复杂度；这不是排除所有反例的定理。同样，Niklas Luhmann 的卡片盒（Zettelkasten）方法强调**结构应当作为笔记积累与真实交叉引用摩擦的涌现结果（Bottom-Up Emergence）**，而非在空白阶段预设僵化的顶层分类树。
-2. **容器维护税（Container Maintenance Tax）的实证反例**：[[anthropic-components-of-agent-memory-2026-11-07]] 在 *Pokémon Red* 实验中直观展示了“过早系统化与无差别归档”对智能体的破坏：当 `Sonnet 3.7` 试图记录每一场战斗与每一个路人、建立 `225` 个目录与 `413` 个文件（`977,930` 字符）时，动态变化的游戏状态使细碎记录迅速过期；在第 10,000 步附近，Agent 甚至创建第 4 个“master”目录并在连续 `17` 步内只做新建/删除文件的容器整理，未执行任何实质游戏动作（最终仅获 `1` 枚徽章）。相反，只围绕“屏幕无法直接读取的测试后策略与路线计划”维护 `10` 个高显著性文件（`43,406` 字符）的 `Fable 5` 获得了 `4` 枚徽章。**来源仅比较两个模型各一次运行，并未控制模型能力做记忆策略消融；不能把徽章差异单独归因于文件数量或整理方式。**
+2. **容器维护税（Container Maintenance Tax）的实证反例**：[Anthropic 的记忆研究](https://www.anthropic.com/research/components-of-agent-memory) 在 *Pokémon Red* 实验中直观展示了“过早系统化与无差别归档”对智能体的破坏：当 `Sonnet 3.7` 试图记录每一场战斗与每一个路人、建立 `225` 个目录与 `413` 个文件（`977,930` 字符）时，动态变化的游戏状态使细碎记录迅速过期；在第 10,000 步附近，Agent 甚至创建第 4 个“master”目录并在连续 `17` 步内只做新建/删除文件的容器整理，未执行任何实质游戏动作（最终仅获 `1` 枚徽章）。相反，只围绕“屏幕无法直接读取的测试后策略与路线计划”维护 `10` 个高显著性文件（`43,406` 字符）的 `Fable 5` 获得了 `4` 枚徽章。**来源仅比较两个模型各一次运行，并未控制模型能力做记忆策略消融；不能把徽章差异单独归因于文件数量或整理方式。**
 3. **纯文本可移植性约束（Portability Invariant）**：每引入一个非标准插件语法或专有外置数据库，都会削弱纯 Markdown 文件跨工具、跨 Agent 宿主直接读取与 Git 审计的寿命。
 
 一个知识系统的长期价值来自它能否支持未来判断、检索和行动，而不是来自初始结构是否漂亮。

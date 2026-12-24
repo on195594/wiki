@@ -32,7 +32,7 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
 from wiki_alias_audit import WikiAuditError, iter_markdown_files, resolve_wiki_root
-from wiki_catalog import extract_relations
+from wiki_markdown import checked_frontmatter, extract_relations, frontmatter_value, parse_inline_list
 from wiki_health_check import WikilinkResolver, is_formal_page, volatile_blocks
 
 DeadlineState = Literal["expired", "approaching"]
@@ -162,13 +162,6 @@ class StatusProjectionReport:
     prose_gaps: tuple[ProseGapItem, ...]
 
 
-def _unquote(val: str) -> str:
-    val = val.strip()
-    if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
-        return val[1:-1].strip()
-    return val
-
-
 def _parse_iso_date(raw: str | None, *, context: str) -> date | None:
     if not raw:
         return None
@@ -223,53 +216,7 @@ def strip_code_preserving_lines(markdown: str) -> list[str]:
 
 
 def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
-    lines = markdown.splitlines()
-    fm_end = 0
-    status = ""
-    source_policy: str | None = None
-    volatility: str | None = None
-    verified_at: str | None = None
-    review_by: str | None = None
-    tags: list[str] = []
-
-    if lines and lines[0].strip() == "---":
-        for idx in range(1, len(lines)):
-            if lines[idx].strip() == "---":
-                fm_end = idx
-                break
-        i = 1
-        while i < fm_end:
-            line = lines[i]
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#") or line.startswith((" ", "\t")) or ":" not in line:
-                i += 1
-                continue
-            key, rest = line.split(":", 1)
-            key = key.strip()
-            val = rest.strip()
-            if key == "status":
-                status = _unquote(val)
-            elif key == "source_policy":
-                source_policy = _unquote(val) or None
-            elif key == "volatility":
-                volatility = _unquote(val) or None
-            elif key == "verified_at":
-                verified_at = _unquote(val) or None
-            elif key == "review_by":
-                review_by = _unquote(val) or None
-            elif key == "tags":
-                if val.startswith("[") and val.endswith("]"):
-                    tags = [_unquote(t) for t in val[1:-1].split(",") if _unquote(t)]
-                elif not val:
-                    i += 1
-                    while i < fm_end and lines[i].startswith((" ", "\t")) and lines[i].strip().startswith("-"):
-                        t_item = _unquote(lines[i].strip()[1:])
-                        if t_item:
-                            tags.append(t_item)
-                        i += 1
-                    continue
-            i += 1
-
+    fm = checked_frontmatter(markdown, rel_path)
     local_blocks = tuple(
         LocalVolatileBlock(block["block"], **block["fields"])
         for block in volatile_blocks(markdown)
@@ -278,15 +225,15 @@ def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
 
     return FormalPageSnapshot(
         path=rel_path,
-        status=status,
-        volatility=volatility,
-        verified_at=verified_at,
-        review_by=review_by,
-        tags=tuple(tags),
-        relations={k: tuple(v) for k, v in extract_relations(markdown).items()},
+        status=frontmatter_value(fm, "status") or "",
+        volatility=frontmatter_value(fm, "volatility"),
+        verified_at=frontmatter_value(fm, "verified_at"),
+        review_by=frontmatter_value(fm, "review_by"),
+        tags=tuple(parse_inline_list(frontmatter_value(fm, "tags") or "")),
+        relations={k: tuple(v) for k, v in extract_relations(markdown, rel_path).items()},
         volatile_blocks=local_blocks,
         raw_markdown=markdown,
-        source_policy=source_policy,
+        source_policy=frontmatter_value(fm, "source_policy"),
     )
 
 
@@ -610,7 +557,7 @@ def run_status_projection(args: argparse.Namespace) -> int:
             cliff_horizon_days=args.cliff_days,
             cliff_threshold=args.cliff_threshold,
         )
-    except (WikiAuditError, OSError, UnicodeDecodeError) as exc:
+    except (WikiAuditError, OSError, ValueError) as exc:
         print(f"wiki_status_projection error: {exc}", file=sys.stderr)
         return 2
 

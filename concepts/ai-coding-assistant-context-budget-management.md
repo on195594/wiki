@@ -1,10 +1,10 @@
 ---
 title: AI Coding Assistant Context Budget Management
 created: 2026-05-09
-updated: 2026-12-07
+updated: 2026-12-24
 type: concept
 tags: [ai-coding, agent, context-engineering, optimization, claude-code]
-sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, raw/articles/github-copilot-cost-efficient-coding-2026-09-02.md, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577, comparisons/agent-tool-and-interoperability-paradigms.md]
+sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577, comparisons/agent-tool-and-interoperability-paradigms.md]
 status: stable
 volatility: medium
 review_by: 2027-01-31
@@ -73,7 +73,9 @@ Microsoft Developer 的 AX 文章（[[microsoft-developer-ai-coding-agents-use-t
 
 ### 3.1 The local metric trap and selective output compaction
 
-GitHub Copilot 团队的受控实验文章 [[github-copilot-cost-efficient-coding-2026-09-02]]（Erik Kristensen & Napalys Klicius，2026-09-02）揭示了上下文预算优化中最常见的反模式——**局部指标陷阱（The Local Metric Trap）**：如果只以“单次工具调用返回的 Token 数”作为优化目标，激进截断或压缩 shell 输出（例如早期实验直接压缩 `git diff` 或盲目套用通用输出裁剪器），会导致模型因丢失关键上下文而打开保存的原始输出、重跑命令或增加探索轮次。单次响应看似变短，但恢复步骤携带了更多历史上下文跨越额外轮次，反而推高了**完整任务的端到端总 Token 消耗与总耗时**（与 [[hermes-context-engineering-design-priorities]] 的 $C_{\text{total}}$ 总成本模型及 $R_{\text{probe}}$ 回读探针一致）。
+Erik Kristensen 和 Napalys Klicius 在 GitHub 工程文章 [How we make AI coding more cost efficient without sacrificing task quality](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)（2026-09-02）中记录了一次压缩失败。早期方案裁掉了 `git diff` 中影响判断的内容。模型为补回信息而读取完整输出或重跑命令，多出的交互还要重复携带会话历史。单次返回的 Token 减少了，完整任务的成本却上升，成功率也受到影响。
+
+评估时应在相同工作负载下同时比较任务成功率、总调用成本、耗时和往返次数。先保留会改变决策的工具输出，再检查压缩是否引入了新的回读。评估口径见 [[hermes-context-engineering-design-priorities]] 的 $C_{\text{total}}$ 总成本模型与 $R_{\text{probe}}$ 回读探针。
 
 该团队基于离线基准与线上 A/B 实验采用了以下四项策略。这是来源中的实现选择，不是所有宿主的强制规则；本 wiki 建议迁移前先验证关键信息可恢复、行为不退化和端到端成本确有改善：
 

@@ -30,10 +30,10 @@
 - 已有 `hermes-*` 路径保留为稳定兼容标识，避免破坏 raw 快照与外部链接；其通用知识通过标题、description、tags 和索引显示名识别。新通用页采用中性命名，旧路径不表示产品依赖。
 - 正式知识页放在 `entities/`、`concepts/`、`comparisons/`、`queries/`、`operations/`
 - 公开可访问不等于允许再发布。第三方全文、长摘录、译文或配图只有在核对适用的许可、可公开引用的明确授权或其他适用依据，并满足署名、改编、商业使用等条件后，才可归档到公开仓库。归档时记录适用范围与依据（如许可条款链接）；依据不明时只保留来源链接、书目信息与自行撰写的摘要，不把全文先提交再复核。
-- 只有适合公开的原始材料才进入 `raw/`，且不得修改原文。`_meta/raw-source-hashes.json`（由 `_meta/scripts/wiki_raw_hashes.py` 生成）记录每个 raw 文件的 SHA-256，不符即 P1 `raw_source_drift`；新 ingest 后更新清单并与内容一起提交（命令见 [[wiki-health-check-runbook]]）。已有文件的 hash 变化是要解释的发现，不是重新生成就能抹掉的噪音。公开边界整改可删除私有指针或移除不适合公开的 raw，但必须在公共日志中记录不含个人信息的例外理由，并只更新对应 manifest 项。
+- 只有适合公开的原始材料才进入 `raw/`，且不得修改原文。`_meta/raw-source-hashes.json`（由 `_meta/scripts/wiki_raw_hashes.py` 生成）记录每个 raw 文件的 SHA-256，不符即 P1 `raw_source_drift`；常规同步只加入新文件，旧文件改动或缺失时停止写入。例外按路径逐项确认，清单与内容一起提交（命令见 [[wiki-health-check-runbook]]）。已有文件的 hash 变化是要解释的发现，不是重新生成就能抹掉的噪音。公开边界整改可删除私有指针或移除不适合公开的 raw，但必须在公共日志中记录不含个人信息的例外理由，并只更新对应 manifest 项。
 - 每个正式知识页必须包含 YAML frontmatter
 - 每个正式知识页至少包含 2 个 `[[wikilinks]]` 指向其他页面或索引页
-- 新建或更新可检索的正式页面后，同步 `_meta/topic-index.md` 的目录条目和计数；只有任务入口变化时修改 `index.md`。`queries/` 中 `status: closed` 的历史计划/审查记录可退出目录。
+- 新建或更新可检索的正式页面后，人工维护 `_meta/topic-index.md` 的分类、条目、摘要与编辑日期。由同步脚本从实际覆盖的页面、目录的 `updated` 和正文标题分别生成计数、显示日期与章节路由；只有任务入口变化时修改 `index.md`。`queries/` 中 `status: closed` 的历史计划/审查记录可退出目录。
 - 人类入口 `index.md` 保存任务导航，链接到完整主题目录 `_meta/topic-index.md`；二者使用标准相对 Markdown 链接。健康检查只将首页实际链接的主题目录计入索引覆盖，不把其他管理文档当作入口；正式页的关系语法不变。
 - 每次影响公开仓库知识或验证契约的关键操作都必须追加到 `log.md`；不记录个人运行状态、会话过程、授权对话或私有任务台账
 - `memory` 只存适合保留的稳定偏好与长期事实；Wiki 承载可复用知识，项目实际行为仍以适用的项目规则、源码和当前证据为准，不能从 Wiki 或记忆推断部署状态
@@ -62,6 +62,7 @@ status: raw | captured
 ```
 
 Frontmatter rules:
+- 正式页顶层字段名必须唯一。重复字段会导致不同读者采用不同的状态或日期，健康检查按 P1 报告。
 - 正式页必须包含 `title`、`created`、`updated`、`type`、`tags`、`sources`、`status`；health check 会校验字段存在性以及 `type` / `status` 枚举。
 - `status` 只使用 `draft | stable | active | closed | current`。日期属于 `created`、`updated`、`review_by` 或正文，不编码进 status。
 - `source_policy: normative` is only for wiki rules, standards, operating policies, and self-authored governance pages. It is a documentation marker only; current health-check scripts do not enforce that policy value.
@@ -97,7 +98,7 @@ Rules:
 
 | 本地 | OKF v0.2 / v0.3 | 差异 |
 |---|---|---|
-| Frontmatter 块（含标准 YAML 1.2 兼容写法） | YAML 1.2 映射；无 `type` 的 `.md`（如 `SCHEMA.md`）由消费者跳过共存 | 本地要求正式页的 frontmatter 可被标准 YAML 1.2 解析（由 `_meta/scripts/wiki_health_check.py` 以零外部依赖的 YAML 1.2 受控子集校验并剥离标量外层引号）；此要求不追溯历史 `raw/` 快照。正式页写法：含 `?` 查询串或 `#` 锚点的 `sources` 优先采用多行块序列（`sources:\n  - ...`），多段标题使用 `—` 或 `：` |
+| Frontmatter 块（含标准 YAML 1.2 兼容写法） | YAML 1.2 映射；无 `type` 的 `.md`（如 `SCHEMA.md`）由消费者跳过共存 | 本地要求正式页的 frontmatter 可被标准 YAML 1.2 解析（由 `_meta/scripts/wiki_markdown.py` 提供零外部依赖的 YAML 1.2 受控子集校验与标量读取）；此要求不追溯历史 `raw/` 快照。正式页写法：含 `?` 查询串或 `#` 锚点的 `sources` 优先采用多行块序列（`sources:\n  - ...`），多段标题使用 `—` 或 `：` |
 | 根 `index.md`（`type: meta` + 路由 `description`） | 根 `index.md` 可选 `okf_version`、`title`、`description`、`license` | 本地保留 `type: meta` 与一句话路由 `description`，暂不声明 `okf_version: "0.3"`，避免外部工具误判整库采用原生 OKF 路径语法 |
 | `type`（受控枚举） | `type`（概念唯一必填，自由文本） | 本地收窄为枚举以便确定性检查 |
 | `status`: `draft` / `stable` / `closed` | `status`: `draft` / `stable` / `deprecated`（v0.3 新增 `superseded_by` 转发路径） | `closed` 可表示完成或被替代，不能统一映射为 `deprecated`；本地在现行页 `## Relations` 记录 `supersedes` 并由反向查询定位现行页，`active`、`current` 为本地扩展 |
@@ -124,7 +125,7 @@ Formal pages may also include an optional `## Relations` section when the relati
 
 Rules:
 - Allowed relation keys are strictly limited to: `depends_on`, `refines`, `conflicts_with`, `supersedes`, `related`.
-- Values must be `[]` or a comma-separated list of `[[page-name]]` wikilinks. Free text, trailing non-link comments, or unregistered keys are rejected.
+- Values must be `[]` or a comma-separated list of `[[page-name]]` wikilinks. HTML comments and code examples are ignored. Malformed rows, free text and unregistered keys are P1 because the reverse lookup cannot safely interpret them.
 - Each relation key appears at most once per `## Relations` section as a single comma-separated list; omit unused keys rather than leaving empty `[]` placeholders (`[]` remains accepted by the parser for compatibility).
 - `## Relations` targets formal wiki pages (`entities/`, `concepts/`, `comparisons/`, `queries/`, `operations/`); `_meta/...` operational runbooks are linked in body prose rather than `## Relations`, and `raw/...` source captures belong in frontmatter `sources` (never under `depends_on` or `refines`).
 - In prose and `## Relationship to ...` sections, write formal-page `[[wikilinks]]` without inline backticks (except when showing literal syntax examples such as `` `[[wikilinks]]` `` or `` `[[page-name]]` ``) so links remain clickable for human readers and visible to graph-context inspection (`via: body`).
@@ -137,6 +138,8 @@ Allowed `sources` forms:
 - `repository:<relative-path-or-commit>`：本 Wiki 仓库内可回读的规范、代码或提交证据；外部仓库使用公开 URL，引用历史行为时尽量定位到具体提交和文件，不能只给本机仓库名或未公开 ref
 - `docs:<name-or-url>`：官方或外部文档来源
 - `https://...`（及历史无 HTTPS 学术/机构站点的 `http://...`）：公开可访问的外部来源
+
+新增公开网页来源直接写完整 URL。已有 `docs:<URL>` 保持原样，反查直接依赖时只将 HTTP(S) URL 的可选 `docs:` 前缀视为等价。协议、版本、查询串、片段和末尾斜杠均保留。快照路径与在线来源各自独立，局部断言仍按下述规则逐字匹配。
 
 其他前缀和 `/tmp/...` 等非持久路径产生 P2 提醒。
 
@@ -266,7 +269,7 @@ Rules:
 - `comparisons/`：横向对比
 - `queries/`：值得沉淀的问题与答案；计划、验收和 closeout 类内容不进入正式页（见下节）
 - `operations/`：健康检查方法、runbook、维护契约和 recurring governance surface；不保存某个作者实例今天的健康状态，也不放一次性项目计划或 raw review artifact
-- `_meta/`：主题目录、维护文档、机器可读目录清单（`_meta/catalog.json`）、公开评测用例（`_meta/retrieval-benchmark.json`、`_meta/retrieval-benchmark-q5-q8.json`）、公开内容复核基线（`_meta/public-content-reviewed.json`）、外链检查配置（`_meta/lychee.toml`）与素材指纹（`_meta/raw-source-hashes.json`）；模型回答和运行包留在外部临时输出，不作为 Wiki 正文
+- `_meta/`：主题目录、维护文档、机器可读目录清单（`_meta/catalog.json`）、公开评测用例（`_meta/retrieval-benchmark.json`、`_meta/retrieval-benchmark-q5-q8.json`、`_meta/retrieval-packing-cases.json`）、公开内容复核基线（`_meta/public-content-reviewed.json`）、外链检查配置（`_meta/lychee.toml`）与素材指纹（`_meta/raw-source-hashes.json`）；模型回答和运行包留在外部临时输出，不作为 Wiki 正文
 - `_meta/scripts/`：wiki 只读检查、审计和维护脚本（统一门禁入口为 `_meta/scripts/wiki_maintain.py`）
 
 ## Lifecycle and Review Retention

@@ -2,9 +2,9 @@
 title: Agent Research Evidence Gate
 type: concept
 created: 2026-05-22
-updated: 2026-12-02
+updated: 2026-12-24
 tags: [agent, multi-agent, evaluation, workflow, research, governance]
-sources: [raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md, https://arxiv.org/html/2401.15884v2, https://arxiv.org/abs/2310.11511, https://arxiv.org/html/2409.12941v3, https://arxiv.org/html/2503.09516v2, https://arxiv.org/html/2505.17005v1, https://arxiv.org/html/2504.03160v4, https://arxiv.org/html/2504.12516v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2602.19127v2, https://arxiv.org/html/2606.29718v3, https://arxiv.org/html/2609.10901v1, https://arxiv.org/html/2611.20034v1]
+sources: [https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/, https://arxiv.org/html/2401.15884v2, https://arxiv.org/abs/2310.11511, https://arxiv.org/html/2409.12941v3, https://arxiv.org/html/2503.09516v2, https://arxiv.org/html/2505.17005v1, https://arxiv.org/html/2504.03160v4, https://arxiv.org/html/2504.12516v1, https://arxiv.org/html/2602.07549v1, https://arxiv.org/html/2602.19127v2, https://arxiv.org/html/2606.29718v3, https://arxiv.org/html/2609.10901v1, https://arxiv.org/html/2611.20034v1]
 status: stable
 description: 结合 CRAG 三路纠偏、Self-RAG 批判维度、2025–2026 RL 搜索损失掩码与 LiveLedger / FoldAgent 过程停止门控，定义研究型 Agent 综合前的证据闸门及槽位可识别度、证据裕度、往返保真、验证覆盖与原子引文账本五维裁决矩阵。
 aliases: [evidence-gated-research, 研究证据闸门, 综合前证据门禁]
@@ -17,11 +17,11 @@ verified_at: 2026-11-02
 
 ## Summary
 
-Research agents should not be designed as “search plus summarize” chatbots. A reliable research workflow separates orchestration, evidence collection, quality judgment, targeted evidence backfilling, and final synthesis: **Manager orchestrates, tools gather evidence, Judge decides whether evidence is sufficient, and Analyst writes only after the gate passes**.
+In [How to Build a Multi-Agent Research Assistant in Python](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/), Abid Ali Awan (Machine Learning Mastery, 2026-05-21) separates research into coordination, evidence collection, review and writing. The Manager uses the Judge’s list of gaps to direct follow-up searches. When the second review still finds weak evidence, the Manager gathers more sources and sends the material to the Analyst without another review.
 
-This page compiles [[machinelearningmastery-multi-agent-research-assistant-2026-05-21]] into a reusable AI Agent concept and connects it with [[production-ai-agent-evaluation-framework]], [[agent-orchestration-production-tradeoffs]], [[agent-self-validation-loops]], and [[llm-summary-identification-step]].
+**[推论]** Have the Judge check the new evidence against each key claim. Let the Analyst write only after a passing review. If the evidence remains insufficient when the budget runs out, stop and report the gaps. This stricter rule has not been validated here. The tutorial provides an implementation example and makes no controlled comparison with a single agent.
 
-**Source implementation boundary:** the article's Manager instructions stop calling Judge after a weak second judgment, gather more evidence, and then require Analyst to write the report without a final passing judgment. The source therefore does not implement a strict final evidence gate. **[推论]** The recheck-and-stop contract below is this page's hardening recommendation, not a safeguard already demonstrated by the tutorial; it has not been executed or validated here.
+For related decisions, see [[production-ai-agent-evaluation-framework]], [[agent-orchestration-production-tradeoffs]], [[agent-self-validation-loops]] and [[llm-summary-identification-step]].
 
 章节路由：`Core pattern` · `What to preserve from the source` · `Gate contract` · `Failure modes` · `AI Agent mapping` · `Relationship to existing concepts` · `Operating rules` · `Relations`
 

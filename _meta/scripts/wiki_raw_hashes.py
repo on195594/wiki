@@ -1,25 +1,12 @@
 #!/usr/bin/env python3
-"""Write the SHA-256 manifest that lets wiki_health_check.py detect raw/ drift.
-
-SCHEMA.md calls raw/ immutable, but nothing enforced that: a raw capture could
-be edited after a formal page cited it, and the citation would still resolve
-while no longer pointing at what was read. This script records the hashes;
-wiki_health_check.py only compares them, so it stays read-only.
-
-Run it after ingesting new raw sources, and commit the manifest diff. A changed
-hash on an existing file is a finding to explain, not noise to regenerate away.
-
-Exit codes:
-  0: manifest written (stdout says whether anything changed)
-  2: CLI/runtime error
-"""
+"""Extend the raw manifest, accepting only explicitly reviewed exceptions."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-
+import re
 import sys
 from pathlib import Path
 
@@ -44,31 +31,49 @@ def build_manifest(root: Path) -> dict[str, str]:
     return {p.relative_to(root).as_posix(): file_sha256(p) for p in raw_files(root)}
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Write the raw/ SHA-256 manifest")
-    parser.add_argument("--root")
-    args = parser.parse_args(argv)
+def read_manifest(root: Path) -> dict[str, str]:
+    data = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not all(
+        name.startswith("raw/") and isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{64}", value)
+        for name, value in data.items()
+    ):
+        raise ValueError(f"Invalid raw manifest: {MANIFEST}")
+    return data
 
-    try:
-        root = resolve_root(args.root)
-        manifest_path = root / MANIFEST
-        current = build_manifest(root)
-        previous: dict[str, str] = {}
-        if manifest_path.exists():
-            previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        manifest_path.write_text(json.dumps(current, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    except Exception as exc:  # noqa: BLE001 - CLI error path should be explicit and compact.
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
 
-    added = sorted(set(current) - set(previous))
-    removed = sorted(set(previous) - set(current))
-    changed = sorted(k for k in set(current) & set(previous) if current[k] != previous[k])
+def sync_manifest(root: Path, reviewed: frozenset[str] = frozenset()) -> bool:
+    """Validate the entire delta before writing. Never bootstrap a lost baseline."""
+    previous = read_manifest(root)
+    current = build_manifest(root)
+    removed = previous.keys() - current.keys()
+    changed = {p for p in previous.keys() & current.keys() if previous[p] != current[p]}
+    added = current.keys() - previous.keys()
+    if reviewed != removed | changed:
+        for kind, paths in (("changed", changed), ("missing", removed), ("not changed", reviewed - removed - changed)):
+            for path in sorted(paths):
+                print(f"{kind}: {path}", file=sys.stderr)
+        print("Raw baseline unchanged. Investigate the listed paths before synchronization.", file=sys.stderr)
+        return False
+
+    if current != previous:
+        (root / MANIFEST).write_text(
+            json.dumps(current, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     print(f"{MANIFEST}: {len(current)} files (added {len(added)}, removed {len(removed)}, changed {len(changed)})")
-    for label, items in (("changed", changed), ("removed", removed)):
-        for item in items:
-            print(f"  {label}: {item}")
-    return 0
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root")
+    parser.add_argument("--accept-change", action="append", default=[], metavar="raw/PATH",
+                        help="Exact path of a reviewed change or removal. Repeat for each exception.")
+    args = parser.parse_args(argv)
+    try:
+        return 0 if sync_manifest(resolve_root(args.root), frozenset(args.accept_change)) else 1
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

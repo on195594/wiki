@@ -1,10 +1,10 @@
 ---
 title: Human and AI Agent Shared Knowledge Architecture
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-24
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
-sources: [repository:SCHEMA.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
+sources: [repository:SCHEMA.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, https://www.anthropic.com/research/components-of-agent-memory, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
 status: stable
 description: 定义人类与 AI Agent 双一等公民共享知识系统的总体架构、双入口导航、层间边界及 Wiki 与原始搜索的适用范围。
 aliases: [knowledge-architecture, agent-knowledge-architecture, shared-knowledge-architecture, 共享知识架构, 双一等公民]
@@ -94,7 +94,7 @@ verified_at: 2026-11-02
 
 ## Wiki is a selective representation, not a replacement for search
 
-Anthropic 的 [[anthropic-components-of-agent-memory-2026-11-07]]（“Dreaming can build new memory representations”）把 transcript、memory notes、Wiki 等知识表示和默认注入上下文区分为层级。这是信息加工与可见性的划分，不与本地 memory、skill、Wiki 载体一一对应；其在线记录与离线维护分工由 [[agent-experience-consolidation-loops]] 维护。
+Anthropic 的 [智能体记忆研究](https://www.anthropic.com/research/components-of-agent-memory)（“Dreaming can build new memory representations”）把 transcript、memory notes、Wiki 等知识表示和默认注入上下文区分为层级。这是信息加工与可见性的划分，不与本地 memory、skill、Wiki 载体一一对应；其在线记录与离线维护分工由 [[agent-experience-consolidation-loops]] 维护。
 
 该来源为“何时值得编译成 Wiki”提供了有边界的第一方实验结果：
 
@@ -111,7 +111,7 @@ $$C_{\text{RAG}}(Q) = Q \cdot T_{\text{rag}}, \qquad C_{\text{Hybrid}}(Q) = \und
 $$Q^* = \frac{D \cdot T_{\text{doc}} \cdot M_{\text{write}}}{T_{\text{rag}} - (T_{\text{wiki}} + v \cdot T_{\text{verify}})} \quad \Bigl(\text{前提：}\rho_{\text{ctx}} = \frac{T_{\text{wiki}} + v \cdot T_{\text{verify}}}{T_{\text{rag}}} < 1\Bigr)$$
 （在原文示例中，$D=50, T_{\text{doc}}=6{,}000, M_{\text{write}}=1.67 \Rightarrow C_{\text{compile}}=501{,}000$ tokens，$T_{\text{rag}}=6{,}000$ vs. $T_{\text{wiki}}+v T_{\text{verify}}=1{,}725$，约在 $Q^* \approx 117$ 次查询处收回编译成本；实测部署中概念页平均上下文约为 `500` tokens，较原始证据块 `1,750` tokens 压缩约 `3.5x`。）
 
-据此形成的使用判断是：**[推论] 重复出现、可预测性高且需要跨来源综合的问题更值得评估编译；是否达到 $Q > Q^*$ 且 $\rho_{\text{ctx}} < 1$，仍须估计实际复用次数与成本，不能只由问题类型推断；一次性的精确定位问题优先直接检索；需要原始措辞、合同逐字条款（[[anthropic-components-of-agent-memory-2026-11-07]] 中多 Agent 摘要共享合同表曾导致得分从 `57/57` 跌至 `41/57`，改为按合同分立页面并逐字引述条款后才恢复 `100%`）、最新状态或补足编译遗漏时，仍回到来源。** Wiki 的价值应看检索、判断或执行成本是否下降，而不是页面和链接是否增加；结构与自动化从真实需求生长，见 [[progressive-knowledge-system-growth]]（有界交易室批处理蒸馏与本库乐观锁持久架构的工程取舍对照见 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）。
+据此形成的使用判断是：**[推论] 重复出现、可预测性高且需要跨来源综合的问题更值得评估编译；是否达到 $Q > Q^*$ 且 $\rho_{\text{ctx}} < 1$，仍须估计实际复用次数与成本，不能只由问题类型推断；一次性的精确定位问题优先直接检索；需要原始措辞、合同逐字条款（[Anthropic 的合同实验](https://www.anthropic.com/research/components-of-agent-memory)中，多名 Agent 共写一张表时保留了 `41/57` 项事实，分开写入并逐字引述条款后保留了 `57/57` 项）、最新状态或补足编译遗漏时，仍回到来源。** Wiki 的价值应看检索、判断或执行成本是否下降，而不是页面和链接是否增加；结构与自动化从真实需求生长，见 [[progressive-knowledge-system-growth]]（有界交易室批处理蒸馏与本库乐观锁持久架构的工程取舍对照见 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）。
 
 上述结果是来源文章的特定任务报告，已核对正文与提取图注，未独立复现，也未据此设定本地规模、收益或构建预算阈值；本页原有来源的核验日期不变。
 

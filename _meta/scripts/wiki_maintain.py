@@ -3,12 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -19,16 +18,15 @@ from wiki_alias_audit import WikiAuditError, format_report as format_alias_repor
 from wiki_catalog import check_catalog, write_catalog
 from wiki_health_check import (
     build_report as build_health_report,
-    extract_frontmatter,
-    frontmatter_value,
     is_formal_page,
     is_live_file,
     parse_review_by,
     rel,
     volatile_blocks,
 )
+from wiki_markdown import checked_frontmatter, frontmatter_value, sync_chapter_route, sync_topic_header
 from wiki_public_content_check import build_report as build_public_content_report
-from wiki_raw_hashes import MANIFEST as RAW_HASH_MANIFEST, build_manifest as build_raw_manifest
+from wiki_raw_hashes import sync_manifest
 from wiki_root import resolve_root
 from wiki_status_projection import add_horizon_arguments, run_status_projection
 from wiki_tag_audit import build_report as build_tag_report
@@ -80,11 +78,17 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
 
     # 2. Catalog sync check
     print("[2/7] Checking catalog.json synchronization...")
-    if not check_catalog(root):
-        print("FAIL: _meta/catalog.json is missing or out-of-date. Run 'python3 _meta/scripts/wiki_maintain.py --fix' to sync.", file=sys.stderr)
+    try:
+        synced = check_catalog(root)
+    except ValueError as exc:
+        print(f"FAIL: Invalid catalog input: {exc}", file=sys.stderr)
         all_ok = False
     else:
-        print("PASS: catalog.json is up-to-date.")
+        if synced:
+            print("PASS: catalog.json is up-to-date.")
+        else:
+            print("FAIL: _meta/catalog.json is missing or out-of-date. Run 'python3 _meta/scripts/wiki_maintain.py --fix' to sync.", file=sys.stderr)
+            all_ok = False
 
     # 3. Health check
     print("[3/7] Running Wiki health check...")
@@ -103,19 +107,24 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
 
     # 4. Tag audit
     print("[4/7] Running tag taxonomy audit...")
-    tag_report = build_tag_report(root)
-    undeclared = tag_report.get("undeclared_instance_count", 0)
-    if undeclared > 0:
-        print(f"FAIL: Tag audit found {undeclared} undeclared tag instances.", file=sys.stderr)
+    try:
+        tag_report = build_tag_report(root)
+    except ValueError as exc:
+        print(f"FAIL: Could not run tag audit: {exc}", file=sys.stderr)
         all_ok = False
     else:
-        print("PASS: Tag taxonomy audit passed (0 undeclared tags).")
+        undeclared = tag_report.get("undeclared_instance_count", 0)
+        if undeclared > 0:
+            print(f"FAIL: Tag audit found {undeclared} undeclared tag instances.", file=sys.stderr)
+            all_ok = False
+        else:
+            print("PASS: Tag taxonomy audit passed (0 undeclared tags).")
 
     # 5. Alias audit
     print("[5/7] Running formal-page alias audit...")
     try:
         alias_report = scan_vault_aliases(root)
-    except (WikiAuditError, OSError, UnicodeError) as exc:
+    except (WikiAuditError, OSError, ValueError) as exc:
         print(f"FAIL: Could not run alias audit: {exc}", file=sys.stderr)
         all_ok = False
     else:
@@ -204,56 +213,30 @@ def check_staged(root: Path) -> bool:
 def fix_all(root: Path) -> bool:
     print("=== Auto-syncing Wiki Metadata and Manifests ===")
 
-    # 1. Update raw hash manifest with drift protection (SCHEMA.md:32)
-    raw_manifest_path = root / RAW_HASH_MANIFEST
-    current_raw = build_raw_manifest(root)
-    previous_raw: dict[str, str] = {}
-    if raw_manifest_path.exists():
-        try:
-            previous_raw = json.loads(raw_manifest_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            print(f"ERROR: Cannot auto-fix: existing raw hash manifest at {raw_manifest_path} is unreadable or corrupted: {exc}", file=sys.stderr)
-            print("Per SCHEMA.md:32, you must restore a valid manifest baseline before auto-fixing.", file=sys.stderr)
+    try:
+        if not sync_manifest(root):
             return False
-
-        if not isinstance(previous_raw, dict) or not all(
-            isinstance(k, str) and isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdefABCDEF" for c in v)
-            for k, v in previous_raw.items()
-        ):
-            print(
-                f"ERROR: Cannot auto-fix: existing raw hash manifest at {raw_manifest_path} is structurally invalid "
-                "(must be a JSON object mapping file paths to 64-character SHA-256 hex digests).",
-                file=sys.stderr,
-            )
-            print("Per SCHEMA.md:32, you must restore a valid manifest baseline before auto-fixing.", file=sys.stderr)
-            return False
-
-    drifted = [k for k in previous_raw if k in current_raw and previous_raw[k] != current_raw[k]]
-    if drifted:
-        print(f"ERROR: Cannot auto-fix: detected {len(drifted)} raw source file(s) with changed hashes (drift):", file=sys.stderr)
-        for d in drifted:
-            print(f"  - {d}: previous={previous_raw[d]}, current={current_raw[d]}", file=sys.stderr)
-        print("Per SCHEMA.md:32, existing raw hash changes must be investigated and explained, not silently overwritten.", file=sys.stderr)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: Cannot synchronize raw manifest: {exc}", file=sys.stderr)
         return False
 
-    merged_raw = dict(previous_raw)
-    added_count = 0
-    for k, v in current_raw.items():
-        if k not in merged_raw:
-            merged_raw[k] = v
-            added_count += 1
+    report = build_health_report(root)
+    for issue in report["issues"]["P1"] + report["issues"]["P2"]:
+        code = issue["code"]
+        if code not in {"stale_chapter_route", "topic_index_count_mismatch", "stale_topic_date"}:
+            continue
+        path = root / issue["path"]
+        if path.is_symlink() or not path.resolve().is_relative_to(root):
+            raise ValueError(f"Refusing to update a linked file: {path}")
+        text = path.read_text(encoding="utf-8")
+        if code == "stale_chapter_route":
+            updated = sync_chapter_route(text)
+        else:
+            updated = sync_topic_header(text, report["counts"]["indexed_formal_pages"])
+        if text != updated:
+            path.write_text(updated, encoding="utf-8")
+            print(f"Updated navigation in {issue['path']}")
 
-    removed_count = 0
-    for k in list(merged_raw.keys()):
-        if k not in current_raw:
-            del merged_raw[k]
-            removed_count += 1
-
-    raw_manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    raw_manifest_path.write_text(json.dumps(merged_raw, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Updated {RAW_HASH_MANIFEST} (total {len(merged_raw)}, added {added_count}, removed {removed_count})")
-
-    # 2. Update catalog.json
     written_cat = write_catalog(root)
     try:
         cat_display = rel(root, written_cat)
@@ -274,7 +257,7 @@ def report_freshness(root: Path, days: int = 30, fmt: str = "text") -> list[dict
 
     for path in formal_files:
         text = path.read_text(encoding="utf-8")
-        fm = extract_frontmatter(text) or ""
+        fm = checked_frontmatter(text, rel(root, path))
         rev_val = frontmatter_value(fm, "review_by")
         vol_val = frontmatter_value(fm, "volatility")
         p_rel = rel(root, path)
@@ -402,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="Run all deterministic validation gates (default mode)")
     parser.add_argument("--snapshot-mode", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--staged", action="store_true", help="Run validation on git staged index snapshot")
-    parser.add_argument("--fix", action="store_true", help="Auto-sync catalog.json and raw hash manifest with drift protection")
+    parser.add_argument("--fix", action="store_true", help="Sync generated navigation, catalog and new raw hashes")
     parser.add_argument("--freshness", action="store_true", help="Scan and report pages expiring soon or overdue")
     parser.add_argument("--status-view", action="store_true", help="Report read-only status and concentrated review deadlines")
     add_horizon_arguments(parser)

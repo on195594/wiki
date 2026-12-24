@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scope": "2026-12-24 首次比较证据选择方式前固定的五道新题。参考页由编辑者选取，未经独立人工裁定。首次比较后作为回归集，不参与排名或证据选择。",
+  "cases": [
+    {
+      "id": "P1",
+      "question": "两个功能只有几行重复代码，什么时候该按 DRY 提取抽象，什么时候应按 YAGNI 先保留重复？",
+      "gold_pages": [
+        "queries/software-engineering-laws-decision-map.md",
+        "concepts/software-engineering-laws/software-engineering-laws-design.md"
+      ],
+      "gold_raw": [
+        "raw/articles/laws-of-software-engineering/dry-principle.md",
+        "raw/articles/laws-of-software-engineering/yagni.md"
+      ]
+    },
+    {
+      "id": "P2",
+      "question": "多人聊天中的任务转为异步工单后，如何交接负责人、下一步和验收证据，同时防止私有上下文被新参与者看到？",
+      "gold_pages": [
+        "concepts/agent-ticketing-for-async-handoffs.md",
+        "concepts/chat-to-agent-session-routing.md"
+      ],
+      "gold_raw": []
+    },
+    {
+      "id": "P3",
+      "question": "新人用 AI 写代码后只能复述模型的解释。如何识别认知替代，在代码审查中保留独立判断和技能训练？",
+      "gold_pages": [
+        "concepts/ai-assistance-cognitive-substitution-and-skill-formation.md",
+        "concepts/ai-code-review-governance-and-convergence.md"
+      ],
+      "gold_raw": [
+        "raw/articles/addyosmani-critical-thinking-when-agents-do-the-work-2026-11-03.md",
+        "raw/articles/psychologytoday-ai-cognitive-substitution-skill-formation-2026-08-03.md"
+      ]
+    },
+    {
+      "id": "P4",
+      "question": "几个常驻任务能否共享定时唤醒？怎样区分约定交付与主动提醒，避免多个任务轮流打断用户？",
+      "gold_pages": [
+        "concepts/hermes-agent-workflow-layering-and-adoption-order.md",
+        "concepts/ai-agent-human-outcome-design-principle.md"
+      ],
+      "gold_raw": [
+        "raw/articles/langchain-building-proactive-agents-2026-11-17.md"
+      ]
+    },
+    {
+      "id": "P5",
+      "question": "修改编程代理的提示词让它更早开始首次编辑，如何控制 Harness 搜索过拟合，避免只在已知任务上变快？",
+      "gold_pages": [
+        "concepts/first-edit-economy-for-coding-agents.md",
+        "concepts/agent-harness-search-regularization.md"
+      ],
+      "gold_raw": [
+        "raw/articles/vscode-prompt-tuning-gpt55-coding-harness-2026-07-06.md",
+        "raw/articles/rrsi-harness-search-regularization-2026-09.md"
+      ]
+    }
+  ]
+}

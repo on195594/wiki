@@ -1,10 +1,10 @@
 ---
 title: AI Agent Active-Surface Lifecycle Governance
 created: 2026-08-01
-updated: 2026-12-01
+updated: 2026-12-24
 type: concept
 tags: [agent, governance, workflow, context-engineering, lifecycle]
-sources: [raw/articles/xda-claude-md-anthropic-engineers-2026-07-31.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, concepts/system-governance-operating-model.md, concepts/hermes-context-layer-operating-rules.md, concepts/agent-failure-closed-loop-evaluation.md]
+sources: [raw/articles/xda-claude-md-anthropic-engineers-2026-07-31.md, https://www.anthropic.com/research/components-of-agent-memory, concepts/system-governance-operating-model.md, concepts/hermes-context-layer-operating-rules.md, concepts/agent-failure-closed-loop-evaluation.md]
 status: stable
 description: 定义 AI Agent 活跃治理面的基线、校准、晋升、验证、运行、重基线与退役生命周期，避免规则和自动化只增不减。
 aliases: [active-surface-lifecycle, agent-active-surface-lifecycle-governance, 活跃治理面生命周期, 常驻规则重基线与退役]
@@ -40,7 +40,7 @@ AI Agent 的 active surface 不是只增不减的配置集合。`SOUL.md`、USER
 
 活跃面会形成三类债务：
 
-1. **上下文债务与指令依从度衰减（Context Rent & Adherence Decay）**：正如 [[xda-claude-md-anthropic-engineers-2026-07-31]] 所强调，“每一行常驻配置都要交房租（Every line has a rent to pay）”。[[anthropic-components-of-agent-memory-2026-11-07]] 进一步给出实证边界：过长的常驻指令会降低模型的整体指令依从度（因此 Claude Code 将自动加载的 `MEMORY.md` 头部硬性限制在 `200 行 / 25 KB` 以内作为索引）；更关键的是，**对强模型施加僵化的预设记忆规则反而可能损害表现**——在 CL-Bench 数据库任务中，当强制规定“只允许记录失败（record only failures）”时，`Opus 5` 与 `Opus 4.7` 从记忆中获得的分数增益分别暴跌了 `-0.234` 与 `-0.150`（而对较弱的 `Sonnet 4.6` 显式提示“回答前先读记忆并检验假设”则使分数从 `0.364` 近乎翻倍至 `0.641`）。
+1. **上下文债务与指令依从度衰减（Context Rent & Adherence Decay）**：正如 [[xda-claude-md-anthropic-engineers-2026-07-31]] 所强调，“每一行常驻配置都要交房租（Every line has a rent to pay）”。[Anthropic 的记忆实验](https://www.anthropic.com/research/components-of-agent-memory) 进一步给出实证边界：过长的常驻指令会降低模型的整体指令依从度（因此 Claude Code 将自动加载的 `MEMORY.md` 头部硬性限制在 `200 行 / 25 KB` 以内作为索引）；更关键的是，**对强模型施加僵化的预设记忆规则反而可能损害表现**——在 CL-Bench 数据库任务中，当强制规定“只允许记录失败（record only failures）”时，`Opus 5` 与 `Opus 4.7` 从记忆中获得的分数增益分别暴跌了 `-0.234` 与 `-0.150`（而对较弱的 `Sonnet 4.6` 显式提示“回答前先读记忆并检验假设”则使分数从 `0.364` 近乎翻倍至 `0.641`）。
 2. **路由债务**：enabled skills、相似 tools 和重叠 triggers 增加误选、漏选和冲突（参见 [[agent-skill-governance-and-reversible-state]] 的扇出效应 $-\ln\text{fan}_j$）。
 3. **行为债务与模型代际补丁过时（Model-Generation Patch Obsolescence）**：[[xda-claude-md-anthropic-engineers-2026-07-31]] 转述 Boris Cherny 的观察指出，项目中累积的大量规则并非永恒的领域不变量（$\mathcal{I}_{\text{domain}}$），而是针对当时那一代模型缺陷 $\mathcal{W}(M_t)$ 的临时补丁（如阻止旧模型乱选库或漏跑测试）。当基座模型升级至 $M_{t+1}$ 后，设活跃规则 $r_j \in \mathcal{S}_{\text{active}}$ 占用静态上下文预算 $b(r_j)$、引发路由冲突成本 $\text{Conflict}(r_j)$，`[推论]` 可用如下示意账本讨论其边际净效用（不是来源给出的估计器；质量与成本须统一量纲，权重按项目设定）：
    $$\Delta U(r_j \mid M_{t+1}) = \Bigl[Q(\mathcal{S}_{\text{active}} \mid M_{t+1}) - Q(\mathcal{S}_{\text{active}} \setminus \{r_j\} \mid M_{t+1})\Bigr] - \lambda_{\text{ctx}} b(r_j) - \lambda_{\text{route}} \text{Conflict}(r_j)$$

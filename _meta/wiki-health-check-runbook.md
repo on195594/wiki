@@ -1,7 +1,7 @@
 ---
 title: Wiki health check runbook
 created: 2026-05-11
-updated: 2026-12-11
+updated: 2026-12-24
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 ## Summary
 
-Use the repository-local scripts for deterministic structure, tag, alias, catalog, public-boundary, provenance and raw-integrity checks. The scripts do not modify Agent runtime layers. Check-mode commands (`wiki_maintain.py --check`, `wiki_health_check.py`, `wiki_catalog.py --check`, `wiki_tag_audit.py`, `wiki_alias_audit.py`, `wiki_public_content_check.py` and `wiki_reverse_lookup.py`) and the advisory `wiki_maintain.py --status-view` / `wiki_status_projection.py` are read-only; write modes (`wiki_maintain.py --fix`, `wiki_catalog.py`, `wiki_raw_hashes.py` and `wiki_maintain.py --install-hooks`) update only `_meta/catalog.json`, `_meta/raw-source-hashes.json` or the local Git pre-commit hook. `wiki_maintain.py` runs one mode per invocation; combining `--check`, `--staged`, `--fix`, `--freshness`, `--status-view` or `--install-hooks` is a usage error, so run `--fix` and then `--check` separately.
+Run `wiki_maintain.py --check` for the offline checks. Check, lookup, freshness and status modes are read-only. Use one maintenance mode per invocation. Only `--fix` synchronizes raw additions, generated navigation and the catalog together. Direct catalog and raw writers update their respective files. Hook installation is a separate local Git operation.
 
 ## Root resolution
 
@@ -26,14 +26,10 @@ The fallback is independent of the caller's working directory and does not depen
 
 ### Safe metadata synchronization
 
-Before any `wiki_maintain.py --fix` run:
-
-1. Compare the current raw paths with `_meta/raw-source-hashes.json` and the pre-change working tree. Review additions and deletions against the authorized change; stop and investigate unexplained missing sources rather than treating them as cleanup.
-2. Explain existing raw hash changes under `SCHEMA.md` before updating the manifest. `--fix` rejects changed existing hashes, but it removes manifest entries for raw files that no longer exist; it does not determine whether a deletion was authorized.
-3. Run `--fix` only after that review, then read back the catalog and manifest diff against the pre-sync baseline. Confirm every added or removed entry is intended; this also applies when the working tree already contains uncommitted ingestion changes.
-4. Run `--check` separately. A pass does not validate deletion intent or make lost source material recoverable; unresolved deletions must be resolved before accepting the maintenance result.
-
-Use these same pre-write and diff-review conditions for direct catalog/raw-manifest writers below. Do not regenerate a baseline to silence an unexplained deletion or content drift.
+1. Inspect the working tree, including earlier uncommitted changes. Verify the scope, public suitability and redistribution basis of new captures. Compare raw paths with the existing manifest.
+2. Restore unexplained missing or altered raw files. For an authorized exception, follow [Raw hash manifest](#raw-hash-manifest) first. Both writers refuse silent baseline changes.
+3. Run `--fix` only when authorized to update the generated fields. Review the manifest, chapter routes, topic header and catalog diff against the pre-sync tree. The script keeps hand-written topic groups and summaries. Edit the topic directory’s `updated` when you edit it. Its displayed date comes from this field, its count from distinct indexed pages. [Writing standards](../concepts/hermes-wiki-page-writing-standards.md) define chapter routes. Review any `manual_chapter_route` warning in place.
+4. Run `--check` separately and review the content. No sync command refreshes verification dates or grants redistribution rights.
 
 ### Commands
 
@@ -45,7 +41,7 @@ WIKI_ROOT=/path/to/wiki
 # 一键自动化质量门禁（单测、catalog.json、健康检查、标签和别名审计、公开边界、git diff）：
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --check
 
-# 先完成上面的 raw 新增/删除授权审查；同步后回读清单差异，再单独 --check：
+# Review raw additions before syncing, then inspect all generated changes and run --check.
 python3 _meta/scripts/wiki_maintain.py --root "$WIKI_ROOT" --fix
 
 # 页面与局部断言的到期预警扫描（默认未来 30 天）：
@@ -84,6 +80,8 @@ The alias audit checks non-`_meta/`, non-`raw/` formal pages; aliases are compar
 
 `--status-view` is separate from `--freshness` and the deterministic gate. It prints conflict pairs, closed-page successors, page/local deadlines, concentrated page deadlines and candidate prose gaps without writing files. Defaults: `--days 30`, `--cliff-days 120`, `--cliff-threshold 10` (minimum number of pages sharing one `review_by` date within `--cliff-days`). A completed report exits `0` even with findings; invalid inputs or read errors exit `2`. Prose matches are triage leads, not verified conflicts or gaps.
 
+The catalog, reverse lookup, status projection and health check use `wiki_markdown.py`. Duplicate frontmatter keys and malformed relation rows (unknown keys, invalid syntax or invalid values) block health at P1. HTML comments and code examples do not declare edges. Repeated valid relation keys merge in order with a P2 cleanup warning.
+
 ## Local `[!volatile]` result contract
 
 For each supported local block, `wiki_health_check.py` validates real `YYYY-MM-DD` values, `verified_at <= review_by`, non-future verification, expiry, and exact membership of the local `source` in page frontmatter `sources`. Unless a date is injected by the Python API for testing, date comparisons use the UTC calendar date.
@@ -120,7 +118,11 @@ mkdir -p /tmp/wiki-retrieval-eval
 python3 _meta/scripts/wiki_retrieval_benchmark.py --root "$WIKI_ROOT" --strategy keyword > /tmp/wiki-retrieval-eval/keyword.json
 ```
 
-Repeat for `catalog` and `relations`. Each packet’s `input_sha256` identifies its run-level source-content union, not a per-case or full-protocol snapshot. Reordering cases does not change that union; running a subset may. Preserve packets, answers and the runner externally if retaining historical results; a fresh checkout cannot reconstruct a historical source snapshot from hashes alone. Never replace an old answer’s fingerprint with a new retrieval run’s fingerprint. Give an isolated answering session only each case's `id`, `question` and `evidence`, never gold sets, retrieval metrics or another run's answers. Save a JSON array of `{id, answer, citations}`; citations use the exact evidence IDs. Repeat with a fresh answering context, then validate:
+Repeat for `catalog` and `relations`. The default `--packing windows` preserves the historical 12-line protocol. Compare with `--packing paragraphs` (headings with their first paragraph) or `--packing diverse` (same paragraphs, first fitting span per path before repeats). Use `--cases _meta/retrieval-packing-cases.json` for the five additional questions. Run from the repository root when supplying relative case paths.
+
+For each case compare `formal_retrieval` (candidate pages), `formal_evidence_retrieval` (formal paths in the final packet) and `raw_retrieval` (raw paths in the packet). Empty reference sets have undefined recall. A path match says nothing about support for a particular claim. Keep rankings, byte budget, corpus and question set fixed across packing modes.
+
+Each packet’s `input_sha256` identifies its run-level source-content union, not a per-case or full-protocol snapshot. Reordering cases does not change that union; running a subset may. Preserve packets, answers and the runner externally if retaining historical results; a fresh checkout cannot reconstruct a historical source snapshot from hashes alone. Never replace an old answer’s fingerprint with a new retrieval run’s fingerprint. Give an isolated answering session only each case's `id`, `question` and `evidence`, never gold sets, retrieval metrics or another run's answers. Save a JSON array of `{id, answer, citations}`; citations use the exact evidence IDs. Repeat with a fresh answering context, then validate:
 
 ```bash
 python3 _meta/scripts/wiki_retrieval_benchmark.py --packet /tmp/wiki-retrieval-eval/keyword.json --answers /tmp/wiki-retrieval-eval/keyword-answers.json --repeat-answers /tmp/wiki-retrieval-eval/keyword-repeat-answers.json
@@ -180,23 +182,26 @@ python3 _meta/scripts/wiki_reverse_lookup.py --root "$WIKI_ROOT" --source raw/ar
 python3 _meta/scripts/wiki_reverse_lookup.py --root "$WIKI_ROOT" --page concepts/example.md
 ```
 
-Modes are mutually exclusive. Source mode returns direct formal-page paths; page mode returns sorted `declared_by`, `relation`, `target` records. Empty matches return `[]`; unreadable or malformed input exits `2` with an error on stderr and no success result on stdout.
+Modes are mutually exclusive. Source mode returns direct formal-page paths under the [source identity rules](../SCHEMA.md#sources). Page mode returns incoming edges as sorted `declared_by`, `relation`, `target` records. Read outgoing edges from the page or catalog. Empty matches return `[]`; unreadable or malformed input exits `2` with an error on stderr and no success result on stdout.
 
 ## Raw hash manifest
 
-`_meta/scripts/wiki_raw_hashes.py` writes `_meta/raw-source-hashes.json`. Run it after adding an approved public raw source. A changed existing hash is a finding to explain, not noise to regenerate away.
+Both `wiki_maintain.py --fix` and `wiki_raw_hashes.py` use the same manifest writer. Ordinary sync adds new paths only. Missing or malformed baselines require restoration from a trusted revision. Any unreviewed change or removal leaves the manifest unchanged.
 
-A public-boundary remediation may remove private metadata from raw or delete an ineligible raw file. Record a non-personal reason in `log.md`, verify that the manifest diff is limited to the declared files, then commit content and manifest together.
+For an authorized public-boundary correction only, record the reason without personal details in [log.md](../log.md), repair all dependent references and review the changes. Pass each exact changed or removed path once to the direct writer. Never use a wildcard or derive the approval list from the reported differences.
 
 ```bash
-python3 _meta/scripts/wiki_raw_hashes.py --root "$WIKI_ROOT"
+# Example only. Substitute the individually reviewed path.
+python3 _meta/scripts/wiki_raw_hashes.py --root "$WIKI_ROOT" --accept-change raw/articles/example.md
 ```
+
+The exception list must match the changed and missing paths exactly. Check additions separately. The writer exits 0 on success, 1 on a mismatched change set, 2 on input or runtime errors. It never edits or removes captures. Verify the diff and keep the content, explanation and manifest together.
 
 ## External-link check
 
-`_meta/scripts/wiki_link_check.sh` extracts deduplicated `source_url` entries via `_meta/scripts/wiki_raw_source_urls.py` and runs `lychee` with `_meta/lychee.toml`. It needs network access and is separate from deterministic health checks. The weekly scheduled and manually dispatched CI workflow runs the equivalent `external-links` job (`wiki_raw_source_urls.py` plus `lycheeverse/lychee-action` pinned in `.github/workflows/wiki-checks.yml`); inspect failed requests to distinguish dead links from network restrictions, rate limits or temporary service failures. The current configuration accepts HTTP 429 to avoid blocking on rate limits, so a passing run does not establish every URL's liveness. Install a supported `lychee` version through the operator's package or release-verification process; the repository does not claim a machine-local installation.
+`_meta/scripts/wiki_link_check.sh` extracts deduplicated provenance URLs via `_meta/scripts/wiki_raw_source_urls.py` and runs `lychee` with `_meta/lychee.toml`. It needs network access and is separate from deterministic health checks. The weekly scheduled and manually dispatched CI workflow runs the equivalent `external-links` job (`wiki_raw_source_urls.py` plus `lycheeverse/lychee-action` pinned in `.github/workflows/wiki-checks.yml`); inspect failed requests to distinguish dead links from network restrictions, rate limits or temporary service failures. The current configuration accepts HTTP 429 to avoid blocking on rate limits, so a passing run does not establish every URL's liveness. Install a supported `lychee` version through the operator's package or release-verification process; the repository does not claim a machine-local installation.
 
-Both entrypoints cover `entities/`, `concepts/`, `queries/`, `comparisons/`, `operations/` and the deduplicated HTTP(S) `source_url` values in `raw/**/*.md` frontmatter. They do not crawl links embedded in the raw captures themselves. Source liveness is not a check of provenance accuracy or redistribution rights.
+Both entrypoints cover `entities/`, `concepts/`, `queries/`, `comparisons/`, `operations/` and deduplicated HTTP(S) provenance from `raw/**/*.md`. Prefer the `source_url` field. For older captures with no such field, read `sources`. If both are absent, recognize only a first-line `Source URL` or the corresponding opening `## Provenance` field. Do not crawl incidental body links. Source liveness is not a check of provenance accuracy or redistribution rights.
 
 ```bash
 _meta/scripts/wiki_link_check.sh --root "$WIKI_ROOT"

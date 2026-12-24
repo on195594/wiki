@@ -1,7 +1,7 @@
 ---
 title: AI Agent Context Layer Operating Rules
 created: 2026-04-29
-updated: 2026-12-01
+updated: 2026-12-24
 type: concept
 tags: [agent, lifeos, context-engineering, knowledge-base, workflow, governance, project]
 sources:
@@ -13,7 +13,7 @@ sources:
   - concepts/hermes-layer-routing-decision-checklist.md
   - concepts/hermes-memory-skills-wiki-boundaries.md
   - docs:https://hermes-agent.nousresearch.com/docs
-  - raw/articles/anthropic-components-of-agent-memory-2026-11-07.md
+  - https://www.anthropic.com/research/components-of-agent-memory
   - https://arxiv.org/abs/2310.08560
   - https://arxiv.org/html/2505.06120v1
   - https://arxiv.org/html/2607.19257v1
@@ -111,7 +111,7 @@ verified_at: 2026-11-02
 
 ### Keep the injected layer small
 
-Anthropic 的 [[anthropic-components-of-agent-memory-2026-11-07]] 补强了注入预算原则：持久保存不等于每轮默认加载，错误笔记一旦默认常驻将污染后续所有会话。`[推论]` 顶层应保持小型索引并将细节下沉至按需检索链接（文中产品截断额度仅作实例，离线巩固闭环见 [[agent-experience-consolidation-loops]]）。
+Anthropic 的 [智能体记忆研究](https://www.anthropic.com/research/components-of-agent-memory) 补强了注入预算原则：持久保存不等于每轮默认加载，错误笔记一旦默认常驻将污染后续所有会话。`[推论]` 顶层应保持小型索引并将细节下沉至按需检索链接（文中产品截断额度仅作实例，离线巩固闭环见 [[agent-experience-consolidation-loops]]）。
 
 ## Drift signals
 出现这些信号时，说明上下文治理需要介入：

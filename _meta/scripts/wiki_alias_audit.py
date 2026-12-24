@@ -37,7 +37,7 @@ import unicodedata
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from wiki_catalog import extract_relations
+from wiki_markdown import extract_frontmatter, extract_relations, frontmatter_value, unquote_yaml_scalar, validate_frontmatter_yaml
 from wiki_health_check import WikilinkResolver, declared_tags, is_formal_page, is_live_file
 from wiki_root import resolve_root
 
@@ -147,13 +147,7 @@ def normalize_alias_key(text: str) -> str:
 def _parse_yaml_scalar_token(raw_item: str) -> tuple[str, bool]:
     """Parse one trimmed YAML scalar item, returning (unquoted_text, was_quoted)."""
     if len(raw_item) >= 2 and raw_item[0] == raw_item[-1] and raw_item[0] in ("'", '"'):
-        q = raw_item[0]
-        inner = raw_item[1:-1]
-        if q == '"':
-            inner = inner.replace('\\"', '"').replace("\\\\", "\\")
-        else:
-            inner = inner.replace("''", "'")
-        return inner, True
+        return unquote_yaml_scalar(raw_item), True
     return raw_item, False
 
 
@@ -215,77 +209,39 @@ def _parse_flow_list(raw_value: str) -> tuple[tuple[ParsedAliasToken, ...], str 
     return tuple(tokens), None
 
 
-def parse_page_alias_record(rel_path: str, markdown: str) -> FormalPageAliasRecord:
-    """Extract status, aliases, and ## Relations supersedes stems from a formal page."""
-    lines = markdown.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return FormalPageAliasRecord(path=rel_path, status="", aliases=())
-
-    end_idx: int | None = None
-    for idx in range(1, len(lines)):
-        if lines[idx].strip() == "---":
-            end_idx = idx
+def parse_aliases(fm: str) -> tuple[tuple[ParsedAliasToken, ...], str | None]:
+    """Keep quote and flow-list context for the alias fragment audit."""
+    match = re.search(r"^aliases:[ \t]*(.*)$", fm, re.M)
+    if not match:
+        return (), None
+    if match[1].strip():
+        return _parse_flow_list(match[1])
+    tokens = []
+    for line in fm[match.end():].splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith((" ", "\t")):
             break
-    if end_idx is None:
-        return FormalPageAliasRecord(path=rel_path, status="", aliases=())
+        value = line.strip().removeprefix("-").strip()
+        tokens.append(ParsedAliasToken(*_parse_yaml_scalar_token(value)))
+    return tuple(tokens), None
 
-    fm_lines = lines[1:end_idx]
-    status = ""
-    aliases: tuple[ParsedAliasToken, ...] = ()
-    syntax_error: str | None = None
 
-    i = 0
-    while i < len(fm_lines):
-        line = fm_lines[i]
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#") or line.startswith((" ", "\t")):
-            i += 1
-            continue
-        if ":" not in line:
-            i += 1
-            continue
-        key, rest = line.split(":", 1)
-        key = key.strip()
-        val = rest.strip()
-        if key == "status":
-            status, _ = _parse_yaml_scalar_token(val)
-            i += 1
-            continue
-        if key == "aliases":
-            if val:
-                aliases, syntax_error = _parse_flow_list(val)
-                i += 1
-            else:
-                block_items: list[ParsedAliasToken] = []
-                i += 1
-                while i < len(fm_lines):
-                    bline = fm_lines[i]
-                    bstripped = bline.strip()
-                    if not bstripped or bstripped.startswith("#"):
-                        i += 1
-                        continue
-                    if bline.startswith((" ", "\t")) and bstripped.startswith("-"):
-                        item_str = bstripped[1:].strip()
-                        if not item_str:
-                            block_items.append(ParsedAliasToken(raw_text="", quoted=False))
-                        else:
-                            text, was_quoted = _parse_yaml_scalar_token(item_str)
-                            block_items.append(ParsedAliasToken(raw_text=text, quoted=was_quoted))
-                        i += 1
-                    else:
-                        break
-                aliases = tuple(block_items)
-            continue
-        i += 1
-
-    body = "\n".join(lines[end_idx + 1 :])
-    supersedes = frozenset(extract_relations(body).get("supersedes", ()))
+def parse_page_alias_record(rel_path: str, markdown: str) -> FormalPageAliasRecord:
+    fm = extract_frontmatter(markdown)
+    if fm is None:
+        raise ValueError(f"{rel_path}: missing or malformed frontmatter")
+    aliases, syntax_error = parse_aliases(fm)
+    if syntax_error:
+        return FormalPageAliasRecord(rel_path, "", (), syntax_error=syntax_error)
+    errors = validate_frontmatter_yaml(fm)
+    if errors:
+        raise ValueError(f"{rel_path}: " + "; ".join(errors))
     return FormalPageAliasRecord(
         path=rel_path,
-        status=status.strip(),
+        status=frontmatter_value(fm, "status") or "",
         aliases=aliases,
-        supersedes=supersedes,
-        syntax_error=syntax_error,
+        supersedes=frozenset(extract_relations(markdown, rel_path).get("supersedes", ())),
     )
 
 
@@ -606,7 +562,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         root = resolve_wiki_root(args.root)
         report = scan_vault_aliases(root)
-    except (WikiAuditError, OSError, UnicodeDecodeError) as exc:
+    except (WikiAuditError, OSError, ValueError) as exc:
         print(f"wiki_alias_audit error: {exc}", file=sys.stderr)
         return 2
 

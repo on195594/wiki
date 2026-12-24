@@ -118,6 +118,68 @@ Text
             success = fix_all(self.root)
         self.assertFalse(success)
 
+    def test_raw_writers_reject_unreviewed_removal_and_drift_together(self) -> None:
+        from hashlib import sha256
+        from wiki_raw_hashes import main as sync
+
+        raw = self.root / "raw"
+        raw.mkdir()
+        (raw / "changed.md").write_bytes(b"edited")
+        (raw / "new.md").write_bytes(b"new")
+        manifest = self.root / "_meta/raw-source-hashes.json"
+        manifest.parent.mkdir()
+        original = json.dumps({"raw/gone.md": "0" * 64, "raw/changed.md": "1" * 64})
+        args = ["--root", str(self.root)]
+        with patch("sys.stdout", new_callable=io.StringIO), patch("sys.stderr", new_callable=io.StringIO):
+            self.assertEqual(sync(args), 2)
+            self.assertFalse(manifest.exists())
+            manifest.write_text(original)
+            self.assertFalse(fix_all(self.root))
+            self.assertEqual(sync(args), 1)
+            self.assertEqual(sync(args + ["--accept-change", "raw/changed.md"]), 1)
+            self.assertEqual(manifest.read_text(), original)
+            self.assertFalse((manifest.parent / "catalog.json").exists())
+            accepted = ["--accept-change", "raw/gone.md", "--accept-change", "raw/changed.md"]
+            self.assertEqual(sync(args + accepted), 0)
+            self.assertEqual(json.loads(manifest.read_text()), {
+                "raw/changed.md": sha256(b"edited").hexdigest(),
+                "raw/new.md": sha256(b"new").hexdigest(),
+            })
+            self.assertEqual(sync(args + accepted), 1)
+            (raw / "another.md").write_bytes(b"addition")
+            self.assertTrue(fix_all(self.root))
+            self.assertEqual(json.loads(manifest.read_text())["raw/another.md"], sha256(b"addition").hexdigest())
+
+    def test_fix_derives_navigation_without_overwriting_editorial_content(self) -> None:
+        from wiki_markdown import sync_chapter_route
+
+        (self.root / "_meta").mkdir()
+        (self.root / "_meta/raw-source-hashes.json").write_text("{}")
+        (self.root / "concepts").mkdir()
+        page = self.root / "concepts/topic.md"
+        page.write_text("---\nstatus: stable\nverified_at: 2025-01-01\n---\n# Page\n\n## Summary\n\n"
+                        "Keep this.\n\n章节路由：`Old` · `Detail`\n\n## New\n### Detail\n"
+                        "<!--\n## Hidden\n-->\n```md\n## Example\n```\n## Last\n")
+        (self.root / "index.md").write_text("[Topics](_meta/topic-index.md)\n")
+        topic = self.root / "_meta/topic-index.md"
+        example = "```md\n> Last updated: 2000-01-01 | Indexed pages: 42\n```\n"
+        topic.write_text("---\nupdated: 2026-01-02\n---\n" + example + "> Last updated: 2025-01-01 | Indexed pages: 8\n"
+                         "[Curated](../concepts/topic.md) and [[topic]]\n")
+        with patch("sys.stdout", new_callable=io.StringIO):
+            self.assertTrue(fix_all(self.root))
+        self.assertIn("Keep this.\n\n章节路由：`New` · `Detail` · `Last`\n", page.read_text())
+        self.assertIn("verified_at: 2025-01-01", page.read_text())
+        self.assertIn(example, topic.read_text())
+        self.assertIn("2026-01-02 | Indexed pages: 1\n[Curated]", topic.read_text())
+        self.assertEqual(sync_chapter_route(page.read_text()), page.read_text())
+        short = "## Summary\n\nIntro\n\n## Body\n"
+        self.assertEqual(sync_chapter_route(short), short)
+        self.assertIn("章节路由：`Body`", sync_chapter_route(short + "文" * 5300))
+        with self.assertRaises(ValueError):
+            sync_chapter_route("## Summary\n章节路由：curator note\n## Body\n")
+        with self.assertRaises(ValueError):
+            sync_chapter_route("## Summary\n章节路由：`Old` <!-- keep note -->\n## Body\n")
+
     def test_check_all_preserves_health_severity_contract(self) -> None:
         (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")
         for severity in ("P0", "P1", "P2"):
@@ -141,6 +203,23 @@ Text
                 self.assertIn("test-finding", out.getvalue() + err.getvalue())
                 self.assertIn("INFO: 1 public-content candidates match the reviewed baseline.", out.getvalue())
                 self.assertEqual("public-content candidates need review" in out.getvalue(), severity != "P2")
+
+    def test_invalid_catalog_input_does_not_hide_health_findings(self) -> None:
+        (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n")
+        (self.root / "_meta").mkdir()
+        (self.root / "_meta/catalog.json").write_text("{}")
+        (self.root / "concepts").mkdir()
+        page = self.root / "concepts/example.md"
+        page.write_text("---\ntitle: First\ntitle: Second\n---\n# Page\n\n## Relations\n- refines: prose\n")
+        with (
+            patch("wiki_maintain.run_unit_tests", return_value=True),
+            patch("wiki_maintain.check_git_diff", return_value=True),
+            patch("sys.stdout", new_callable=io.StringIO),
+            patch("sys.stderr", new_callable=io.StringIO) as err,
+        ):
+            self.assertFalse(check_all(self.root))
+        self.assertIn("invalid_frontmatter_yaml", err.getvalue())
+        self.assertIn("invalid_relation_value", err.getvalue())
 
     def test_check_all_applies_alias_severity_contract(self) -> None:
         (self.root / "SCHEMA.md").write_text("## Tag Taxonomy\n\n- agent\n", encoding="utf-8")

@@ -1,7 +1,7 @@
 ---
 title: AI Agent Workflow Layering and Adoption Order
 created: 2026-04-17
-updated: 2026-12-15
+updated: 2026-12-24
 type: concept
 tags: [agent, mcp, automation, workflow, configuration, decision]
 sources:
@@ -27,6 +27,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页从 [[codex-agent-workflow-layering]]（及 [[openai-codex-best-practices-2026-04-17]]）等来源提炼可移植的职责分层：指令与任务边界、长期知识、方法、工具、确定性编排、验证和可选调度。它是设计参考，不说明任一 Agent 已具备全部能力；先复用现有组件，有真实缺口才扩展。持续任务先看「8. Scheduling layer: cron」：需要按时触发，不代表每轮都要调用模型。
+
+章节路由：`Capability-based layer mapping` · `What this means for AI Agent today` · `Adoption order for AI Agent` · `Concrete decision rules` · `Anti-patterns for AI Agent` · `Practical interpretation of the Codex article` · `Relations`
 
 ## Capability-based layer mapping
 ### 1. Instruction layer

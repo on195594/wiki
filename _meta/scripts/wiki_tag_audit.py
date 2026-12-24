@@ -10,105 +10,15 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import ast
 import json
-
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from wiki_health_check import is_live_file
+from wiki_health_check import declared_tags, is_formal_page, is_live_file, rel
+from wiki_markdown import checked_frontmatter, frontmatter_value, parse_inline_list
 from wiki_root import resolve_root
-
-CORE_FILES = {"index.md", "log.md", "SCHEMA.md"}
-
-
-def rel(root: Path, path: Path) -> str:
-    return path.relative_to(root).as_posix()
-
-
-def is_formal_page(root: Path, path: Path) -> bool:
-    r = rel(root, path)
-    return not (
-        r in CORE_FILES
-        or r.startswith("_meta/")
-        or r.startswith("raw/")
-    )
-
-
-def is_live_markdown(root: Path, path: Path) -> bool:
-    return path.suffix == ".md" and is_live_file(root, path)
-
-
-def read_text(path: Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace")
-
-
-def extract_frontmatter(text: str) -> str | None:
-    match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, flags=re.S)
-    return match.group(1) if match else None
-
-
-def parse_inline_tags(value: str) -> list[str]:
-    value = value.strip()
-    if not value:
-        return []
-    if value.startswith("[") and value.endswith("]"):
-        try:
-            parsed = ast.literal_eval(value)
-            if isinstance(parsed, list):
-                return [str(item).strip() for item in parsed if str(item).strip()]
-        except (SyntaxError, ValueError):
-            pass
-        return [item.strip().strip("'\"") for item in value.strip("[]").split(",") if item.strip()]
-    return [value.strip().strip("'\"")]
-
-
-def parse_frontmatter_tags(frontmatter: str) -> list[str]:
-    lines = frontmatter.splitlines()
-    tags: list[str] = []
-    for idx, line in enumerate(lines):
-        if not re.match(r"^tags\s*:", line):
-            continue
-        _, value = line.split(":", 1)
-        if value.strip():
-            return parse_inline_tags(value)
-        for next_line in lines[idx + 1 :]:
-            if not next_line.startswith((" ", "\t")):
-                break
-            item = next_line.strip()
-            if item.startswith("-"):
-                tag = item[1:].strip().strip("'\"")
-                if tag:
-                    tags.append(tag)
-        return tags
-    return []
-
-
-def parse_declared_tags(schema_text: str) -> list[str]:
-    match = re.search(r"^## Tag Taxonomy\s*\n(.*?)(?=^##\s|\Z)", schema_text, flags=re.S | re.M)
-    if not match:
-        return []
-    body = match.group(1)
-    body = body.split("\nRules:", 1)[0]
-    tags: list[str] = []
-    seen: set[str] = set()
-    for line in body.splitlines():
-        stripped = line.strip()
-        if not stripped.startswith("-"):
-            continue
-        candidates = re.findall(r"`([a-z0-9][a-z0-9-]*)`", stripped)
-        if not candidates:
-            bullet = stripped[1:].strip()
-            if re.fullmatch(r"[a-z0-9][a-z0-9-]*", bullet):
-                candidates = [bullet]
-        for tag in candidates:
-            if tag not in seen:
-                tags.append(tag)
-                seen.add(tag)
-    return tags
 
 
 def build_report(root: Path) -> dict[str, Any]:
@@ -118,20 +28,20 @@ def build_report(root: Path) -> dict[str, Any]:
     if not schema_path.exists():
         raise FileNotFoundError(f"missing schema: {schema_path}")
 
-    declared = parse_declared_tags(read_text(schema_path))
+    declared = sorted(declared_tags(root))
+    if not declared:
+        raise ValueError("Tag Taxonomy missing or unparseable in SCHEMA.md")
     declared_set = set(declared)
     tag_counts: Counter[str] = Counter()
     files_by_tag: dict[str, list[str]] = defaultdict(list)
     duplicate_tag_files: list[dict[str, Any]] = []
     tagged_pages = 0
 
-    for path in sorted(p for p in root.rglob("*.md") if is_live_markdown(root, p)):
+    for path in sorted(p for p in root.rglob("*.md") if is_live_file(root, p)):
         if not is_formal_page(root, path):
             continue
-        frontmatter = extract_frontmatter(read_text(path))
-        if frontmatter is None:
-            continue
-        tags = parse_frontmatter_tags(frontmatter)
+        fm = checked_frontmatter(path.read_text(encoding="utf-8"), rel(root, path))
+        tags = parse_inline_list(frontmatter_value(fm, "tags") or "")
         if not tags:
             continue
         tagged_pages += 1

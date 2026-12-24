@@ -1,7 +1,7 @@
 ---
 title: Agent 失败闭环评估
 created: 2026-05-20
-updated: 2026-12-15
+updated: 2026-12-24
 type: concept
 tags: [agent, evaluation, monitoring, closeout, workflow]
 sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md, https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent]
@@ -18,6 +18,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页定义如何把可复发的 Agent 失败从线上/会话故障信号转化为中立审计证据、三路根因分流（执行缺陷 vs. 规约缺口 vs. 评测器失准）、最小修复以及**成对差分防回归评估工件**（`Fail-to-Pass` 复现用例 + `Pass-to-Pass` 邻近反例）。若工具报告成功但结果不可信，先看「评测器自检」中的占位符与截断写入案例。
+
+章节路由：`定义与成对差分回归编译器（Failure-to-Regression Compiler）` · `背景与三路根因分流` · `AI Agent 适配原则` · `AI Agent 层级映射` · `失败信号类型` · `根因分类与自动归因边界` · `Closeout 模板与参数化闭环裁决矩阵` · `边界` · `Relations` · `Related`
 
 ## 定义与成对差分回归编译器（Failure-to-Regression Compiler）
 

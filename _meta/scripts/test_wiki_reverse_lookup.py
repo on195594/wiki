@@ -36,6 +36,39 @@ class ReverseLookupTests(unittest.TestCase):
         )
         self.assertEqual(reverse.lookup(self.root, source='docs:missing'), [])
 
+    def test_http_source_wrapper_only(self):
+        url = "https://example.org/doc?v=2#claim"
+        self.page("concepts/a.md", f'["{url}"]')
+        self.page("concepts/b.md", f'["docs:{url}"]')
+        self.page("concepts/c.md", '["https://example.org/doc?v=2#other", "docs:https://example.org/doc?v=1#claim"]')
+        self.page("concepts/name.md", "[docs:note]")
+        for key in (url, "docs:" + url):
+            self.assertEqual(reverse.lookup(self.root, source=key), ["concepts/a.md", "concepts/b.md"])
+        self.assertEqual(reverse.lookup(self.root, source="note"), [])
+
+    def test_template_comments_and_multiple_sections_agree_with_catalog(self):
+        from wiki_catalog import build_catalog
+        from wiki_status_projection import parse_formal_snapshot
+
+        self.page("concepts/old.md")
+        template = (Path(__file__).parents[1] / "page-template.md").read_text()
+        comments = template.split("## Relations", 1)[1]
+        p = self.page("concepts/new.md", body=(
+            "## Relations\n" + comments + "\n- related: [[old#part|label]]\n"
+            "## Notes\n<!-- ## Relations\n- supersedes: [[missing]] -->\n"
+            "## Relations\n- refines: [[old]]\n"))
+        expected = {"refines": ["old"], "related": ["old"]}
+        self.assertEqual(build_catalog(self.root)["pages"][0]["relations"], expected)
+        self.assertEqual(parse_formal_snapshot("concepts/new.md", p.read_text()).relations,
+                         {k: tuple(v) for k, v in expected.items()})
+        self.assertEqual([r["relation"] for r in reverse.lookup(self.root, page="concepts/old.md")],
+                         ["refines", "related"])
+        p.write_text(p.read_text() + "- depends_on: prose\n")
+        with self.assertRaisesRegex(ValueError, "invalid_relation_value"):
+            reverse.lookup(self.root, page="concepts/old.md")
+        with self.assertRaisesRegex(ValueError, "invalid_relation_value"):
+            build_catalog(self.root)
+
     def test_private_dirs_are_pruned_before_symlink_or_permission_checks(self):
         self.page('concepts/a.md')
         outside = tempfile.TemporaryDirectory()

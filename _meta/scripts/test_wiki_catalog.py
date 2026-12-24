@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import contextlib
 import io
-import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from wiki_catalog import build_catalog, check_catalog, extract_relations, main, write_catalog
+from wiki_catalog import build_catalog, check_catalog, main, write_catalog
+from wiki_markdown import extract_relations
 
 
 class WikiCatalogTests(unittest.TestCase):

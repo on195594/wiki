@@ -1,7 +1,7 @@
 ---
 title: Inbox
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-24
 type: meta
 status: current
 ---
@@ -26,6 +26,6 @@ status: current
 - 已用 `wiki_reverse_lookup.py --source` 与窄词检索现有页面，按 `NEW / CONFIRM / UPDATE / CONFLICT / SUPERSEDE` 优先并入现有 owner，避免重复建页
 - 已按 [Schema](../SCHEMA.md#frontmatter) 核对正式页必填字段。若使用 `description`，用一句话说明页面用途；若使用 `aliases`，核对文件名与标签冲突。局部 `[!volatile]` 的来源须列入页面 `sources`。
 - 已补充至少两个指向其他页面的可点击 `[[wikilinks]]`。需要集中表达关系时再写 `## Relations`，格式见[写作规范](../concepts/hermes-wiki-page-writing-standards.md)。
-- 已更新[主题目录](topic-index.md)的页面条目与 `Indexed pages` 计数；任务入口变化时同步 `index.md`（`draft` 标草稿，`closed` 历史计划可退出主索引）
+- 已更新[主题目录](topic-index.md)的页面条目与 `updated`，同步后核对目录计数和章节路由；任务入口变化时同步 `index.md`（`draft` 标草稿，`closed` 历史计划可退出主索引）
 - 已在 `log.md` 顶部按日期倒序追加本次公共仓库的 durable delta、证据边界与验证结果
 - 已按[健康检查操作指南](wiki-health-check-runbook.md)完成适用检查与修改段落回读；同步清单前审查 raw 新增、删除及其授权，具体同步与验证步骤见 [Safe metadata synchronization](wiki-health-check-runbook.md#safe-metadata-synchronization)。

@@ -405,6 +405,21 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         )
         self.assertIn("missing_frontmatter_field", self.issue_codes("P1"))
 
+    def test_duplicate_status_rejected_by_health_and_consumers(self) -> None:
+        from wiki_catalog import build_catalog
+        from wiki_status_projection import parse_formal_snapshot
+        from wiki_reverse_lookup import lookup
+
+        p = self.add_formal("two-states")
+        p.write_text(p.read_text().replace("status: stable", "status: stable\nstatus: closed"))
+        self.assertIn("invalid_frontmatter_yaml", self.issue_codes("P1"))
+        with self.assertRaisesRegex(ValueError, "duplicate frontmatter key"):
+            build_catalog(self.root)
+        with self.assertRaisesRegex(ValueError, "duplicate frontmatter key"):
+            parse_formal_snapshot(p.name, p.read_text())
+        with self.assertRaisesRegex(ValueError, "duplicate frontmatter key"):
+            lookup(self.root, source="docs:test")
+
     def test_reports_invalid_formal_status(self) -> None:
         self.add_formal("invalid-status", status="current-as-of-2026-01-01")
         self.assertIn("invalid_formal_status", self.issue_codes("P1"))
@@ -441,12 +456,12 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
     def test_reports_unregistered_relation_key(self) -> None:
         body = "# Relation page\n\n" + "context " * 20 + "\n\n## Relations\n\n- invalid_key: [[duplicate-one]]\n"
         self.add_formal("bad-relation", body=body)
-        self.assertIn("unregistered_relation_key", self.issue_codes("P2"))
+        self.assertIn("unregistered_relation_key", self.issue_codes("P1"))
 
     def test_reports_invalid_relation_format(self) -> None:
         body = "# Format page\n\n" + "context " * 20 + "\n\n## Relations\n\nfree text without dash\n"
         self.add_formal("bad-format", body=body)
-        self.assertIn("invalid_relation_format", self.issue_codes("P2"))
+        self.assertIn("invalid_relation_format", self.issue_codes("P1"))
 
     def test_reports_nested_non_public_review_artifact(self) -> None:
         nested_dir = self.root / "_meta" / "reviews" / "subdir" / "deep"
@@ -457,7 +472,7 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
     def test_reports_invalid_relation_value(self) -> None:
         body = "# Value page\n\n" + "context " * 20 + "\n\n## Relations\n\n- related: arbitrary non-link text\n"
         self.add_formal("bad-value", body=body)
-        self.assertIn("invalid_relation_value", self.issue_codes("P2"))
+        self.assertIn("invalid_relation_value", self.issue_codes("P1"))
 
     def test_relation_keys_are_unique_and_targets_are_single_formal_pages(self) -> None:
         self.add_formal("target")

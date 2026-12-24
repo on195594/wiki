@@ -1,10 +1,10 @@
 ---
 title: Wiki Lint and Health Check Standards
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-24
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, debugging]
-sources: [repository:SCHEMA.md, repository:_meta/wiki-health-check-runbook.md, repository:_meta/scripts/wiki_maintain.py, repository:_meta/scripts/wiki_health_check.py, repository:_meta/scripts/wiki_tag_audit.py, repository:_meta/scripts/wiki_alias_audit.py, repository:_meta/scripts/wiki_status_projection.py, repository:_meta/scripts/wiki_catalog.py, repository:_meta/scripts/wiki_public_content_check.py, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p172-terry.pdf]
+sources: [repository:SCHEMA.md, repository:_meta/wiki-health-check-runbook.md, repository:_meta/scripts/wiki_maintain.py, repository:_meta/scripts/wiki_health_check.py, repository:_meta/scripts/wiki_markdown.py, repository:_meta/scripts/wiki_raw_hashes.py, repository:_meta/scripts/wiki_tag_audit.py, repository:_meta/scripts/wiki_alias_audit.py, repository:_meta/scripts/wiki_status_projection.py, repository:_meta/scripts/wiki_catalog.py, repository:_meta/scripts/wiki_public_content_check.py, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p172-terry.pdf]
 status: stable
 description: 定义 AI Agent wiki 健康检查的方法与判据：自动门禁与只读顾问投影分工、正式页别名唯一性与逗号切裂校验准则、零构建耦合状态折叠与集中到期洪峰预警，以及严重性原则和通过标准。
 aliases: [wiki-health-check, wiki-lint-standards, agent-wiki-lint-and-health-check-standards, Wiki健康检查与Lint规范, 知识库自动门禁与人工审查标准]
@@ -46,6 +46,8 @@ AI Agent wiki 的健康检查不是“看看文件还在不在”，而是持续
 - **P0**：核心文件或索引缺失、wikilink 断裂、行前缀污染，导航本身已不可信
 - **P1**：门禁失败，规则与内容已经错配（如未登记标签、raw 快照漂移、非法日期字段）
 - **P2**：维护提醒，不阻断无关修改（如到期复核、近重复候选、只有索引入链的页面）
+
+共享解析规则由 `wiki_markdown.py` 维护。重复元数据键或无法解释的关系行会阻断检查。可合并的重复关系键只提醒维护者整理。原文指纹的日常同步和例外处理共用一个写入入口，操作步骤见 [[wiki-health-check-runbook]]。
 
 每条检查码属于哪一级以脚本为准；调整级别时同步改脚本、测试和 runbook，而不是只改本页。
 

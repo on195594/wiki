@@ -1,10 +1,10 @@
 ---
 title: AI Agent Memory Skills Wiki Boundaries
 created: 2026-04-16
-updated: 2026-12-01
+updated: 2026-12-24
 type: concept
 tags: [agent, knowledge-base, workflow, configuration]
-sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, docs:https://pubmed.ncbi.nlm.nih.gov/11752477/, docs:https://pubmed.ncbi.nlm.nih.gov/1594723/, https://andymatuschak.org/prompts/Bjork1992.pdf]
+sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, https://www.anthropic.com/research/components-of-agent-memory, docs:https://pubmed.ncbi.nlm.nih.gov/11752477/, docs:https://pubmed.ncbi.nlm.nih.gov/1594723/, https://andymatuschak.org/prompts/Bjork1992.pdf]
 status: stable
 description: 结合认知神经科学记忆分类学（Tulving 情景/语义记忆、Squire 陈述/程序记忆与 Bjork 存储/检索强度双维解耦）定义 AI Agent memory、skills、wiki 和 sessions 的归类与晋升边界。
 aliases: [layer-boundaries, memory-skill-wiki-boundaries, agent-memory-skills-wiki-boundaries, 记忆技能与Wiki归属边界, 情景语义与程序记忆分层]
@@ -27,7 +27,7 @@ verified_at: 2026-11-02
 - `skills`：可复用的操作流程与方法手册
 - `wiki`：结构化、可检索、可链接、可持续维护的正式知识资产
 
-Anthropic 在 [[anthropic-components-of-agent-memory-2026-11-07]]（“Memory notes”）中将 agent memory 定义为从经验获得、跨会话保存且可再次读取的知识；该文把笔记、Wiki 等都纳入记忆层级。这是认知架构总称，不等于本页狭义的默认 `memory` 载体，也不包含权重更新、单会话 in-context learning 或 compaction。不能据此把所有长期知识装进默认 memory；本次仅核对该术语范围，不刷新本页其他来源的核验日期。
+Anthropic 在 [智能体记忆研究](https://www.anthropic.com/research/components-of-agent-memory)（“Memory notes”）中将 agent memory 定义为从经验获得、跨会话保存且可再次读取的知识；该文把笔记、Wiki 等都纳入记忆层级。这是认知架构总称，不等于本页狭义的默认 `memory` 载体，也不包含权重更新、单会话 in-context learning 或 compaction。不能据此把所有长期知识装进默认 memory；本次仅核对该术语范围，不刷新本页其他来源的核验日期。
 
 ## Boundary rule
 可以用一句话判断：

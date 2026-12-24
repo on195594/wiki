@@ -1,10 +1,10 @@
 ---
 title: Wiki Page Writing Standards
 created: 2026-04-16
-updated: 2026-12-11
+updated: 2026-12-24
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, note]
-sources: [repository:SCHEMA.md, docs:https://diataxis.fr/, raw/articles/anthropic-components-of-agent-memory-2026-11-07.md, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb]
+sources: [repository:SCHEMA.md, docs:https://diataxis.fr/, https://www.anthropic.com/research/components-of-agent-memory, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb]
 status: stable
 description: 定义 AI Agent wiki 正式页面的命名、frontmatter、结构（含超 15 KB 长页的 Summary 与章节路由）、wikilinks、Relations 和质量检查规则。
 aliases: [page-writing-standards, wiki-writing-standards, agent-wiki-page-writing-standards, Wiki正式页写作规范, 知识页结构与关系声明标准]
@@ -58,11 +58,11 @@ AI Agent wiki 页面不是随手笔记，而是正式知识资产。
 
 ### 超 15 KB 长页的首屏与章节路由
 
-新建或实质大修后超过 `15 KB` 的正式页，应让读者读完开头就能判断：这页是否回答当前问题、在什么前提下成立、该跳到哪一节（上游做法与取舍见 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]]）。
+新建或实质大修后超过 `15 KB` 的正式页，应让读者读完开头就能判断：这页是否回答当前问题、在什么前提下成立、该跳到哪一节。参见 [Anthropic 对记忆组织方式的实验](https://www.anthropic.com/research/components-of-agent-memory)与 [[managed-agents-knowledge-wiki-vs-governed-markdown-wiki]] 中的工程取舍。
 - `## Summary` 紧跟标题，先写当前有效结论与关键阈值，再写适用前提与边界（含未决 `CONFLICT` 或局部时效限制），必要时给上下游入口；推导、文献细目与样本分母留在正文。
-- `## Summary` 末尾单独一行以 `章节路由：` 开头，按实际顺序列出除 `## Summary` 外的全部二级标题（如 `章节路由：核心机制 · 裁决矩阵 · 适用边界 · Relations`），不列正文不存在的标题。
+- 首屏的章节路由由 [[wiki-health-check-runbook]] 中的同步命令生成。脚本按正文顺序读取除 Summary 外的二级标题，忽略代码示例和 HTML 注释。已有路由中人工选入且仍存在的下级标题也会保留。只在需要突出某个小节时手工增补其标题。
 - 多行 `sources` 保持 YAML 块序列，不为缩短开头而合并成长行或删减来源。
-- 只在新建或实质维护时增补，不做存量迁移；增补路由行不刷新 `verified_at`。
+- 超过 15,360 个 UTF-8 字节且有 Summary 与后续二级标题时补入路由。已有路由的短页也随标题同步。遇到多条路由或格式不明的说明文字时保留原文，按检查提示人工复核。路由更新不刷新 `verified_at`。
 
 ## Writing style
 - 先给结论：开头先写 Summary，第一屏就回答“这页在讲什么”

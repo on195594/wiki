@@ -137,14 +137,16 @@
           "formal_evidence": [
             {
               "path": "concepts/agent-research-evidence-gate.md",
+              "heading": "## Summary"
+            },
+            {
+              "path": "concepts/agent-research-evidence-gate.md",
               "heading": "## Gate contract"
             }
           ],
-          "acceptable_raw": [
-            "raw/articles/machinelearningmastery-multi-agent-research-assistant-2026-05-21.md"
-          ],
+          "acceptable_raw": [],
           "acceptable_alternative_pages": [],
-          "boundary": "教程第二次 Judge 仍弱时补抓来源后直接写报告；补证后严格复判和停止规则是本地加固建议，不是原教程已验证能力。"
+          "boundary": "[Awan 的教程](https://machinelearningmastery.com/how-to-build-a-multi-agent-research-assistant-in-python/)在第二次评判仍弱时补取资料后直接写报告。补证后严格复判和停止规则是本库的加固建议，教程没有验证这两步。"
         }
       ]
     },
