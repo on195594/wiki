@@ -4,10 +4,10 @@ created: 2026-05-20
 updated: 2026-12-24
 type: concept
 tags: [agent, evaluation, monitoring, closeout, workflow]
-sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md, https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent]
+sources: [docs:https://venturebeat.com/orchestration/langsmith-engine-closes-the-agent-debugging-loop-automatically-but-multi-model-enterprises-still-need-a-neutral-layer, docs:https://arxiv.org/abs/2406.12952, docs:https://arxiv.org/html/2610.12289v1, https://arxiv.org/abs/2503.13657, docs:https://arxiv.org/abs/2505.00212, docs:https://arxiv.org/abs/2607.09996, concepts/agent-pre-deploy-regression-and-trace-debugging.md, concepts/agent-evaluation-rubric-calibration.md, concepts/agent-closed-loop-learning-from-corrections-to-rules.md, concepts/multiagent-systemic-failure-modes.md, https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent, https://x.com/0xWhitemon/status/2119430401701621865]
 status: stable
-description: 说明如何把可复发 Agent 失败转化为成对差分防回归工件，用静默失败案例校准评测器，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。
-aliases: [failure-loop-evaluation, 失败防回归闭环, 故障闭环评测]
+description: 从 Harness、Loop、Graph 三层初筛定位取证点，区分执行缺陷、规约缺口与评测器失准，结合 MAST 与 Who&When 的归因边界把可复发故障转为成对差分回归用例。
+aliases: [failure-loop-evaluation, 失败防回归闭环, 故障闭环评测, Harness Loop Graph 故障初筛]
 volatility: medium
 review_by: 2027-02-14
 verified_at: 2026-11-02
@@ -18,6 +18,8 @@ verified_at: 2026-11-02
 ## Summary
 
 本页定义如何把可复发的 Agent 失败从线上/会话故障信号转化为中立审计证据、三路根因分流（执行缺陷 vs. 规约缺口 vs. 评测器失准）、最小修复以及**成对差分防回归评估工件**（`Fail-to-Pass` 复现用例 + `Pass-to-Pass` 邻近反例）。若工具报告成功但结果不可信，先看「评测器自检」中的占位符与截断写入案例。
+
+如果只知道症状，先用 [Harness、Loop、Graph 三层初筛](#从失败症状定位排查层)确定要调取哪些记录，再验证原因。
 
 章节路由：`定义与成对差分回归编译器（Failure-to-Regression Compiler）` · `背景与三路根因分流` · `AI Agent 适配原则` · `AI Agent 层级映射` · `失败信号类型` · `根因分类与自动归因边界` · `Closeout 模板与参数化闭环裁决矩阵` · `边界` · `Relations` · `Related`
 
@@ -84,6 +86,24 @@ Agent 失败闭环评估是指：当 AI Agent 工作流出现可复发失败或�
 
 自检检验的是**评分标准能否区分对错**；前述成对回归检验的是**修复能否消除故障并保留合法行为**。前者不能替代后者。
 
+### 从失败症状定位排查层
+
+[Whitemon（2026-11-08），《Harness, Loop, Graph》](https://x.com/0xWhitemon/status/2119430401701621865) 用七种症状提示先查哪里。下表沿用文章的排查顺序，取证问题由本 Wiki 提炼。一次故障可能跨越多个层次，仅凭症状无法认定根因。
+
+| 症状 | 先查哪里 | 需要核对哪些记录？ |
+| --- | --- | --- |
+| 1. 人要在聊天和终端间搬运结果 | Harness：工具 | 在现有授权内，工具能否返回所需数据？返回内容是否真的进入模型可读的上下文？ |
+| 2. 重开会话又走旧路 | Harness：状态 | 上次失败的办法和证据是否写入记录？新会话是否读到了对应版本？ |
+| 3. 声称完成，人却无法确认 | Loop：验收 | 哪个检查能拒绝错误结果？能否回读实际产物，而非只看到调用成功？ |
+| 4. 同一错误反复消耗预算 | Loop：反馈与停止 | 相邻两轮的预期、实测结果和输入有什么变化？没有新证据时，什么条件会停止重试？ |
+| 5. 每步都对，整体却慢 | Graph：依赖 | 时间线上哪一步在等？它究竟需要前一步的哪项产物？ |
+| 6. 一处失败，全部重跑 | Graph：恢复 | 哪些已验收结果仍有效？变更实际影响了哪些下游输入？ |
+| 7. 同类错误隔一段时间又出现 | 跨层：防回归 | 上次修复留下了什么检查？本次是否运行了它，能否检出这次变体？ |
+
+按线索查 [[agent-production-harness-and-cloud-runtime-boundaries]] 的状态与权限、[[loop-engineering-hermes-agent-workflow]] 的反馈与退出、[[subagent-orchestration-patterns]] 的并行条件或 [[agent-orchestration-production-tradeoffs]] 的局部恢复。
+
+**再按证据决定修什么。** 例如，上一轮失败记录没有传给下一轮，就先查状态交接。若记录可见、输入未变却继续重试，先查停止条件。再按本页的三路分流判断是已有约束没执行、规约没说清，还是评测器误判。修复后用原失败用例和相邻合法用例一起验证。
+
 ## 根因分类与自动归因边界
 
 ### 1. 分层根因分类（衔接 MAST 实证分类学）
@@ -129,7 +149,7 @@ Agent 失败闭环评估是指：当 AI Agent 工作流出现可复发失败或�
 ## Relations
 
 - refines: [[production-ai-agent-evaluation-framework]]
-- related: [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-self-validation-loops]], [[agent-experience-consolidation-loops]], [[agent-evaluation-rubric-calibration]], [[agent-pre-deploy-regression-and-trace-debugging]], [[multiagent-systemic-failure-modes]]
+- related: [[agent-closed-loop-learning-from-corrections-to-rules]], [[agent-self-validation-loops]], [[agent-experience-consolidation-loops]], [[agent-evaluation-rubric-calibration]], [[agent-pre-deploy-regression-and-trace-debugging]], [[multiagent-systemic-failure-modes]], [[agent-production-harness-and-cloud-runtime-boundaries]], [[loop-engineering-hermes-agent-workflow]], [[subagent-orchestration-patterns]], [[agent-orchestration-production-tradeoffs]]
 
 ## Related
 

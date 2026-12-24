@@ -1,10 +1,11 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-12-03
+updated: 2026-12-24
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
+  - https://www.langchain.com/blog/patterns-for-building-persistent-agents
   - raw/articles/forbes-ai-implementation-startup-founders-human-needs-2026-06-16.md
   - raw/articles/langchain-building-proactive-agents-2026-11-17.md
   - concepts/agentic-programming-system-engineering.md
@@ -25,7 +26,7 @@ sources:
   - https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130
   - docs:https://x.com/addyosmani/status/2128026328871952420
 status: stable
-description: 用真实问题和可衡量结果约束 AI Agent 项目设计，以分阶段产品实验验证取舍，以证据重叠校准人机信任，并以期望效用与中断成本设计主动打断门禁。
+description: 用可衡量的结果与分阶段实验验证 Agent 设计，以证据重叠校准人机信任，结合期望效用、中断成本与跨任务注意力预算决定何时主动联系用户。
 aliases: [human-outcome-first-ai-agent-design, ai-automation-human-needs, 人类结果优先设计原则, 主动式Agent打断门禁]
 volatility: medium
 review_by: 2027-02-21
@@ -185,6 +186,16 @@ LangChain 的 Sydney Runkle 在 [[langchain-building-proactive-agents-2026-11-17
 - **[推论] 沉默也要双盲验收，并显式退役一次性提醒意图。** 用事先约定的“需要人工处理”标准抽样复核已通知与被静默过滤的事件（同步监控 False-Alarm 与 Miss Rate，参见 [[production-ai-agent-evaluation-framework]]）；对已兑现的单次跟进意图立即标记退役，避免状态滞留造成二次误扰。推送量、点击率或礼貌采纳率只反映已推送子集，不能单独证明漏报少或未引发隐性压力代偿。
 
 证据边界：LangChain 文章是对两个内部 Agent 的实践叙述，未附通知效果或审阅耗时的受控对照，文中定时运行占比不作为行业基准；ProactiveBench、PRISM、TGL 与 Pro-Memory 的数值受各自合成/半真实事件集与奖励权重（$C_{\text{FA}}, C_{\text{FN}}$）约束，仅作门控架构设计证据，不直接据此调高现有生产自主度或变更调度配置。
+
+### 跨任务注意力预算：上次提议后，用户如何回应？
+
+多个技能各发一条有用的建议，合起来仍可能打扰同一个人。[Nathan Drezner（LangChain，2026-12-19）](https://www.langchain.com/blog/patterns-for-building-persistent-agents) 的 Heartbeat 示例按用户合并所有话题和技能的**未经请求的帮助提议**，采用以下限制。
+
+- 只在已知的工作时间内、有近期工作依据时考虑发送。任意 24 小时最多一次，可以一直不发。
+- **用户未回应时，不重发原提议。** 至少等 7 天才考虑其他主动提议。若用户明确拒绝某个话题，等用户主动重开该话题。
+- 先记录提议，再发送。若记录失败，或无法判断上次提议的时间，本次保持静默。
+
+[推论] 先分消息类型，再查预算。昨天主动提议起草文档未获回复，今天就不要换个技能推荐整理日程。用户订阅的简报仍按约交付，阻塞和风险告警按各自约定升级。上述时间仅用于说明该案例。发出提议不会获得执行权限。
 
 ## AI Agent project design checklist
 

@@ -670,7 +670,7 @@
       "path": "concepts/agent-failure-closed-loop-evaluation.md",
       "type": "concept",
       "title": "Agent 失败闭环评估",
-      "description": "说明如何把可复发 Agent 失败转化为成对差分防回归工件，用静默失败案例校准评测器，结合 MAST 失效分类边界与 Who&When 自动归因实证限制约束根因定位与闭环门禁。",
+      "description": "从 Harness、Loop、Graph 三层初筛定位取证点，区分执行缺陷、规约缺口与评测器失准，结合 MAST 与 Who&When 的归因边界把可复发故障转为成对差分回归用例。",
       "status": "stable",
       "tags": [
         "agent",
@@ -682,7 +682,8 @@
       "aliases": [
         "failure-loop-evaluation",
         "失败防回归闭环",
-        "故障闭环评测"
+        "故障闭环评测",
+        "Harness Loop Graph 故障初筛"
       ],
       "volatility": "medium",
       "review_by": "2027-02-14",
@@ -698,7 +699,11 @@
           "agent-experience-consolidation-loops",
           "agent-evaluation-rubric-calibration",
           "agent-pre-deploy-regression-and-trace-debugging",
-          "multiagent-systemic-failure-modes"
+          "multiagent-systemic-failure-modes",
+          "agent-production-harness-and-cloud-runtime-boundaries",
+          "loop-engineering-hermes-agent-workflow",
+          "subagent-orchestration-patterns",
+          "agent-orchestration-production-tradeoffs"
         ]
       }
     },
@@ -824,7 +829,7 @@
       "path": "concepts/agent-orchestration-production-tradeoffs.md",
       "type": "concept",
       "title": "Agent Orchestration Production Tradeoffs",
-      "description": "比较生产级 Agent 编排拓扑在成本、延迟、控制和准确性之间的取舍，结合任务与拓扑的基准对照、错误放大量和选型经验规则，以及多轮连续成功率、错误相关性、不可逆枢轴事务与协调成本四维裁决矩阵。",
+      "description": "比较生产级 Agent 编排的成本、延迟、控制与准确性，结合拓扑基准、错误相关性、不可逆操作和协调成本选型，并按依赖失效范围判断局部重跑或全量重建。",
       "status": "stable",
       "tags": [
         "agent",
@@ -838,12 +843,14 @@
       "aliases": [
         "agent-orchestration-tradeoffs",
         "Agent编排生产取舍",
-        "多智能体拓扑权衡"
+        "多智能体拓扑权衡",
+        "节点产物条件复用",
+        "局部重跑"
       ],
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-24",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -1432,7 +1439,7 @@
       "path": "concepts/ai-agent-human-outcome-design-principle.md",
       "type": "concept",
       "title": "AI Agent Human Outcome Design Principle",
-      "description": "用真实问题和可衡量结果约束 AI Agent 项目设计，以分阶段产品实验验证取舍，以证据重叠校准人机信任，并以期望效用与中断成本设计主动打断门禁。",
+      "description": "用可衡量的结果与分阶段实验验证 Agent 设计，以证据重叠校准人机信任，结合期望效用、中断成本与跨任务注意力预算决定何时主动联系用户。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1451,7 +1458,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "agentic-programming-system-engineering",
@@ -2634,7 +2641,7 @@
       "path": "concepts/hermes-agent-workflow-layering-and-adoption-order.md",
       "type": "concept",
       "title": "AI Agent Workflow Layering and Adoption Order",
-      "description": "说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环。",
+      "description": "说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环，何时共享心跳或停止检查。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3077,7 +3084,7 @@
       "path": "concepts/hermes-memory-skills-wiki-boundaries.md",
       "type": "concept",
       "title": "AI Agent Memory Skills Wiki Boundaries",
-      "description": "结合认知神经科学记忆分类学（Tulving 情景/语义记忆、Squire 陈述/程序记忆与 Bjork 存储/检索强度双维解耦）定义 AI Agent memory、skills、wiki 和 sessions 的归类与晋升边界。",
+      "description": "结合 Tulving、Squire 的记忆分类与 Bjork 的存储和检索强度区分，界定 Agent memory、skills、wiki 和 sessions 的职责与晋升条件，说明如何安全合并临时笔记。",
       "status": "stable",
       "tags": [
         "agent",
@@ -4455,7 +4462,7 @@
       "path": "concepts/subagent-orchestration-patterns.md",
       "type": "concept",
       "title": "Subagent Orchestration Patterns",
-      "description": "分类 subagent 编排中的 inline、fan-out、pool、team 及跨边界 A2A v1.0.1 不透明代理协作模式，结合单 Agent 基线、角色上下文交接、Bernstein 并发不交条件与 A2ABreak 委托隔离门禁。",
+      "description": "分类 inline、fan-out、pool、team 与跨边界 A2A v1.0.1 协作模式，用提前启动测试识别并行候选，再检查 Bernstein 读写不交条件、协调成本与 A2ABreak 委托隔离。",
       "status": "stable",
       "tags": [
         "agent",
@@ -4468,12 +4475,14 @@
       "aliases": [
         "subagent-patterns",
         "子代理编排模式",
-        "并发分片与跨边界委托模式"
+        "并发分片与跨边界委托模式",
+        "提前启动测试",
+        "early-start-test"
       ],
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-07",
+      "updated": "2026-12-24",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",

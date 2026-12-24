@@ -4,9 +4,9 @@ created: 2026-04-16
 updated: 2026-12-24
 type: concept
 tags: [agent, knowledge-base, workflow, configuration]
-sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, https://www.anthropic.com/research/components-of-agent-memory, docs:https://pubmed.ncbi.nlm.nih.gov/11752477/, docs:https://pubmed.ncbi.nlm.nih.gov/1594723/, https://andymatuschak.org/prompts/Bjork1992.pdf]
+sources: [raw/articles/machinelearningmastery-ai-agent-memory-strategy-decision-tree-2026-07-11.md, https://www.anthropic.com/research/components-of-agent-memory, docs:https://pubmed.ncbi.nlm.nih.gov/11752477/, docs:https://pubmed.ncbi.nlm.nih.gov/1594723/, https://andymatuschak.org/prompts/Bjork1992.pdf, https://www.langchain.com/blog/patterns-for-building-persistent-agents]
 status: stable
-description: 结合认知神经科学记忆分类学（Tulving 情景/语义记忆、Squire 陈述/程序记忆与 Bjork 存储/检索强度双维解耦）定义 AI Agent memory、skills、wiki 和 sessions 的归类与晋升边界。
+description: 结合 Tulving、Squire 的记忆分类与 Bjork 的存储和检索强度区分，界定 Agent memory、skills、wiki 和 sessions 的职责与晋升条件，说明如何安全合并临时笔记。
 aliases: [layer-boundaries, memory-skill-wiki-boundaries, agent-memory-skills-wiki-boundaries, 记忆技能与Wiki归属边界, 情景语义与程序记忆分层]
 volatility: low
 review_by: 2027-10-31
@@ -171,6 +171,18 @@ Machine Learning Mastery 的 [[machinelearningmastery-ai-agent-memory-strategy-d
 - 正式知识，优先沉淀为 `wiki`
 - 临时进度、一次性排障过程、短期状态，不进入这三者
 - 私有偏好、环境记录和历史不得直接搬进公共 Wiki；先去标识化并判断公开可复用性
+
+### 临时笔记与延迟记忆整合
+
+[Nathan Drezner（LangChain，2026-12-19）](https://www.langchain.com/blog/patterns-for-building-persistent-agents) 的 Dreaming 示例把采集和长期保留分开。日常在用户私有缓冲区记下候选事实、日期和来源，区分用户明说与模型推断。整理时读取缓冲区、用户记忆索引和相关主题文件，保留任务目标和自动化设置原样。
+
+1. 按来源和日期核对重复项与明确更正。无法解释的冲突留待确认，不把推断写成用户偏好。
+2. 将仍有长期价值的内容合并到相应主题，确认目标文件已保存。写入失败则保留原笔记。
+3. **只清理本次已成功合并的条目**，保留冲突项和其他会话刚写入的内容。
+
+[推论] 清理时要核对条目版本。例如，A 已保存，B 仍有冲突，另一会话又追加了 C。只有缓冲区中的 A 仍是已合并的版本时，才能单独移除它。若 A 已被更正或无法安全区分版本，先保留，避免覆盖新内容。
+
+整合不改变内容归属或写入权限。候选笔记只能提供信息。可复用流程和公开知识仍分别经过技能与 Wiki 的准入判断，不能因定时整理而自动发布。
 
 ## Anti-patterns
 - 把 memory 当 changelog

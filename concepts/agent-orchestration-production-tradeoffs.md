@@ -1,7 +1,7 @@
 ---
 title: Agent Orchestration Production Tradeoffs
 created: 2026-05-07
-updated: 2026-12-03
+updated: 2026-12-24
 type: concept
 tags: [agent, multi-agent, orchestration, architecture, evaluation, workflow, governance]
 sources:
@@ -22,9 +22,10 @@ sources:
   - https://arxiv.org/html/2606.05670v1
   - https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-at-build-2026-announce/
   - https://arxiv.org/html/2611.28173v1
+  - https://x.com/0xWhitemon/status/2119430401701621865
 status: stable
-description: 比较生产级 Agent 编排拓扑在成本、延迟、控制和准确性之间的取舍，结合任务与拓扑的基准对照、错误放大量和选型经验规则，以及多轮连续成功率、错误相关性、不可逆枢轴事务与协调成本四维裁决矩阵。
-aliases: [agent-orchestration-tradeoffs, Agent编排生产取舍, 多智能体拓扑权衡]
+description: 比较生产级 Agent 编排的成本、延迟、控制与准确性，结合拓扑基准、错误相关性、不可逆操作和协调成本选型，并按依赖失效范围判断局部重跑或全量重建。
+aliases: [agent-orchestration-tradeoffs, Agent编排生产取舍, 多智能体拓扑权衡, 节点产物条件复用, 局部重跑]
 volatility: medium
 review_by: 2027-01-24
 verified_at: 2026-11-02
@@ -38,7 +39,7 @@ Agent orchestration should be selected by the workload's dominant constraint: co
 
 This page synthesizes AlphaSignal's 2026 article [[alphasignal-agent-orchestration-patterns-2026-05-05]] and connects it with [[subagent-orchestration-patterns]], [[agent-self-validation-loops]], and [[hermes-context-layer-operating-rules]].
 
-章节路由：`Core pattern` · `Language-native durable execution before platform orchestration` · `Four production orchestration patterns` · `Benchmark claims to preserve（历史参考口径：2024 代际模型）` · `Conversation programming is one orchestration abstraction` · `AI Agent mapping` · `Operating rules for future AI Agent workflows` · `What this adds to the existing wiki` · `Limits` · `Relations`
+章节路由：`Core pattern` · `Language-native durable execution before platform orchestration` · `已验收产物的条件复用与局部重跑` · `Four production orchestration patterns` · `Benchmark claims to preserve（历史参考口径：2024 代际模型）` · `Conversation programming is one orchestration abstraction` · `AI Agent mapping` · `Operating rules for future AI Agent workflows` · `What this adds to the existing wiki` · `Limits` · `Relations`
 
 ## Core pattern
 
@@ -83,6 +84,18 @@ The article's strongest reusable evidence is not the claim that one product is t
 AI Agent interpretation: escalate from scripts and authoritative project artifacts only for a concrete need such as cross-process persistence, durable external waits, in-flight version routing, operational visibility or protected irreversible side effects. Prefer a language-native/library-first carrier before a dedicated platform, then verify a worker loss immediately after one side effect succeeds but before the next checkpoint. Keep receipts, Git state and external readback authoritative over runtime checkpoints.
 
 Limits: this is a Vercel vendor article, deployment pinning depends on infrastructure that retains and routes immutable versions, and the reported Workflow v5 performance gain was not independently reproduced here. It is selection evidence, not an AI Agent default or a reason to adopt the TypeScript SDK.
+
+### 已验收产物的条件复用与局部重跑
+
+[Whitemon（2026-11-08）](https://x.com/0xWhitemon/status/2119430401701621865) 建议将通过检查的节点输出保留为只读产物，失败时把反馈交给失败节点重试。**旧产物用于新任务前，仍须核对复用条件。**
+
+**[推论] 对可重算的任务，先确定失效范围，再比较恢复成本。**
+
+1. **核对复用条件。** 确认当前任务有权读取和使用旧产物，再对照输入快照、实际依赖的版本、执行与验收契约、数据有效期及产物完整性。若只有验收标准改变，先按新标准复验旧产物，通过后即可复用。
+2. **沿实际依赖检查下游。** 从失败或已失效节点开始，重新验证或重算受影响的结果。例如，报告只在排版时失败，可复用有效的统计结果。若修正了统计口径，则重算相关指标，并更新引用这些指标的图表和结论。若能证明下游所用数据和契约未变，失效无需继续传播。
+3. **比较两种代价。** 局部恢复需要追查依赖、核验产物和重新合并。若这些成本超过从可信输入重建的成本，或无法可靠界定影响范围，就在安全范围内重建。两种路径都要对最终交付物整体验收。
+
+**外部操作先对账。** 例如发送请求后丢失回执，先按请求标识核实外部状态和当前授权。已生效的操作只补记结果，状态不明时暂停，避免重复发送。
 
 ## Four production orchestration patterns
 

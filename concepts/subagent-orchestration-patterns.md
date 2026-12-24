@@ -1,7 +1,7 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-12-07
+updated: 2026-12-24
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
@@ -29,11 +29,12 @@ sources:
   - concepts/agent-orchestration-production-tradeoffs.md
   - concepts/mcp-stateless-architecture-and-authorization-boundaries.md
   - comparisons/agent-tool-and-interoperability-paradigms.md
+  - https://x.com/0xWhitemon/status/2119430401701621865
 status: stable
 volatility: medium
 review_by: 2027-01-24
-description: 分类 subagent 编排中的 inline、fan-out、pool、team 及跨边界 A2A v1.0.1 不透明代理协作模式，结合单 Agent 基线、角色上下文交接、Bernstein 并发不交条件与 A2ABreak 委托隔离门禁。
-aliases: [subagent-patterns, 子代理编排模式, 并发分片与跨边界委托模式]
+description: 分类 inline、fan-out、pool、team 与跨边界 A2A v1.0.1 协作模式，用提前启动测试识别并行候选，再检查 Bernstein 读写不交条件、协调成本与 A2ABreak 委托隔离。
+aliases: [subagent-patterns, 子代理编排模式, 并发分片与跨边界委托模式, 提前启动测试, early-start-test]
 verified_at: 2026-11-02
 ---
 
@@ -45,7 +46,7 @@ Subagent orchestration should be chosen by lifecycle complexity, not by how impr
 
 This page synthesizes Phil Schmid's 2026 article [[philschmid-subagent-patterns-2026-05-05]] into AI Agent operating knowledge, and is complemented by AlphaSignal's benchmark-oriented trade-off analysis ([[alphasignal-agent-orchestration-patterns-2026-05-05]], [[agent-orchestration-production-tradeoffs]]). It complements [[hermes-context-layer-operating-rules]], which says when to use subagents, and [[ai-coding-agent-workflow-types]], which classifies external coding-agent interaction modes.
 
-章节路由：`Core pattern` · `Single-agent first escalation rule` · `Four orchestration modes` · `Production trade-off layer` · `AI Agent adoption order` · `Operating rules` · `What uncertainty this solves` · `What this adds to the existing wiki` · `Evidence boundary for adoption` · `Relations`
+章节路由：`Core pattern` · `Single-agent first escalation rule` · `Four orchestration modes` · `提前启动测试` · `Production trade-off layer` · `AI Agent adoption order` · `Operating rules` · `What uncertainty this solves` · `What this adds to the existing wiki` · `Evidence boundary for adoption` · `Relations`
 
 ## Core pattern
 
@@ -135,6 +136,14 @@ AI Agent mapping:
 
 Failure mode:
 - Premature fan-out creates duplicate work and inconsistent assumptions. The parent must pass enough shared context to each worker.
+
+#### 提前启动测试
+
+对每条 `A → B`，用 [Whitemon（2026-11-08）的 Early-Start Test](https://x.com/0xWhitemon/status/2119430401701621865) 追问一句，**如果 B 在 A 完成前就开始，具体会破坏什么？** 如果 B 必须等待某项产物、状态变更或审批，就保留这项依赖。如果唯一理由是“一直按这个顺序做”，可将 B 列为并行候选。
+
+例如，修复登录跳转时，可以在同一份只读基线上排查计费模块是否调用了相关函数；要验证计费模块在**修复后**的行为，就必须等补丁可用。拆开“查调用点”和“验证修复”，比让整项排查等待更准确。
+
+**[推论] 启动前还要检查共享状态。** 按下节核对共享文件、数据库记录和完成标记的读写冲突。依赖尚未查清或冲突无法解决时，保留串行。即使并发安全，也要比较能省下的等待时间和分发、合并、复核成本。没有净收益时沿用单一流程。
 
 #### Context isolation is not execution isolation (Bernstein's disjoint state conditions)
 

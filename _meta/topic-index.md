@@ -25,7 +25,7 @@ status: current
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
 - [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / V8 / Wasmtime / gVisor 快照恢复 / microVM）、网络层出口授权与代理凭据困惑副手边界，以及浏览器视觉注入与非 Sitemap 防御。
 - [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压、严格解析与执行沙箱/GUI 隔离六项契约。
-- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用真实问题与可衡量结果约束 Agent 设计，通过分阶段实验决定上线或淘汰，结合证据重叠校准人机信任，并用效用与中断成本设计主动打断门禁。
+- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用分阶段实验验证用户收益，以证据重叠校准人机信任。结合中断成本和跨任务注意力预算，区分主动提议与约定交付。
 - [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 分离工具发现、可用性、候选缩减、选择与回退，分析工具选择漏斗、前缀缓存损益拐点与三代工具调用演进。
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — 结合自动化讽刺与认知投降实证，区分即时辅助增益、撤除后独立技能保持与持续委派中的责任边界。
 - [AI Assumption Challenger Before Execution](../concepts/ai-assumption-challenger-before-execution.md) — 在复杂方案执行前用事前验尸与新会话去人称化隔离挑战，实施反迎合压力测试。
@@ -58,7 +58,7 @@ status: current
 - [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 表格验收先核对表头、单位与脚注归属；解释文档解析的内容与关系保真边界及中间表示分工。
 - [AI Agent Context Engineering Design Priorities](../concepts/hermes-context-engineering-design-priorities.md) — 上下文工程优先级：先预算控制、排序去重与缓存友好压缩，再历史衰减，并用关键事实保留探针检验压缩损失。
 - [Wiki 知识新鲜度与断言证据绑定](../concepts/hermes-knowledge-freshness-and-claim-evidence.md) — 说明断言级来源绑定与证据导航，集中解释 OpenWiki 的检索对照和断言回放，区分引用支持度与稳定性。
-- [AI Agent Memory Skills Wiki Boundaries](../concepts/hermes-memory-skills-wiki-boundaries.md) — 内容归属主规则：借记忆分类学区分默认 memory、skills、wiki 与 sessions 的职责边界和晋升门槛。
+- [AI Agent Memory Skills Wiki Boundaries](../concepts/hermes-memory-skills-wiki-boundaries.md) — 按记忆分类区分默认 memory、skills、wiki 与 sessions 的职责和晋升门槛，说明如何合并临时笔记并保留冲突项与并发更新。
 - [AI Agent Skill Refactoring Methodology](../concepts/hermes-skill-refactoring-methodology.md) — Skill 重构与回归验证方法：结合信息隐藏、渐进式披露、程序/状态分离与双环演化收敛默认路径。
 - [LLM Context Engineering Layer](../concepts/llm-context-engineering-layer.md) — 检索与 prompt 之间的上下文工程层：上下文化分块、两阶段重排、保真裁剪及 Agentic RAG 信任与漂移边界。
 - [LLM Summary Identification Step](../concepts/llm-summary-identification-step.md) — 摘要前先识别文档证据边界与诚实留白，按类别核验原文事实、显式推断与建议，不把建议降级冒充事实。
@@ -67,7 +67,7 @@ status: current
 ### 3. 工作流编排与代码工程 (Workflows, Orchestration & Coding)
 - [Agent Autonomy Ladder for AI Agent Workflows](../concepts/agent-autonomy-ladder-for-hermes-workflows.md) — 划分 Agent 控制流自主度轨道（确定性、编排、受限循环、有界多代理），结合 CSA v2.0 复合自主度控制、2026 HITL 中断陷阱与阶段非对称授权界定动态监督。
 - [Agent Memory–Reflection–Planning Pipeline](../concepts/agent-memory-reflection-planning-pipeline.md) — 将经历转为事件流、三因子检索、受证据约束的反思与分层计划，区分应用事件存储与 Agent 默认 memory。
-- [Agent Orchestration Production Tradeoffs](../concepts/agent-orchestration-production-tradeoffs.md) — 比较生产级编排拓扑在成本、延迟、超线性协调开销、固定 vs 动态工作流及控制力上的取舍，提供四维选型裁决矩阵与 MAF 1.0 演进边界。
+- [Agent Orchestration Production Tradeoffs](../concepts/agent-orchestration-production-tradeoffs.md) — 比较编排拓扑的成本、延迟、协调开销与控制力，说明四维选型与 MAF 1.0 演进边界。按依赖失效范围判断何时复用产物、局部重跑或重建。
 - [Agent 工单：异步交接与任务状态](../concepts/agent-ticketing-for-async-handoffs.md) — 按发起者与执行者区分工单用途，为跨会话续接、异步审批和子任务交接保留最小状态与验收证据；模板为 Wiki 提炼。
 - [Agentic Content Pipeline Design Patterns](../concepts/agentic-content-pipeline-design-patterns.md) — 用窄职责技能链、真实数据源、低成本中间产物与前置人工方向构建 Agent 内容生产流水线。
 - [AI Coding Agent Workflow Types](../concepts/ai-coding-agent-workflow-types.md) — 分类 AI 编程代理四类交互模式（IDE、Terminal、PR、Cloud），结合绿地与成熟大仓实证差异选择协作方式。
@@ -77,19 +77,19 @@ status: current
 - [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — Codex 工作流分层职责：prompt、planning、`AGENTS.md`、配置文件、skills、MCP 与自动化各司其职。
 - [First-edit Economy for Coding Agents](../concepts/first-edit-economy-for-coding-agents.md) — 编码代理的首次编辑经济性：在有明确锚点与便宜验证时减少宽泛探索，小步编辑并立即验证。
 - [Google SRE Gemini CLI Incident Response Pattern](../concepts/google-sre-gemini-cli-incident-response.md) — 受控 Agent 接入生产事故响应：结合错误预算燃烧率、遥测算子下推、闭集 Playbook 与枢轴审批实现先止血闭环。
-- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 工作流分层与落地顺序；按判断需求选择规则告警、定时 Agent 或有界目标循环。
+- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 说明工作流分层与落地顺序，按判断需求选择规则告警、定时 Agent 或有界目标循环，区分共享心跳的适用范围与各任务的停止条件。
 - [AI Agent Workflow Formalization Principles](../concepts/hermes-ai-workflow-formalization-principles.md) — 将自然语言意图收敛为可验证规格、窄接口、可执行技能与可回滚边界；代码审查收敛治理见子页。
 - [AI Code Review Governance, Traceability, and Convergence](../concepts/ai-code-review-governance-and-convergence.md) — AI 生成代码的分层审查治理：双向追溯、增量变异测试、安全默认与 Slopsquatting 依赖准入、克隆膨胀监测及人类审查队列容量约束。
 - [AI Agent Python Engineering Capability Checklist](../concepts/hermes-python-engineering-capability-checklist.md) — Python 工程检查清单：流式内存预算、异步取消清理与队列背压、Pydantic v2 严格解析及自由线程 GIL 门禁。
 - [Loop Engineering for AI Agent Workflows](../concepts/loop-engineering-hermes-agent-workflow.md) — 用类型化信号、确定性调度器、Lyapunov 势函数、执行停止与有效终止之分、代理状态预算及静默失败接缝缩减组织有界计划—执行—验证—修正闭环，保留审批边界。
 - [多智能体系统性失效模式](../concepts/multiagent-systemic-failure-modes.md) — 剖析多智能体同错共振、选择性复核反转、竞争式辩论坍塌与辩论翻转、少数派证据丢失、共谋与 `ASI08` 级联失效，严格区分群体共识与独立证据。
-- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A（AAIF）不透明代理编排模式，界定框架交接原语、并发读写不交条件与 A2ABreak v3 委托隔离门禁。
+- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A 编排。用提前启动测试识别并行候选，核对读写冲突与 A2ABreak v3 委托隔离条件。
 - [Chat to Agent Session Routing](../concepts/chat-to-agent-session-routing.md) — 区分回复地址、私有会话、执行身份与受众，说明多人线程隔离、显式发言与静默、回复目标绑定和接收去重。
 
 ### 4. 评测、验证与知识治理 (Evaluation, Verification & Governance)
 - [ACA 源码：有效参数与评估预算](../concepts/fixed-budget-optimizer-selection-aca-case.md) — 仅依据固定 GitHub 提交解析 ACA 参数校验与移动算子，说明如何核对生效种群、评估预算与坐标尺度。
 - [Agent Evaluation Rubric Calibration](../concepts/agent-evaluation-rubric-calibration.md) — 评分器选择、锁定 Rubric 与动态验证器设计，结合裁判偏差诊断与统计校准将分数限定为诊断指针。
-- [Agent 失败闭环评估](../concepts/agent-failure-closed-loop-evaluation.md) — 从失败信号到成对差分防回归；以搜索占位符和截断写入说明如何自检评测器。
+- [Agent 失败闭环评估](../concepts/agent-failure-closed-loop-evaluation.md) — 从七种症状定位 Harness、Loop、Graph 的取证点，区分执行、规约与评测器问题。用占位符和截断写入示例说明如何自检评测器、设计成对差分回归。
 - [Agent Research Evidence Gate](../concepts/agent-research-evidence-gate.md) — 从 Python 研究助手教程区分补证与复判，说明何时应停止作答。用五维证据检查防范校准失真与回声室。
 - [Agent Self-Validation Loops](../concepts/agent-self-validation-loops.md) — 基于可观察环境反馈的自我验证闭环：结合确定性 Hook、进程外判分与防测试篡改护栏组织有界迭代。
 - [Agent Skill Provider Governance Boundary](../concepts/agent-skill-provider-governance-boundary.md) — 多源 Skill 统一供给治理契约：命名空间遮蔽防御、最小权限及逐次参数授权，分离暴露门控与执行授权。

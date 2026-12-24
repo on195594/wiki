@@ -5,6 +5,7 @@ updated: 2026-12-24
 type: concept
 tags: [agent, mcp, automation, workflow, configuration, decision]
 sources:
+  - https://www.langchain.com/blog/patterns-for-building-persistent-agents
   - https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
   - raw/articles/openai-codex-best-practices-2026-04-17.md
   - raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md
@@ -17,7 +18,7 @@ sources:
 status: stable
 volatility: medium
 review_by: 2027-01-24
-description: 说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环。
+description: 说明 Agent 工作流分层与落地顺序、CodeAct/Code Mode 编排取舍，以及持续任务如何选择规则告警、定时判断或有界目标循环，何时共享心跳或停止检查。
 aliases: [agent-workflow-layering-and-adoption-order, Agent工作流分层与落地顺序, 程序化工具编排采用边界]
 verified_at: 2026-11-02
 ---
@@ -141,6 +142,18 @@ AI Agent 的外部实时能力由两部分组成：
 - **只给出期望结果 → 先澄清，再决定是否启动有界循环。** “减少不必要的转人工”：先约定基线、目标、不得恶化的指标、预算、验收与停止条件。未获修改授权时只提交建议，不自动改线上系统。自主度和终止条件见 [[agent-autonomy-ladder-for-hermes-workflows]]、[[loop-engineering-hermes-agent-workflow]]。
 
 调度器只决定何时触发。发起人授权、任务取消与重试见 [[agent-production-harness-and-cloud-runtime-boundaries]]；投递受众与静默条件见 [[chat-to-agent-session-routing]]。
+
+#### 回访、目标和周期任务何时停止？
+
+[Nathan Drezner（LangChain，2026-12-19）](https://www.langchain.com/blog/patterns-for-building-persistent-agents) 的 Goals 与 Heartbeat 示例为每位用户分别设置心跳。每次唤醒后，Agent 用该用户的身份检查活跃目标，只在已有授权和约定的跟进时间内推进。周期任务各有时间表。
+
+[推论] 判断本次执行结束后是否还应唤醒，可以按任务的验收条件区分。
+
+- **一次性回访**到约定时点检查一次，兑现后结束。若仍需跟进，明确下一次检查条件。
+- **长期目标**要记录预期结果、验收条件、状态与进展、下一步和下次检查条件。例如，若约定双方均须接受会议邀请，就要等到双方确认才算完成。暂停时不推进，完成或放弃后从活跃目标中移除。
+- **周期任务**按仍有效的约定执行。每周简报本周已交付，下周仍须按时检查。暂停、取消、到期或授权失效时停止自动交付。
+
+仅在同一用户的授权范围内，为能容忍相似检查延迟的目标共享心跳。若下次唤醒可能错过某个目标的截止时间，可为该目标单独设置定时触发或事件通知。
 
 ## What this means for AI Agent today
 ### Inspect actual capabilities first

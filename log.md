@@ -4,6 +4,11 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-24] update | 常驻任务与编排恢复的适用条件
+
+- 对照 [LangChain 的常驻 Agent 示例](https://www.langchain.com/blog/patterns-for-building-persistent-agents)，区分未回应的原提议与其他提议，明确每位用户的心跳范围。笔记清理前核对版本属于本库的并发保护建议。
+- 通过 [Whitemon 同一文章 ID 的公开镜像](https://nitter.cf/0xWhitemon/article/2119430401701621865)核对七种症状、提前启动测试与已验收产物的保留方式。两篇文章各能反查到三页。此次核对限于新增段落，未重验整页或实测运行效果。
+
 ## [2026-12-24] fix | 三篇第三方全文改引发布页
 
 - 因未确认全文公开再发布依据，移除三份网页快照及对应指纹。书目信息、原文链接和自写摘要分别保留在 [Anthropic 记忆实验](concepts/agent-experience-consolidation-loops.md#online-capture-and-offline-consolidation)、[GitHub Copilot 成本实验](concepts/ai-coding-assistant-context-budget-management.md#31-the-local-metric-trap-and-selective-output-compaction) 和 [Awan 的研究助手教程](concepts/agent-research-evidence-gate.md#summary)。
@@ -16,6 +21,15 @@
 - 两个清单写入入口都拒绝未经逐项复核的原文变动或缺失。[维护指南](_meta/wiki-health-check-runbook.md)说明章节路由、主题目录页数和显示日期的同步范围。OpenWiki 实验数据集中维护在[证据页](concepts/hermes-knowledge-freshness-and-claim-evidence.md#来源实验的机制与诊断信号)。
 - [证据选择对照](queries/wiki-cross-source-evidence-navigation-benchmark.md#证据选择对照)分别记录候选命中与实际入包路径。新增五题在部分策略下少命中原始材料，保留默认 12 行窗口。本轮只评测离线检索，历史问答结果不变。
 - 118 项测试通过，143 个正式页的健康检查和公开边界检查均无问题。重复同步后文件内容一致，188 份原始文件的指纹未变。外链工具离线提取到全部 187 个来源地址，未逐一检查网络可达性。
+
+## [2026-12-21] update | 常驻 Agent 的注意力、调度与记忆整合
+
+- 根据 [Patterns for building persistent agents](https://www.langchain.com/blog/patterns-for-building-persistent-agents) 更新 [[ai-agent-human-outcome-design-principle]]、[[hermes-agent-workflow-layering-and-adoption-order]]、[[hermes-memory-skills-wiki-boundaries]]，区分主动提议与约定交付、目标与唤醒机制、候选笔记与长期写入。示例频率不作为默认策略。
+
+## [2026-12-16] update | Agent 故障初筛、并行依赖与局部恢复
+
+- [失败闭环评估](concepts/agent-failure-closed-loop-evaluation.md)按七种症状引导取证。[子代理编排](concepts/subagent-orchestration-patterns.md)区分提前启动与安全并发。[生产编排](concepts/agent-orchestration-production-tradeoffs.md)补充已验收产物的条件复用和局部重跑。
+- [Whitemon 的工程经验文章](https://x.com/0xWhitemon/status/2119430401701621865)提供初筛问题、提前启动测试与冻结产物的思路。读写冲突复核、依赖失效范围与恢复成本判断为结合已有知识的提炼。
 
 ## [2026-12-15] update | 持续任务的身份、调度与评测
 
