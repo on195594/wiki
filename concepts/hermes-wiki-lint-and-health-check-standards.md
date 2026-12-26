@@ -1,7 +1,7 @@
 ---
 title: Wiki Lint and Health Check Standards
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, debugging]
 sources: [repository:SCHEMA.md, repository:_meta/wiki-health-check-runbook.md, repository:_meta/scripts/wiki_maintain.py, repository:_meta/scripts/wiki_health_check.py, repository:_meta/scripts/wiki_markdown.py, repository:_meta/scripts/wiki_raw_hashes.py, repository:_meta/scripts/wiki_tag_audit.py, repository:_meta/scripts/wiki_alias_audit.py, repository:_meta/scripts/wiki_status_projection.py, repository:_meta/scripts/wiki_catalog.py, repository:_meta/scripts/wiki_public_content_check.py, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p172-terry.pdf]
@@ -66,7 +66,7 @@ AI Agent wiki 的健康检查不是“看看文件还在不在”，而是持续
 
 1. **零受跟踪汇总产物与显式时钟注入**：`--status-view` 对工作树和外部注入的 UTC 基准日 `--as-of` 做只读投影（标准输出；完成报告即返回 `0`，参数或读取错误返回 `2`），不在仓库内落盘动态风险台账，确保离线单测可复现。
 2. **冲突边对称性与关闭页承接审计**：将 `## Relations` 中的 `conflicts_with` 折叠为无向对，并将仅单侧声明的冲突边作为提醒列出（`SCHEMA.md` 不强制双向声明，检索端已按出入边双向处理，见 [[hermes-retrieval-priority-and-answer-path]]）；同时反查 `status: closed` 页面的入站 `supersedes`，区分“已有现行页承接”与“无替代历史封存快照”。
-3. **双粒度临期扫描与集中到期洪峰预警（Review Cliff）**：同步扫描页面级 `review_by` 与局部 `[!volatile]` 块；当单一 `review_by` 日期绑定的正式页数量达到分诊阈值（例如同批核验导致数十篇页面集中在同一天到期）时，提前在宽窗口（如 90–120 天）输出集中到期洪峰预警，指导维护者在常规复核中按主题簇错峰顺延，避免同日涌入 30 天紧急窗造成审查积压。
+3. **双粒度临期扫描与集中到期洪峰预警（Review Cliff）**：同步扫描页面级 `review_by` 与局部 `[!volatile]` 块；当单一 `review_by` 日期绑定的正式页数量达到分诊阈值（例如同批核验导致数十篇页面集中在同一天到期）时，提前在宽窗口（如 90–120 天）输出集中到期洪峰预警，可按影响和主题提前安排实际复核。排期不改变 `review_by`，无法核实的条目保留原期限和缺口，处理方式见[复核指南](../_meta/wiki-health-check-runbook.md#freshness-ownership-and-disposition)。
 4. **正文跨源缺口与口径分歧分层抽取**：在剥离代码块并排除元规范页规则定义句后，按需区分待执行评测规程（`NOT_RUN`）、页内来源算术或协议口径分歧、待补核一手材料（跨源确认缺失）与付费墙或样本范围限制。`[推论]` 新建或大修页面可按需使用行首 `[缺口: 跨源确认缺失]` 或 `[冲突: 口径分歧]` 前缀提升行级抽取精度，不强制存量页面回填迁移。
 
 **规范与实现边界**：检查码、命令行参数和退出行为以 `_meta/scripts/` 与 [[wiki-health-check-runbook]] 为准。状态投影的正文命中和冲突边只供分诊，实际缺口或事实冲突须回到来源核实。

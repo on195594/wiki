@@ -1,7 +1,7 @@
 ---
 title: Wiki Index
 created: 2026-04-16
-updated: 2026-12-14
+updated: 2026-12-26
 type: meta
 status: current
 description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智能体架构、上下文工程、评测验证、安全治理、软件工程法则与投资/LifeOS 方法论；检索知识、核验时效或沉淀复用结论时从此路由。
@@ -12,7 +12,7 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 > 可跨用户、跨项目复用的公开知识目录。
 > 这里记录正式知识页面，不记录个人运行状态、私有会话或任务台账。
 > 使用知识前按 [AI Agent Retrieval Priority and Answer Path](concepts/hermes-retrieval-priority-and-answer-path.md) 执行 Freshness Gate；摄取分类见 [Wiki Ingestion Workflow](concepts/wiki-ingestion-workflow.md)。
-> Last updated: 2026-12-14
+> Last updated: 2026-12-26
 
 ## 按任务进入
 
@@ -39,6 +39,7 @@ description: 面向人类与 AI Agent 的公开长期知识库入口，覆盖智
 | 排查生产事故与设计只读监控 | [SRE 事故响应模式](concepts/google-sre-gemini-cli-incident-response.md) · [Agent 事故响应接入与安全边界](comparisons/hermes-vs-google-sre-agentic-incident-response.md) · [公开信息监控自动化方法](concepts/public-info-monitoring-automation-methodology.md)；[执行仍以目标项目 runbook 与审批制度为准](comparisons/hermes-vs-google-sre-agentic-incident-response.md#证据边界与不推广事项) |
 | 构建投资风控与评估企业基本面 | [投资风险控制框架](concepts/investment-risk-control-framework.md) · [普通人长期投资系统](concepts/ordinary-investor-investment-system.md) · [多资产组合构建与分散](concepts/portfolio-construction-and-multi-asset-diversification.md) · [公司基本面分析决策地图](queries/company-analysis-decision-map.md) · [主动交易执行与复盘决策地图](queries/tactical-trading-execution-decision-map.md) |
 | 规划个人成长、职业跃迁、家庭教育与资金协同（LifeOS） | [LifeOS 总览](concepts/lifeos-overview.md) · [工作与职业模型](concepts/work-and-career-operating-model.md) · [家庭教育模型](concepts/family-education-operating-model.md) · [个人成长模型](concepts/personal-growth-operating-model.md) |
+| 判断 OKF 工具能否直接读取本库 | [OKF v0.3 适用边界](queries/okf-for-hermes-wiki-governance-assessment.md#直接读取仓库会遇到什么) · [本地字段对照](SCHEMA.md#local-fields-vs-okf-v02--v03) |
 | 查看治理与变更 | [Schema](SCHEMA.md) · [变更日志](log.md) |
 
 历史 `hermes-*` 文件路径保留以兼容引用；标题和摘要定义当前通用知识范围。Hermes 产品评估与历史决策仍保留产品名，不能当作所有 Agent 的能力声明。

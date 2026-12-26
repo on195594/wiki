@@ -1,7 +1,7 @@
 ---
 title: Agent Experience Consolidation Loops
 created: 2026-05-11
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, memory, skills, knowledge-base, validation, workflow, multi-agent, closeout]
 sources:
@@ -43,6 +43,8 @@ Agent experience consolidation loop 是让 Agent 从历史任务、失败、成�
 一句话原则：**不要把所有历史经验直接写进 memory 或公共 Wiki；先复盘，再按职责与公开边界路由。** 在线捕捉重要信息、离线依据原始观察对账与选择性维护的分工见下文。私有状态、会话记录、执行记录和一次性 closeout 仍留在原有私有或项目载体；只有适合公开且长期可复用的发现才编译进对应正式页面。
 
 经验既可成为执行者的任务技能，也可成为构建者的支持设计原则并落实为工具、状态或验证机制；两类用途须分别评估，机制与证据范围见 [[agent-knowledge-evolution-and-meta-skills]]。
+
+本页承接[已关闭的 Hermes 评估](../queries/hermes-agent-experience-consolidation-capability-assessment.md)中的通用方法。复用时分开核查文档如何描述、目标环境能否调用、后续任务是否实际改善。旧版本能力清单只供追溯。
 
 章节路由：`Source anchor` · `Online capture and offline consolidation` · `Core pattern` · `Anti-patterns` · `[推论] 参数化经验固化与技能治理裁决矩阵（B_act / P_skill / G_promo / I_rev / I_taint / I_retract）` · `Relations`
 
@@ -128,7 +130,7 @@ lesson candidate
 执行铁律（参考 [[hermes-memory-skills-wiki-boundaries]]、[[hermes-context-layer-operating-rules]]、[[hermes-layer-routing-decision-checklist]]）：所有经验沉淀必须明确未来复用场景、保留 provenance 与回滚路径；只读复盘可先行，写入持久层须经真实验证与单独批准。
 
 ### 5. Reuse and 6. Revalidate / prune stale lessons
-沉淀内容须通过 memory 注入、`skill_view`、回答前 Wiki 检索、项目上下文加载、子代理交接或 Rubric 复用进入后续执行闭环，否则仅属死档；同时定期巡检 Skill 可用性、过期负向断言、重复陈旧 memory、更优 Wiki 结论及自动化回滚路径（`2026-05-11 / v0.13.0` 历史能力快照不代表目标版本现状，通用能力评估见 [[hermes-agent-experience-consolidation-capability-assessment]]，执行验证与多代理边界见 [[agent-self-validation-loops]] 与 [[subagent-orchestration-patterns]]）。
+沉淀内容须通过 memory 注入、`skill_view`、回答前 Wiki 检索、项目上下文加载、子代理交接或 Rubric 复用进入后续执行闭环，否则仅属死档；同时定期巡检 Skill 可用性、过期负向断言、重复陈旧 memory、更优 Wiki 结论及自动化回滚路径（`2026-05-11 / v0.13.0` 历史能力快照不代表目标版本现状，历史评估记录见 [[hermes-agent-experience-consolidation-capability-assessment]]，执行验证与多代理边界见 [[agent-self-validation-loops]] 与 [[subagent-orchestration-patterns]]）。
 
 ## Anti-patterns
 - 把每篇文章都变成一个 skill，或把未经验证的外部产品概念写进 memory。

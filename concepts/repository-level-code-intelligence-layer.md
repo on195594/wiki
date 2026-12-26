@@ -1,10 +1,10 @@
 ---
 title: Repository-Level Code Intelligence Layer
 created: 2026-05-17
-updated: 2026-12-07
+updated: 2026-12-26
 type: concept
 tags: [ai-coding, architecture, workflow, context-engineering, agent, project]
-sources: [raw/articles/marktechpost-repowise-repository-code-intelligence-2026-05-15.md, raw/articles/towardsdatascience-context-compiler-coding-agents-2026-08-01.md, https://arxiv.org/abs/2407.01489, https://aider.chat/2023/10/22/repomap.html, https://aider.chat/docs/repomap.html, https://sourcegraph.com/blog/announcing-scip, https://arxiv.org/abs/2404.05427, https://arxiv.org/abs/2503.09089, https://arxiv.org/abs/2506.15655, https://arxiv.org/abs/2602.11988, https://arxiv.org/abs/2601.20404, https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf, https://cursor.com/blog/semsearch, https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899, https://max.nardit.com/articles/agentic-rag-vs-agentic-search-coding-agents, https://arxiv.org/abs/2609.04898]
+sources: [raw/articles/marktechpost-repowise-repository-code-intelligence-2026-05-15.md, raw/articles/towardsdatascience-context-compiler-coding-agents-2026-08-01.md, https://arxiv.org/abs/2407.01489, https://aider.chat/2023/10/22/repomap.html, https://aider.chat/docs/repomap.html, https://sourcegraph.com/blog/announcing-scip, https://arxiv.org/abs/2404.05427, https://arxiv.org/abs/2503.09089, https://arxiv.org/abs/2506.15655, https://arxiv.org/abs/2602.11988, https://arxiv.org/abs/2601.20404, https://thomas-zimmermann.com/publications/files/zimmermann-icse-2004.pdf, https://cursor.com/blog/semsearch, https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899, https://max.nardit.com/articles/agentic-rag-vs-agentic-search-coding-agents, https://arxiv.org/abs/2609.04898, https://arxiv.org/html/2609.04898v2]
 status: stable
 description: 定义仓库级代码智能层：区分精确检索（Agentic/Instant Grep）、向量代码索引、句法 AST（Tree-sitter）与编译器语义索引（LSP / SCIP）的实证边界，结合图引导定位、版本共变耦合（ROSE）、AGENTS.md 正反实证及四维门禁装配低噪音上下文。
 aliases: [repo-code-intelligence, 仓库级代码智能层, 语法AST与编译器语义索引图谱]

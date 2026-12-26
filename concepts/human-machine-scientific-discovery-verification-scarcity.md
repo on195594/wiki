@@ -1,10 +1,10 @@
 ---
 title: Human-Machine Scientific Discovery and Verification Scarcity
 created: 2026-08-18
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [agent, research, workflow, evaluation, verification, decision]
-sources: [raw/articles/towardsdatascience-mathematical-experiments-human-machine-teaming-2026-08-15.md, docs:https://arxiv.org/pdf/2609.19644, https://lawrencecpaulson.github.io/2022/01/05/LCF.html, https://arxiv.org/abs/1501.02155, https://pages.ucsd.edu/~cmckenzie/Rosenthal1979PsychBulletin.pdf, https://www.nature.com/articles/s42256-026-01321-w]
+sources: [raw/articles/towardsdatascience-mathematical-experiments-human-machine-teaming-2026-08-15.md, https://arxiv.org/abs/2607.27197, https://arxiv.org/abs/2607.28785, https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/, https://openai.com/index/model-disproves-discrete-geometry-conjecture/, docs:https://arxiv.org/pdf/2609.19644, https://lawrencecpaulson.github.io/2022/01/05/LCF.html, https://arxiv.org/abs/1501.02155, https://pages.ucsd.edu/~cmckenzie/Rosenthal1979PsychBulletin.pdf, https://www.nature.com/articles/s42256-026-01321-w]
 status: stable
 description: 区分 de Bruijn 准则与 LCF 架构，结合 Flyspeck 形式化规约边界、Rosenthal 抽屉问题和 EVA 的计算指标与功能实测案例，以分层验证、范围化负面结果和人类评审约束科学知识准入。
 aliases: [verification-scarcity, abundant-experiments-scarce-review, human-machine-mathematical-discovery, 人机科学发现与验证稀缺, 候选丰沛时代的分层验证准入]
@@ -200,10 +200,12 @@ Jaehyun Nam 等人的 [ScientistTwo 预印本](https://arxiv.org/pdf/2609.19644)
 
 ### Primary-source points independently checked
 
-- arXiv:2607.27197 的摘要确实报告五个正点电荷产生至少 24 个非退化临界点，并反驳一般 Maxwell 猜想；论文披露构造想法由模型建议、数学细节由作者验证。
-- arXiv:2607.28785 的摘要和 Theorem 1.1 确实把三个正电荷的上界从 12 改进到 6，并披露 Claude 辅助及作者独立验证。
-- Google DeepMind 官方 AlphaEvolve 文章确实报告“50 多个问题、约 75% 重现已知最佳、约 20% 改进”，但这是组织自报结果，只能保留为来源特定证据。
-- OpenAI 官方页面确实报告模型提出单位距离反例并由外部数学家检查；这不能外推为一般自治科研能力。
+以下四项沿用[入库时记录的原始来源](../raw/articles/towardsdatascience-mathematical-experiments-human-machine-teaming-2026-08-15.md)。前两篇论文分别研究五个电荷与三个电荷的情形，不能据此确认个人实验提出的四平衡点候选。
+
+- [arXiv:2607.27197](https://arxiv.org/abs/2607.27197) 的摘要报告五个正点电荷产生至少 24 个非退化临界点，并反驳一般 Maxwell 猜想；论文披露构造想法由模型建议、数学细节由作者验证。
+- [arXiv:2607.28785](https://arxiv.org/abs/2607.28785) 的摘要和 Theorem 1.1 把三个正电荷的上界从 12 改进到 6，并披露 Claude 辅助及作者独立验证。
+- [Google DeepMind 的 AlphaEvolve 公告](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)报告“50 多个问题、约 75% 重现已知最佳、约 20% 改进”，但这是组织自报结果，只能保留为来源特定证据。
+- [OpenAI 的单位距离问题公告](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)报告模型提出单位距离反例并由外部数学家检查；这不能外推为一般自治科研能力。
 
 ### Not independently established
 

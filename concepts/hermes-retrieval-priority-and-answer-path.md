@@ -1,12 +1,12 @@
 ---
 title: AI Agent Retrieval Priority and Answer Path
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, knowledge-base, workflow, tool, configuration]
-sources: [repository:SCHEMA.md, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
+sources: [repository:SCHEMA.md, repository:_meta/scripts/wiki_reverse_lookup.py, repository:_meta/scripts/wiki_catalog.py, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
 status: stable
-description: 定义 AI Agent 回答问题时的检索优先级、Freshness Gate，以及结合查询复杂度分流与枢纽度阻尼的 locate/expand 证据导航路径。
+description: 按问题选择检索路径，用 Freshness Gate 判断核验是否覆盖目标断言，沿来源、替代和冲突关系查证。
 aliases: [retrieval-priority, answer-path, agent-retrieval-priority-and-answer-path, 检索优先级与回答路径, 新鲜度门禁与度阻尼扩展]
 volatility: medium
 review_by: 2027-02-28
@@ -17,7 +17,7 @@ verified_at: 2026-11-02
 
 ## Summary
 人类与 AI Agent 查阅知识时，应从可追溯证据形成结论。模型内部记忆不能替代来源；下面给出按问题类型调整的检索路径。
-核心原则是 freshness-qualified wiki first：先检查知识是否适用于当前问题，再复用；实时事实优先当前证据，有写入授权才回写。
+复用前先确认这条结论适用于哪个版本、哪段时间，核验实际覆盖了什么。即使页面尚在复查窗口内，后来新增的结论也不能沿用旧核验。实时事实优先当前证据，有写入授权才回写。
 
 以下 memory、skills 和历史检索只在宿主实际提供且与问题相关时使用；缺少能力直接跳过。顺序是知识检索参考，不覆盖用户请求、项目规则或工具权限。人类可通过编辑器的搜索与反向链接检查来源和关系；Agent 可使用下述只读脚本，核验范围相同。
 
@@ -68,7 +68,7 @@ verified_at: 2026-11-02
 ## Answer path
 标准回答路径如下：
 1. 识别问题类型与跨源复杂度：区分单源简单查找、跨源综合/冲突裁决、执行方法、历史回忆与实时事实
-2. 先 `locate` 候选主维护页（匹配 `_meta/catalog.json` 的标题、description、aliases、tags，以及候选页小节标题）；单源简单查找直接读取目标段落或权威源，跨源或依赖型问题再 `expand` 关系出边、正式页入边与段落级 `sources` 证据，并执行 Freshness Gate（见 [[hermes-knowledge-freshness-and-claim-evidence]]）
+2. 先按 [catalog](../_meta/catalog.json) 的标题、description、aliases 和 tags 定位候选页，再到原页查小节标题与 `sources`。单源问题直接核对目标段落或权威源，跨源或依赖型问题再沿关系展开。复用 Wiki 结论前都要检查下文 Freshness Gate（见 [[hermes-knowledge-freshness-and-claim-evidence]]）
 3. 用 `memory` 修正回答约束与用户偏好
 4. 若涉及具体操作，再加载相关 `skills`
 5. 若用户引用“上次做过的事”，再查 `sessions / session_search`
@@ -100,13 +100,20 @@ verified_at: 2026-11-02
 | 状态 | 条件（限定当前范围后） | 回答行为 |
 |---|---|---|
 | RED | 当前范围存在生效的 inbound supersedes；无法消解的双向 conflicts_with；来源明确撤回；版本不兼容；closed 历史结论被用于当前规则；高波动明显超窗且无法验证 | 不作为当前确定性事实。找替代或 live evidence；仍不足则 fail closed，明确无法确定；可用作历史背景 |
-| YELLOW | review_by 早于今天；高波动缺有效 verified_at/review_by；日期非法/未来；当前外部事实无元数据；旧 medium/high 页当前适用性未知；环境版本未知；新来源触发待重审；来源范围可能变化 | Wiki 只作背景/线索，先核对 raw/官方/当前项目/live；未验证不写成当前事实 |
-| GREEN | 无适用替代/未解冲突的稳定原理、方法或时间范围内历史知识；或 medium/high 易变结论具备匹配来源及 verified_at <= today <= review_by；或只依赖一个具备完整局部日期与来源的 claim | 使用合格范围，保留来源边界。当前事实仍服从实时核验要求 |
+| YELLOW | `review_by` 早于今天、`verified_at` 晚于今天、日期或先后顺序无效、高波动缺有效核验或期限、当前外部事实无元数据、增改后的易变断言缺少核验证据或核验范围不明、旧 medium/high 页当前适用性未知、环境版本未知、新来源触发待重审或来源范围可能变化 | Wiki 只作背景或线索。先核对原始材料、官方说明或目标环境，未验证不写成当前事实 |
+| GREEN | 无适用替代或未解冲突的稳定方法、明确时段内的历史知识，或来源匹配、核验覆盖该易变断言且 `verified_at <= today <= review_by`。局部核验只按对应块判断 | 使用合格范围，保留来源边界。当前事实仍服从实时核验要求 |
 
 日期统一以 UTC 日历日为准；review_by 当天仍在窗口内，次日到期。没有固定“几天自动 stale”的阈值。年龄很旧或仅 Wiki 内缺少证据，初判仍是 YELLOW；“无法验证”要求实际核验失败或已确认权威/实时证据不可取得，不能仅凭未尝试核验就升为 RED。局部 volatile block 仅覆盖 block 内明确断言；`As of` 单独标记不足以让高波动 claim GREEN；复核一个 claim 不能提升整页，其余易变 claim 保持待验证。页面到期不自动阻塞与易变内容无关的稳定方法。
 
+### 核验覆盖到哪一条
+
+- `updated` 晚于 `verified_at` 时，回看相关段落、来源版本与修订差异。只修链接或排版，不改变原核验范围。新增参数、改动数值或扩大结论范围时，旧核验不能为变动部分背书。同日编辑和核验也看不出先后。无法确认覆盖时，该易变断言先按 YELLOW 处理，保留未受影响的结论。
+- 局部标记与整页的日期分开读。局部断言已到期，不能借整页较晚的 `review_by` 继续用。只核对过公布计划时，实际生效与目标环境是否采用仍需各自的证据。
+- 综合页和明细页可能互列为来源。沿与问题有关的断言回到原始记录或具体版本，遇到重复路径停止绕行。两页转述同一份材料只算一条证据，找不到原始支持就说明缺口。
+
 ### 关系约束
 
+- 命中 `closed` 页先按历史记录读取。用[关系反查](../_meta/scripts/wiki_reverse_lookup.py)的 `--page` 查声明替代的现行页。没有承接入边时保留历史身份，不自行指定替代者。
 - A supersedes B：读取 A 的范围、版本和生效日期。对问题生效时 B 为 RED，A 独立过门禁；A 到期为 YELLOW 不恢复 B 资格。历史查询可使用替代生效前的 B。
 - conflicts_with 按双向约束处理，检查出边和入边。按 scope → applicable version → effective date → source authority → supersession → live evidence 消解；仍未解决为 RED，禁止模型自行拼出折中事实。
 - 当前结论依赖的页面为 RED 时，本页至少 YELLOW；只有证据证明该依赖与问题无关才可豁免。入边 depends_on 用于发现受影响的其他页，不把所有依赖者一律判错。

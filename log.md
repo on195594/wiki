@@ -4,6 +4,12 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-26] update | OKF v0.3 读取边界、来源反查与历史页承接
+
+- 对照 [OKF v0.3 原文](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 修订[字段对照](SCHEMA.md#local-fields-vs-okf-v02--v03)，说明[直接读取仓库](queries/okf-for-hermes-wiki-governance-assessment.md#直接读取仓库会遇到什么)时的发现范围、保留文件与核验语义。保留本地格式，未声明整包合规。
+- [检索入口](operations/agent-shared-wiki-index.md)区分来源反查和替代关系反查。[主题目录](_meta/topic-index.md)和两篇已关闭记录给出现行方法入口。
+- 补入正文引用的论文版本和原始材料，限定实验数字与会计准则的适用范围。[工具选型](comparisons/agent-tool-and-interoperability-paradigms.md)中 Arcade 输入 Token 降幅有两种记录，保留分歧待核。此次编辑未重验整页或调整复查期限。
+
 ## [2026-12-26] update | 多任务协调的注意力成本与压缩后回查
 
 - 对照 MiniMax Bunny 文章与技术报告，在用户结果、子代理编排、资源优化和上下文工程四页补充通知分级、统筹边界、合格交付成本与决策恢复测试。区分模拟注意力与实测时间，保留实验条件，不设通用阈值。

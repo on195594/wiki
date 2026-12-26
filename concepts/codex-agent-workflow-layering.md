@@ -1,13 +1,13 @@
 ---
 title: Codex Agent Workflow Layering
 created: 2026-04-17
-updated: 2026-12-01
+updated: 2026-12-26
 type: concept
 tags: [agent, llm, mcp, automation, workflow, configuration, tool]
 sources: [docs:https://learn.chatgpt.com/docs/agent-configuration/agents-md, docs:https://learn.chatgpt.com/docs/config-file/config-basic, docs:https://learn.chatgpt.com/docs/build-skills, raw/articles/openai-codex-best-practices-2026-04-17.md, raw/articles/thenewstack-codeplain-spec-driven-regenerative-code-2026-06-26.md]
 status: stable
 volatility: high
-description: 说明 Codex agent 工作流中 prompt、计划、AGENTS、skills、MCP 和自动化的分层职责。
+description: 区分 Codex 的单次任务、仓库规则、配置、技能与自动化职责，按文档快照排查指令发现、配置优先级和技能加载。
 aliases: [codex-workflow-layering, Codex工作流分层职责, AGENTS与技能配置分层]
 verified_at: 2026-11-10
 review_by: 2027-02-10
@@ -16,7 +16,9 @@ review_by: 2027-02-10
 # Codex Agent Workflow Layering
 
 ## Summary
-这页提炼 OpenAI 的 Codex best practices（[[openai-codex-best-practices-2026-04-17]]）：高质量 agent 工作流不是靠一次性 prompt magic，而是靠分层设计。单次任务目标放在 prompt，长期仓库规则放进 `AGENTS.md`，某类任务的方法沉淀成 skill，repo 外的实时上下文通过 MCP 接入，成熟后的稳定流程再交给 automation 调度。这样才能把“会写代码的助手”变成“可持续复用的工程代理”。
+单次目标和验收条件写进 prompt，长期规则留在 `AGENTS.md`，重复方法沉淀为 skill，需要外部上下文时再接入 MCP，流程稳定后再考虑自动化。依据是 [[openai-codex-best-practices-2026-04-17|Codex 最佳实践摘录]]，2026-04-17 是采集日期，原文发布日期未记录。
+
+**排查配置时分三步。** 先看第 3 节的[指令发现范围](https://learn.chatgpt.com/docs/agent-configuration/agents-md)，再看第 4 节的[配置与项目信任](https://learn.chatgpt.com/docs/config-file/config-basic)，最后看第 7 节的[技能发现与启用](https://learn.chatgpt.com/docs/build-skills)。下文保留文档快照，不能直接推定目标版本的默认值和实际加载结果。
 
 ## Freshness scope
 
@@ -68,7 +70,7 @@ _As of: 2026-11-10 · Source: [官方文档：How Codex discovers guidance](http
 核心原则：
 - 短而准，比长而空更有用
 - 同类错误重复出现时再补规则
-- 规则离当前目录越近，优先级越高
+- 比较仓库规则优先级时，先确认文件在本次发现链内，相关文字也没有被读取上限截断。更深子目录的文件不一定进入了当前工作目录的指令链。
 
 ### 4. Config makes behavior consistent
 

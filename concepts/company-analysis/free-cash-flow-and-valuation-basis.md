@@ -1,7 +1,7 @@
 ---
 title: 自由现金流与估值口径
 created: 2026-11-14
-updated: 2026-12-01
+updated: 2026-12-26
 type: concept
 tags: [investment, research]
 sources:
@@ -23,7 +23,7 @@ sources:
   - https://www.legal500.com/intelligence/china/accounting-and-audit/cas-21-compliance-impacting-key-growth-sectors
   - docs:https://zenodo.org/records/20650537
 status: stable
-description: 公司分析方法卡：区分 CFO 减资本开支、FCFF、FCFE 与 owner earnings，对照 US GAAP、中国 CAS 与 2027 年生效的 IFRS 18 / IAS 7 现金流分类及跨准则租赁本金错配，匹配折现率、SBC 稀释与高 ROIC 负 FCF 边界。
+description: 区分 FCFF、FCFE 和所有者盈余，按实际采用的准则对齐现金流分类、租赁与股权激励，区分历史 FCF 和预测。
 aliases: [现金流估值口径, 自由现金流, 所有者盈余, fcf-valuation-basis, owner-earnings-and-fcf]
 volatility: low
 review_by: 2027-11-15
@@ -34,6 +34,8 @@ verified_at: 2026-11-15
 ## Summary
 
 先确认现金流归属哪类资本提供者，再匹配折现率、价值口径与再投资要求：“CFO 减购建支出”并非天然的 FCFF 或 FCFE，维护性资本开支拆分不可靠时须诚实保留未知。
+
+跨期比较先读第 2.1 节的准则切换条件。第 3.1 节的云厂商案例把已披露数据与报告当时的一致预期分开，不能用预期填补实际数。两项均有独立于整页的局部复核记录。
 
 关键词：CFO、经营现金流、资本开支、FCFF、FCFE、owner earnings、所有者盈余、维护性资本开支、增长性资本开支、营运资本、税盾、WACC、股权成本、企业价值、股权价值、终值、安全边际。
 
@@ -78,9 +80,9 @@ verified_at: 2026-11-15
 
 ### 2.1 跨准则现金流分类与租赁本金错配（US GAAP / CAS / IFRS 18）
 
-自 **2027-01-01 及以后年度期间**强制生效（允许提前采用并追溯重述比较期）的 [IFRS 18](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/) 修订了 [IAS 7](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html)（见 [项目摘要](https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/ifrs-standard/projectsummary-ifrs18-april2024.pdf)、[KPMG 解读](https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html)），取消了一般非金融企业利息与股利分类选择权：
+按 **2027-01-01 及以后开始的年度报告期**强制适用（允许提前采用并追溯重述比较期）的 [IFRS 18](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/) 修订了 [IAS 7](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html)（见 [项目摘要](https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/ifrs-standard/projectsummary-ifrs18-april2024.pdf)、[KPMG 解读](https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html)），取消了一般非金融企业利息与股利分类选择权：
 
-| 现金流项目 / 规则 | US GAAP（ASC 230 / 842） | 中国准则（CAS 31 / 21） | 旧版 IFRS（2027 前） | 新版 IFRS 18 修订后 IAS 7（2027 起一般非金融企业） |
+| 现金流项目 / 规则 | US GAAP（ASC 230 / 842） | 中国准则（CAS 31 / 21） | 采用 IFRS 18 前的分类 | 采用 IFRS 18 后的 IAS 7 分类（一般非金融企业） |
 | :--- | :--- | :--- | :--- | :--- |
 | **间接法 CFO 起算点** | 净利润 | 附注补充资料以净利润起算 | 净利润或税前利润不一 | **强制统一以“营业利润（Operating Profit）”起算**（IAS 7.18(b)） |
 | **支付的利息 / 股利** | 利息计 **CFO**；股利计 CFF | 利息与股利**均计 CFF** | 均可自由选择 CFO 或 CFF | **股利一律计 CFF（IAS 7.33A）；利息计 CFF（IAS 7.34A，特定主业除外）** |
@@ -89,7 +91,7 @@ verified_at: 2026-11-15
 | **管理层业绩指标（MPM）** | Non-GAAP 流动性调节 | 按监管非准则指引披露 | 无统一 MPM 审计约束 | FCF 属现金流指标，**不属于“收入与费用小计”MPM** |
 
 本页推论（跨市场同口径校准）：
-- **识别 2027 年 IFRS 18 切换假象**：原将付息计入 CFO 的港/欧股公司切换至 IFRS 18 后利息移入 CFF，数据源拼接 2026 原披露数与 2027 新口径数时会机械虚增报表 CFO；同比须优先取 2027 年报重述后的 2026 比较数且勿重复调整该项，对标美股时再按 FCFF / FCFE 统一利息与税盾。
+- **识别分类变化造成的表观增长**。如果公司采用新口径后把付息从 CFO 移入 CFF，直接拼接旧口径与新口径会抬高 CFO 的表观增长。先确认财年起点、是否提前采用、比较期是否重述。已有同口径重述数就避免再次调整，尚未披露时保留不可比标记。不能凭报告发布日期、上市地点或本页复核日推断已经切换。
 - **校准重租赁行业跨准则错配**（[ASC 842 vs. IFRS 16](https://gaapio.com/blog/asc-842-vs-ifrs-16-lease-accounting-differences)、[CAS 21](https://www.legal500.com/intelligence/china/accounting-and-audit/cas-21-compliance-impacting-key-growth-sectors)）：零售、航空、餐饮、酒店与数据中心行业中，IFRS 16 / CAS 21 将租赁本金移入 CFF 而美股 ASC 842 将经营租金全留 CFO，直接比“CFO − CapEx”会系统虚高 IFRS / A 股表面 FCF；须扣回 CFF 内的租赁本息或统一采用含租赁负债的 EV / FCFF 口径（投入资本侧对称校准见 [[growth-reinvestment-and-return-on-capital]]）。
 
 > [!volatile]
@@ -122,7 +124,7 @@ Damodaran 稳定回报恒等式满足：$\text{经营增长率} = \text{再投�
 ## 常见误判
 
 - 将“CFO − 购建支出”直呼 FCFF，或混配归母利润与全集团现金流、在 FCFE 上重复扣减净债务。
-- 在已含营运资本变动的 CFO 上重复扣减营运资本，或忽略 2027 年 IFRS 18 付息移出 CFO 的拼接假象及 IFRS 16 / CAS 21 租赁本金错配。
+- 在已含营运资本变动的 CFO 上重复扣减营运资本，或忽略采用 IFRS 18 前后付息分类变化造成的拼接假象及 IFRS 16 / CAS 21 租赁本金错配。
 - 拿折旧冒充维护性 CapEx，忽略高 SBC 股本稀释，或脱离增量资本回报率（ROIIC）单凭当期 FCF 正负决定买卖。
 - 采用仅扣维护支出的 owner earnings 却不为高增长另扣增量再投资，或用单一终值制造虚假确定性。
 

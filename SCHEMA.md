@@ -94,20 +94,22 @@ Rules:
 
 #### Local fields vs OKF (v0.2 / v0.3)
 
-本表是本地字段与 [OKF v0.3 规范仓库](https://github.com/open-knowledge-format/open-knowledge-format)（参阅 [OKF 注释规范](https://okf.md/spec/) 与 [Introducing OKF v0.3](https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3)；原 [GoogleCloudPlatform/open-knowledge-format](https://github.com/GoogleCloudPlatform/open-knowledge-format) 已于 2026-11-18 标记弃用并定格于 v0.2）的唯一对照位置；其他页面引用本表，不另写“参考 OKF”的字段说明。本地字段名不迁移。
+本表集中说明本库与 [OKF v0.3 原文](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 的差异。背景见 [OKF 注释规范](https://okf.md/spec/) 与 [Introducing OKF v0.3](https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3)，原 [GoogleCloudPlatform 仓库](https://github.com/GoogleCloudPlatform/open-knowledge-format) 仅作 v0.2 历史参考。其他页面引用本表，本地字段名不迁移。
 
-| 本地 | OKF v0.2 / v0.3 | 差异 |
+判定时分开看两件事。§11.1 检查整包 Markdown 的 frontmatter 与保留文件。§11.2 规定读者如何处理可选字段缺失、没有必填键的来源条目或未知状态值。这些情况本身不让整包失格，但可能使读者漏掉来源或从现行检索结果中排除某页。
+
+| 本地 | OKF v0.3 | 差异 |
 |---|---|---|
-| Frontmatter 块（含标准 YAML 1.2 兼容写法） | YAML 1.2 映射；无 `type` 的 `.md`（如 `SCHEMA.md`）由消费者跳过共存 | 本地要求正式页的 frontmatter 可被标准 YAML 1.2 解析（由 `_meta/scripts/wiki_markdown.py` 提供零外部依赖的 YAML 1.2 受控子集校验与标量读取）；此要求不追溯历史 `raw/` 快照。正式页写法：含 `?` 查询串或 `#` 锚点的 `sources` 优先采用多行块序列（`sources:\n  - ...`），多段标题使用 `—` 或 `：` |
-| 根 `index.md`（`type: meta` + 路由 `description`） | 根 `index.md` 可选 `okf_version`、`title`、`description`、`license` | 本地保留 `type: meta` 与一句话路由 `description`，暂不声明 `okf_version: "0.3"`，避免外部工具误判整库采用原生 OKF 路径语法 |
-| `type`（受控枚举） | `type`（概念唯一必填，自由文本） | 本地收窄为枚举以便确定性检查 |
-| `status`: `draft` / `stable` / `closed` | `status`: `draft` / `stable` / `deprecated`（v0.3 新增 `superseded_by` 转发路径） | `closed` 可表示完成或被替代，不能统一映射为 `deprecated`；本地在现行页 `## Relations` 记录 `supersedes` 并由反向查询定位现行页，`active`、`current` 为本地扩展 |
+| 正式页 frontmatter | §3.1–3.2、§4、§11.1 要求包内已有的 frontmatter 为 YAML 1.2 Core 映射，键不重复。排除隐藏路径及保留文件后，有非空 `type` 的 Markdown 才是概念 | 本地 `_meta/scripts/wiki_markdown.py` 校验正式页受控子集。`raw/`、`_meta/` 的本地豁免不适用于 OKF 整包扫描，其中有 `type` 的页面也可能被收录。带查询串或锚点的来源优先用多行块序列 |
+| `index.md`、`log.md` | §8–9 保留这两个文件名。索引中只有根索引可带 frontmatter，重新生成时须保留。日志无 frontmatter，按 `YYYY-MM-DD` 标题倒序分组 | 根索引保留 `type: meta` 与路由说明，不声明 `okf_version`。本地日志沿用带方括号和操作主题的日期标题，与原生日分组不同 |
+| `type`（受控枚举） | `type`（§4.1，普通概念唯一必填，自由文本。§10.2 的 Attested Computation 还要求 `runtime`） | 本地收窄为枚举以便确定性检查 |
+| `status` | §5.4 的 `draft` / `stable` / `deprecated` 中，缺省按 `stable`，未知值保留原文并从现行知识筛选中排除。仅 `deprecated` 的旧页可用 `superseded_by` 指向一篇替代页 | `active`、`current`、`closed` 均属本地扩展。`closed` 可能仅表示完成。若有替代，由现行页声明 `supersedes` 指向旧页，命中旧页查入边并核对替代范围 |
 | `title` / `description` / `tags` | 同名 | 一致（`description` 保持一句话路由预览，不替代 `## Summary`） |
-| `sources`（字符串列表） | `sources[]`（`id`、`resource` 等对象） | 本地不做逐条 `id` 与脚注归因；局部 claim 用 `[!volatile]` block |
-| `verified_at`（日期） | `verified[]`（`by`、`at`；v0.3 中，缺省 `generated` 时所有有效核验事件均计入当前信任层级；有 `generated` 时仅计入 `at >= generated.at` 的事件，新增 `team:` 主体但仅 `human:` 获 `human-reviewed`） | 本地只记日期且普通编辑只改 `updated`、不伪造 `verified_at`；核验者、范围与来源版本按需记入正文，不自动推导 OKF trust tier |
-| `review_by`（日期，到期当天仍有效） | `stale_after`（RFC 3339 时间戳或 UTC 日期，`now >= stale_after` 即过期；有效期窗口在 v0.3 列为延后） | 换算为时间点时取 `review_by` 次日 `00:00Z` |
-| 正文 `[[wikilinks]]` 与 `## Relations`（受控类型边） | 标准 Markdown 链接（v0.3 规定 `/` 相对根、其余相对当前文件目录；类型化关系在 v0.3 列为延后） | 本地保留 Obsidian 兼容 wikilinks 与 `## Relations` 供 catalog 与证据导航；若未来向外部导出原生扩展键，遵守 OKF v0.3 `x-<producer>-<name>` 无冲突前缀 |
-| — | `generated`、`resource`、Attested Computation 字段 | 未采用。若需区分生成者与核验者，直接采用 OKF 原生 `generated` / `verified` 与 actor 前缀（`human:`、`process:`、`team:`、`<producer>/<version>`），不另造近似字段 |
+| `sources`（字符串列表） | §4.2、§5.1、§11.2 要求每条来源有 `resource`，可为绝对 URL、包内路径或范围说明。逐条归因用稳定 `id` 对应脚注标签 | 本地字符串不能直接当作原生条目，缺 `resource` 的条目会被忽略。库内来源路径从仓库根起算。重要断言就近引源，局部核验可用 `[!volatile]` |
+| `updated`、`verified_at` | §5.2–5.3、§7 的 `generated.at` 记录最近实质改动。`verified` 事件须有 `by` 和 `at`，仅不早于该改动的事件计入信任层级，缺省 `generated` 时计入所有有效事件。只有当前 `human:` 核验可获 `human-reviewed` | `updated` 也含排版或修链，`verified_at` 不含主体与逐条范围。两者不能直接生成原生事件或推导信任层级。普通编辑只改 `updated` |
+| `review_by`（UTC 当天仍有效） | §5、§5.5 的 `stale_after` 为带时区的日期时间或日期（当日 `00:00Z`），到达时即需复查，无法解析时不得视为新鲜 | 仅换算已知期限时取 `review_by` 次日 `00:00Z`。不猜测缺失日期。到期只触发复核，事实适用性仍要看来源 |
+| `[[wikilinks]]` 与 `## Relations` | §6 的图包含指向概念的标准 Markdown 链接和路径字段。包内 `/` 开头从根解析，其余从所在文件目录解析。§12.1 只允许旧版或未声明版本的未解析相对路径字段回退到根 | wikilinks 不产生 OKF 链接。保留本地语法与类型边，catalog 的关系只采集 `## Relations`。读外部材料时不得沿路径或符号链接越出包根读取本机文件 |
+| 本地扩展与验证 | §4.1 允许各层扩展，建议 `x-<producer>-<name>`，编辑须保留未知键。§10 区分定义核验与逐次计算证明 | 本库未采用 Attested Computation。结构检查、来源复核和离线回放均不提供某次运行的证明 |
 
 Formal pages may also include an optional `## Relations` section when the relationship is useful for agent retrieval or maintenance:
 

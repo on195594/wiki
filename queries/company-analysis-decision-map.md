@@ -1,12 +1,12 @@
 ---
 title: 公司基本面分析决策地图
 created: 2026-11-19
-updated: 2026-12-02
+updated: 2026-12-26
 type: query
 tags: [investment, research, decision, risk-control]
 sources: [concepts/company-analysis/earnings-quality-and-cash-conversion.md, concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md, concepts/company-analysis/corporate-governance-and-agency-risk.md, concepts/company-analysis/cyclical-earnings-normalization.md, concepts/company-analysis/growth-reinvestment-and-return-on-capital.md, concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md, concepts/company-analysis/free-cash-flow-and-valuation-basis.md, concepts/company-analysis/price-implied-expectations-analysis.md, concepts/ordinary-investor-investment-system.md, concepts/investment-risk-control-framework.md, queries/pre-trade-risk-checklist.md, queries/tactical-trading-execution-decision-map.md]
 status: stable
-description: 按真实研究问题与四步尽调顺序路由公司基本面分析方法卡，并衔接长期配置与交易风控门禁的总入口。
+description: 按四步尽调路由八张公司分析方法卡，查明报告期、实际采纳的会计政策与研究样本边界，再衔接组合风控。
 aliases: [company-analysis-index, fundamental-analysis-decision-map, 公司分析决策地图]
 volatility: low
 review_by: 2027-12-02
@@ -19,7 +19,7 @@ verified_at: 2026-12-02
 
 本页把 `concepts/company-analysis/` 下的公司分析方法卡组织为面向尽调与投资决策的检索总入口，回答两个问题：**面对一家具体公司时，应该按什么顺序核查基本面？遇到特定财务或估值疑问时，应该先调用哪张方法卡？**
 
-所有方法卡都是证据核查框架，不是自动选股器或买卖信号；最终判断仍须回到公司原始披露、同口径数据与 [[investment-risk-control-framework]] 的仓位风控边界。
+先读目标卡片的来源和适用条件，再用公司原始披露核对。涉及准则过渡时，分别查[费用披露](../concepts/company-analysis/earnings-quality-and-cash-conversion.md#21-供应链金融反向保理与损益费用自然属性拆解核查)和[现金流分类](../concepts/company-analysis/free-cash-flow-and-valuation-basis.md#21-跨准则现金流分类与租赁本金错配us-gaap--cas--ifrs-18)的局部复核记录。本地图的年审日期不覆盖这些记录。研究结果不构成交易信号，仓位约束见 [[investment-risk-control-framework]]。
 
 ## 使用边界
 
@@ -44,13 +44,13 @@ verified_at: 2026-12-02
 
 | 真实研究问题 | 优先阅读卡片 | 关键检查项 |
 | :--- | :--- | :--- |
-| 利润增长很快，但经营现金流很弱或波动剧烈，是否可信？ | [[earnings-quality-and-cash-conversion]] | 对齐期间与合并范围；按补充资料及 DISE / IFRS 18 费用拆解核对存货与薪酬；排查反向保理（IAS 7.44H / ASU 2022-04）粉饰 CFO，并用 M-Score / F-Score 核心分项定位待核查异常（不做机械定罪）。 |
+| 利润增长很快，但经营现金流很弱或波动剧烈，是否可信？ | [[earnings-quality-and-cash-conversion]] | 对齐报告期起点和合并范围，查清适用准则与实际采用情况，再按已披露的费用分项核对存货和薪酬。排查反向保理对 CFO 的影响，M-Score / F-Score 只用于定位异常。 |
 | 公司负债较高、账面现金存疑或股价大跌后市净率很低，会不会有爆雷/违约风险？ | [[balance-sheet-solvency-and-distress-risk]] | 核对非受限现金与未来 12–24 个月债务到期墙（含超长账期反向保理隐性刚兑墙）；结合 Z-score 与动态风险率/朴素违约距离（Naive DD），警惕困境风险之谜（低 PB 高违约股系统性跑输）。 |
-| 大股东两权分离、高比例质押、频繁关联交易或更换审计师，会不会损害中小股东？ | [[corporate-governance-and-agency-risk]] | 核查控制权与现金流权分离度（Wedge `> 15%`）、`ORECTA` 与违规担保；按法域区分股权质押强平风险；排查单一非 GAAP 考核/削减研发凑 EPS 回购，以及审计师主动辞任与公司层面内控重大缺陷。 |
+| 大股东两权分离、高比例质押、频繁关联交易或更换审计师，会不会损害中小股东？ | [[corporate-governance-and-agency-risk]] | 按百分点计算控制权与现金流权之差（Wedge）。卡片中家族控股等情形的筛查示例不能用作通用阈值。结合 `ORECTA`、关联担保、质押条款、薪酬激励、审计师辞任和内控披露核查。 |
 | 周期股或资源股当前市盈率很低、股息率很高，是不是便宜？ | [[cyclical-earnings-normalization]] | 按实际交付时滞和成本分位估计跨周期利润，同步检查再投资、套保敞口与低谷可分配现金。 |
-| 高增速公司值不值得给高估值？研发或品牌组织费用高导致账面 ROIC 失真怎么看？ | [[growth-reinvestment-and-return-on-capital]] | 用再投资率与新增资本回报估算经营利润增长；并列会计 ROIC 与研发 + `30%` 非研发 SG&A 组织资本调整口径（FCF 恒定不变），对齐 ASC 842 / IFRS 16 / CAS 21 租赁口径。 |
+| 高增速公司值不值得给高估值？研发或品牌组织费用高导致账面 ROIC 失真怎么看？ | [[growth-reinvestment-and-return-on-capital]] | 用再投资率与新增资本回报估算经营利润增长；并列会计与调整后 ROIC，说明研发剔重、摊销和税务处理。非研发 SG&A 的 `30%` 是研究假设，需做敏感性分析。另对齐租赁口径。 |
 | 公司历史 ROIC 很高，但能持续多久？管理层并购、回购、分红是在创造还是毁灭价值？ | [[competitive-advantage-period-and-capital-allocation]] | 用行业 5 年 ROIC 相关性推得的年衰减率 $f$ 与 3 年五分位转移矩阵评估 CAP。回购：用 $V < P < E/[r(1-T)]$ 识别高价回购仍增厚 EPS 的情形。并购：计入标的盈利、融资成本及新增股数后重算 EPS；另比较协同现值与溢价判断是否创造价值，用 SVAR 衡量协同落空时的买方风险。 |
-| 报表自由现金流很高但总股本扩张、跨市场准则不一，或 AI/扩产期 FCF 转负，怎么估值？ | [[free-cash-flow-and-valuation-basis]] | 对照 US GAAP / CAS / 2027 年 IFRS 18 利息与租赁本金分类；统一 SBC 费用扣减或稀释口径；联合 ROIIC 区分高回报扩张与造血恶化。 |
+| 报表自由现金流很高但总股本扩张、跨市场准则不一，或 AI/扩产期 FCF 转负，怎么估值？ | [[free-cash-flow-and-valuation-basis]] | 核对 US GAAP、CAS 或适用期间的 IFRS 利息与租赁本金分类。切换时查比较数是否重述，统一 SBC 费用或稀释口径，再结合 ROIIC 分析。 |
 | 市场共识很乐观或股价与基本面改善背离，怎么判断“是否已定价”？ | [[price-implied-expectations-analysis]] | 固定其余假设，分别改变折现率与持续期反推经营门槛；对照同体量企业的历史分布，区分订单、收入和已定价的预期。 |
 | 基本面看懂了，如何决定买不买、买多少、跌了怎么复盘？ | [[tactical-trading-execution-decision-map]] · [[pre-trade-risk-checklist]] · [[combining-two-investment-frameworks]] · [[losing-position-review-method]] | 明确核心仓与进攻仓防火墙；事前写明证伪证据与退出规则，避免亏损后把基本面理由临时改成长期持仓借口。 |
 

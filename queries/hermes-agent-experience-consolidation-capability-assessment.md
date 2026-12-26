@@ -1,12 +1,12 @@
 ---
 title: Agent 经验固化能力评估：通用框架与历史案例
 created: 2026-05-11
-updated: 2026-11-29
+updated: 2026-12-26
 type: query
 tags: [agent, hermes, research, memory, skills, orchestration, cron, validation]
-sources: [concepts/agent-experience-consolidation-loops.md, concepts/production-ai-agent-evaluation-framework.md, raw/articles/venturebeat-anthropic-dreaming-ai-agents-2026-05-07.md, docs:https://hermes-agent.nousresearch.com/docs]
+sources: [concepts/agent-experience-consolidation-loops.md, concepts/production-ai-agent-evaluation-framework.md, raw/articles/venturebeat-anthropic-dreaming-ai-agents-2026-05-07.md, docs:https://hermes-agent.nousresearch.com/docs, https://github.com/NousResearch/hermes-agent/issues/10771, https://github.com/NousResearch/hermes-agent/issues/5533, https://github.com/NousResearch/hermes-agent/issues/18885, https://github.com/NousResearch/hermes-agent/issues/7816]
 status: closed
-description: 以通用职责、提供方式和验证程度评估 Agent 经验固化闭环，并将具体产品能力隔离为已关闭的版本历史案例。
+description: 已关闭的 Hermes v0.13.0 评估，保留 2026-05-11 的文档与提案线索，现行方法见 Agent Experience Consolidation Loops。
 volatility: low
 aliases: [agent-experience-capability-assessment, hermes-dreaming-assessment, hermes-experience-consolidation-snapshot, 经验固化能力通用评估, 离线记忆巩固历史快照]
 ---
@@ -15,9 +15,9 @@ aliases: [agent-experience-capability-assessment, hermes-dreaming-assessment, he
 
 ## Summary
 
-评估任意 Agent 的经验固化能力，应检查“取得授权证据 → 提炼候选经验 → 路由到合适载体 → 验证效果 → 后续复用与失效处理”的完整链路，而不是由某个产品名、记忆工具或“自学习”宣传推断闭环已经成立。方法 owner 是 [[agent-experience-consolidation-loops]]；效果与工具行为的评估边界见 [[production-ai-agent-evaluation-framework]]。
+**历史评估已关闭。** 需要设计或审查当下的经验固化流程，请先读[现行方法](../concepts/agent-experience-consolidation-loops.md)和 [[production-ai-agent-evaluation-framework]]。下面的产品案例只回答 2026-05-11 当时从 Hermes v0.13.0 材料中能看到什么。
 
-本页保留已关闭的研究记录；下面的通用核查框架是可迁移的设计建议，不表示重新开启旧版本评估，也不声称任何当前产品已实现这些能力。
+可复用的是核查顺序。先找有权使用的原始证据，再看候选经验如何提炼、保存、验证、复用和失效。文档描述、社区提案与实际部署效果要分别判断。
 
 ## 通用能力核查框架
 
@@ -64,7 +64,7 @@ session/project evidence
 
 ## Evidence checked for the 2026-05-11 / v0.13.0 snapshot
 
-以下条目记录当时检查到的材料，不声明当前版本仍具备相同行为。
+下列文档描述来自当时的评估记录。所列 [Hermes 文档入口](https://hermes-agent.nousresearch.com/docs) 会随版本变化，本页没有固定到 v0.13.0 的文档或源码提交。复查旧行为时须另找对应版本材料。议题链接按原记录的编号定位，提案和当时的开闭状态都不能证明功能已交付。
 
 ### Official Hermes docs reviewed for the 2026-05-11 / v0.13.0 snapshot
 - Main docs describe Hermes as having a closed learning loop: agent-curated memory, skill creation from experience, skill self-improvement, FTS5 session search, and Honcho user modeling.
@@ -78,10 +78,10 @@ session/project evidence
 ### Community signals recorded for the 2026-05-11 / v0.13.0 snapshot
 Relevant public issues found during that assessment:
 
-- `NousResearch/hermes-agent#10771` — Automatic Memory Consolidation / Auto Dream: open when checked on 2026-05-11. Proposed scheduled memory cleanup, deduplication, contradiction handling, and pruning.
-- `NousResearch/hermes-agent#5533` — first-class Dreaming reflection mode: open when checked on 2026-05-11. Proposed `/dreaming` across CLI and gateway; it was not present in the snapshot's reviewed checkout evidence.
-- `NousResearch/hermes-agent#18885` — allow memory provider tools in cron jobs: open when checked on 2026-05-11. It indicated that cron-based memory maintenance was desired but constrained in that evidence window.
-- `NousResearch/hermes-agent#7816` — skill lifecycle management: the snapshot recorded curator-side work as largely landed, with remaining gaps around negative-claim revalidation / stale prompt filtering.
+- [NousResearch/hermes-agent#10771](https://github.com/NousResearch/hermes-agent/issues/10771) — Automatic Memory Consolidation / Auto Dream: open when checked on 2026-05-11. Proposed scheduled memory cleanup, deduplication, contradiction handling, and pruning.
+- [NousResearch/hermes-agent#5533](https://github.com/NousResearch/hermes-agent/issues/5533) — first-class Dreaming reflection mode: open when checked on 2026-05-11. Proposed `/dreaming` across CLI and gateway; it was not present in the snapshot's reviewed checkout evidence.
+- [NousResearch/hermes-agent#18885](https://github.com/NousResearch/hermes-agent/issues/18885) — allow memory provider tools in cron jobs: open when checked on 2026-05-11. It indicated that cron-based memory maintenance was desired but constrained in that evidence window.
+- [NousResearch/hermes-agent#7816](https://github.com/NousResearch/hermes-agent/issues/7816) — skill lifecycle management: the snapshot recorded curator-side work as largely landed, with remaining gaps around negative-claim revalidation / stale prompt filtering.
 
 ## Capability classification
 

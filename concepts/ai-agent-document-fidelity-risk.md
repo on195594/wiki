@@ -1,10 +1,10 @@
 ---
 title: AI Agent Document Fidelity Risk
 created: 2026-05-17
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [agent, llm, workflow, research, risk-control, evaluation, verification, ai-coding]
-sources: [raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, https://arxiv.org/abs/2604.15597, https://www.microsoft.com/en-us/research/blog/further-notes-on-our-recent-research-on-ai-delegation-and-long-horizon-reliability/, https://github.com/microsoft/DELEGATE52, https://www.researchgate.net/publication/43921655_Combinators_for_bidirectional_tree_transformations_A_linguistic_approach_to_the_view-update_problem, https://royalsocietypublishing.org/rspa/article/478/2264/20220156/56657/A-mathematical-foundation-to-support-bidirectional]
+sources: [raw/articles/venturebeat-frontier-ai-document-fidelity-risk-2026-05-13.md, https://arxiv.org/abs/2604.15597, https://arxiv.org/html/2604.15597v1, https://www.microsoft.com/en-us/research/blog/further-notes-on-our-recent-research-on-ai-delegation-and-long-horizon-reliability/, https://github.com/microsoft/DELEGATE52, https://www.researchgate.net/publication/43921655_Combinators_for_bidirectional_tree_transformations_A_linguistic_approach_to_the_view-update_problem, https://royalsocietypublishing.org/rspa/article/478/2264/20220156/56657/A-mathematical-foundation-to-support-bidirectional]
 status: stable
 description: 结合微软 DELEGATE-52 一手论文（arXiv:2604.15597）、双向变换 Lens 往返定律与复合跳跃退化模型，说明 AI Agent 多轮文档处理的领域就绪度差异、静默改写机制及工程验证边界。
 aliases: [document-fidelity-risk, 多轮文档保真风险, Agent文档静默改写防御]
@@ -17,7 +17,7 @@ verified_at: 2026-11-02
 
 ## Summary
 
-多轮 AI Agent 文档工作流的核心风险，不只是模型删掉内容，而是模型会在看似完成任务的过程中重写、扭曲或幻觉原有内容；越强的模型越可能把错误伪装成合理改写，导致只看最终产物的人类审查失效。
+多轮文档编辑中，原文仍在也可能发生语义失真。[[venturebeat-frontier-ai-document-fidelity-risk-2026-05-13|报道]]比较的是模型失败时的表现，不能从中推出模型越强，出错概率就越高。检查时保留每步差异，对照原文核查数字、归属与限定条件。
 
 本页编译自 [[venturebeat-frontier-ai-document-fidelity-risk-2026-05-13]]，并补充 [[production-ai-agent-evaluation-framework]]、[[agent-self-validation-loops]]、[[typed-ai-agent-boundaries]] 与 [[hermes-ai-workflow-formalization-principles]]：长链路 Agent 可靠性要靠短步骤、可逆验证、差异检查、受限工具和中间态审计，而不是靠结束后的信任式检查。
 
@@ -34,8 +34,8 @@ verified_at: 2026-11-02
 - DELEGATE-52 覆盖 `52` 个专业领域、`310` 个工作环境（Hugging Face 公开可重分发子集含 `48` 个领域、`234` 个工作环境），评测 `19` 个主流闭源与开源权重模型。
 - 种子文档长度约 `2,000–5,000 tokens`，每个环境配 `5–10` 对可逆编辑任务，干扰文档约 `8,000–12,000 tokens`。
 - 主实验模拟 `20` 次连续编辑交互（即 `10` 轮 `forward + backward` 往返接力）。
-- 全部模型在模拟结束时平均文档退化约 `50%`；顶级前沿模型（如 `Gemini 3.1 Pro`、`Claude 4.6 Opus`、`GPT 5.4`）平均仍会损坏约 `25%` 文档内容。
-- **领域就绪度高度偏斜（`1/52` vs. `11/52`）**：论文将 20 轮交互后保留得分 $\ge 98\%$ 定义为该领域的“委托就绪（Ready）”状态。在 `52` 个领域中，**Python 是唯一大多数被测模型达到就绪状态的领域**；即便综合表现第一的模型也仅在 `11/52` 个领域达标，而在财报（earning statements）、会计账本（`.ledger`）、晶体学、乐谱与自然语言散文等领域退化尤为严重。
+- [[venturebeat-frontier-ai-document-fidelity-risk-2026-05-13|VentureBeat]] 将模拟结束时的平均退化概括为全部模型约 `50%`、文中列举的前沿模型约 `25%`。这是对长链路重构表现的报道，不能据此估算单次编辑会丢掉多少字，或某个生产系统的错误率。
+- **领域就绪度高度偏斜（`1/52` vs. `11/52`）**：论文将 20 次交互（10 次往返）后保留得分 $\ge 98\%$ 定义为该领域的“委托就绪（Ready）”状态。在 `52` 个领域中，**Python 是唯一大多数被测模型达到就绪状态的领域**；即便综合表现第一的模型也仅在 `11/52` 个领域达标，而在财报（earning statements）、会计账本（`.ledger`）、晶体学、乐谱与自然语言散文等领域退化尤为严重。
 - **稀疏灾难性失败与延迟效应（论文 §5）**：约 `80%` 的总退化来自少数灾难性关键失败，论文按**一次完整往返（正向与逆向两次交互）后重构得分下降至少 10 个百分点**识别 critical failure；这不是单次交互损失原始文档 `10%` 字数或内容的指标。前沿模型的关键失败出现更晚且轮次更少；**2 次交互（1 次往返）的表现不总能预测 20 次交互的长链路表现**。
 - **基础工具实验与作者解释分开（论文 §4.2）**：在含通用文件读写与 Python 执行的基础 agentic harness（`model_agentic.py`）下，四个被测模型的最终重构得分平均比无工具设置低约 **6 个百分点**，不代表全部 `19` 个模型或生产级 harness 的效果。论文讨论了交互上下文开销和任务需要文本理解、不能仅用短程序完成等因素，但未通过独立干预隔离出唯一因果机制。另据 [[venturebeat-frontier-ai-document-fidelity-risk-2026-05-13]] 的采访，Laban 解释：模型难以临时写出跨领域的可靠处理程序，不能程序化完成时会转向整文件重写；这是作者接受媒体采访时的解释，不是论文已实验证明的“脚本先失败再重写”因果链。
 - **检索噪声的复利放大**：嘈杂上下文在短链路（2 轮交互）可能只造成约 `1%` 性能下降，但在 20 轮长链路中会复利放大到约 `2–8%`。

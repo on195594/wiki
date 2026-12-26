@@ -1,7 +1,7 @@
 ---
 title: Wiki Page Writing Standards
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, note]
 sources: [repository:SCHEMA.md, docs:https://diataxis.fr/, https://www.anthropic.com/research/components-of-agent-memory, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb]
@@ -85,9 +85,9 @@ AI Agent wiki 页面不是随手笔记，而是正式知识资产。
 
 `## Relations` 格式由健康检查校验，细则见 `SCHEMA.md`：
 - 每个关系键最多一行，值为逗号分隔的 `[[page-name]]` 列表，不附自由文本；未使用的键直接省略，不留空 `[]`。
-- `depends_on` 与 `refines` 只指向正式知识页；原始材料写入 frontmatter `sources`。
+- 所有关系键都只指向正式知识页。维护手册放在相关正文，原始材料列入 frontmatter `sources`。
 - 关系需要解释时，写在正文或带说明的 `## Related` 条目中（置于 `## Relations` 之后），该链接同时列入 Relations；不另设纯链接的 `## Related`。
-- 多外部文档页可在 Relations 之后附编号 `## Sources` 供正文 `[1]` 脚注对照；权威来源仍是 frontmatter `sources`，不要把推断关系伪装成来源。
+- 多来源页优先在关键断言旁写明来源名、对应版本或章节并链接原文。旧页已有的编号按原文对照，不用 `sources` 的排列顺序猜测编号。仅供跳转的关系不要当作独立证据。
 
 避免：孤立页面没有关联；链接堆砌但没有语义关系；为旧页面批量补关系导致大规模无意义 diff。
 
@@ -171,7 +171,7 @@ AI Agent wiki 页面不是随手笔记，而是正式知识资产。
 
 `volatility`、`verified_at`、`review_by` 与局部 `[!volatile]` block 的格式、日期边界和校验级别见 `SCHEMA.md`。写作上只需记住：
 - 只有实际核验后才填写 `verified_at` 或 volatile block，模板不预填日期；局部核验紧邻具体断言，并标明版本/环境范围
-- block 使用的新来源同步加入页面级 `sources`；局部通过不代表整页已复核
+- 每个 block 的 `source` 须与页面级 `sources` 中的一项逐字相同。两项结论依赖不同材料时，各自就近引源。只有分别完成核验且知道复核期限，才分块记录。不要让一个来源或日期覆盖另一项结论。
 - `_As of: 日期 · Source: 来源_` 只是核对线索，不能替代 `verified_at` + `review_by`
 
 ## Relationship to other rules

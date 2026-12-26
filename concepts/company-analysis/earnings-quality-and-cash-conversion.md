@@ -1,7 +1,7 @@
 ---
 title: 盈利质量与现金转化
 created: 2026-11-14
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [investment, research]
 sources:
@@ -25,7 +25,7 @@ sources:
   - https://gyanresearch.wdfiles.com/local--files/alpha/SSRN-id997483.pdf
   - https://publications.aaahq.org/accounting-review/article/97/6/91/338/The-Cost-of-Fraud-Prediction-Errors
 status: stable
-description: 公司分析方法卡：基于 Sloan (1996) 应计持续性、Dechow–Dichev (2002) 营运资本应计模型与反向保理/费用自然属性拆解新规（IAS 7.44H / ASU 2022-04 / DISE / IFRS 18），同口径解释利润与经营现金流差异。
+description: 同口径解释利润与经营现金流差异，核查应计、反向保理和费用拆解，按报告期分别查 DISE 与 IFRS 18 的适用范围。
 aliases: [利润现金转化, 应计质量, 盈利现金含量, accrual-earnings-quality, profit-cash-conversion]
 volatility: low
 review_by: 2027-12-02
@@ -37,6 +37,8 @@ verified_at: 2026-12-02
 ## Summary
 
 先对齐期间、合并范围与公告版本，再解释利润为什么没有同步变成经营现金流。把差异分成正常经营投入、现金时点变化和待核查异常，不由低现金转化直接判定造假。本卡已完成 Sloan（1996）全文及 Dechow–Dichev（2001/2002）核心回归设定与现金流补充资料规则核对。
+
+核查新披露时先读第 2.1 节。年度报告期从哪一天开始、企业实际采用哪项准则、财报何时发布，是三个不同的问题。准则切换的局部复核期限早于整页期限。
 
 关键词：盈利质量、现金转化、经营现金流、CFO、应计、应收账款、票据、存货、营运资本、一次性损益、会计估计、Sloan、Dechow–Dichev、Dechow-Dichev、未来经营现金流、前视偏差、汇兑损益、汇率、同口径、剔除。
 
@@ -89,7 +91,12 @@ verified_at: 2026-12-02
 ### 2.1 供应链金融（反向保理）与损益费用自然属性拆解核查
 
 - **排查反向保理（Supplier Finance / Reverse Factoring）虚增当期 CFO**：企业在供应商融资安排下由金融机构先行向供应商付款、自身在延长账期后再向金融机构偿付时，若仍将该义务留在“应付账款”或“其他应付款”内，拉长应付周转天数（DPO）会在扩张期一次性推高当期 CFO，却在实质上累积短期刚性偿债义务。对照 2024 年起生效的 [IASB 供应商融资安排修订（IAS 7.44F–44H 及 IFRS 7）](https://www.ifrs.org/projects/completed-projects/2023/supplier-finance-arrangements/)（条文见 [IAS 7 §44F–44H](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html)）与美股 [FASB ASU 2022-04（ASC 405-50）](https://fasb.org/projects/recently-completed-projects/disclosure-of-supplier-finance-program-obligations)，核查附注三项硬指标：（1）纳入供应商融资计划的负债账面余额及期初期末调节表（rollforward）；（2）**供应商已从融资方收到款项的对应账面金额**（IAS 7.44H(b)(ii)）；（3）计划内应付款的付款期限区间与同类非计划应付账款正常账期的对比。若高 CFO 伴随反向保理余额快速膨胀或付款期显著拉长，不能将该部分营运资本释放外推为可持续经营造血，并须转入 [[balance-sheet-solvency-and-distress-risk]] 检验授信收缩时的现金流回吐风险。
-- **利用费用自然属性附注交叉核验存货积压与资本化异动**：按功能列报营业成本（COGS）与销售管理费用（SG&A）的报表，过去常掩盖计入成本的折旧摊销与当期真实采购现金流出差异。随着美股 [FASB ASU 2024-03（DISE）](https://www.fasb.org/page/PageContent?pageId=/projects/recently-completed-projects/disaggregation-income-statement-expenses.html)（经 [ASU 2025-01](https://www.fasb.org/page/PageContent?pageId=/projects/recently-completed-projects/disaggregation-income-statement-expenses-clarifying-the-effective-date.html) 明确自 2026-12-15 后开始的财年生效）要求公众公司在附注中拆解披露损益表费用项目所含的**存货采购、员工薪酬、不动产厂房设备折旧、无形资产摊销**，以及 [IFRS 18](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/)（2027-01-01 生效）要求按功能列报经营费用的企业披露折旧、摊销、员工福利、减值与存货减记的自然属性总额，分析时可将附注“当期存货采购 + 员工薪酬”与现金流量表“购买商品、接受劳务支付的现金 / 支付给职工的现金”及资产负债表存货增幅三方对账，识别固定制造费用吸收在累库期对毛利率的虚增效应。
+- **按适用准则查找费用明细**。先看公司会计政策和报告期起点，再按各自的来源查证。
+  - 对采用 US GAAP 的公众企业，[FASB ASU 2024-03（DISE）](https://www.fasb.org/page/PageContent?pageId=/projects/recently-completed-projects/disaggregation-income-statement-expenses.html) 涉及存货采购、员工薪酬、折旧和摊销等分项。强制适用于 2026-12-15 **之后开始**的年度报告期，生效安排见 [ASU 2025-01](https://www.fasb.org/page/PageContent?pageId=/projects/recently-completed-projects/disaggregation-income-statement-expenses-clarifying-the-effective-date.html)。
+  - [IFRS 18](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/) 的强制适用范围按 2027-01-01 **及以后开始**的年度报告期判断。按功能列报经营费用时，回看折旧、摊销、员工福利、减值和存货减记等披露。存货减记和存货采购是不同项目，不能相互填补。
+- **交叉核查**。有采购和薪酬明细时，分别与现金流量表相关支出、存货变化对照，解释付款时点与资本化差异。缺少可比字段时保留缺口。
+
+**下方记录的来源范围**。块内唯一的 `source` 指向 FASB 的生效日澄清，只支持 DISE 部分。IFRS 18 须单独回到上面的 IFRS 来源。两项公布安排都不能证明某家公司已采用或已重述比较数，复核时还需核对财报附注。
 
 > [!volatile]
 > verified_at: 2026-12-01

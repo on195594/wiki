@@ -1,10 +1,10 @@
 ---
 title: Stateful Agent Environments and Grounded Verification
 created: 2026-08-03
-updated: 2026-12-03
+updated: 2026-12-26
 type: concept
 tags: [agent, browser, evaluation, verification, workflow, research, linux]
-sources: [raw/articles/microsoft-research-echoverse-computer-use-agent-environments-2026-07-30.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, https://arxiv.org/abs/2406.12045, https://arxiv.org/abs/2506.07982, https://github.com/amazon-agi/tau2-bench-verified, https://github.com/sierra-research/tau2-bench, https://arxiv.org/abs/2507.02825, https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/, https://arxiv.org/abs/2610.24206, https://arxiv.org/abs/2606.29537, https://www.tbench.ai/, https://gvisor.dev/blog/2026/11/12/checkpoint-restore/]
+sources: [raw/articles/microsoft-research-echoverse-computer-use-agent-environments-2026-07-30.md, raw/articles/stencil-the-harness-playbook-2026-09-05.md, https://arxiv.org/abs/2406.12045, https://arxiv.org/html/2406.12045v1, https://arxiv.org/abs/2506.07982, https://github.com/amazon-agi/tau2-bench-verified, https://arxiv.org/abs/2512.07850, https://github.com/sierra-research/tau2-bench, https://arxiv.org/abs/2507.02825, https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/, https://arxiv.org/abs/2610.24206, https://arxiv.org/abs/2606.29537, https://www.tbench.ai/, https://gvisor.dev/blog/2026/11/12/checkpoint-restore/]
 status: stable
 volatility: medium
 review_by: 2027-04-10
@@ -18,6 +18,8 @@ verified_at: 2026-12-03
 ## Summary
 
 有状态 Agent 的可复用评测单元不是单个页面或一条轨迹，而是 `environment + tasks + verifier`：环境提供跨页面、跨用户和跨操作的状态与约束，任务定义要完成的工作流，验证器从更权威的状态判断结果是否成立。Echoverse（[[microsoft-research-echoverse-computer-use-agent-environments-2026-07-30]]）的证据表明，行为保真、状态连贯和工作流深度比单纯增加页面数量或同一环境的轨迹数量更接近泛化问题的核心；但这些结果仍局限于其合成环境、模型和评测配置。
+
+读基准分数先核对任务版本、初始状态、评分器和重复次数。[τ-bench v1 表 2](https://arxiv.org/html/2406.12045v1)的单次成功率、连续多次均成功的比例、双控环境中的结果各回答不同问题。
 
 章节路由：`Durable unit: environment + tasks + verifier` · `Evaluation dimensions` · `What Echoverse contributes` · `Failure attribution` · `Capability worlds and co-evolution` · `AI Agent mapping` · `Evidence boundary` · `Relations`
 
@@ -48,7 +50,7 @@ Shunyu Yao、Noah Shinn、Pedram Razavi 与 Karthik Narasimhan（2024，*$\tau$-
 ### 双控环境扩展与终态验证器审计准则（$\tau^2$-Bench 与 ABC）
 
 单控基准中只有 Agent 调用工具，难以暴露真实协作中的并发状态变更与验证器漏洞。后续两项研究补齐了这两类边界：
-- **双控环境与跨版本不可比性（$\tau^2$-Bench）**：Victor Barres 等（2025，[*$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment*](https://arxiv.org/abs/2506.07982)）在零售与航空之外新增 Telecom 域，让模拟用户与 Agent 同时持有工具并共同修改共享世界状态，形成**双控（Dual-Control）**交互；该设定下交互状态共同演化，进一步放大了 $\text{pass}^k$ 连续可靠率的脆性。后续社区人工核验集 [tau2-bench-verified](https://github.com/amazon-agi/tau2-bench-verified)（arXiv:2512.07850）亦表明，未清洗的策略歧义与数据冲突会混入模型失败率；且 $\tau$-bench 系列不同发布版本的任务与评分口径存在差异，不能直接跨版对比分数。
+- **双控环境与跨版本不可比性（$\tau^2$-Bench）**：Victor Barres 等（2025，[*$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment*](https://arxiv.org/abs/2506.07982)）在零售与航空之外新增 Telecom 域，让模拟用户与 Agent 同时持有工具并共同修改共享世界状态，形成**双控（Dual-Control）**交互；该设定下交互状态共同演化，进一步放大了 $\text{pass}^k$ 连续可靠率的脆性。后续社区人工核验集 [tau2-bench-verified](https://github.com/amazon-agi/tau2-bench-verified)（[论文入口，arXiv:2512.07850](https://arxiv.org/abs/2512.07850)）亦表明，未清洗的策略歧义与数据冲突会混入模型失败率；且 $\tau$-bench 系列不同发布版本的任务与评分口径存在差异，不能直接跨版对比分数。
 - **状态修改验证器的三条可审计准则（ABC 检查清单）**：Yuxuan Zhu 等（2025，[*Establishing Best Practices for Building Rigorous Agentic Benchmarks*](https://arxiv.org/abs/2507.02825)）提出智能体基准严谨性检查清单（ABC），对状态比对类验证器提出三项明确要求：
   1. **全合法解覆盖（O.g.1）**：目标真值状态必须覆盖完成该任务的所有等价合法结果，防止把有效替代路径误判为失败；
   2. **相关与无关状态双检（O.g.2）**：验证状态空间须同时检查**应修改**与**不应修改**的记录或文件，拦截范围外静默副作用；

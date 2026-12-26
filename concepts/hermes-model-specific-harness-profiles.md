@@ -1,13 +1,13 @@
 ---
 title: AI Agent Model-Specific Harness Profiles
 created: 2026-04-30
-updated: 2026-11-29
+updated: 2026-12-26
 type: concept
 tags: [agent, hermes, harness, model-profiles, skills, context-engineering, verification]
 sources: [docs:https://docs.langchain.com/oss/python/deepagents/profiles, docs:https://hermes-agent.nousresearch.com/docs, docs:https://code.claude.com/docs/en/prompt-caching, raw/articles/langchain-tuning-deep-agents-different-models-2026-04-29.md, raw/articles/google-antigravity-custom-agents-2026-08-12.md, concepts/hermes-agent-workflow-layering-and-adoption-order.md, concepts/hermes-context-layer-operating-rules.md]
 status: stable
 volatility: high
-description: 定义 AI Agent 针对不同模型配置 harness profile 的适配原则和验证路径。
+description: 用对照任务判断是否需要模型适配，区分 LangChain 和 Hermes 接口、Claude Code 缓存快照与 tau2-bench 子集结果。
 aliases: [model-specific-harness, harness-profiles, agent-model-specific-harness-profiles, 分模型Harness适配配置, 模型特性与验证叠加层]
 verified_at: 2026-11-10
 review_by: 2027-02-10
@@ -17,7 +17,9 @@ review_by: 2027-02-10
 
 ## Freshness scope
 
-本页为混合知识：通用模型适配与验证方法论可独立复用；LangChain `deepagents` 的 `HarnessProfile` 接口面与 Hermes 官方配置边界已于 2026-11-10 对照官方文档核验（见下方 `[!volatile]` 块），页面级 `verified_at` 仅覆盖官方文档接口边界核对，不代表已在本地复现外部评测或执行客户端测试；`tau2-bench` 分数与 Google Antigravity Custom Agents 字段保留为对应发布日期的来源记录。使用前按 [[hermes-retrieval-priority-and-answer-path]] 检查关系及适用范围。
+接口按各自的文档快照读取。页面级 `verified_at` 对应 2026-11-10 的 [LangChain Profiles](https://docs.langchain.com/oss/python/deepagents/profiles) 与 [Hermes 配置](https://hermes-agent.nousresearch.com/docs)。第 1.2 节 [Claude Code 缓存](https://code.claude.com/docs/en/prompt-caching)另有 2026-11-20 的局部记录，日期和复查期限只适用于该段。三个块里的“当前”均指各自记录时点。
+
+产品接口随版本变化，使用前按 [[hermes-retrieval-priority-and-answer-path]] 复查。`tau2-bench` 分数和 Google Antigravity 字段只反映原文发布时的报告，文档核对没有覆盖客户端实测或独立复现。
 
 ## Summary
 LangChain 的 Deep Agents 文章给 AI Agent 的核心启发是：Agent 的能力不是裸模型能力，而是 `模型 + harness` 的组合能力。对 AI Agent 来说，harness 不只是 runtime profile；它包括 system/developer 指令、skills、工具暴露方式、subagent 使用、项目上下文、verification 纪律、cron 入口和 wiki/memory 注入策略。
@@ -25,7 +27,7 @@ LangChain 的 Deep Agents 文章给 AI Agent 的核心启发是：Agent 的能�
 默认先保留目标项目已验证的模型与执行配置；只有出现可复现差异时，才以窄范围指令或工具适配层做对照验证。模型名称不直接决定职责或优劣，产品接口也不是通用配置标准。
 
 ## Source article in one paragraph
-[[langchain-tuning-deep-agents-different-models-2026-04-29]]（2026-04-29 发布）介绍 Deep Agents 新增 `HarnessProfile`：按模型或 provider 声明式调整 prompt、tool naming、middleware、subagent 和 skills。文章给出的作者自报证据是，在 `tau2-bench` 挑选的困难子集上，custom profile 让 GPT 5.3 Codex 从 33% 提升到 53%，Claude Opus 4.7 从 43% 提升到 53%。这说明模型切换不能只换 model name，还要换外部执行环境。
+[[langchain-tuning-deep-agents-different-models-2026-04-29]]（2026-04-29 发布）介绍 Deep Agents 新增 `HarnessProfile`：按模型或 provider 声明式调整 prompt、tool naming、middleware、subagent 和 skills。文章给出的作者自报证据是，在 `tau2-bench` 挑选的困难子集上，custom profile 让 GPT 5.3 Codex 从 33% 提升到 53%，Claude Opus 4.7 从 43% 提升到 53%。这组结果只覆盖作者挑选的困难任务。`[推论]` 切换模型时可先用相同任务比较原配置与窄范围适配的表现，再决定是否调整执行环境。
 
 > [!volatile]
 > verified_at: 2026-11-10

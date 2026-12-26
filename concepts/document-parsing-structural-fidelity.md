@@ -1,12 +1,12 @@
 ---
 title: 文档解析的结构保真与中间表示
 created: 2026-10-09
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [llm, architecture, content-engineering, verification, structured-output]
-sources: [raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, docs:https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol, docs:https://www.parseprotocol.com/, https://epubs.siam.org/doi/10.1137/0218082, https://arxiv.org/abs/1911.10683]
+sources: [raw/articles/llamaindex-markdown-is-all-you-need-2026-10-08.md, docs:https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol, docs:https://www.parseprotocol.com/, https://www.parseprotocol.com/guide/diagrams-diagrams-and-flowcharts, https://epubs.siam.org/doi/10.1137/0218082, https://arxiv.org/abs/1911.10683]
 status: stable
-description: 结合树编辑距离相似度（TEDS / Zhang–Shasha）、关系元组投影与 DPP 0.1 的 140 条裁决约定，解释文档解析中内容与关系的保真边界及中间表示职责分工。
+description: 结合树编辑距离相似度（TEDS / Zhang–Shasha）、关系元组投影与 DPP 0.1 的表头与图示规则，解释文档解析中内容与关系的保真边界及中间表示职责分工。
 aliases: [document-parsing-fidelity, document-intermediate-representation, 文档结构保真, 文档中间表示]
 volatility: low
 ---
@@ -80,6 +80,8 @@ $$\text{原始文档 } D_0 \xrightarrow{\pi\text{ (TEDS / DPP)}} M_0 \xrightarro
 **[推论]** 排查错误时，可先比较原始页面与解析中间态，再检查检索片段和最终答案，以避免用生成层的措辞修补上游结构丢失。将熟悉文档中的典型复杂表格保留为回归样例也是可选工程做法，文章未验证其效果或给出统一门槛。
 
 ## 解析裁决与评估参考：DPP
+
+下列裁决以 DPP 0.1 为范围。读取[流程图规则](https://www.parseprotocol.com/guide/diagrams-diagrams-and-flowcharts)时先核对版本和章节，站点更新后不要仅凭章节号套用旧判据。
 
 LlamaIndex 于 2026-10-28 发布的 [Document Parsing Protocol（DPP）介绍博客](https://www.llamaindex.ai/blog/introducing-the-document-parsing-protocol)（Gauthami Polasani、Pierre-Loic Doulcet）及 [DPP 0.1 规范站点](https://www.parseprotocol.com/)（2026-11-09 在线复核，共 13 章、140 条规则与 145 条说明笔记，源码 MIT 许可、协议与示例 CC BY 4.0，源摘要 `b63884001dbc`）将“页面应如何表示”写成可公开讨论的裁决规则（涵盖文档级约定、版面、标题、正文、列表、表格、表单、图表、图像与流程图等），可作为构造解析检查样例的参考，而不只是统计 OCR 字符是否正确：
 

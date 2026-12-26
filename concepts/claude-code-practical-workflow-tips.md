@@ -1,13 +1,13 @@
 ---
 title: Claude Code Practical Workflow Tips
 created: 2026-04-17
-updated: 2026-12-01
+updated: 2026-12-26
 type: concept
 tags: [claude-code, agent, workflow, automation, browser, cron]
 sources: [docs:https://code.claude.com/docs/en/commands, docs:https://code.claude.com/docs/en/memory, docs:https://code.claude.com/docs/en/scheduled-tasks, raw/articles/xda-claude-code-practical-tips-2026-04-13.md, raw/articles/towardsdatascience-claude-code-self-validation-2026-05-05.md, raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md]
 status: stable
 volatility: high
-description: 沉淀 Claude Code 在侧问、浏览器验证、多目录和任务自动化中的实用工作流技巧。
+description: 从 Claude Code 案例提炼侧问、浏览器验证、多目录和调度方法，按文档快照区分会话任务、常驻任务与所需授权。
 aliases: [claude-code-tips, Claude-Code实用工作流技巧, 终端编码代理实操要点]
 verified_at: 2026-11-10
 review_by: 2027-02-10
@@ -16,7 +16,9 @@ review_by: 2027-02-10
 # Claude Code Practical Workflow Tips
 
 ## Summary
-这页提炼 XDA 对 Boris Cherny 工作方式的总结（[[xda-claude-code-practical-tips-2026-04-13]]）：Claude Code 的实际效率不取决于“会不会写更高级的提示词”，而取决于是否把它放进一个完整的 agent workflow 里——能侧边提问、能自己验证结果、能自动重复执行、能跨目录拿到全局上下文、还能跨设备持续操作。
+临时追问尽量保留主任务上下文，验证结果要提供可观察的反馈，自动化前先明确执行位置、生命周期和授权范围。这些方法来自 [[xda-claude-code-practical-tips-2026-04-13|XDA 2026-04-13 的工作流报道]]。
+
+**查命令时先看日期。** 例如报道中的 `/schedule` 与下文第 4 节的调度文档快照有差异。具体命令查[命令表](https://code.claude.com/docs/en/commands)，任务能否跨会话运行查[调度说明](https://code.claude.com/docs/en/scheduled-tasks)，另外核对目标客户端、账号和组织策略。
 
 ## Freshness scope
 
@@ -78,7 +80,7 @@ Towards Data Science 的自我验证案例 [[towardsdatascience-claude-code-self
 这条原则已经单独沉淀为 [[agent-self-validation-loops]]。
 
 ### 4. Repeated prompts should become loops or schedules
-如果一个 prompt 需要反复人工重跑，它就已经接近自动化候选项了。
+重复执行只是自动化候选信号。[[xda-claude-code-practical-tips-2026-04-13|4 月报道]]把桌面与云端任务写作 `/schedule`。下方 11 月记录区分调度机制和斜杠命令，不能据旧命令名判断功能是否存在，也不能据某一客户端的命令表推断其他端已停用调度。
 
 > [!volatile]
 > verified_at: 2026-11-10
@@ -105,7 +107,7 @@ Towards Data Science 的自我验证案例 [[towardsdatascience-claude-code-self
 
 _As of: 2026-11-10 · Source: [官方文档：Load from additional directories](https://code.claude.com/docs/en/memory#load-from-additional-directories)_
 
-`--add-dir` 的本质不是少点几次授权，而是让 Claude 在开始时就拿到更完整的问题边界。
+多目录任务要分别确认哪些目录可以访问、哪些指令实际加载、哪些操作已获授权。能读取额外目录不能证明其中的规则已被采用。
 
 适合：
 - 参考旧项目实现
@@ -149,9 +151,9 @@ Analytics Vidhya 的 Claude Code token-saving 清单 [[analyticsvidhya-claude-co
 1. 临时追问优先用不会打断主任务的机制（如 `/btw`），多轮任务用显式目标条件（`/goal`）与指令审计防偏航
 2. 任何可视化产物，都优先给 Claude 验证环境
 3. 复杂实现任务要同时给 baseline、测试命令或可观察反馈面
-4. 重复 prompt 尽快升级成 loop 或 schedule
-5. 跨项目任务一开始就给足目录访问范围
-6. 把 Claude Code 当 agent workflow 使用，结合后台守护（`/background`）与隔离并行（`/batch`）避免单轮手工等待
+4. 重复任务先核对输入、停止条件和权限，再按是否需要脱离会话选择调度方式
+5. 跨项目只开放任务所需的目录，另查指令加载范围
+6. 后台或并行工作开始前，确认隔离方式、恢复条件和外部写入授权
 7. 把上下文窗口当作预算资源，限制历史、日志、工具输出和无关文件进入模型
 
 ## What this changes in practice

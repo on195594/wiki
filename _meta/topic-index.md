@@ -34,13 +34,13 @@ status: current
 - [Dijkstra on AI Programming Formalization](../concepts/dijkstra-ai-programming-formalization.md) — 提炼 Dijkstra 思想对 AI 编程中规格化、窄接口、意图追溯与近似验证边界的启发。
 - [Entropy and Entropy Increase](../concepts/entropy-and-entropy-increase.md) — 区分热力学熵、统计熵与信息熵，界定熵增成立的系统边界及软件工程反熵类比的使用限制。
 - [AI Agent Layer Routing Decision Checklist](../concepts/hermes-layer-routing-decision-checklist.md) — 按五个正交职责维度与激活频率、执行增益、晋升净效用门禁拆分需求并路由至各层；MCP 可选。
-- [AI Agent Model-Specific Harness Profiles](../concepts/hermes-model-specific-harness-profiles.md) — 分模型与角色的 Harness 适配原则：将差异收敛为 skill、项目上下文、窄工具面与验证叠加层，避免盲目扩张 profile。
-- [Human-Machine Scientific Discovery and Verification Scarcity](../concepts/human-machine-scientific-discovery-verification-scarcity.md) — 应对候选丰沛与验证稀缺：以分层验证、范围化负面结果与专家评审约束科学知识准入（含 EVA 分层案例）。
+- [AI Agent Model-Specific Harness Profiles](../concepts/hermes-model-specific-harness-profiles.md) — 按任务验证模型与角色适配，区分 LangChain、Hermes 和 Claude Code 缓存的文档时点。困难子集增益仅限原实验。
+- [Human-Machine Scientific Discovery and Verification Scarcity](../concepts/human-machine-scientific-discovery-verification-scarcity.md) — 以 Maxwell 问题和 EVA 等案例区分论文结论、机构自报、待审候选和范围有限的负面结果。
 - [LLM Engineering Knowledge Map](../concepts/llm-engineering-knowledge-map.md) — LLM 工程能力分层导航地图，衔接安全、代码智能、评测与多智能体专题；教程描述不等于实验验证。
 - [Local-First 同步中的确认镜像、Outbox 与冲突政策](../concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md) — 用确认镜像、持久化 Outbox、乐观视图与单调游标组织可恢复本地优先同步；仅在真实离线和恢复需求下采用。
 - [MCP 无状态架构与授权安全边界](../concepts/mcp-stateless-architecture-and-authorization-boundaries.md) — MCP 2026-07-28 无状态逐请求架构、双时代探测、不可信工具注解原则及 OAuth 2.1 令牌隔离与授权安全边界。
 - [Public Info Monitoring Automation Methodology](../concepts/public-info-monitoring-automation-methodology.md) — 只读公开信息监控方法论：结合 LKG 基线、CUSUM 变点检测、迟滞去重与低基率告警降噪，控制误报与故障域耦合。
-- [Stateful Agent Environments and Grounded Verification](../concepts/stateful-agent-environments-and-grounded-verification.md) — 用环境、任务与验证器评估有状态 Agent 的行为保真，结合 2026 跨域基准防作弊与快速重置边界，从权威终态核验恢复、取消、清理与外部副作用。
+- [Stateful Agent Environments and Grounded Verification](../concepts/stateful-agent-environments-and-grounded-verification.md) — 用环境、任务与验证器核对权威终态和副作用，区分单次成功与多次一致性。τ-bench 跨版本分数不可直接比较。
 - [Typed AI Agent Boundaries](../concepts/typed-ai-agent-boundaries.md) — 通过强类型输入输出、语法约束解码、显式冲突返回、窄工具面、沙箱能力绑定与属性测试收敛 LLM 不确定性。
 
 ### 2. 上下文工程、记忆与技能演化 (Context Engineering, Memory & Skill Evolution)
@@ -48,14 +48,14 @@ status: current
 - [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文装配总原则：防御有效窗口退化、同键竞争稀释与多轮漂移，界定即时加载、记忆边界与出处债务；用决策变更测试压缩后的原文回查。
 - [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 上下文静态面设计：控制并发指令遵从率与优先级坍塌，规范窄工具选择漏斗及区分推理与动作边界的示例选型。
 - [Agent Context — History, State and Bounded Processing](../concepts/agent-context-history-state-and-bounded-processing.md) — 上下文动态面裁剪：结合入窗前裁剪、观察掩码、轨迹折叠、强类型状态补丁、服务端压缩重挂载与子代理有界交接。
-- [Agent Experience Consolidation Loops](../concepts/agent-experience-consolidation-loops.md) — 结合 Anthropic 记忆实验，说明如何从现场捕获经验、离线对账、分层路由与级联撤回。研究增益不代表执行授权。
+- [Agent Experience Consolidation Loops](../concepts/agent-experience-consolidation-loops.md) — 现行经验固化方法涵盖现场捕获、离线对账、分层路由与级联撤回。旧版本能力记录不能证明当前部署效果，研究增益不代表执行授权。
 - [Agent Skill Governance and Reversible Skill State](../concepts/agent-skill-governance-and-reversible-state.md) — 将 Skill 作为受治理的程序性资产：控制模块粒度、禁止运行时自生成直接激活，并规范使用漏斗与可回滚状态分离。
 - [Agent Knowledge Evolution and Meta-Skills](../concepts/agent-knowledge-evolution-and-meta-skills.md) — 区分外部知识复用与模型权重学习，说明持久知识演化规律及任务技能与支持设计元技能的边界。
 - [Agentic GraphRAG：架构选型与适用边界](../concepts/agentic-graphrag-pattern-selection.md) — 按证据缺口在扁平混合检索、纵向下钻与有界多跳图遍历间选型，防范无证据拒答崩塌与枢纽爆炸。
-- [AI Agent Document Fidelity Risk](../concepts/ai-agent-document-fidelity-risk.md) — 多轮委托文档处理的静默改写风险与领域就绪度差异，强调小步窄工具编辑、结构 diff 与中间态审计。
+- [AI Agent Document Fidelity Risk](../concepts/ai-agent-document-fidelity-risk.md) — 用 DELEGATE-52 区分多轮重构得分与单次编辑损失，识别静默改写并核查中间态。
 - [Audience-Situation Content Briefs](../concepts/audience-situation-content-briefs.md) — 用受众真实情境、CEP 与 7W 框架重构内容简报，避免把搜索量直接等同于真实需求。
 - [From Coping Skill Acquisition to Real-World Application](../concepts/coping-skill-application-and-imaginal-exposure.md) — 区分情绪调节技能的习得与现实应用，识别伪应对并用有界想象暴露检验练习是否真正减少回避。
-- [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 表格验收先核对表头、单位与脚注归属；解释文档解析的内容与关系保真边界及中间表示分工。
+- [文档解析的结构保真与中间表示](../concepts/document-parsing-structural-fidelity.md) — 核对表头、单位与脚注归属，按 DPP 0.1 的图示规则检查关系保真。表示规则不能证明解析器性能。
 - [AI Agent Context Engineering Design Priorities](../concepts/hermes-context-engineering-design-priorities.md) — 上下文工程优先级：先预算控制、排序去重与缓存友好压缩，再历史衰减，并用关键事实保留探针检验压缩损失。
 - [Wiki 知识新鲜度与断言证据绑定](../concepts/hermes-knowledge-freshness-and-claim-evidence.md) — 说明断言级来源绑定与证据导航，集中解释 OpenWiki 的检索对照和断言回放，区分引用支持度与稳定性。
 - [AI Agent Memory Skills Wiki Boundaries](../concepts/hermes-memory-skills-wiki-boundaries.md) — 按记忆分类区分默认 memory、skills、wiki 与 sessions 的职责和晋升门槛，说明如何合并临时笔记并保留冲突项与并发更新。
@@ -73,8 +73,8 @@ status: current
 - [AI Coding Agent Workflow Types](../concepts/ai-coding-agent-workflow-types.md) — 分类 AI 编程代理四类交互模式（IDE、Terminal、PR、Cloud），结合绿地与成熟大仓实证差异选择协作方式。
 - [AI Coding Assistant Context Budget Management](../concepts/ai-coding-assistant-context-budget-management.md) — 从 GitHub Copilot 的回读案例判断压缩能否节省完整任务成本，用符号图、选择性输出压缩与 Code Mode 隔离中间载荷。
 - [AI Task Delegation Patterns from Local-Cloud Hybrid LLMs](../concepts/ai-task-delegation-patterns-from-local-cloud-hybrid-llms.md) — 抽象端云混合 LLM 的五种任务委派模式（任务包、计划落地、困难升级、草稿精修、交叉审查），结合 MinionS/xRouter/Planner-as-Router 经济学实证与脱敏校验边界。
-- [Claude Code Practical Workflow Tips](../concepts/claude-code-practical-workflow-tips.md) — Claude Code 实操工作流：侧问、目标循环、浏览器与提示审计、循环调度、多目录规则隔离与后台接续。
-- [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — Codex 工作流分层职责：prompt、planning、`AGENTS.md`、配置文件、skills、MCP 与自动化各司其职。
+- [Claude Code Practical Workflow Tips](../concepts/claude-code-practical-workflow-tips.md) — 侧问、浏览器验证、调度与多目录工作流。报道中的 `/schedule` 只作历史线索，命令、加载范围和账号权限须按目标环境核实。
+- [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — 区分 prompt、`AGENTS.md`、配置、skills、MCP 与自动化。指令发现和优先级取自文档快照，实际加载需另查。
 - [First-edit Economy for Coding Agents](../concepts/first-edit-economy-for-coding-agents.md) — 编码代理的首次编辑经济性：在有明确锚点与便宜验证时减少宽泛探索，小步编辑并立即验证。
 - [Google SRE Gemini CLI Incident Response Pattern](../concepts/google-sre-gemini-cli-incident-response.md) — 受控 Agent 接入生产事故响应：结合错误预算燃烧率、遥测算子下推、闭集 Playbook 与枢轴审批实现先止血闭环。
 - [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 说明工作流分层与落地顺序，按判断需求选择规则告警、定时 Agent 或有界目标循环，区分共享心跳的适用范围与各任务的停止条件。
@@ -98,9 +98,9 @@ status: current
 - [Human and AI Agent Shared Knowledge Architecture](../concepts/hermes-knowledge-architecture.md) — 人类与 AI 双一等公民共享知识架构、双入口导航、离线编译摊销损益边界及冲突感知知识对象设计。
 - [Shared Wiki Operating Flow](../concepts/hermes-knowledge-base-operating-flow.md) — 共享知识库端到端操作流：公开准入、提案与提交门禁分离、离线对账、检索门禁与授权回写。
 - [AI Agent Memory Governance Notes](../concepts/hermes-memory-governance-notes.md) — Memory 减脂与跨层路由规则：结合衰减与存储/检索解耦界定归属边界，并用双时态区分事实演进与勘误。
-- [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 按问题选择检索路径，通过 Freshness Gate 判断证据能否复用，按需沿关系核对原始依据。
-- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 共享 Wiki 健康检查规范，覆盖元数据与来源指纹、自动门禁与只读顾问投影分工、别名唯一性与切裂校验、状态折叠及到期洪峰预警。
-- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 共享 Wiki 写作规范：必填字段与可选检索信息、长页 Summary 与自动生成的章节路由、按需使用的 Relations 及质量检查。
+- [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 按问题选择检索路径，用 Freshness Gate 核对增改断言、局部期限、替代与冲突，沿来源回查原始依据。
+- [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 区分结构门禁与只读提醒，检查元数据、来源指纹和别名，提前安排集中到期的内容复核。
+- [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 说明长页 Summary 与章节路由、Relations 和就近引源，分清页面来源与局部核验范围。
 - [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 延迟、Token、缓存命中与全周期摊销成本观测基线，结合非劣效检验与重尾分布约束外部阈值。
 - [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 Agent 检索、生成、行为与运营四层评估框架及四维发布门禁；工具轨迹调试与结构回归见子页。
 - [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 工具调用六步调试证据链、OTel（含 Weaver 实时校验与评估事件）/MCP 带外零敏感载荷追踪、零出站与切点回放及静默截断混沌回归探针。
@@ -126,8 +126,8 @@ status: current
 - [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 公司分析方法卡：比较跨周期利润、产能时滞、期货/现货口径与成本曲线，识别景气顶点低 PE 与高股息陷阱。
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：核对再投资率与 ROIC 口径（含研发/组织资本与租赁跨准则调整），检验增长是否创造超额价值。
 - [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 公司分析方法卡：从当前市值反推隐含经营门槛，结合历史基准率与残差收益锚定判断预期修正空间。
-- [自由现金流与估值口径](../concepts/company-analysis/free-cash-flow-and-valuation-basis.md) — 公司分析方法卡：区分 FCF/FCFF/FCFE/所有者盈余及 US GAAP、CAS、IFRS 18 分类差异，匹配折现率与 SBC 稀释。
-- [盈利质量与现金转化](../concepts/company-analysis/earnings-quality-and-cash-conversion.md) — 公司分析方法卡：基于应计持续性、反向保理/费用拆解披露新规及 M-Score/F-Score 诊断拆解边界，同口径解释利润与经营现金流差异。
+- [自由现金流与估值口径](../concepts/company-analysis/free-cash-flow-and-valuation-basis.md) — 区分 FCF、FCFF、FCFE 与所有者盈余。按实际采用的准则核对比较数，云厂商 FCF 预测只作当时预期。
+- [盈利质量与现金转化](../concepts/company-analysis/earnings-quality-and-cash-conversion.md) — 从应计、反向保理和费用明细分析利润与经营现金流差异。DISE 与 IFRS 18 分别查证，按报告期和实际披露判断。
 - [资产负债表、偿债能力与财务困境风险](../concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md) — 公司分析方法卡：结合到期墙、反向保理隐性负债、Z-score、动态风险率/朴素违约距离与困境风险之谜，防范永久本金损失。
 - [公司治理、股权结构与中小股东代理风险](../concepts/company-analysis/corporate-governance-and-agency-risk.md) — 公司分析方法卡：核查两权分离掏空、跨市场股权质押分化、高管薪酬短期主义及审计师辞任/公司层面内控重大缺陷红旗。
 - [竞争优势持续期与资本配置](../concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md) — 公司分析方法卡：结合分行业 ROIC 衰减率与转移矩阵、回购 EPS 增厚陷阱及并购 SVAR 风险公式，评估护城河持续期与资本配置质量。
@@ -142,13 +142,13 @@ status: current
 - [Software Engineering Laws — Teams](../concepts/software-engineering-laws/software-engineering-laws-teams.md) — 团队法则地图：Brooks 定律沟通开销、康威定律、巴士因子、邓巴数与组织晋升机制。
 
 ## Operations
-- [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — Agent 共享 Wiki 可移植接入入口：目录初筛、先读开头定向再分段读取、只读默认与授权写入边界。
+- [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — 先筛选 catalog 再分段读原页。用两个只读示例区分来源反查与旧页承接，写入须另有授权。
 
 ## Comparisons
 - [智能体中心与能力中心：跨端接手研究，还是只共享结果？](../comparisons/agent-centric-vs-capability-centric-architecture.md) — 对比由客户端自行分析和由应用托管研究，说明 Web/MCP 如何共用独立计算规则；以 Pi Durable 1.10.0 为例区分工具可见性、授权与重放。
 - [Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构对照](../comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md) — 对照有界语料批处理蒸馏与受治理持久 Markdown Wiki 的并发一致性、门禁、缺口消解及阅读经济学。
 - [Agent 记忆写入范式与长期评测基准对照](../comparisons/agent-memory-architectures-and-evaluation-benchmarks.md) — 横向比较五类 Agent 记忆写入范式及其状态隔离边界，汇总 LongMemEval、MemoryArena 等基准审计陷阱。
-- [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 横向对照 CLI、Skills、无状态 MCP、Code Mode/PTC 与 A2A 协议的上下文经济学、可靠性与安全选型矩阵。
+- [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 比较 CLI、Skills、MCP、Code Mode/PTC 与 A2A 的成本及权限边界。Arcade 输入降幅口径待核，工具数与人数不能直接决定选型。
 - [Dijkstra EWD667 vs 2026 AI Programming Article](../comparisons/dijkstra-ewd667-vs-ai-programming-article.md) — 对照 EWD667 原文与 2026 AI 编程观点在自然语言模糊性、形式化契约、出处债务与认知风险上的异同。
 - [Agent 事故响应接入：职责与安全边界](../comparisons/hermes-vs-google-sre-agentic-incident-response.md) — 结合有状态 SRE 基准与 MCP 真实漏洞，以遥测下推、日志污点隔离、不退化回退与流量浸泡评估接入安全边界。
 - [Leontraveller vs Ordinary Investor Investment System](../comparisons/leontraveller-vs-ordinary-investor-investment-system.md) — 结合行为投资组合理论（BPT-MA），对照长期核心配置底盘与主动趋势进攻交易的心理账户分工与冲突边界。
@@ -156,13 +156,13 @@ status: current
 ## Queries
 - [Agent Architecture Primary-Paper Map](../queries/agent-architecture-primary-paper-map.md) — 按设计问题索引第一代 Agent 奠基论文（ReAct 等）与 2024–2026 第二代生产原语的机制和定量边界。
 - [Software Engineering Laws Decision Map](../queries/software-engineering-laws-decision-map.md) — 按工程问题检索 56 条法则、形式化边界与跨类别取舍，附英文摘录来源与再使用说明。
-- [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — 评估 OKF v0.2/v0.3 作为机器可读治理增强的采纳边界与字段对照；不替代现有 Markdown wiki 架构。
+- [OKF Concepts for AI Agent Wiki Governance Assessment](../queries/okf-for-hermes-wiki-governance-assessment.md) — 对照 OKF v0.3 原文，解释直接读库时的收录范围、保留文件、来源和生命周期差异。Google Cloud Catalog 案例基于 v0.2。
 - [Wiki 跨源证据导航离线评测方案与拓扑基线](../queries/wiki-cross-source-evidence-navigation-benchmark.md) — 对照正式页候选、实际入包片段及原始来源，收录 Q1–Q8、H1–H4、五道新题与 Q5/Q8 历史包，保留 Top-6 渐进读取规程（端到端问答仍为 NOT_RUN）。
 - [AI Agent Layer Routing Edge Cases](../queries/hermes-layer-routing-edge-cases.md) — 沉淀 AI Agent 层间路由中 10 类易混淆边界案例，按正交职责维度与晋升净效用门禁给出裁决规则。
 - [AI Agent Layer Routing Sample Cases](../queries/hermes-layer-routing-sample-cases.md) — AI Agent 层间路由典型样例：按职责与授权校准 wiki、memory、skill、cron 和 MCP 归类。
 - [Using AI Agent for AI Coding with Typed Boundaries](../queries/how-i-should-use-hermes-for-ai-coding-with-typed-boundaries.md) — 反熵 AI 编程主查询入口：整合复杂度分流、类型边界、首次编辑经济性、沙箱编排与有界清理；示例不表示已部署。
 - [Combining Two Investment Frameworks](../queries/combining-two-investment-frameworks.md) — 基于 BPT-MA 心理账户防火墙组合长期配置与主动交易双框架：长期制度管底盘，主动风控管进攻，严禁混仓。
-- [公司基本面分析决策地图](../queries/company-analysis-decision-map.md) — 公司基本面分析总入口：按四步尽调顺序与具体研究问题路由八张分析方法卡，衔接组合与风控门禁。
+- [公司基本面分析决策地图](../queries/company-analysis-decision-map.md) — 按四步尽调路由八张方法卡，核对报告期、采用的准则与筛查假设，再衔接组合与风控门禁。
 - [主动交易执行与复盘决策地图](../queries/tactical-trading-execution-decision-map.md) — 主动交易生命周期总入口：按开仓前、仓位核算、持仓管理与盘后复盘四阶段路由 11 篇战术查询页。
 - [Investment Pre-Trade Risk Checklist](../queries/pre-trade-risk-checklist.md) — 通用下单前风险清单：核对资金层、退出计划与 1R、名义敞口、同驱动簇、在途总风险及回撤红线。
 - [When Not to Trade](../queries/when-not-to-trade.md) — 默认停手与禁止交易情境：防范过度交易损耗，拦截进攻仓摊平亏损、情绪补仓、越权单与无退出计划交易。
@@ -175,5 +175,5 @@ status: current
 - [Detecting Repeat Trading Mistakes](../queries/repeat-mistake-detection-in-trading.md) — 重复错误识别：区分过程违背与合规亏损，按频次与累计 R 拖累过滤小样本假阳性过拟合。
 - [Converting Trading Lessons into Hard Rules](../queries/trading-lessons-to-hard-rules.md) — 交易教训升级硬规则判据：用 `IF-THEN` 执行意图将高频高代价教训编译为可验证参数约束，并定期修剪。
 - [Keeping a Trading System Small and Executable](../queries/minimal-executable-trading-system.md) — 交易系统做减法：用快省启发式与防多重检验过拟合控制规则数量，保留少数高阻断力可执行规则。
-- [Wiki 知识新鲜度改造：通用原则与历史决策（已关闭记录）](../queries/hermes-wiki-knowledge-freshness-improvement-plan.md) — 提炼证据绑定、时间区分与局部复查原则；已关闭的历史改造方案与现行 Schema、Freshness Gate 明确分开。
-- [Agent 经验固化能力评估：通用框架与历史案例（已关闭记录）](../queries/hermes-agent-experience-consolidation-capability-assessment.md) — 评估任意 Agent 经验固化闭环的通用框架；具体产品能力隔离为已关闭的版本历史案例。
+- [Wiki 知识新鲜度改造：通用原则与历史决策（已关闭记录）](../queries/hermes-wiki-knowledge-freshness-improvement-plan.md) — 仅供追溯 2026-08-26 的决策。现行方法见[断言证据绑定](../concepts/hermes-knowledge-freshness-and-claim-evidence.md#当前规则与历史边界)，复用前查 [Freshness Gate](../concepts/hermes-retrieval-priority-and-answer-path.md#freshness-gatecanonical-agent-契约)。
+- [Agent 经验固化能力评估：通用框架与历史案例（已关闭记录）](../queries/hermes-agent-experience-consolidation-capability-assessment.md) — 保留通用核查框架，产品线索仅限 Hermes v0.13.0 当时的文档与议题。现行方法见[经验固化闭环](../concepts/agent-experience-consolidation-loops.md)。

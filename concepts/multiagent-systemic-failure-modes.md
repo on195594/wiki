@@ -1,7 +1,7 @@
 ---
 title: 多智能体系统性失效模式
 created: 2026-08-17
-updated: 2026-12-03
+updated: 2026-12-26
 type: concept
 tags: [agent, multi-agent, orchestration, risk-control, governance]
 sources:
@@ -13,7 +13,9 @@ sources:
   - https://academic.oup.com/jrsssd/article/38/3/181/7122472
   - https://econ.biu.ac.il/sites/econ/files/shared/staff/u37/the_survey_13.11.13.pdf
   - https://arxiv.org/abs/2503.13657
+  - https://arxiv.org/html/2503.13657v3
   - https://arxiv.org/abs/2506.07962
+  - https://arxiv.org/html/2506.07962v1#S3.T1
   - https://arxiv.org/abs/2603.06612
   - https://arxiv.org/html/2606.04223v1
   - https://arxiv.org/html/2609.14438v2
@@ -39,7 +41,7 @@ verified_at: 2026-11-02
 
 多智能体系统的风险不只是单个 Agent 会不会出错，还包括多个相似 Agent 的错误是否相关、少数派证据能否进入群体决策、共享资源竞争是否会形成拥塞或共谋，以及目标冲突时执行能力是否被用于升级对抗。更强的单体能力和更高的任务完成率都不能单独证明群体协调可靠。
 
-这补充了 [[subagent-orchestration-patterns]] 的生命周期选择：后者回答何时使用 inline、fan-out、pool 或 team；本页回答即使选择了某种编排拓扑，群体层面仍可能出现哪些失效，以及 AI Agent 应观察什么。
+选择协作方式见 [[subagent-orchestration-patterns]]。判断共识能否采信时，先问信息来源是否独立。下文[同错研究表 1](https://arxiv.org/html/2506.07962v1#S3.T1)问的是两个模型都答错后，错误选项有多常相同。不能反过来用它估算两个模型给出相同答案时有多大概率答错。
 
 章节路由：`四类系统性失效` · `来源中的协调证据` · `实证分类学补充：MAST 14 类多智能体工程失效模式` · `AI Agent 工作映射` · `证据边界` · `Relations`
 

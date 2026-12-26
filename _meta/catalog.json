@@ -80,7 +80,7 @@
       "path": "comparisons/agent-tool-and-interoperability-paradigms.md",
       "type": "comparison",
       "title": "Agent 工具与跨边界互操作范式对照",
-      "description": "横向比较 CLI/Bash、Agent Skills、扁平与分层网关无状态 MCP、Code Mode / PTC 沙箱编排及 A2A v1.0.1 跨代理协议的上下文经济学、实证可靠性与安全边界，沉淀六参数选型裁决矩阵。",
+      "description": "比较 CLI、Skills、MCP、Code Mode/PTC 和 A2A 的成本、权限与可靠性，区分实测条件和选型建议，Arcade 输入降幅口径待核。",
       "status": "stable",
       "tags": [
         "agent",
@@ -101,7 +101,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "mcp-stateless-architecture-and-authorization-boundaries",
@@ -639,7 +639,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "supersedes": [
           "hermes-agent-experience-consolidation-capability-assessment"
@@ -688,7 +688,7 @@
       "volatility": "medium",
       "review_by": "2027-02-14",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -773,7 +773,7 @@
       "volatility": "medium",
       "review_by": "2027-02-18",
       "verified_at": "2026-11-18",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "agent-experience-consolidation-loops"
@@ -1417,7 +1417,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -1639,7 +1639,7 @@
       "volatility": "medium",
       "review_by": "2027-05-01",
       "verified_at": "2026-12-07",
-      "updated": "2026-12-07",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-ai-workflow-formalization-principles"
@@ -1859,7 +1859,7 @@
       "path": "concepts/claude-code-practical-workflow-tips.md",
       "type": "concept",
       "title": "Claude Code Practical Workflow Tips",
-      "description": "沉淀 Claude Code 在侧问、浏览器验证、多目录和任务自动化中的实用工作流技巧。",
+      "description": "从 Claude Code 案例提炼侧问、浏览器验证、多目录和调度方法，按文档快照区分会话任务、常驻任务与所需授权。",
       "status": "stable",
       "tags": [
         "claude-code",
@@ -1877,7 +1877,7 @@
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "ai-coding-assistant-context-budget-management",
@@ -1897,7 +1897,7 @@
       "path": "concepts/codex-agent-workflow-layering.md",
       "type": "concept",
       "title": "Codex Agent Workflow Layering",
-      "description": "说明 Codex agent 工作流中 prompt、计划、AGENTS、skills、MCP 和自动化的分层职责。",
+      "description": "区分 Codex 的单次任务、仓库规则、配置、技能与自动化职责，按文档快照排查指令发现、配置优先级和技能加载。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1916,7 +1916,7 @@
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-ai-workflow-formalization-principles",
@@ -2070,7 +2070,7 @@
       "path": "concepts/company-analysis/earnings-quality-and-cash-conversion.md",
       "type": "concept",
       "title": "盈利质量与现金转化",
-      "description": "公司分析方法卡：基于 Sloan (1996) 应计持续性、Dechow–Dichev (2002) 营运资本应计模型与反向保理/费用自然属性拆解新规（IAS 7.44H / ASU 2022-04 / DISE / IFRS 18），同口径解释利润与经营现金流差异。",
+      "description": "同口径解释利润与经营现金流差异，核查应计、反向保理和费用拆解，按报告期分别查 DISE 与 IFRS 18 的适用范围。",
       "status": "stable",
       "tags": [
         "investment",
@@ -2086,7 +2086,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "company-analysis-decision-map",
@@ -2103,7 +2103,7 @@
       "path": "concepts/company-analysis/free-cash-flow-and-valuation-basis.md",
       "type": "concept",
       "title": "自由现金流与估值口径",
-      "description": "公司分析方法卡：区分 CFO 减资本开支、FCFF、FCFE 与 owner earnings，对照 US GAAP、中国 CAS 与 2027 年生效的 IFRS 18 / IAS 7 现金流分类及跨准则租赁本金错配，匹配折现率、SBC 稀释与高 ROIC 负 FCF 边界。",
+      "description": "区分 FCFF、FCFE 和所有者盈余，按实际采用的准则对齐现金流分类、租赁与股权激励，区分历史 FCF 和预测。",
       "status": "stable",
       "tags": [
         "investment",
@@ -2119,7 +2119,7 @@
       "volatility": "low",
       "review_by": "2027-11-15",
       "verified_at": "2026-11-15",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -2153,7 +2153,7 @@
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion"
@@ -2386,7 +2386,7 @@
       "path": "concepts/document-parsing-structural-fidelity.md",
       "type": "concept",
       "title": "文档解析的结构保真与中间表示",
-      "description": "结合树编辑距离相似度（TEDS / Zhang–Shasha）、关系元组投影与 DPP 0.1 的 140 条裁决约定，解释文档解析中内容与关系的保真边界及中间表示职责分工。",
+      "description": "结合树编辑距离相似度（TEDS / Zhang–Shasha）、关系元组投影与 DPP 0.1 的表头与图示规则，解释文档解析中内容与关系的保真边界及中间表示职责分工。",
       "status": "stable",
       "tags": [
         "llm",
@@ -2404,7 +2404,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "ai-agent-document-fidelity-risk",
@@ -3120,7 +3120,7 @@
       "path": "concepts/hermes-model-specific-harness-profiles.md",
       "type": "concept",
       "title": "AI Agent Model-Specific Harness Profiles",
-      "description": "定义 AI Agent 针对不同模型配置 harness profile 的适配原则和验证路径。",
+      "description": "用对照任务判断是否需要模型适配，区分 LangChain 和 Hermes 接口、Claude Code 缓存快照与 tau2-bench 子集结果。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3141,7 +3141,7 @@
       "volatility": "high",
       "review_by": "2027-02-10",
       "verified_at": "2026-11-10",
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-agent-workflow-layering-and-adoption-order",
@@ -3210,7 +3210,7 @@
       "path": "concepts/hermes-retrieval-priority-and-answer-path.md",
       "type": "concept",
       "title": "AI Agent Retrieval Priority and Answer Path",
-      "description": "定义 AI Agent 回答问题时的检索优先级、Freshness Gate，以及结合查询复杂度分流与枢纽度阻尼的 locate/expand 证据导航路径。",
+      "description": "按问题选择检索路径，用 Freshness Gate 判断核验是否覆盖目标断言，沿来源、替代和冲突关系查证。",
       "status": "stable",
       "tags": [
         "agent",
@@ -3229,7 +3229,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -3305,7 +3305,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-wiki-page-writing-standards"
@@ -3345,7 +3345,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -3424,7 +3424,7 @@
       "volatility": "low",
       "review_by": "2027-10-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "agent-self-validation-loops"
@@ -3845,7 +3845,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -4198,7 +4198,7 @@
       "volatility": "medium",
       "review_by": "2027-04-24",
       "verified_at": "2026-12-07",
-      "updated": "2026-12-07",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "ai-coding-assistant-context-budget-management",
@@ -4437,7 +4437,7 @@
       "volatility": "medium",
       "review_by": "2027-04-10",
       "verified_at": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework",
@@ -4673,7 +4673,7 @@
       "path": "operations/agent-shared-wiki-index.md",
       "type": "operation",
       "title": "Agent Shared Wiki Index",
-      "description": "多种 coding/agent 客户端共用 Markdown 知识库时的可移植路由入口、先读开头、再按章节分段读取的规程与读写边界。",
+      "description": "Agent 共用 Wiki 的检索入口，说明如何从 catalog 定位正文、查替代页和证据来源，并区分读取与写入授权。",
       "status": "active",
       "tags": [
         "agent",
@@ -4690,7 +4690,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules"
@@ -4797,7 +4797,7 @@
       "path": "queries/company-analysis-decision-map.md",
       "type": "query",
       "title": "公司基本面分析决策地图",
-      "description": "按真实研究问题与四步尽调顺序路由公司基本面分析方法卡，并衔接长期配置与交易风控门禁的总入口。",
+      "description": "按四步尽调路由八张公司分析方法卡，查明报告期、实际采纳的会计政策与研究样本边界，再衔接组合风控。",
       "status": "stable",
       "tags": [
         "investment",
@@ -4813,7 +4813,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -4840,7 +4840,7 @@
       "path": "queries/hermes-agent-experience-consolidation-capability-assessment.md",
       "type": "query",
       "title": "Agent 经验固化能力评估：通用框架与历史案例",
-      "description": "以通用职责、提供方式和验证程度评估 Agent 经验固化闭环，并将具体产品能力隔离为已关闭的版本历史案例。",
+      "description": "已关闭的 Hermes v0.13.0 评估，保留 2026-05-11 的文档与提案线索，现行方法见 Agent Experience Consolidation Loops。",
       "status": "closed",
       "tags": [
         "agent",
@@ -4862,7 +4862,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "agent-experience-consolidation-loops",
@@ -4946,7 +4946,7 @@
       "path": "queries/hermes-wiki-knowledge-freshness-improvement-plan.md",
       "type": "query",
       "title": "Wiki 知识新鲜度改造：通用原则与历史决策",
-      "description": "面向任意知识库提炼证据绑定、时间区分与局部复查原则，保留已关闭的改造决策并与现行 Wiki 规则明确分开。",
+      "description": "已关闭的 2026-08-26 新鲜度改造决策，现行证据规则见「Wiki 知识新鲜度与断言证据绑定」，检索按 Freshness Gate 判断。",
       "status": "closed",
       "tags": [
         "governance",
@@ -4965,7 +4965,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-knowledge-freshness-and-claim-evidence"
@@ -5141,7 +5141,7 @@
       "path": "queries/okf-for-hermes-wiki-governance-assessment.md",
       "type": "query",
       "title": "OKF Concepts for AI Agent Wiki Governance Assessment",
-      "description": "评估 OKF/LLM-wiki 思路如何作为 AI Agent wiki 的机器可读治理增强，而不是替代现有 wiki 架构。",
+      "description": "对照 OKF v0.3 原文说明本地 Wiki 的来源、核验、检索与整包交换边界，区分 Google Cloud 的 v0.2 实现案例。",
       "status": "stable",
       "tags": [
         "agent",
@@ -5161,7 +5161,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"

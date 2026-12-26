@@ -1,7 +1,7 @@
 ---
 title: AI Code Review Governance, Traceability, and Convergence
 created: 2026-11-02
-updated: 2026-12-07
+updated: 2026-12-26
 type: concept
 tags: [agent, ai-coding, workflow, governance, verification, evaluation]
 sources:
@@ -37,6 +37,7 @@ sources:
   - https://academic.oup.com/jrsssb/article/24/2/383/7035157
   - https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/
   - https://arxiv.org/abs/2609.23270
+  - https://arxiv.org/html/2609.23270v1
   - https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen
   - https://arxiv.org/abs/2605.17062
   - https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/04/CSA_research_note_slopsquatting-ai-supply-chain_20260419-csa-styled-1.pdf
