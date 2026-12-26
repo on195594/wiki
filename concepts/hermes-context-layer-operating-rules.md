@@ -1,7 +1,7 @@
 ---
 title: AI Agent Context Layer Operating Rules
 created: 2026-04-29
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, lifeos, context-engineering, knowledge-base, workflow, governance, project]
 sources:
@@ -103,7 +103,7 @@ verified_at: 2026-11-02
 - **静态规则遵从（`C_static`）**：在目标任务上检查关键规则能否同时满足；若频繁漏项，将可确定判定的不变量下沉至 Schema 或 Hook，将仅特定任务需要的说明移入按需 Skill（见 [[agent-context-prompt-tools-and-examples]]）。
 - **追加优先与观察掩码（`M_mask`）**：工具观察占比高的循环优先做入窗前裁剪与批量观察掩码（[The Complexity Trap, arXiv:2508.21433v3](https://arxiv.org/html/2508.21433v3)），避免逐轮改写击穿前缀缓存或高频摘要拉长轨迹（见 [[agent-context-history-state-and-bounded-processing]]）。
 - **高水位压缩与配置重挂载（`H_compact`）**：自主折叠如出现早压，按目标模型标定提示水位（[NOOA](https://arxiv.org/html/2611.34147v1)）；服务端压缩遵循所用端点契约。续接前检查硬约束、输出格式与所需工具，只恢复未结转的配置。
-- **规格收敛重开（`R_reset`）**：多轮非可分解任务遭遇需求摇摆与早期错误锚定时（[Lost in Conversation, arXiv:2505.06120v1](https://arxiv.org/html/2505.06120v1)），提炼已确认规格与已验证事实投入干净新会话，不用外部记忆修补污染轨迹。
+- **[推论] 规格收敛重开（`R_reset`）**：若助手反复沿用已被否定的假设，先按 [[agent-context-engineering]] 核对已确认规格、授权、已执行动作和未决问题，再考虑重开。[Lost in Conversation §6.1](https://arxiv.org/html/2505.06120v1)比较不同的需求呈现方式，没有测量失败后重开会话的恢复率。
 
 ## Promotion is separate from assembly
 
@@ -124,8 +124,8 @@ Anthropic 的 [智能体记忆研究](https://www.anthropic.com/research/compone
 - 过期工具输出或同键旧值 → 入窗前瘦身、观察掩码或移出当前窗口
 - 检索切片过多 → 按 `U_blk` 边际价值密度与预算配额去重裁剪
 - 长任务依赖聊天回放 → 重建并校验外部 project state
-- 多轮需求变更引发早期错误自我锚定 → 合并已确认规格后重开干净会话（`R_reset`）
-- 常驻提示词突破约 40 条规则且频繁漏守约束 → 下沉至 Schema/Hook 并拆分按需 skill（`C_static`）
+- 助手反复沿用已否定的假设 → 先核对状态，必要时再按 `R_reset` 交接，避免重复执行。
+- 关键约束在代表性任务中反复遗漏 → 按 `C_static` 拆分按需规则并验证改动，不用固定条数作为触发条件。
 - 独立复杂子任务串味 → 用有界 handoff 隔离 subagent
 
 ## Reference deployment policy

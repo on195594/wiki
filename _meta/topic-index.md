@@ -46,7 +46,7 @@ status: current
 ### 2. 上下文工程、记忆与技能演化 (Context Engineering, Memory & Skill Evolution)
 - [Agent 闭环学习：从用户纠错到规则升级](../concepts/agent-closed-loop-learning-from-corrections-to-rules.md) — 从可审阅任务范围设计到用户纠错记录、泛化、影子验证与规则晋升；区分来源机制与项目自定门禁，来源人工修正口径待核实。
 - [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文装配总原则：防御有效窗口退化、同键竞争稀释与多轮漂移，界定即时加载、记忆边界与出处债务；用决策变更测试压缩后的原文回查。
-- [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 上下文静态面设计：控制并发指令遵从率与优先级坍塌，规范窄工具选择漏斗及区分推理与动作边界的示例选型。
+- [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 区分单条、整组和跨轮指令遵从率，检查工具候选是否完整及示例是否划清动作边界。
 - [Agent Context — History, State and Bounded Processing](../concepts/agent-context-history-state-and-bounded-processing.md) — 上下文动态面裁剪：结合入窗前裁剪、观察掩码、轨迹折叠、强类型状态补丁、服务端压缩重挂载与子代理有界交接。
 - [Agent Experience Consolidation Loops](../concepts/agent-experience-consolidation-loops.md) — 现行经验固化方法涵盖现场捕获、离线对账、分层路由与级联撤回。旧版本能力记录不能证明当前部署效果，研究增益不代表执行授权。
 - [Agent Skill Governance and Reversible Skill State](../concepts/agent-skill-governance-and-reversible-state.md) — 将 Skill 作为受治理的程序性资产：控制模块粒度、禁止运行时自生成直接激活，并规范使用漏斗与可回滚状态分离。
@@ -62,11 +62,11 @@ status: current
 - [AI Agent Skill Refactoring Methodology](../concepts/hermes-skill-refactoring-methodology.md) — Skill 重构与回归验证方法：结合信息隐藏、渐进式披露、程序/状态分离与双环演化收敛默认路径。
 - [LLM Context Engineering Layer](../concepts/llm-context-engineering-layer.md) — 检索与 prompt 之间的上下文工程层：上下文化分块、两阶段重排、保真裁剪及 Agentic RAG 信任与漂移边界。
 - [LLM Summary Identification Step](../concepts/llm-summary-identification-step.md) — 摘要前先识别文档证据边界与诚实留白，按类别核验原文事实、显式推断与建议，不把建议降级冒充事实。
-- [Repository-Level Code Intelligence Layer](../concepts/repository-level-code-intelligence-layer.md) — 仓库级代码智能层：区分精确检索（Agentic/Instant Grep）、向量索引、AST 与 LSP/SCIP 语义索引边界，结合版本共变与四维门禁装配低噪音代码上下文。
+- [Repository-Level Code Intelligence Layer](../concepts/repository-level-code-intelligence-layer.md) — 比较词法匹配、AST、LSP 和 SCIP 的定位能力，按样本、定位粒度和候选数解读命中率。
 
 ### 3. 工作流编排与代码工程 (Workflows, Orchestration & Coding)
 - [Agent Autonomy Ladder for AI Agent Workflows](../concepts/agent-autonomy-ladder-for-hermes-workflows.md) — 划分 Agent 控制流自主度轨道（确定性、编排、受限循环、有界多代理），结合 CSA v2.0 复合自主度控制、2026 HITL 中断陷阱与阶段非对称授权界定动态监督。
-- [Agent Memory–Reflection–Planning Pipeline](../concepts/agent-memory-reflection-planning-pipeline.md) — 将经历转为事件流、三因子检索、受证据约束的反思与分层计划，区分应用事件存储与 Agent 默认 memory。
+- [Agent Memory–Reflection–Planning Pipeline](../concepts/agent-memory-reflection-planning-pipeline.md) — 从事件检索到反思与计划，核对模拟时间、消融组共享经历和记忆实验的样本范围。
 - [Agent Orchestration Production Tradeoffs](../concepts/agent-orchestration-production-tradeoffs.md) — 比较编排拓扑的成本、延迟、协调开销与控制力，说明四维选型与 MAF 1.0 演进边界。按依赖失效范围判断何时复用产物、局部重跑或重建。
 - [Agent 工单：异步交接与任务状态](../concepts/agent-ticketing-for-async-handoffs.md) — 按发起者与执行者区分工单用途，为跨会话续接、异步审批和子任务交接保留最小状态与验收证据；模板为 Wiki 提炼。
 - [Agentic Content Pipeline Design Patterns](../concepts/agentic-content-pipeline-design-patterns.md) — 用窄职责技能链、真实数据源、低成本中间产物与前置人工方向构建 Agent 内容生产流水线。
@@ -101,11 +101,11 @@ status: current
 - [AI Agent Retrieval Priority and Answer Path](../concepts/hermes-retrieval-priority-and-answer-path.md) — 按问题选择检索路径，用 Freshness Gate 核对增改断言、局部期限、替代与冲突，沿来源回查原始依据。
 - [Wiki Lint and Health Check Standards](../concepts/hermes-wiki-lint-and-health-check-standards.md) — 区分结构门禁与只读提醒，检查元数据、来源指纹和别名，提前安排集中到期的内容复核。
 - [Wiki Page Writing Standards](../concepts/hermes-wiki-page-writing-standards.md) — 说明长页 Summary 与章节路由、Relations 和就近引源，分清页面来源与局部核验范围。
-- [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 生产 Agent 延迟、Token、缓存命中与全周期摊销成本观测基线，结合非劣效检验与重尾分布约束外部阈值。
-- [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 生产级 Agent 检索、生成、行为与运营四层评估框架及四维发布门禁；工具轨迹调试与结构回归见子页。
+- [Production Agent Evaluation Baselines](../concepts/production-agent-evaluation-baselines.md) — 定义延迟、缓存和每个正确答案的成本，区分单侧非劣效检验与双单侧等效检验。
+- [Production AI Agent Evaluation Framework](../concepts/production-ai-agent-evaluation-framework.md) — 从检索、生成、行为和运营定位失败，分开核对任务结果、必要输出和过程合规。
 - [Agent 部署前结构回归与工具轨迹调试](../concepts/agent-pre-deploy-regression-and-trace-debugging.md) — 工具调用六步调试证据链、OTel（含 Weaver 实时校验与评估事件）/MCP 带外零敏感载荷追踪、零出站与切点回放及静默截断混沌回归探针。
 - [Progressive Knowledge System Growth](../concepts/progressive-knowledge-system-growth.md) — 知识系统渐进式生长原则：先由真实问题产生内容，再让结构、链接与自动化从反复摩擦中演进，防范维护税。
-- [少样本 AI 评测中的重复任务、伪重复与统计功效](../concepts/repeated-measures-statistical-power-for-ai-evaluation.md) — 区分参与主体数、重复任务数与有效独立样本量，用设计效应与聚类标准误避免少样本评测假阳性。
+- [少样本 AI 评测中的重复任务、伪重复与统计功效](../concepts/repeated-measures-statistical-power-for-ai-evaluation.md) — 区分主体数、重复任务数与独立样本量，按相关结构判断设计效应和聚类标准误是否适用。
 - [System Governance Operating Model](../concepts/system-governance-operating-model.md) — 系统治理运行模型：结合必要多样性、良调节器与杠杆点层级及本地受控治理“实现≠有效”实证，管理 LifeOS 与 AI Agent 的分层边界、扩张节奏与结构健康。
 - [Wiki Ingestion Workflow](../concepts/wiki-ingestion-workflow.md) — 外部材料标准入库流程：公开准入与再发布核查、来源等价与依赖反查、五类最小补丁分类、四项反失真边界与验证闭环。
 

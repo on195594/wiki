@@ -4,6 +4,11 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-26] update | 评测分母、上下文对照与检索指标
+
+- [评测基线](concepts/production-agent-evaluation-baselines.md)区分等效和非劣效；[有状态验证](concepts/stateful-agent-environments-and-grounded-verification.md)区分数据库终态、必要输出与流程合规。
+- [上下文工程](concepts/agent-context-engineering.md)区分需求呈现对照和失败后的恢复建议；[代码定位](concepts/repository-level-code-intelligence-layer.md)与[文档保真](concepts/ai-agent-document-fidelity-risk.md)按原表校准候选数、样本和降分口径。文献核对不等于实验复现，未延长复查期限。
+
 ## [2026-12-26] update | 财报口径、软件工程法则与多智能体实证纠偏
 
 - [公司分析](queries/company-analysis-decision-map.md)区分供应商融资披露、租赁现金流分类和违约样本；[工程决策地图](queries/software-engineering-laws-decision-map.md)区分潜在通道与协调成本、设计原则与授权规则。
