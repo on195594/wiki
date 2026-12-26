@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-24
+updated: 2026-12-26
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-24 | Indexed pages: 143
+> Last updated: 2026-12-26 | Indexed pages: 143
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -21,11 +21,11 @@ status: current
 - [Agent Development Lifecycle](../concepts/agent-development-lifecycle.md) — Agent 开发生命周期（Build → Test → Deploy → Monitor）与横切治理：防范隐性技术债、阶段交接与规则重基线。
 - [Agent 生产级 Harness 与云端运行时边界](../concepts/agent-production-harness-and-cloud-runtime-boundaries.md) — 对照重放与快照、等待成本和版本钉扎，说明长程任务的授权复核、幂等对账及 PR 控制；薄宿主小节链接跨端研究选型。
 - [Agent Harness 搜索正则化](../concepts/agent-harness-search-regularization.md) — 约束 Harness 候选搜索与采纳：结合 RRSI 两侧正则化对照、模型换代支架半衰期、仓库级渐进披露及防污染留出集检验迁移；RRSI 数值只限其评测条件。
-- [Agent Resource Optimization](../concepts/agent-resource-optimization.md) — 预算与能力约束下的资源优化：整数规划、跨模型路由、前缀 KV-Cache 经济学与按步推理深度路由。
+- [Agent Resource Optimization](../concepts/agent-resource-optimization.md) — 预算与能力约束下的资源优化：整数规划、跨模型路由、前缀 KV-Cache 经济学与按步推理深度路由；按合格交付分列机器成本与人的协调时间。
 - [Agent Security Architecture and Prompt Injection Defense](../concepts/agent-security-architecture-and-prompt-injection-defense.md) — 结合 OWASP Agentic Top 10 与致命三角，比较抗提示注入边界、MCP 供应链、记忆投毒与跨代理委托防御。
 - [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / V8 / Wasmtime / gVisor 快照恢复 / microVM）、网络层出口授权与代理凭据困惑副手边界，以及浏览器视觉注入与非 Sitemap 防御。
 - [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压、严格解析与执行沙箱/GUI 隔离六项契约。
-- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用分阶段实验验证用户收益，以证据重叠校准人机信任。结合中断成本和跨任务注意力预算，区分主动提议与约定交付。
+- [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用分阶段实验验证用户收益，以证据重叠校准人机信任。结合中断成本和跨任务注意力预算，区分主动提议与约定交付；区分判断与协调开销，按任务状态分级通知。
 - [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 分离工具发现、可用性、候选缩减、选择与回退，分析工具选择漏斗、前缀缓存损益拐点与三代工具调用演进。
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — 结合自动化讽刺与认知投降实证，区分即时辅助增益、撤除后独立技能保持与持续委派中的责任边界。
 - [AI Assumption Challenger Before Execution](../concepts/ai-assumption-challenger-before-execution.md) — 在复杂方案执行前用事前验尸与新会话去人称化隔离挑战，实施反迎合压力测试。
@@ -45,7 +45,7 @@ status: current
 
 ### 2. 上下文工程、记忆与技能演化 (Context Engineering, Memory & Skill Evolution)
 - [Agent 闭环学习：从用户纠错到规则升级](../concepts/agent-closed-loop-learning-from-corrections-to-rules.md) — 从可审阅任务范围设计到用户纠错记录、泛化、影子验证与规则晋升；区分来源机制与项目自定门禁，来源人工修正口径待核实。
-- [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文装配总原则：防御有效窗口退化、同键竞争稀释与多轮漂移，界定即时加载、记忆边界与出处债务。
+- [Agent Context Engineering](../concepts/agent-context-engineering.md) — Agent 上下文装配总原则：防御有效窗口退化、同键竞争稀释与多轮漂移，界定即时加载、记忆边界与出处债务；用决策变更测试压缩后的原文回查。
 - [Agent Context — System Prompt, Tools and Examples](../concepts/agent-context-prompt-tools-and-examples.md) — 上下文静态面设计：控制并发指令遵从率与优先级坍塌，规范窄工具选择漏斗及区分推理与动作边界的示例选型。
 - [Agent Context — History, State and Bounded Processing](../concepts/agent-context-history-state-and-bounded-processing.md) — 上下文动态面裁剪：结合入窗前裁剪、观察掩码、轨迹折叠、强类型状态补丁、服务端压缩重挂载与子代理有界交接。
 - [Agent Experience Consolidation Loops](../concepts/agent-experience-consolidation-loops.md) — 结合 Anthropic 记忆实验，说明如何从现场捕获经验、离线对账、分层路由与级联撤回。研究增益不代表执行授权。
@@ -83,7 +83,7 @@ status: current
 - [AI Agent Python Engineering Capability Checklist](../concepts/hermes-python-engineering-capability-checklist.md) — Python 工程检查清单：流式内存预算、异步取消清理与队列背压、Pydantic v2 严格解析及自由线程 GIL 门禁。
 - [Loop Engineering for AI Agent Workflows](../concepts/loop-engineering-hermes-agent-workflow.md) — 用类型化信号、确定性调度器、Lyapunov 势函数、执行停止与有效终止之分、代理状态预算及静默失败接缝缩减组织有界计划—执行—验证—修正闭环，保留审批边界。
 - [多智能体系统性失效模式](../concepts/multiagent-systemic-failure-modes.md) — 剖析多智能体同错共振、选择性复核反转、竞争式辩论坍塌与辩论翻转、少数派证据丢失、共谋与 `ASI08` 级联失效，严格区分群体共识与独立证据。
-- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A 编排。用提前启动测试识别并行候选，核对读写冲突与 A2ABreak v3 委托隔离条件。
+- [Subagent Orchestration Patterns](../concepts/subagent-orchestration-patterns.md) — 分类 inline、fan-out、pool、team 与跨边界 A2A 编排。用提前启动测试识别并行候选，核对读写冲突与 A2ABreak v3 委托隔离条件；区分单任务恢复与多任务统筹。
 - [Chat to Agent Session Routing](../concepts/chat-to-agent-session-routing.md) — 区分回复地址、私有会话、执行身份与受众，说明多人线程隔离、显式发言与静默、回复目标绑定和接收去重。
 
 ### 4. 评测、验证与知识治理 (Evaluation, Verification & Governance)

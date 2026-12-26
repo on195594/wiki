@@ -1,10 +1,13 @@
 ---
 title: Agent Context Engineering
 created: 2026-05-20
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [agent, llm, context-engineering, workflow]
 sources:
+  - raw/articles/minimax-bunny-attention-efficiency-2026-12-26.md
+  - https://x.com/Shijie_MiniMax/status/2135958034560291222
+  - https://arxiv.org/abs/2612.13801
   - raw/articles/machinelearningmastery-prompt-engineering-agentic-ai-2026-05-19.md
   - raw/articles/machinelearningmastery-effective-context-engineering-ai-agents-2026-04-28.md
   - raw/articles/machinelearningmastery-context-vs-memory-engineering-agentic-ai-systems-2026-07-03.md
@@ -114,6 +117,12 @@ Context rot 不是单纯 token 不够，而是上下文有效信噪比随位置�
 [[towardsdatascience-context-engineering-data-scientists-2026-08-30]] 建议将配置文件、偏好和 JSON / Python / Notebook / HTML 交付物视为可检查、可版本化的外部上下文资产按需读取，而非把模型原生 memory 当唯一长期载体。
 
 `[推论]` 用户明确指出低风险、精确且可逆的上下文缺口时，Agent 可生成并应用窄 diff，再用原案例与邻近反例验证；未经授权的宽范围修改、权限/凭据边界与无人监管的运行时自修改仍严格禁止。
+
+### 压缩后能否恢复已经改变的决定？
+
+[[minimax-bunny-attention-efficiency-2026-12-26|MiniMax Bunny 案例]] 的 BEAM 子集实验中，固定摘要轨迹后关闭原文检索，问答均分由 0.65 降至 0.47（报告表 6）。这支持单独测试回查能力，不足以确定通用压缩水位。
+
+[推论] 摘要记录进度，状态记录区分提议、已决定、已否决、有效约束和待答问题，原文保留可回查的依据。可用“先提议 A，随后否决 A，最终批准 B”做回归测试：压缩后不仅要答出 B，还应能定位否决 A 的上下文。若只能找到早期提议，先核实，不把它当作授权。
 
 ## Provenance debt in generated code
 

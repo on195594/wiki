@@ -1,10 +1,13 @@
 ---
 title: Agent Resource Optimization
 created: 2026-05-21
-updated: 2026-12-01
+updated: 2026-12-26
 type: concept
 tags: [agent, llm, optimization, workflow, research, model-profiles]
 sources:
+  - raw/articles/minimax-bunny-attention-efficiency-2026-12-26.md
+  - https://x.com/Shijie_MiniMax/status/2135958034560291222
+  - https://arxiv.org/abs/2612.13801
   - raw/articles/towardsdatascience-agent-planning-operations-research-2026-05-20.md
   - raw/articles/langchain-model-router-in-harness-2026-10-01.md
   - https://arxiv.org/abs/2305.05176
@@ -50,6 +53,12 @@ aliases: [agent-resource-routing, model-routing-optimization, Agent资源优化�
 2. **阈值路由（RouteLLM）、级联停止（FrugalGPT）与全链路期望成本**：RouteLLM 学习强模型胜率 $\hat{P}_\theta(\text{win}_{\text{strong}} \mid q) \ge \alpha$ 作单步二元分派；FrugalGPT 按成本递增链 $M_1, \dots, M_L$ 依可靠性函数 $g_l(q, y_l) \ge \theta_l$ 早停或升级。`[推论]` 计入路由器开销 $C_{\text{router}}$、升级概率 $p_{\text{escalate}}(q)$、中途换模缓存折损 $\Delta C_{\text{cache}}$ 与返工成本 $C_{\text{rework}}$ 后，全链路期望成本须满足：
    $$\mathbb{E}[C_{\text{route}}(q)] = C_{\text{router}} + \mathbb{I}(R_\alpha(q) = M_{\text{weak}})\Big(C_{\text{weak}}(q) + p_{\text{escalate}}(q)\big(C_{\text{strong}}(q) + \Delta C_{\text{cache}} + C_{\text{rework}}\big)\Big) + \mathbb{I}(R_\alpha(q) = M_{\text{strong}})C_{\text{strong}}(q) < \mathbb{E}[C_{\text{strong}}(q)]$$
    且任务质量通过非劣效边界 $\delta_{\text{NI}}$ 检验（见 [[production-agent-evaluation-baselines]]）。
+
+### 给每件合格交付同时记两笔成本
+
+[推论] 参考[[minimax-bunny-attention-efficiency-2026-12-26|MiniMax Bunny 案例]]，在任务难度、验收标准和时限可比时，把执行、协调、后台压缩与返工的机器成本，以及用户切换、重读、催问与返工的时间，分别除以合格交付数。失败尝试的开销也计入分子，另报完成率；没有合格交付时只报失败与总投入。
+
+若省下模型调用却让人逐条复核日志，成本只是发生了转移。没有明确时间估值时分列两项，不把 Token 和分钟相加。目标取舍及必要审批单列，不能把取消审批算成效率提升。通知分级见 [[ai-agent-human-outcome-design-principle]]。
 
 ## 任务上下文驱动的模型分层：Open SWE 案例
 

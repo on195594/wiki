@@ -1,10 +1,13 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
+  - raw/articles/minimax-bunny-attention-efficiency-2026-12-26.md
+  - https://x.com/Shijie_MiniMax/status/2135958034560291222
+  - https://arxiv.org/abs/2612.13801
   - https://www.langchain.com/blog/patterns-for-building-persistent-agents
   - raw/articles/forbes-ai-implementation-startup-founders-human-needs-2026-06-16.md
   - raw/articles/langchain-building-proactive-agents-2026-11-17.md
@@ -196,6 +199,22 @@ LangChain 的 Sydney Runkle 在 [[langchain-building-proactive-agents-2026-11-17
 - 先记录提议，再发送。若记录失败，或无法判断上次提议的时间，本次保持静默。
 
 [推论] 先分消息类型，再查预算。昨天主动提议起草文档未获回复，今天就不要换个技能推荐整理日程。用户订阅的简报仍按约交付，阻塞和风险告警按各自约定升级。上述时间仅用于说明该案例。发出提议不会获得执行权限。
+
+### 已委托的任务：哪些消息值得打断用户？
+
+[[minimax-bunny-attention-efficiency-2026-12-26|MiniMax Bunny 案例]] 把人的投入拆成目标与取舍（T，Target & Taste）和协调开销（O，Orchestration Overhead）。例如，决定是否接受兼容性变化属于 T；为了弄清哪个版本通过了测试而重读多个窗口属于 O。优化后者，不能替用户做前者。
+
+[推论] 上一节限制的是未经请求的提议。对已经委托的工作，先按消息对下一步决策的影响分流：
+
+| 级别 | 例子 | 处理方式 |
+|---|---|---|
+| L0 静默 | 等待、可自行恢复的重试、内部返工 | 保留记录，不逐次通知 |
+| L1 知悉 | 阶段进展，不影响用户下一步 | 记入可查的进度，按约汇总 |
+| L2 主动送达 | 需要授权、阻塞、风险告警、验收后的交付 | 先给结论、证据和待决定事项，按约定渠道及时送达 |
+
+例如，测试首次超时可以内部重试；若重试已威胁交付期限，就应报告影响和可选方案，不能等到最终简报。用户约定的回报时间优先于默认分级。
+
+[推论] 按同类验收通过的任务比较非必要打断、重复交代、人工催问次数，以及背景重读和返工用时。抽样标记哪些交互真正需要人做取舍，结合漏报、逾期和缺陷复看。仅减少消息数，可能只是让用户改为主动查询。
 
 ## AI Agent project design checklist
 

@@ -4,6 +4,10 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-26] update | 多任务协调的注意力成本与压缩后回查
+
+- 对照 MiniMax Bunny 文章与技术报告，在用户结果、子代理编排、资源优化和上下文工程四页补充通知分级、统筹边界、合格交付成本与决策恢复测试。区分模拟注意力与实测时间，保留实验条件，不设通用阈值。
+
 ## [2026-12-24] update | 常驻任务与编排恢复的适用条件
 
 - 对照 [LangChain 的常驻 Agent 示例](https://www.langchain.com/blog/patterns-for-building-persistent-agents)，区分未回应的原提议与其他提议，明确每位用户的心跳范围。笔记清理前核对版本属于本库的并发保护建议。

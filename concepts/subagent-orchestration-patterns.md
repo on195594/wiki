@@ -1,10 +1,13 @@
 ---
 title: Subagent Orchestration Patterns
 created: 2026-05-07
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, subagent, multi-agent, orchestration, workflow, governance]
 sources:
+  - raw/articles/minimax-bunny-attention-efficiency-2026-12-26.md
+  - https://x.com/Shijie_MiniMax/status/2135958034560291222
+  - https://arxiv.org/abs/2612.13801
   - raw/articles/philschmid-subagent-patterns-2026-05-05.md
   - raw/articles/alphasignal-agent-orchestration-patterns-2026-05-05.md
   - raw/articles/gptcentral-ultimate-guide-building-ai-agents-2026-06-05.md
@@ -83,6 +86,12 @@ This source is a general tutorial rather than production evidence, so it strengt
 [[nature-capable-language-models-can-outgrow-the-benefits-of-collaboration-2026]]（Yubin Kim 等，2026，[*Nature Machine Intelligence*](https://www.nature.com/articles/s42256-026-01268-y)，预印本 [arXiv:2512.08296](https://arxiv.org/abs/2512.08296)）证实多智能体协作并不天然优于单 Agent：收益取决于**任务可分解性**与**协调损耗边界**，而非名义任务难度或代理人数；弱耦合、可独立核验的子任务才适合 fan-out，强顺序依赖或共享可变状态的任务拆分为多代理反而容易因协调开销与共模误差导致净收益转负（260 种配置基准对比、错误放大倍数、净效用账本 $\Delta U_{\text{multi}}(k)$ 及 `pass^k / c_err / T_pivot / C_coord` 四维裁决矩阵统一由 [[agent-orchestration-production-tradeoffs]] 主维护；失效模式分类见 [[multiagent-systemic-failure-modes]]）。
 
 [推论] AI Agent rule: establish the single-agent baseline, identify a real bottleneck, confirm genuine parallelism, define merge and verification criteria, then run a small comparison. Agreement among similar agents is not independent evidence; parent-level evidence review remains mandatory. Do not create a multi-agent workflow, pool, team, or router without local evidence that the gain exceeds communication, context, latency, and error-propagation costs.
+
+### 单任务长跑与多任务统筹
+
+[推论] 一件事跨日执行，先问中断后能否从检查点恢复并验证结果；多件事独立推进，才问是否值得由一个协调者维护各自的约束、汇总阻塞并核验产物。统一汇报入口不要求把执行上下文合并。若下一步必须等上一步的结果，优先保留单会话，避免反复交接。
+
+[[minimax-bunny-attention-efficiency-2026-12-26|MiniMax Bunny 案例]] 中，团队对并行三件或五件任务做了模拟比较。阅读与切换开销的折算结果支持试验集中协调，但不是并发门槛。可先比较独立窗口与统一汇报下的重读时间、遗漏约束和返工，见 [[ai-agent-human-outcome-design-principle]]。
 
 ## Four orchestration modes
 

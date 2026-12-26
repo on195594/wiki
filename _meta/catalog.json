@@ -391,7 +391,7 @@
       "volatility": "medium",
       "review_by": "2027-02-07",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "llm-context-engineering-layer",
@@ -1047,7 +1047,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "agent-orchestration-production-tradeoffs",
@@ -1458,7 +1458,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "agentic-programming-system-engineering",
@@ -4482,7 +4482,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-context-layer-operating-rules",
