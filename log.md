@@ -4,6 +4,11 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-26] update | 财报口径、软件工程法则与多智能体实证纠偏
+
+- [公司分析](queries/company-analysis-decision-map.md)区分供应商融资披露、租赁现金流分类和违约样本；[工程决策地图](queries/software-engineering-laws-decision-map.md)区分潜在通道与协调成本、设计原则与授权规则。
+- [多智能体失效](concepts/multiagent-systemic-failure-modes.md)区分专家标注、自动标注和绘图样本；[编排](concepts/agent-orchestration-production-tradeoffs.md)分列性能指标和证据限制；[MCP 授权](concepts/mcp-stateless-architecture-and-authorization-boundaries.md)区分资源请求与令牌受众。局部查证未刷新整页核验或延长复查期。
+
 ## [2026-12-26] update | 工具成本、实验口径与客户端行为纠偏
 
 - [工具选型](comparisons/agent-tool-and-interoperability-paradigms.md)按原表区分输入与账单、抽样池与实际噪声。删除无充分依据的固定节省比例；[候选缩减](concepts/ai-agent-tool-selection-architecture.md)分开计算召回和回退，[程序编排](concepts/hermes-agent-workflow-layering-and-adoption-order.md)分开计算输入量和实付费用。

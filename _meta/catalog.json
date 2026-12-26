@@ -850,7 +850,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "subagent-orchestration-patterns"
@@ -1089,7 +1089,7 @@
       "volatility": "medium",
       "review_by": "2027-03-19",
       "verified_at": "2026-11-19",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "agent-skill-provider-governance-boundary",
@@ -1949,7 +1949,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion"
@@ -1981,7 +1981,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "growth-reinvestment-and-return-on-capital",
@@ -2049,7 +2049,7 @@
       "volatility": "low",
       "review_by": "2027-11-14",
       "verified_at": "2026-11-14",
-      "updated": "2026-11-30",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -3771,7 +3771,7 @@
       "volatility": "medium",
       "review_by": "2027-03-25",
       "verified_at": "2026-11-25",
-      "updated": "2026-12-01",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-agent-workflow-layering-and-adoption-order"
@@ -4237,7 +4237,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -4293,7 +4293,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -4349,7 +4349,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -4378,7 +4378,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -4406,7 +4406,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",
@@ -5389,7 +5389,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "software-engineering-laws-architecture",

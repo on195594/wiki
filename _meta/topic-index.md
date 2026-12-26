@@ -139,7 +139,7 @@ status: current
 - [Software Engineering Laws — Planning](../concepts/software-engineering-laws/software-engineering-laws-planning.md) — 规划法则地图：Gilb/Goodhart 代理指标失真、工期估算偏差、收尾成本与过早优化时机。
 - [Software Engineering Laws — Quality](../concepts/software-engineering-laws/software-engineering-laws-quality.md) — 质量法则地图：破窗效应、童子军军规、测试金字塔、Postel 定律与 RFC 9413 边界及技术债演化。
 - [Software Engineering Laws — Scale](../concepts/software-engineering-laws/software-engineering-laws-scale.md) — 规模法则地图：串行瓶颈、Amdahl 固定负载加速、Gustafson 规模化加速公式与网络效应。
-- [Software Engineering Laws — Teams](../concepts/software-engineering-laws/software-engineering-laws-teams.md) — 团队法则地图：Brooks 定律沟通开销、康威定律、巴士因子、邓巴数与组织晋升机制。
+- [Software Engineering Laws — Teams](../concepts/software-engineering-laws/software-engineering-laws-teams.md) — 区分潜在沟通通道与实际协调成本、群体规模估计与硬上限，结合康威定律、巴士因子和组织晋升机制分析团队风险。
 
 ## Operations
 - [Agent Shared Wiki Index](../operations/agent-shared-wiki-index.md) — 先筛选 catalog 再分段读原页。用两个只读示例区分来源反查与旧页承接，写入须另有授权。

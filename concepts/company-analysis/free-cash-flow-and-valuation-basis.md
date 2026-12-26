@@ -12,12 +12,18 @@ sources:
   - https://www.berkshirehathaway.com/letters/1992.html
   - https://cas.xmu.edu.cn/info/2083/4954.htm
   - https://www.shui5.cn/article/9e/24800.html
+  - https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46250.htm
+  - https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/201910/t20191028_3411190.htm
+  - https://storage.fasb.org/ASU_2016-02_Section_A.pdf
+  - https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures
   - https://www.morganstanley.com/im/publication/insights/articles/article_stockbasedcompensation.pdf
   - https://www.morganstanley.com/im/en-us/individual-investor/insights/consilient-observer/which-one-is-it-equity-issuance-retirement.html
   - https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_tofreeornottofree_ltr.pdf
   - https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/
   - https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/ifrs-standard/projectsummary-ifrs18-april2024.pdf
   - https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html
+  - https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16.html
+  - https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs18.html
   - https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html
   - https://gaapio.com/blog/asc-842-vs-ifrs-16-lease-accounting-differences
   - https://www.legal500.com/intelligence/china/accounting-and-audit/cas-21-compliance-impacting-key-growth-sectors
@@ -76,23 +82,28 @@ verified_at: 2026-11-15
 ### 2. 利息、税与营运资本不重算
 
 - **税盾不重算**：Damodaran 的 FCFF 为偿债前无杠杆现金流，债务税盾体现在 WACC 税后债务成本中，从含息口径推导时严禁既保税盾又重复加回。
-- **本页推论（中国 CAS 31 会企 03 表口径）**：中国一般企业主表 CFO **未扣除债务利息支出**（利息与股利合并列于筹资活动“分配股利、利润或偿付利息支付的现金”），而主表“支付的各项税费”亦不自动等于无杠杆经营税负。对照附注补充资料推导时：算 FCFE 不可漏减偿付利息，算 FCFF 不可在未扣息 CFO 上重复加回利息，且不可重复扣减 CFO 已含的营运资本变动（并购、汇率与重分类会使资产负债表余额差偏离现金流表调整额）。
+- **中国一般企业。** [财政部《企业会计准则第 31 号》第 8、13、15–16 条](https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46250.htm) 要求主表按直接法列示经营现金流，附注另将净利润调节为经营现金流净额。债务利息支付与股利、利润分配同列筹资活动，不能将整项都当作利息。从主表 CFO 推导 FCFE 时需单独扣除尚未计入的利息支付。推导 FCFF 时不要再加回未扣的利息，另核对实付税费与无杠杆经营税负的差额。两种推导都要避免重复扣减 CFO 已含的营运资本变动。
 
 ### 2.1 跨准则现金流分类与租赁本金错配（US GAAP / CAS / IFRS 18）
 
-按 **2027-01-01 及以后开始的年度报告期**强制适用（允许提前采用并追溯重述比较期）的 [IFRS 18](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/) 修订了 [IAS 7](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html)（见 [项目摘要](https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/ifrs-standard/projectsummary-ifrs18-april2024.pdf)、[KPMG 解读](https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html)），取消了一般非金融企业利息与股利分类选择权：
+[IFRS 18 §§C1–C2](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs18.html) 适用于 **2027-01-01 及以后开始的年度报告期**，允许提前采用，按追溯法执行。下表比较一般企业的常见现金流。CFO、CFI 和 CFF 分别指经营、投资和筹资活动现金流。
 
-| 现金流项目 / 规则 | US GAAP（ASC 230 / 842） | 中国准则（CAS 31 / 21） | 采用 IFRS 18 前的分类 | 采用 IFRS 18 后的 IAS 7 分类（一般非金融企业） |
-| :--- | :--- | :--- | :--- | :--- |
-| **间接法 CFO 起算点** | 净利润 | 附注补充资料以净利润起算 | 净利润或税前利润不一 | **强制统一以“营业利润（Operating Profit）”起算**（IAS 7.18(b)） |
-| **支付的利息 / 股利** | 利息计 **CFO**；股利计 CFF | 利息与股利**均计 CFF** | 均可自由选择 CFO 或 CFF | **股利一律计 CFF（IAS 7.33A）；利息计 CFF（IAS 7.34A，特定主业除外）** |
-| **收到的利息与股利** | 计入 **CFO** | 计入 CFI（主业除外） | 可选 CFO 或 CFI | **强制计入 CFI**（IAS 7.34A，特定主业除外） |
-| **承租人租赁现金流** | 经营租赁全额计 **CFO**；融资租赁本金计 CFF | 使用权资产本金计 **CFF**（豁免与可变租金计 CFO） | 本金强制计 **CFF**（IAS 7.17(e)），利息随政策 | **本金与利息全部计入 CFF**（短期/低价值豁免与可变租金仍计 CFO） |
-| **管理层业绩指标（MPM）** | Non-GAAP 流动性调节 | 按监管非准则指引披露 | 无统一 MPM 审计约束 | FCF 属现金流指标，**不属于“收入与费用小计”MPM** |
+| 项目 | US GAAP（ASC 230 / 842） | 中国准则（CAS 31 / 21） | 采用 IFRS 18 前的 IAS 7 | 采用 IFRS 18 后的 IAS 7（无指定主要业务活动） |
+|---|---|---|---|---|
+| 间接法 CFO 起点 | 净利润 | 附注从净利润调节 | 实务常从税后利润起算 | 营业利润或亏损 |
+| 支付利息与股利 | 一般付息计 CFO，股利计 CFF | 两者均计 CFF | 各按一贯政策计 CFO 或 CFF | 两者均计 CFF |
+| 收到利息与股利 | 通常计 CFO | 属于取得投资收益的计 CFI | 各按一贯政策计 CFO 或 CFI | 两者均计 CFI |
+| 承租人结算租赁负债 | 融资租赁本金计 CFF，利息按 ASC 230。经营租赁付款通常计 CFO | 本金和利息计 CFF | 本金计 CFF，利息随付息政策 | 本金和利息计 CFF |
+
+**指定主要业务活动。** 采用 IFRS 18 后，若投资资产或向客户提供融资是主要业务活动，按 [IAS 7 §§18(b)、33A、34A–34D](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html) 核对利润表中的对应收支分类。收到利息、收到股利、支付利息三类现金流各自归入单一类别。若对应损益分属多类，按会计政策在相关类别中选一类。支付股利仍计 CFF。
+
+**租金分类先查负债计量。** [IFRS 16 §§27–28、50](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16.html) 和[财政部《企业会计准则第 21 号》第 17–18、53 条](https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/201910/t20191028_3411190.htm) 下，按指数或比率变动的租金按租赁期开始日的指数或比率纳入初始计量。**未纳入租赁负债计量**的可变租金、适用简化处理的短期和低价值资产租赁付款计 CFO。[ASC 842-20-45-5](https://storage.fasb.org/ASU_2016-02_Section_A.pdf) 对经营租赁也有例外，付款中为使另一项资产达到预定用途所需状态和地点而发生的成本计 CFI。
+
+**公司披露的 FCF。** 按 [IFRS 18 §117](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs18.html)，管理层定义的业绩指标（MPM）须是收入与费用的小计，现金流指标 FCF 不在此范围内。美国 SEC 工作人员[非 GAAP 指引问答 102.07](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures) 提醒核对 FCF 的计算与调节表，CFO 减资本开支后仍可能需要偿债。
 
 本页推论（跨市场同口径校准）：
 - **识别分类变化造成的表观增长**。如果公司采用新口径后把付息从 CFO 移入 CFF，直接拼接旧口径与新口径会抬高 CFO 的表观增长。先确认财年起点、是否提前采用、比较期是否重述。已有同口径重述数就避免再次调整，尚未披露时保留不可比标记。不能凭报告发布日期、上市地点或本页复核日推断已经切换。
-- **校准重租赁行业跨准则错配**（[ASC 842 vs. IFRS 16](https://gaapio.com/blog/asc-842-vs-ifrs-16-lease-accounting-differences)、[CAS 21](https://www.legal500.com/intelligence/china/accounting-and-audit/cas-21-compliance-impacting-key-growth-sectors)）：零售、航空、餐饮、酒店与数据中心行业中，IFRS 16 / CAS 21 将租赁本金移入 CFF 而美股 ASC 842 将经营租金全留 CFO，直接比“CFO − CapEx”会系统虚高 IFRS / A 股表面 FCF；须扣回 CFF 内的租赁本息或统一采用含租赁负债的 EV / FCFF 口径（投入资本侧对称校准见 [[growth-reinvestment-and-return-on-capital]]）。
+- **校准租赁付款。** 若要比较支付租金后的现金剩余，从 CFO 减所定义的资本开支起算，再扣除两者都未涵盖的租赁付款。例如租赁本金 80、利息 20，若利息已进 CFO、本金列 CFF，只需再扣 80。若本息全列 CFF，则再扣 100。以上为合成示例，假设资本开支不含这两笔付款。若按债务处理租赁负债，则要同步校准经营利润、再投资和企业价值到股权价值的转换，避免既扣租金又扣同一负债（见 [[growth-reinvestment-and-return-on-capital]]）。
 
 > [!volatile]
 > verified_at: 2026-12-01

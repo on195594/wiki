@@ -1,10 +1,10 @@
 ---
 title: Software Engineering Laws — Architecture
 created: 2026-08-10
-updated: 2026-12-02
+updated: 2026-12-26
 type: concept
 tags: [research, architecture, decision, networking]
-sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/cap-theorem.md, raw/articles/laws-of-software-engineering/fallacies-of-distributed-computing.md, raw/articles/laws-of-software-engineering/galls-law.md, raw/articles/laws-of-software-engineering/hyrums-law.md, raw/articles/laws-of-software-engineering/law-of-leaky-abstractions.md, raw/articles/laws-of-software-engineering/law-of-unintended-consequences.md, raw/articles/laws-of-software-engineering/second-system-effect.md, raw/articles/laws-of-software-engineering/teslers-law.md, raw/articles/laws-of-software-engineering/zawinskis-law.md, docs:https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k, docs:https://www.hyrumslaw.com/, docs:https://devblogs.microsoft.com/dotnet/ai-cross-platform-decision-matrix/]
+sources: [raw/articles/laws-of-software-engineering/index.md, raw/articles/laws-of-software-engineering/cap-theorem.md, raw/articles/laws-of-software-engineering/fallacies-of-distributed-computing.md, raw/articles/laws-of-software-engineering/galls-law.md, raw/articles/laws-of-software-engineering/hyrums-law.md, raw/articles/laws-of-software-engineering/law-of-leaky-abstractions.md, raw/articles/laws-of-software-engineering/law-of-unintended-consequences.md, raw/articles/laws-of-software-engineering/second-system-effect.md, raw/articles/laws-of-software-engineering/teslers-law.md, raw/articles/laws-of-software-engineering/zawinskis-law.md, docs:https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k, docs:https://www.hyrumslaw.com/, docs:https://devblogs.microsoft.com/dotnet/ai-cross-platform-decision-matrix/, https://cs.nyu.edu/~apanda/classes/sp25/papers/gilbert02brewers.pdf, https://ilyasergey.net/CS6213/_static/02-consensus/pacelc.pdf, https://ece.uwaterloo.ca/~wgolab/research/proving_PACELC.pdf, https://nighthacks.com/jag/res/Fallacies.html, https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/]
 status: stable
 description: 用于检索分布式权衡（CAP 与 PACELC）、复杂性演化、隐式接口兼容边界（Hyrum's Law）、抽象泄漏与架构范围控制的软件工程经验法则，含跨平台 UI 选型的维护成本试验。
 volatility: low
@@ -21,9 +21,9 @@ aliases: [se-laws-architecture, architecture-engineering-laws, 软件工程架�
 
 ## 使用边界
 
-- 来源将这些条目主要描述为经验法则，其证据强度因条目而异。
+- “原陈述”沿用来源汇编的英文简述。引用历史原话或定理时，以对应原文和适用条件为准。
 - 法则适合帮助提出问题、暴露假设和比较权衡，不能代替需求、运行数据、故障模型与具体架构约束。
-- CAP 的取舍发生在网络分区期间；来源同时明确它只是分布式设计空间的简化起点。
+- CAP 是给定网络模型下的不可能性结果。评审时先定义哪些读写需要线性一致，再分别检查分区期间的可用性与正常复制时的延迟。
 - “复杂性不可消除”“抽象必然泄漏”等表述应作为设计提醒使用，不应推导为拒绝简化或抽象的理由。
 - 具体决策入口参见 [[software-engineering-laws-decision-map]]，来源导航参见 [来源总索引](../../raw/articles/laws-of-software-engineering/index.md)。
 
@@ -32,20 +32,21 @@ aliases: [se-laws-architecture, architecture-engineering-laws, 软件工程架�
 ### CAP Theorem
 
 - **ID**：lse-cap-theorem
-- **原陈述**：A distributed system can guarantee only two of: consistency, availability, and partition tolerance.
-- **核心机制**：分布式系统无法同时保证一致性、可用性与分区容错；在网络健康时三者可以同时表现良好，但实际不可避免的分区会迫使系统在一致性与可用性之间取舍：要么拒绝部分请求以维持节点一致，要么继续响应并接受数据暂时不一致。
-- **适用与评审问题**：[综合] 系统发生网络分区时选择一致性还是可用性？哪些请求会失败，哪些数据可能暂时陈旧，这一行为是否被明确设计和验证？
-- **误用与限制**：不能将其误读为系统在所有时刻只能拥有三者中的两个；来源把它称为设计起点，并明确指出它没有覆盖全部设计空间。Daniel J. Abadi（2010 年提出；2012，*IEEE Computer* 45(2): 37–42，[*Consistency Tradeoffs in Modern Distributed Database System Design*](https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k)，付费墙摘要；2018 年由 Wojciech Golab 给出形式化证明）进一步提出 **PACELC 定理**补齐常态运行空间：若发生网络分区（**P**artition），系统须在可用性（**A**vailability）与一致性（**C**onsistency）间取舍；否则（**E**lse，即无分区的正常复制运行态），系统仍须在延迟（**L**atency）与一致性（**C**onsistency）间取舍（例如 `PA/EL` 的 Dynamo 风格系统，或 `PC/EC` 的 Spanner/VoltDB 强一致系统）。
-- **来源**：[[cap-theorem]]；[canonical](https://lawsofsoftwareengineering.com/laws/cap-theorem/)；[Abadi (2012, IEEE Computer): PACELC](https://www.computer.org/csdl/magazine/co/2012/02/mco2012020037/13rRUxjyX7k)
+- **定理与前提**：在允许消息持续丢失的异步网络中，共享读写对象无法在所有公平执行中同时保证线性一致性（C）和可用性（A）。C 要求每个操作看起来在调用和返回之间的某一瞬间生效。A 要求未故障节点收到的每个请求最终都能完成，并未规定响应时间上限。分区（P）允许两组节点之间的消息全部丢失。
+- **核心机制**：设两侧无法通信，一侧已写入新值，另一侧随后才收到读请求。若没有其他写入，线性一致的读必须返回新值。但读方无法区分“对侧已写入”和“从未写入”。无限等待会失去可用性，直接返回旧值则可能破坏线性一致性。
+- **适用与评审问题**：[综合] 哪些读写在分区时需要等待或拒绝，哪些允许返回旧值？分区恢复后怎样处理冲突？可接受的超时与陈旧程度需由业务另行规定。
+- **误用与限制**：“三选二”容易混淆故障假设与服务保证。Abadi（2012，pp. 41–42）的 **PACELC** 框架把分区时的 A/C 取舍与无分区时（E）复制系统的延迟（L）和一致性（C）取舍分开讨论。文中将当时的 Dynamo 默认配置归为 `PA/EL`，将 VoltDB/H-Store 归为 `PC/EC`。具体部署需核对版本、配置和操作语义。
+  Golab（2018，定理 3.1、§5）给出了有条件的延迟下界。对始终保证原子一致性的异步读写寄存器，考虑仅有一次写入新值和一次读取的执行。若两个进程并发执行这两个操作且均完成，则读写延迟之和至少为消息延迟下界。这无法直接预测单次请求的实测延迟。
+- **来源**：[[cap-theorem]] · [汇编条目](https://lawsofsoftwareengineering.com/laws/cap-theorem/) · [Gilbert 与 Lynch（2002），§§2–3.1、定理 1](https://cs.nyu.edu/~apanda/classes/sp25/papers/gilbert02brewers.pdf) · [Abadi（2012），PACELC](https://ilyasergey.net/CS6213/_static/02-consensus/pacelc.pdf) · [Golab（2018），Proving PACELC](https://ece.uwaterloo.ca/~wgolab/research/proving_PACELC.pdf)
 
 ### Fallacies of Distributed Computing
 
 - **ID**：lse-fallacies-of-distributed-computing
 - **原陈述**：A set of eight false assumptions that new distributed system designers often make.
-- **核心机制**：把远程调用当作本地调用，会忽略消息丢失、延迟、有限带宽、安全风险、拓扑变化与异构环境。由此产生的错误可能表现为未处理故障、聊天式远程调用造成的性能下降，或缺少认证和输入验证带来的安全问题。
-- **适用与评审问题**：[综合] 设计是否显式处理超时、重试、延迟、容量、安全边界和成员变化，而不是默认网络可靠、快速、安全且拓扑固定？
-- **误用与限制**：这些谬误是检查“不应假设什么”的清单，不保证加入缓存、冗余或重试就自动得到正确系统；来源未系统给出各措施的副作用与适用阈值。
-- **来源**：[[fallacies-of-distributed-computing]]；[canonical](https://lawsofsoftwareengineering.com/laws/fallacies-of-distributed-computing/)
+- **核心机制**：把远程调用当作本地调用，容易默认网络可靠、延迟为零、带宽无限、网络安全、拓扑固定、只有一个管理者、传输无成本以及网络同质。这八项假设都需要检查。
+- **适用与评审问题**：[综合] 远程调用超时能否判断请求已执行？重试会重复产生副作用吗？跨管理域时谁负责认证、升级和故障恢复？频繁往返的累计延迟和传输开销是多少？
+- **误用与限制**：清单提示容易忽略的条件，无法替具体系统决定是否重试、何处缓存或设置多长的超时。
+- **来源**：[[fallacies-of-distributed-computing]] · [汇编条目](https://lawsofsoftwareengineering.com/laws/fallacies-of-distributed-computing/) · [The Eight Fallacies of Distributed Computing，条目 1–8](https://nighthacks.com/jag/res/Fallacies.html)
 
 ### Gall's Law
 
@@ -60,19 +61,19 @@ aliases: [se-laws-architecture, architecture-engineering-laws, 软件工程架�
 
 - **ID**：lse-hyrums-law
 - **原陈述**：With a sufficient number of API users, all observable behaviors of your system will be depended on by somebody.
-- **核心机制**：随着使用者增多，正式契约之外的可观察行为——包括顺序、时序、错误信息、格式、性能特征乃至缺陷——也可能成为依赖。Hyrum Wright 将其称为“隐式接口定律（The Law of Implicit Interfaces）”与“接口蒸发（Interface Evaporation）”（[Hyrum's Law](https://www.hyrumslaw.com/)）：当消费方规模足够大时，显式契约会被消费方对可观察实现细节的集体依赖所淹没，甚至迫使维护者维持“缺陷级兼容（bug-for-bug compatibility）”。
-- **适用与评审问题**：[综合] 这次变更会改变哪些可观察行为，是否存在消费者依赖未文档化的顺序、格式、时序、错误码或旧缺陷，需要怎样发现和控制兼容风险？[推论] 在 LLM 工程与工具接口设计（[[llm-engineering-knowledge-map]]）中，若向模型或下游暴露未约束的自然语言报错、动态字段顺序或内部中间态，Prompt 与调用方很容易耦合这些偶然特征；通过窄接口与显式 Schema 可压缩隐式可观察面。
-- **误用与限制**：该法则提示“可能有人依赖”，不等于任何行为都必须永久保留；来源未提供判断依赖是否值得兼容的统一标准。
+- **核心机制**：Hyrum Wright 把调用方逐渐依赖的可观察细节称为隐式接口。即使文档没有承诺性能、顺序、时序或错误格式，改变它们也可能破坏调用方。极端情况下，实现细节本身成为事实接口，维护者甚至面临保持旧缺陷的兼容压力。
+- **适用与评审问题**：[综合] 这次变更会改变哪些可观察行为？哪些调用方可能依赖它们，怎样发现并迁移？[推论] 评审 [[llm-engineering-knowledge-map|LLM 工具接口]] 时，检查 Prompt 或下游程序是否在解析报错措辞、假定字段顺序或读取中间状态，能否改用明确的字段和错误码。
+- **误用与限制**：隐式依赖需要调查。法则本身无法证明有人依赖某一行为，也不能决定是否永久兼容。
 - **来源**：[[hyrums-law]]；[canonical](https://lawsofsoftwareengineering.com/laws/hyrums-law/)；[Hyrum's Law Official Text](https://www.hyrumslaw.com/)
 
 ### The Law of Leaky Abstractions
 
 - **ID**：lse-law-of-leaky-abstractions
 - **原陈述**：All non-trivial abstractions, to some degree, are leaky.
-- **核心机制**：非平凡抽象会在边界条件、故障或性能问题中暴露底层细节。抽象仍然必要，但使用者需要具备最低限度的底层理解，设计者则应减少泄漏并记录抽象失效的情形；例如 ORM 性能异常时仍需检查生成的 SQL。
+- **核心机制**：Spolsky（2002）用 TCP 说明抽象的边界。底层网络中断时，传输可能失败，丢包也会让传输变慢。类似地，ORM 隐藏了查询细节，遇到性能问题时仍可能需要检查生成的 SQL。
 - **适用与评审问题**：[综合] 抽象在哪些性能、故障或边界场景下会暴露底层机制，团队能否诊断这些场景，相关限制是否已被记录？
 - **误用与限制**：该法则并非反对抽象，也不表示所有泄漏程度相同；来源强调抽象不可或缺，只需为其失效做好准备。
-- **来源**：[[law-of-leaky-abstractions]]；[canonical](https://lawsofsoftwareengineering.com/laws/law-of-leaky-abstractions/)
+- **来源**：[[law-of-leaky-abstractions]] · [汇编条目](https://lawsofsoftwareengineering.com/laws/law-of-leaky-abstractions/) · [Spolsky（2002），The Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/)
 
 ### Law of Unintended Consequences
 
