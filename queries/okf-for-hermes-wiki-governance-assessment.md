@@ -81,12 +81,12 @@ volatility: low
 
 - **发现范围（§3–4、§11.1）**。`_meta/` 和 `raw/` 不以点开头。[页面模板](../_meta/page-template.md) 有 `type: concept`，通用扫描会把它当成知识页。历史快照也可能被收录，甚至不能解析，例如 [ReAct 摘录](../raw/papers/arxiv-2210-03629-react.md) 的未加引号标题含冒号加空格。本地按正式目录选页，原始快照保持不变。
 - **保留文件（§3.1、§8–9）**。[根索引](../index.md) 即使有 `type` 也不能算概念。[软件工程法则原始索引](../raw/articles/laws-of-software-engineering/index.md) 带有子目录索引不应有的 frontmatter，[本地日志](../log.md) 也采用每项操作一个标题的历史格式。仅添加版本号无法解决这些差异。
-- **证据与现行页（§5–6、§11.2）**。原生读取会漏掉本地字符串来源和 wikilink 关系，按现行知识过滤还会排除 `status: active` 的 [Agent 入口](../operations/agent-shared-wiki-index.md)。本地查来源依赖与查旧页承接须分开，分别使用[反查工具](../_meta/scripts/wiki_reverse_lookup.py)的 `--source` 和 `--page`。页面更新时间不能证明后来增写的断言已获核验。
+- **证据与现行页（§5–6、§11.2）**。原生读取会漏掉本地字符串来源和 wikilink 关系，按现行知识过滤还会排除 `status: active` 的 [Agent 入口](../operations/agent-shared-wiki-index.md)。本地查来源依赖与查旧页承接须分开，分别使用[反查工具](https://github.com/on195594/wiki/blob/main/_meta/scripts/wiki_reverse_lookup.py)的 `--source` 和 `--page`。页面更新时间不能证明后来增写的断言已获核验。
 
 本库由 [[wiki-ingestion-workflow]] 指导写入，由 [[hermes-retrieval-priority-and-answer-path]] 判断能否复用。具体产品、Agent Skill 或执行环境的行为需另查对应版本，不能从格式规范推出。
 
 ### Read-only validation first
-先用[维护脚本](../_meta/scripts/wiki_maintain.py)的 `--check` 模式核对关系目标、别名冲突和清单同步，再抽查检索结果。看 `description` 能否把问题引到恰当的段落，沿该段落的来源回查原始记录，核对版本、时间、样本与结论。路径可解析和来源能反查，都不能证明材料支持该断言。新增约定先做只读评估，再决定是否纳入强制检查。
+先用[维护脚本](https://github.com/on195594/wiki/blob/main/_meta/scripts/wiki_maintain.py)的 `--check` 模式核对关系目标、别名冲突和清单同步，再抽查检索结果。看 `description` 能否把问题引到恰当的段落，沿该段落的来源回查原始记录，核对版本、时间、样本与结论。路径可解析和来源能反查，都不能证明材料支持该断言。新增约定先做只读评估，再决定是否纳入强制检查。
 
 ## 企业规模化实现证据：Google Cloud Knowledge Catalog
 

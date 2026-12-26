@@ -113,7 +113,7 @@ verified_at: 2026-11-02
 
 ### 关系约束
 
-- 命中 `closed` 页先按历史记录读取。用[关系反查](../_meta/scripts/wiki_reverse_lookup.py)的 `--page` 查声明替代的现行页。没有承接入边时保留历史身份，不自行指定替代者。
+- 命中 `closed` 页先按历史记录读取。用[关系反查](https://github.com/on195594/wiki/blob/main/_meta/scripts/wiki_reverse_lookup.py)的 `--page` 查声明替代的现行页。没有承接入边时保留历史身份，不自行指定替代者。
 - A supersedes B：读取 A 的范围、版本和生效日期。对问题生效时 B 为 RED，A 独立过门禁；A 到期为 YELLOW 不恢复 B 资格。历史查询可使用替代生效前的 B。
 - conflicts_with 按双向约束处理，检查出边和入边。按 scope → applicable version → effective date → source authority → supersession → live evidence 消解；仍未解决为 RED，禁止模型自行拼出折中事实。
 - 当前结论依赖的页面为 RED 时，本页至少 YELLOW；只有证据证明该依赖与问题无关才可豁免。入边 depends_on 用于发现受影响的其他页，不把所有依赖者一律判错。
