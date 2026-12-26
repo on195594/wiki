@@ -1,7 +1,7 @@
 ---
 title: AI Agent Workflow Layering and Adoption Order
 created: 2026-04-17
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [agent, mcp, automation, workflow, configuration, decision]
 sources:
@@ -94,24 +94,19 @@ AI Agent 的外部实时能力由两部分组成：
 - MCP / API / CLI 继续负责连接、文档、鉴权和外部动作；Code Mode 改变消费方式，不取消协议与权限边界。
 - 只把压缩后的结果、异常和验证证据交回模型，而不是让完整中间 JSON 反复穿过上下文。
 
-路由依据是数据流，不是调用次数：即使只有少量工具调用，只要中间载荷很大且处理是确定性的，也应程序化；反之，即使调用很多，只要每一步都需要新的语义判断，就仍应由模型逐步控制。单次调用已经能直接返回答案时，不增加脚本包装。
+路由依据是数据流，不是调用次数：即使只有少量工具调用，只要中间载荷很大且处理是确定性的，也值得对比程序化方案；反之，即使调用很多，只要每一步都需要新的语义判断，就仍应由模型逐步控制。单次调用已经能直接返回答案时，不增加脚本包装。
 
 确定性编排交给目标项目已有脚本、代码执行工具或工作流 owner，不依赖特定名称的私有 Skill。这一层与 [[deterministic-analytics-llm-reasoning-boundary]] 的原则一致，但覆盖范围从数据分析扩展到通用工具编排。
 
-### 6.1 形式化与实证基础：CodeAct 可执行动作空间与多步中间载荷压缩判据
+### 6.1 CodeAct 与多步工具调用：何时先处理明细再返回
 
-为什么在存在多步确定性数据流时，“模型写一段沙箱代码编排工具（Code Mode）”优于“逐轮输出 JSON `tool_call` 让模型充当数据搬运工”？这一分层原则可由学术界与工业界的三项关键研究锚定：
+当下一步只依赖固定字段和转换规则时，先比较逐轮调用与程序编排。若每一步都需要理解新材料、确认授权或处理歧义，保留相应的判断点。
 
-1. **可执行代码动作空间（CodeAct）的控制流与数据流机制**：Xingyao Wang 等（2024，ICML 2024，[*Executable Code Actions Elicit Better LLM Agents*，arXiv:2402.01030](https://arxiv.org/abs/2402.01030)）证明，将动作空间从单步预定义 JSON 收敛为可执行 Python 代码，可原生利用编程语言的变量绑定（Data Flow）与 `for / if / try` 控制结构（Control Flow）在单次动作中串联多工具并就地消化异常。
-2. **协议鉴权与确定性执行分离（Cloudflare Code Mode 与 Anthropic PTC）**：[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)（及 [MCP 续篇](https://blog.cloudflare.com/code-mode-mcp/)、[[x-lanlance-code-mode-json-plumbing-2026-08-24]]）与 [Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use) / [PTC 官方文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) 将大工具池收敛为 `search() + execute()` 两步原语，使远程鉴权与权限边界留在宿主，而分页、连接与大体积明细过滤留在受控沙箱内执行（跨范式 Token 降幅、前缀缓存折算拐点及 `1–2` 步简单调用反增开销的实证对账统一由 [[agent-tool-and-interoperability-paradigms]] 主维护；发现漏斗与上下文预算联动分别见 [[ai-agent-tool-selection-architecture]] 与 [[ai-coding-assistant-context-budget-management]]）。
-3. **[推论] 逐轮 JSON 调工具 vs. 沙箱程序化编排（Code Mode）的损益判据**：
-   设某子任务需顺序或批量调用 $M$ 次工具，第 $m$ 步工具返回的原始中间载荷 Token 数为 $|O_m|_{\text{tok}}$，单次模型前向推理的固定历史上下文基荷为 $B_{\text{hist}}$。
-   - **传统逐轮 JSON `tool_call` 累积前向 Token 成本**：每次工具输出都必须追加进消息历史并完整穿过后续每一轮神经网络前向传播，其跨 $M$ 轮的累积输入 Token 复杂度呈二次方叠加：
-     $$C_{\text{json}}(M) = \sum_{m=1}^{M} \left(B_{\text{hist}} + C_{\text{schema}} + \sum_{j=1}^{m-1} |O_j|_{\text{tok}}\right) = M(B_{\text{hist}} + C_{\text{schema}}) + \sum_{m=1}^{M-1} (M - m)|O_m|_{\text{tok}}$$
-   - **Code Mode / PTC 沙箱编排成本**：模型仅生成一段长度为 $|P_{\text{code}}|_{\text{tok}}$ 的编排脚本，中间载荷 $\sum_{m=1}^{M-1} |O_m|$ 留在沙箱内存中由确定性代码完成分页、过滤与连接，最终仅将压缩后的摘要结果 $|O_{\text{final}}|_{\text{tok}} \ll \sum |O_m|_{\text{tok}}$ 读回模型：
-     $$C_{\text{code}}(M) = 2(B_{\text{hist}} + C_{\text{min\_schema}}) + |P_{\text{code}}|_{\text{tok}} + |O_{\text{final}}|_{\text{tok}} + C_{\text{sandbox}}$$
-   - **路由门禁**：当满足（1）中间数据转换规则确定、无需模型在每步之间做开放语义裁决，且（2）中间载荷与轮次节省满足 $\sum_{m=1}^{M-1} (M - m)|O_m|_{\text{tok}} > |P_{\text{code}}|_{\text{tok}} + |O_{\text{final}}|_{\text{tok}} + C_{\text{sandbox}}$ 时，应优先路由至程序化执行层（强类型桩与逐次授权契约见 [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]] 与 [[typed-ai-agent-boundaries]]）。
+1. [CodeAct](https://arxiv.org/abs/2402.01030) 让模型用代码表达动作，用变量、循环和条件分支串联步骤。代码可执行不代表转换正确，仍须检查结果与异常路径。
+2. [Cloudflare 的 MCP 实例](https://blog.cloudflare.com/code-mode-mcp/) 暴露 `search()` 与 `execute()`；[Anthropic PTC](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) 让代码在执行容器内调用获准的工具。前者的接口不是后者的必要条件。两者都可以先处理明细，再让模型读摘要。
+3. **[推论] 分开算输入量和费用**。若每轮只调一次工具，所有结果原样保留，且最后还有一次回答请求，则第一个结果在后续每次请求中出现，最后一个结果只出现一次。若每次结果等长，累计提交的结果 token 数随调用次数呈二次增长。但裁剪、并行调用或压缩会改变次数；前缀缓存也会改变计费和实际计算量。
 
+用相同任务、完成标准和授权范围对照测试。分别按实际费率计算未缓存输入、缓存读写、输出、工具和沙箱费用，再比较总费用、延迟、失败与重试。不要把 token 数与沙箱费用直接相加。实验数据见 [[agent-tool-and-interoperability-paradigms]]，逐次授权见 [[typed-ai-agent-boundaries]] 与 [[how-i-should-use-hermes-for-ai-coding-with-typed-boundaries]]。
 证据边界：外部基准的节省比例与端点规模均受原始任务分布约束，可迁移的核心原则是“模型做开放语义判断，代码做确定性搬运与编排”。
 
 ### 7. Verification layer

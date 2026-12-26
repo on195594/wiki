@@ -1,7 +1,7 @@
 ---
 title: AI Agent Tool Selection Architecture
 created: 2026-07-11
-updated: 2026-12-03
+updated: 2026-12-26
 type: concept
 tags: [agent, mcp, tool, context-engineering, evaluation, workflow]
 sources:
@@ -22,7 +22,7 @@ sources:
   - concepts/mcp-stateless-architecture-and-authorization-boundaries.md
   - comparisons/agent-tool-and-interoperability-paradigms.md
 status: stable
-description: 区分资源发现、工具可用性、候选集缩减、逐步选择与失败回退，形式化四阶条件概率漏斗、前缀缓存折算损益、生产者—消费者集合完备召回与三代工具调用演进边界。
+description: 区分资源发现、工具可用性、候选集缩减、逐步选择与失败回退，形式化四阶条件概率漏斗、前缀缓存折算损益、生产者—消费者集合完备召回与发现与执行的组合方式。
 aliases: [agent-tool-selection, tool-routing-for-ai-agents, Agent工具选择架构, 多工具候选路由漏斗]
 volatility: medium
 review_by: 2027-01-24
@@ -97,25 +97,24 @@ $$P(\text{succ} \mid q, \mathcal{T}_N) = \underbrace{P(t^* \in \mathcal{A}_q)}_{
 
 这一分解直接给出两项工程裁决准则：
 1. **Top-K 候选缩减（$N \to K$）的成立前提**：
-   将全量工具集 $\mathcal{A}_q$（$|\mathcal{A}_q| = N$，$R_N = 1$）缩减为规模 $K < N$ 的候选子集 $\mathcal{C}_K$ 时，一方面因减少相似工具干扰（可类比 ACT-R 扇出 $\text{fan}_j$ 降低，见 [[agent-skill-governance-and-reversible-state]]；这是类比，不是对 LLM 的已证机制）使模型上下文内选择准确率从 $S_N$ 提升至 $S_K$，并节省 Schema Token 成本 $\Delta C_{\text{schema}}(N - K)$；但另一方面引入了检索器的漏召回风险（$R_K < 1$）与路由器开销 $C_{\text{router}}$。因此，可用下面这个保守的充分判据判断动态 Top-K 缩减是否优于全量暴露（同时要求端到端选择质量不降、Schema 节省覆盖新增开销；它不是充要条件，也不覆盖与静态分组的比较，后者需用静态分组的 $R \cdot S$ 替换 $S_N$ 另行比较）：
-   $$R_K \cdot S_K > S_N \quad \land \quad \Delta C_{\text{schema}}(N - K) > C_{\text{router}} + (1 - R_K) C_{\text{fallback}}$$
-   若工具描述含糊导致检索器首轮漏召回（$R_K$ 偏低），缩减候选集反而会直接封死模型的正确路径。
+   在正确工具已获授权且能被全量列表覆盖的单目标任务中，把 $N$ 个工具缩到 $K$ 个，可能减少干扰，也可能漏掉正确工具。设 $R_K$ 是召回概率，$S_K$ 是召回后选对的条件概率，$S_N$ 是全量列表的选择准确率。候选外不可选时，首轮选对的概率为 $R_K S_K$。要同时提高首轮准确率并降低预期费用，可检查：
+   $$R_K S_K > S_N \quad\land\quad C_{\text{full}}-C_{\text{short}} > C_{\text{router}} + p_{\text{fallback}} C_{\text{fallback}}$$
+   左侧费用差指两种方案首轮的平均调用费用，不含路由与回退；右侧是额外路由费加实际回退率乘以回退时平均追加费用，统一币种。漏召回可能未被识别，正确召回也可能因参数缺失而回退，所以不能用漏召回率代替回退率。最终成功率另按完整执行结果统计。
 2. **基于 Top-2 分数间隔（Score Margin）与必填槽位的确定性回退**：
    相比依赖模型在生成文本中自报校准度差的口头置信度，更稳健的 Fallback 触发条件是结合候选排序得分差（Logit 或余弦相似度间隔 $\Delta s_{1,2}(q) = s_{(1)}(q) - s_{(2)}(q)$）与参数 Schema 校验器 $\mathcal{V}_{\text{schema}}$：
    $$\text{TriggerFallback}(q) \iff \big(s_{(1)}(q) < \tau_{\min}\big) \;\lor\; \big(\Delta s_{1,2}(q) < \tau_{\text{margin}}\big) \;\lor\; \big(\neg \mathcal{V}_{\text{schema}}(\hat{\mathbf{a}})\big)$$
    当最高分低于绝对门槛 $\tau_{\min}$ 时走无工具分支或扩展检索；当头两名候选工具得分过于接近（$\Delta s_{1,2} < \tau_{\text{margin}}$，即存在歧义竞争工具）或缺少必填参数时，优先将并列候选同时暴露给模型或向用户发起澄清，严禁在低间隔下静默执行高风险写工具（对应 [[agent-resource-optimization]] 中的 `P_tool / M_margin` 门禁）。
 3. **2026 实证对上述漏斗不等式的三项结构修正**（各项具体实验读数、工具数拐点与六参数选型矩阵统一归口 [[agent-tool-and-interoperability-paradigms]] 主维护）：
-   - **前缀缓存折扣修正 $\Delta C_{\text{schema}}$**：固定顺序的静态工具前缀享有高 KV 缓存命中率 $K_{\text{hit}}$（命中部分按折扣单价比例 $\alpha_r$ 计费），故不等式中的名义 Schema 节省项须折算为 $\Delta C_{\text{schema}}(N - K)\bigl[1 - K_{\text{hit}}(1 - \alpha_r)\bigr]$；小规模工具池或高频重复触发搜索时，静态预载往往比动态替换更经济（[Arcade，arXiv:2610.23707v1](https://arxiv.org/html/2610.23707v1)）。
+   - **前缀缓存**：分别估算两种方案的账单。只有读缓存与常规输入两档价格、没有额外写费时，若缓存读取占该方案输入的比例为 $h$、读价与常规价之比为 $a$，输入费才是该方案全价输入费的 $1-h+ha$ 倍。两组命中比例不同时，不能用静态组的折扣乘两组 token 差额（[Arcade](https://arxiv.org/html/2610.23707v1)）。
    - **生产者—消费者集合完备召回（$R_K \to R_{\text{set}}$）**：多步任务依赖协同工具链 $\mathcal{T}_q^*$ 时，第 2 阶单目标召回 $R_K$ 须收紧为集合完备召回 $R_{\text{set}}(q) = P(\mathcal{T}_q^* \subseteq \mathcal{C}_K \mid \mathcal{T}_q^* \subseteq \mathcal{A}_q, q)$；单步扁平 Top-$K$ 极易漏召回查询未显式提及、用于提供前置 ID/句柄的生产者工具，需引入前置依赖边或集合级协同检索（[arXiv:2610.41905v1](https://arxiv.org/html/2610.41905v1)）。
    - **分层发现的模型能力门槛与描述信噪比（影响 $S_K$）**：两级分层网关（服务发现 → 工具加载）虽能压降大规模噪声工具池上下文与间接注入面，但较弱模型易跳过前置发现直接幻觉工具名（[GatewayBench，arXiv:2610.23449v1](https://arxiv.org/html/2610.23449v1)）；同时工具文档应聚焦清晰的**用途与调用边界（Purpose + Guidelines）**，避免盲目堆砌冗长描述与无增益示例拉高执行步数（[MCP 描述异味审计，arXiv:2602.14878v1](https://arxiv.org/html/2602.14878v1)）。
 
-### 三代工具调用架构演进：全量预载、动态搜索与程序化编排（Code Mode / PTC）
+### 工具定义如何加载，执行步骤由谁控制
 
-结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)、[Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use) / [PTC 文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) 与 [CodeAct](https://arxiv.org/abs/2402.01030)，Agent 工具调用架构按**“Schema 如何进入上下文”**与**“多步控制流由谁驱动”**分为三代互补形态：
+结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)、[Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use) / [PTC 文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) 与 [CodeAct](https://arxiv.org/abs/2402.01030)，Agent 工具调用架构按**“Schema 如何进入上下文”**与**“多步控制流由谁驱动”**做两个独立选择：
 
-1. **第一代：全量预载逐轮调用（Static Full-Schema Function Calling）**：将所有工具 JSON Schema 常驻在静态预算 $B_{\text{sys}}$ 中，由模型逐轮输出 JSON 调用单个工具。仅适合工具总数少且描述正交的任务；端点扩至百级以上时常驻 Schema 会耗尽窗口并拉低 $S_N$。
-2. **第二代：按需工具搜索（Dynamic Tool Search / Progressive Disclosure）**：只常驻轻量检索入口，按当前子任务动态召回候选 Schema（优化第 2 阶 $R_K \cdot S_K$），但**多步工作流仍由模型逐轮驱动**，大体积中间返回仍会逐轮污染消息历史。
-3. **第三代：沙箱程序化工具编排（Code Mode / Programmatic Tool Calling）**：模型通过 `search()` 按需获取目标 API 的强类型签名，编写脚本交由受控沙箱 `execute()` 一次性完成循环、分页、过滤与跨工具拼接，仅向主上下文回传精简结论。这把多步确定性编排从“逐轮概率性选择连乘（$\prod_{m=1}^M S_{K,m} E_m$）”收敛为单次代码生成与确定性执行（二次方成本不等式、跨范式实证权衡、无状态鉴权与强类型沙箱契约分别由 [[hermes-agent-workflow-layering-and-adoption-order]]、[[agent-tool-and-interoperability-paradigms]]、[[mcp-stateless-architecture-and-authorization-boundaries]]、[[typed-ai-agent-boundaries]] 与 [[ai-coding-assistant-context-budget-management]] 主维护）。
+1. **定义加载**：预载授权范围内的定义，或按需检索。前者占用上下文但省去发现步骤，后者减少常驻定义却可能漏掉依赖。先量实际定义长度和窗口余量，不能仅凭端点数量判断。
+2. **执行控制**：模型逐步判断，或让程序处理确定性步骤。两种方式都可以搭配预载或检索。例如，固定的报表接口可预先注册，分页、连接交给脚本；临时找到的新工具也可以逐次由模型调用。改变编排方式不能替代 [[typed-ai-agent-boundaries]] 中的逐次授权。成本比较见 [[hermes-agent-workflow-layering-and-adoption-order]]，实验口径见 [[agent-tool-and-interoperability-paradigms]]。
 
 ## Six controls from the source
 

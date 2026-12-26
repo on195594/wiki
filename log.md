@@ -4,6 +4,11 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-26] update | 工具成本、实验口径与客户端行为纠偏
+
+- [工具选型](comparisons/agent-tool-and-interoperability-paradigms.md)按原表区分输入与账单、抽样池与实际噪声。删除无充分依据的固定节省比例；[候选缩减](concepts/ai-agent-tool-selection-architecture.md)分开计算召回和回退，[程序编排](concepts/hermes-agent-workflow-layering-and-adoption-order.md)分开计算输入量和实付费用。
+- 依据官方文档更新 [Claude Code](concepts/claude-code-practical-workflow-tips.md) 的调度与恢复、[Codex](concepts/codex-agent-workflow-layering.md) 的技能发现及[模型适配](concepts/hermes-model-specific-harness-profiles.md)的局部核验。未复现实验或推定具体环境可用，未延长复查期限。
+
 ## [2026-12-26] update | OKF v0.3 读取边界、来源反查与历史页承接
 
 - 对照 [OKF v0.3 原文](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 修订[字段对照](SCHEMA.md#local-fields-vs-okf-v02--v03)，说明[直接读取仓库](queries/okf-for-hermes-wiki-governance-assessment.md#直接读取仓库会遇到什么)时的发现范围、保留文件与核验语义。保留本地格式，未声明整包合规。

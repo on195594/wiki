@@ -1,7 +1,7 @@
 ---
 title: AI Coding Assistant Context Budget Management
 created: 2026-05-09
-updated: 2026-12-24
+updated: 2026-12-26
 type: concept
 tags: [ai-coding, agent, context-engineering, optimization, claude-code]
 sources: [raw/articles/analyticsvidhya-claude-code-token-saving-2026-05-08.md, raw/articles/microsoft-developer-ai-coding-agents-use-technology-2026-05-27.md, https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/, raw/articles/x-lanlance-code-mode-json-plumbing-2026-08-24.md, https://aider.chat/2023/10/22/repomap.html, https://arxiv.org/abs/2407.01489, https://blog.cloudflare.com/code-mode/, https://blog.cloudflare.com/code-mode-mcp/, https://www.anthropic.com/research/advanced-tool-use, https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus, docs:https://code.claude.com/docs/en/prompt-caching, https://arxiv.org/abs/2610.28577, comparisons/agent-tool-and-interoperability-paradigms.md]
@@ -94,9 +94,9 @@ Erik Kristensen 和 Napalys Klicius 在 GitHub 工程文章 [How we make AI codi
 
 ### 3.2 Eliminate multi-turn JSON plumbing via programmatic tool execution (Code Mode / PTC)
 
-除裁剪单次工具输出（`3.1`）外，多步工作流还要控制**跨工具中间载荷的逐轮回传**。新结果首次进入请求时不在旧缓存前缀中；后续请求若保留相同前缀并命中缓存，这部分输入可按缓存读价计费，但仍占用上下文窗口。结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)（及 [MCP 续篇](https://blog.cloudflare.com/code-mode-mcp/)）与 [Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use)，编码助手侧的预算隔离遵循两条准则（跨范式 Token 节省比例与简单顺序调用反增开销对账统一见 [[agent-tool-and-interoperability-paradigms]]，二次方累积成本不等式见 [[hermes-agent-workflow-layering-and-adoption-order]]）：
+除裁剪单次工具输出（`3.1`）外，多步工作流还要控制**跨工具中间载荷的逐轮回传**。新结果首次进入请求时不在旧缓存前缀中；后续请求若保留相同前缀并命中缓存，这部分输入可按缓存读价计费，但仍占用上下文窗口。结合 [[x-lanlance-code-mode-json-plumbing-2026-08-24]]、[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/)（及 [MCP 续篇](https://blog.cloudflare.com/code-mode-mcp/)）与 [Anthropic Advanced Tool Use](https://www.anthropic.com/research/advanced-tool-use)，编码助手侧的预算隔离遵循两条准则（不同实验的计量范围见 [[agent-tool-and-interoperability-paradigms]]，逐轮回传与程序编排的费用比较见 [[hermes-agent-workflow-layering-and-adoption-order]]）：
 
-- **用按需发现替代超大工具面常驻预载**：面对数百至上千端点的外部 API / MCP 服务，避免在会话前缀一次性灌入全量 Schema，改用轻量 `search() + execute()` 按当前子任务拉取目标接口签名（发现漏斗见 [[ai-agent-tool-selection-architecture]]）。
+- **控制常驻定义量**：先量工具定义占用、缓存账单与漏召回风险，再选预载或按需加载。工具发现和代码编排可以独立选择，见 [[ai-agent-tool-selection-architecture]]。
 - **将确定性中间载荷留在沙箱内存，仅向会话历史回传终态摘要**：需要跨多步执行分页拉取、过滤、排序或字段连接时，由受控沙箱脚本就地消化原始大体积返回，只把决策所需的紧凑结论写回主上下文，同时严格遵守 [[typed-ai-agent-boundaries]] 的宿主凭据隔离与逐次调用 Tool Gate 授权边界。
 
 ### 4. File access should be explicit and deny noisy surfaces

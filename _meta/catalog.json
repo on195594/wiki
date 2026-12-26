@@ -80,7 +80,7 @@
       "path": "comparisons/agent-tool-and-interoperability-paradigms.md",
       "type": "comparison",
       "title": "Agent 工具与跨边界互操作范式对照",
-      "description": "比较 CLI、Skills、MCP、Code Mode/PTC 和 A2A 的成本、权限与可靠性，区分实测条件和选型建议，Arcade 输入降幅口径待核。",
+      "description": "比较 CLI、Skills、MCP、Code Mode/PTC 与 A2A，区分工具发现成本、实付账单、任务成功率和权限边界。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1486,7 +1486,7 @@
       "path": "concepts/ai-agent-tool-selection-architecture.md",
       "type": "concept",
       "title": "AI Agent Tool Selection Architecture",
-      "description": "区分资源发现、工具可用性、候选集缩减、逐步选择与失败回退，形式化四阶条件概率漏斗、前缀缓存折算损益、生产者—消费者集合完备召回与三代工具调用演进边界。",
+      "description": "区分资源发现、工具可用性、候选集缩减、逐步选择与失败回退，形式化四阶条件概率漏斗、前缀缓存折算损益、生产者—消费者集合完备召回与发现与执行的组合方式。",
       "status": "stable",
       "tags": [
         "agent",
@@ -1505,7 +1505,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -1720,7 +1720,7 @@
       "volatility": "medium",
       "review_by": "2027-01-31",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "llm-context-engineering-layer",
@@ -2659,7 +2659,7 @@
       "volatility": "medium",
       "review_by": "2027-01-24",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -5550,7 +5550,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-06",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "relations": {
         "refines": [
           "hermes-knowledge-freshness-and-claim-evidence",

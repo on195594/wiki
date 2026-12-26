@@ -26,7 +26,7 @@ status: current
 - [Agent Execution Sandboxing and Browser Isolation](../concepts/agent-execution-sandboxing-and-browser-isolation.md) — 代码执行隔离谱系（容器 / V8 / Wasmtime / gVisor 快照恢复 / microVM）、网络层出口授权与代理凭据困惑副手边界，以及浏览器视觉注入与非 Sitemap 防御。
 - [Agentic Programming as System Engineering](../concepts/agentic-programming-system-engineering.md) — 以确定性宿主状态机包裹有界随机推理算子，路由持久化重放、幂等对账、追踪、取消背压、严格解析与执行沙箱/GUI 隔离六项契约。
 - [AI Agent Human Outcome Design Principle](../concepts/ai-agent-human-outcome-design-principle.md) — 用分阶段实验验证用户收益，以证据重叠校准人机信任。结合中断成本和跨任务注意力预算，区分主动提议与约定交付；区分判断与协调开销，按任务状态分级通知。
-- [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 分离工具发现、可用性、候选缩减、选择与回退，分析工具选择漏斗、前缀缓存损益拐点与三代工具调用演进。
+- [AI Agent Tool Selection Architecture](../concepts/ai-agent-tool-selection-architecture.md) — 区分工具发现与执行控制，分别估算候选召回、首轮选择和实际回退费用。
 - [AI Assistance, Cognitive Substitution, and Skill Formation](../concepts/ai-assistance-cognitive-substitution-and-skill-formation.md) — 结合自动化讽刺与认知投降实证，区分即时辅助增益、撤除后独立技能保持与持续委派中的责任边界。
 - [AI Assumption Challenger Before Execution](../concepts/ai-assumption-challenger-before-execution.md) — 在复杂方案执行前用事前验尸与新会话去人称化隔离挑战，实施反迎合压力测试。
 - [Constrained Toolbox Evaluator Loop](../concepts/constrained-toolbox-evaluator-loop.md) — 将创造型 Agent 拆为受限合法算子生成、可执行转换与客观 evaluator 闭环，控制错误扩散与过拟合。
@@ -34,7 +34,7 @@ status: current
 - [Dijkstra on AI Programming Formalization](../concepts/dijkstra-ai-programming-formalization.md) — 提炼 Dijkstra 思想对 AI 编程中规格化、窄接口、意图追溯与近似验证边界的启发。
 - [Entropy and Entropy Increase](../concepts/entropy-and-entropy-increase.md) — 区分热力学熵、统计熵与信息熵，界定熵增成立的系统边界及软件工程反熵类比的使用限制。
 - [AI Agent Layer Routing Decision Checklist](../concepts/hermes-layer-routing-decision-checklist.md) — 按五个正交职责维度与激活频率、执行增益、晋升净效用门禁拆分需求并路由至各层；MCP 可选。
-- [AI Agent Model-Specific Harness Profiles](../concepts/hermes-model-specific-harness-profiles.md) — 按任务验证模型与角色适配，区分 LangChain、Hermes 和 Claude Code 缓存的文档时点。困难子集增益仅限原实验。
+- [AI Agent Model-Specific Harness Profiles](../concepts/hermes-model-specific-harness-profiles.md) — 区分模型适配、运行状态隔离和前缀缓存，按任务验证是否需要新配置。
 - [Human-Machine Scientific Discovery and Verification Scarcity](../concepts/human-machine-scientific-discovery-verification-scarcity.md) — 以 Maxwell 问题和 EVA 等案例区分论文结论、机构自报、待审候选和范围有限的负面结果。
 - [LLM Engineering Knowledge Map](../concepts/llm-engineering-knowledge-map.md) — LLM 工程能力分层导航地图，衔接安全、代码智能、评测与多智能体专题；教程描述不等于实验验证。
 - [Local-First 同步中的确认镜像、Outbox 与冲突政策](../concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md) — 用确认镜像、持久化 Outbox、乐观视图与单调游标组织可恢复本地优先同步；仅在真实离线和恢复需求下采用。
@@ -73,11 +73,11 @@ status: current
 - [AI Coding Agent Workflow Types](../concepts/ai-coding-agent-workflow-types.md) — 分类 AI 编程代理四类交互模式（IDE、Terminal、PR、Cloud），结合绿地与成熟大仓实证差异选择协作方式。
 - [AI Coding Assistant Context Budget Management](../concepts/ai-coding-assistant-context-budget-management.md) — 从 GitHub Copilot 的回读案例判断压缩能否节省完整任务成本，用符号图、选择性输出压缩与 Code Mode 隔离中间载荷。
 - [AI Task Delegation Patterns from Local-Cloud Hybrid LLMs](../concepts/ai-task-delegation-patterns-from-local-cloud-hybrid-llms.md) — 抽象端云混合 LLM 的五种任务委派模式（任务包、计划落地、困难升级、草稿精修、交叉审查），结合 MinionS/xRouter/Planner-as-Router 经济学实证与脱敏校验边界。
-- [Claude Code Practical Workflow Tips](../concepts/claude-code-practical-workflow-tips.md) — 侧问、浏览器验证、调度与多目录工作流。报道中的 `/schedule` 只作历史线索，命令、加载范围和账号权限须按目标环境核实。
-- [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — 区分 prompt、`AGENTS.md`、配置、skills、MCP 与自动化。指令发现和优先级取自文档快照，实际加载需另查。
+- [Claude Code Practical Workflow Tips](../concepts/claude-code-practical-workflow-tips.md) — 区分会话循环、桌面与云端任务，说明版本期限、错过执行和多目录指令加载。
+- [Codex Agent Workflow Layering](../concepts/codex-agent-workflow-layering.md) — 拆分仓库指令、配置优先级和技能发现，说明初始列表与显式调用的区别。
 - [First-edit Economy for Coding Agents](../concepts/first-edit-economy-for-coding-agents.md) — 编码代理的首次编辑经济性：在有明确锚点与便宜验证时减少宽泛探索，小步编辑并立即验证。
 - [Google SRE Gemini CLI Incident Response Pattern](../concepts/google-sre-gemini-cli-incident-response.md) — 受控 Agent 接入生产事故响应：结合错误预算燃烧率、遥测算子下推、闭集 Playbook 与枢轴审批实现先止血闭环。
-- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 说明工作流分层与落地顺序，按判断需求选择规则告警、定时 Agent 或有界目标循环，区分共享心跳的适用范围与各任务的停止条件。
+- [AI Agent Workflow Layering and Adoption Order](../concepts/hermes-agent-workflow-layering-and-adoption-order.md) — 按判断需求选择规则、定时任务或目标循环；核算逐轮回传和程序编排的完整费用。
 - [AI Agent Workflow Formalization Principles](../concepts/hermes-ai-workflow-formalization-principles.md) — 将自然语言意图收敛为可验证规格、窄接口、可执行技能与可回滚边界；代码审查收敛治理见子页。
 - [AI Code Review Governance, Traceability, and Convergence](../concepts/ai-code-review-governance-and-convergence.md) — AI 生成代码的分层审查治理：双向追溯、增量变异测试、安全默认与 Slopsquatting 依赖准入、克隆膨胀监测及人类审查队列容量约束。
 - [AI Agent Python Engineering Capability Checklist](../concepts/hermes-python-engineering-capability-checklist.md) — Python 工程检查清单：流式内存预算、异步取消清理与队列背压、Pydantic v2 严格解析及自由线程 GIL 门禁。
@@ -148,7 +148,7 @@ status: current
 - [智能体中心与能力中心：跨端接手研究，还是只共享结果？](../comparisons/agent-centric-vs-capability-centric-architecture.md) — 对比由客户端自行分析和由应用托管研究，说明 Web/MCP 如何共用独立计算规则；以 Pi Durable 1.10.0 为例区分工具可见性、授权与重放。
 - [Anthropic Knowledge-Wiki 批处理蒸馏与受治理持久 Wiki 架构对照](../comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md) — 对照有界语料批处理蒸馏与受治理持久 Markdown Wiki 的并发一致性、门禁、缺口消解及阅读经济学。
 - [Agent 记忆写入范式与长期评测基准对照](../comparisons/agent-memory-architectures-and-evaluation-benchmarks.md) — 横向比较五类 Agent 记忆写入范式及其状态隔离边界，汇总 LongMemEval、MemoryArena 等基准审计陷阱。
-- [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 比较 CLI、Skills、MCP、Code Mode/PTC 与 A2A 的成本及权限边界。Arcade 输入降幅口径待核，工具数与人数不能直接决定选型。
+- [Agent 工具与跨边界互操作范式对照](../comparisons/agent-tool-and-interoperability-paradigms.md) — 比较工具暴露与授权边界，区分输入量、缓存账单、工具池规模和实际噪声。
 - [Dijkstra EWD667 vs 2026 AI Programming Article](../comparisons/dijkstra-ewd667-vs-ai-programming-article.md) — 对照 EWD667 原文与 2026 AI 编程观点在自然语言模糊性、形式化契约、出处债务与认知风险上的异同。
 - [Agent 事故响应接入：职责与安全边界](../comparisons/hermes-vs-google-sre-agentic-incident-response.md) — 结合有状态 SRE 基准与 MCP 真实漏洞，以遥测下推、日志污点隔离、不退化回退与流量浸泡评估接入安全边界。
 - [Leontraveller vs Ordinary Investor Investment System](../comparisons/leontraveller-vs-ordinary-investor-investment-system.md) — 结合行为投资组合理论（BPT-MA），对照长期核心配置底盘与主动趋势进攻交易的心理账户分工与冲突边界。
