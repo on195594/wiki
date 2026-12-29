@@ -1,8 +1,39 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 144,
+  "total_pages": 145,
   "pages": [
+    {
+      "path": "comparisons/a-share-research-vs-a-share-durable.md",
+      "type": "comparison",
+      "title": "a-share-research 与 a-share-durable：架构、提示词与估值对照",
+      "description": "从选题、运行时、模型输入和估值公式追到资金建议，解释两个 A 股项目能互补什么、哪些结果不能算独立验证。",
+      "status": "stable",
+      "tags": [
+        "investment",
+        "research",
+        "architecture",
+        "multi-agent",
+        "evaluation"
+      ],
+      "aliases": [
+        "双轨投研架构对照",
+        "研究任务与研究会话",
+        "双系统估值差异",
+        "research-vs-durable"
+      ],
+      "volatility": "low",
+      "review_by": null,
+      "verified_at": null,
+      "updated": "2026-12-29",
+      "relations": {
+        "related": [
+          "dual-track-investment-research-charter",
+          "price-implied-expectations-analysis",
+          "repeated-measures-statistical-power-for-ai-evaluation"
+        ]
+      }
+    },
     {
       "path": "comparisons/agent-centric-vs-capability-centric-architecture.md",
       "type": "comparison",
@@ -2416,8 +2447,8 @@
     {
       "path": "concepts/dual-track-investment-research-charter.md",
       "type": "concept",
-      "title": "A 股双轨投研协作总纲：系统研究与自主探索",
-      "description": "两套投研系统如何各自选题、独立跑批和定价，保留首判后再核对分歧，并让正式资金决定只有一个出处。",
+      "title": "A 股双轨投研协作总纲：a-share-research 与 a-share-durable",
+      "description": "a-share-research 负责系统研究与正式资金方案，a-share-durable 负责自主探索与机会成本研究；约定两边怎样独立跑批、保留首判、对照分歧和评价增量。",
       "status": "stable",
       "tags": [
         "investment",
@@ -2427,6 +2458,8 @@
         "governance"
       ],
       "aliases": [
+        "a-share-research",
+        "a-share-durable",
         "双轨投研总纲",
         "双系统独立研究",
         "投研协作边界",
@@ -2438,6 +2471,7 @@
       "updated": "2026-12-29",
       "relations": {
         "related": [
+          "a-share-research-vs-a-share-durable",
           "company-analysis-decision-map",
           "price-implied-expectations-analysis",
           "multiagent-systemic-failure-modes",
