@@ -4,6 +4,10 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-29] add | A 股双轨投研协作总纲
+
+- [协作总纲](concepts/dual-track-investment-research-charter.md)区分独立发现、同题首判和定向核查，明确研究结论与正式资金决定的边界。以合成算例说明估值规则导致的分歧，不据此推断投资成效。任务导航、主题目录和[公司分析决策地图](queries/company-analysis-decision-map.md)增加入口。目录、标签、公开边界和算例复算通过。
+
 ## [2026-12-26] update | 评测分母、上下文对照与检索指标
 
 - [评测基线](concepts/production-agent-evaluation-baselines.md)区分等效和非劣效；[有状态验证](concepts/stateful-agent-environments-and-grounded-verification.md)区分数据库终态、必要输出与流程合规。

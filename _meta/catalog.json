@@ -1,7 +1,7 @@
 {
   "format": "okf-bundle-catalog",
   "version": "0.2",
-  "total_pages": 143,
+  "total_pages": 144,
   "pages": [
     {
       "path": "comparisons/agent-centric-vs-capability-centric-architecture.md",
@@ -2414,6 +2414,38 @@
       }
     },
     {
+      "path": "concepts/dual-track-investment-research-charter.md",
+      "type": "concept",
+      "title": "A 股双轨投研协作总纲：系统研究与自主探索",
+      "description": "两套投研系统如何各自选题、独立跑批和定价，保留首判后再核对分歧，并让正式资金决定只有一个出处。",
+      "status": "stable",
+      "tags": [
+        "investment",
+        "research",
+        "decision",
+        "multi-agent",
+        "governance"
+      ],
+      "aliases": [
+        "双轨投研总纲",
+        "双系统独立研究",
+        "投研协作边界",
+        "dual-track-equity-research"
+      ],
+      "volatility": "low",
+      "review_by": null,
+      "verified_at": null,
+      "updated": "2026-12-29",
+      "relations": {
+        "related": [
+          "company-analysis-decision-map",
+          "price-implied-expectations-analysis",
+          "multiagent-systemic-failure-modes",
+          "repeated-measures-statistical-power-for-ai-evaluation"
+        ]
+      }
+    },
+    {
       "path": "concepts/entropy-and-entropy-increase.md",
       "type": "concept",
       "title": "Entropy and Entropy Increase",
@@ -4813,7 +4845,7 @@
       "volatility": "low",
       "review_by": "2027-12-02",
       "verified_at": "2026-12-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "relations": {
         "depends_on": [
           "earnings-quality-and-cash-conversion",
@@ -4832,7 +4864,8 @@
           "pre-trade-risk-checklist",
           "when-not-to-trade",
           "losing-position-review-method",
-          "combining-two-investment-frameworks"
+          "combining-two-investment-frameworks",
+          "dual-track-investment-research-charter"
         ]
       }
     },

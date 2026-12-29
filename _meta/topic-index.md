@@ -1,7 +1,7 @@
 ---
 title: Wiki Topic Index
 created: 2026-11-06
-updated: 2026-12-26
+updated: 2026-12-29
 type: meta
 status: current
 ---
@@ -10,7 +10,7 @@ status: current
 
 [返回任务导航](../index.md)。本页集中维护正式知识页的分类清单与摘要；具体结论、适用范围和证据以正文为准。摘要保持一两句可扫读，但证据限定语（如“只限”“待核实”“仅依据”）不得为压缩字数删除。
 
-> Last updated: 2026-12-26 | Indexed pages: 143
+> Last updated: 2026-12-29 | Indexed pages: 144
 
 ## Entities
 当前无在维护实体页（公网可直接检索的产品与框架文档直接核对官方源，不在库内重复维护镜像）。
@@ -123,6 +123,7 @@ status: current
 - [Personal Growth Operating Model](../concepts/personal-growth-operating-model.md) — 个人成长运行模型：结合刻意练习边界、认知负荷、注意力残留、睡眠限制失准与下班心理脱离实证及双环复盘，强调无辅助迁移验证。
 - [Investment Risk Control Framework](../concepts/investment-risk-control-framework.md) — 双层投资风控框架与参数契约：核心仓再平衡、进攻仓 1R/敞口/同驱动簇/回撤熔断（$G = DD/(1-DD)$）、杠杆损耗、分数凯利估计误差、跳空现金锁与涨跌停微观结构边界（1952 原论文全文待补核）。
 - [Work and Career Operating Model](../concepts/work-and-career-operating-model.md) — 工作与职业运行模型：人力资本分层与 2024–2026 AI 时代编码/默会知识重定价实证、下班心理脱离恢复边界、探索—利用平衡及家庭约束协调。
+- [A 股双轨投研协作总纲：系统研究与自主探索](../concepts/dual-track-investment-research-charter.md) — 两条线各自选题、取证和定价，保存首判后再对照。区分自然重合、中性同题与定向反证，明确正式资金决定的归属。
 - [周期利润正常化与低市盈率陷阱](../concepts/company-analysis/cyclical-earnings-normalization.md) — 公司分析方法卡：比较跨周期利润、产能时滞、期货/现货口径与成本曲线，识别景气顶点低 PE 与高股息陷阱。
 - [增长、再投资与资本回报](../concepts/company-analysis/growth-reinvestment-and-return-on-capital.md) — 公司分析方法卡：核对再投资率与 ROIC 口径（含研发/组织资本与租赁跨准则调整），检验增长是否创造超额价值。
 - [价格隐含预期分析（反向估值）](../concepts/company-analysis/price-implied-expectations-analysis.md) — 公司分析方法卡：从当前市值反推隐含经营门槛，结合历史基准率与残差收益锚定判断预期修正空间。

@@ -1,7 +1,7 @@
 ---
 title: 公司基本面分析决策地图
 created: 2026-11-19
-updated: 2026-12-26
+updated: 2026-12-29
 type: query
 tags: [investment, research, decision, risk-control]
 sources: [concepts/company-analysis/earnings-quality-and-cash-conversion.md, concepts/company-analysis/balance-sheet-solvency-and-distress-risk.md, concepts/company-analysis/corporate-governance-and-agency-risk.md, concepts/company-analysis/cyclical-earnings-normalization.md, concepts/company-analysis/growth-reinvestment-and-return-on-capital.md, concepts/company-analysis/competitive-advantage-period-and-capital-allocation.md, concepts/company-analysis/free-cash-flow-and-valuation-basis.md, concepts/company-analysis/price-implied-expectations-analysis.md, concepts/ordinary-investor-investment-system.md, concepts/investment-risk-control-framework.md, queries/pre-trade-risk-checklist.md, queries/tactical-trading-execution-decision-map.md]
@@ -67,9 +67,10 @@ verified_at: 2026-12-02
 
 - `[推论]` 当用户询问某家公司“贵不贵”“财报有没有问题”“能不能买”时，先按本页“按具体问题快速路由”检索 1–2 张最相关的方法卡，再要求以公司原始财报和披露数据逐项作答。
 - `[推论]` 若原始披露缺少关键附注（如维护性资本开支拆分、分部利润、账龄明细或债务到期结构），应明确保留“未知”与缺口清单，不编造默认比例或补全假设。
+- 若两条研究线都在分析同一家公司，按 [[dual-track-investment-research-charter]] 区分自然重合、同题首判和定向反证；先保留各自当时的判断，再核对分歧。
 - `[推论]` 本页仅沉淀研究与路由方法，不构成任何具体标的的投资建议，也不自动触发任何交易或组合变更。
 
 ## Relations
 
 - depends_on: [[earnings-quality-and-cash-conversion]], [[balance-sheet-solvency-and-distress-risk]], [[corporate-governance-and-agency-risk]], [[cyclical-earnings-normalization]], [[growth-reinvestment-and-return-on-capital]], [[competitive-advantage-period-and-capital-allocation]], [[free-cash-flow-and-valuation-basis]], [[price-implied-expectations-analysis]]
-- related: [[ordinary-investor-investment-system]], [[investment-risk-control-framework]], [[tactical-trading-execution-decision-map]], [[pre-trade-risk-checklist]], [[when-not-to-trade]], [[losing-position-review-method]], [[combining-two-investment-frameworks]]
+- related: [[ordinary-investor-investment-system]], [[investment-risk-control-framework]], [[tactical-trading-execution-decision-map]], [[pre-trade-risk-checklist]], [[when-not-to-trade]], [[losing-position-review-method]], [[combining-two-investment-frameworks]], [[dual-track-investment-research-charter]]
