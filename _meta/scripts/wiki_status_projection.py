@@ -31,7 +31,8 @@ from typing import Iterable, Literal, Mapping, Sequence
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from wiki_alias_audit import WikiAuditError, iter_markdown_files, resolve_wiki_root
+from wiki_alias_audit import WikiAuditError, resolve_wiki_root
+from wiki_root import iter_markdown_files
 from wiki_markdown import (
     FRONTMATTER,
     checked_frontmatter,

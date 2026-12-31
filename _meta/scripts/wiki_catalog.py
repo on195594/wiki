@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from wiki_health_check import is_formal_page, is_live_file, rel
 from wiki_markdown import (
     checked_frontmatter,
     extract_relations,
@@ -15,7 +14,7 @@ from wiki_markdown import (
     parse_inline_list,
     parse_yaml_list,
 )
-from wiki_root import resolve_root
+from wiki_root import is_formal_page, iter_markdown_files, rel, resolve_root
 
 DEFAULT_CATALOG_PATH = "_meta/catalog.json"
 
@@ -23,10 +22,7 @@ DEFAULT_CATALOG_PATH = "_meta/catalog.json"
 def build_catalog(root: Path) -> dict[str, Any]:
     if not root.is_dir():
         raise FileNotFoundError(f"wiki root is not a directory: {root}")
-    formal_files: list[Path] = []
-    for path in sorted(root.rglob("*.md")):
-        if is_live_file(root, path) and is_formal_page(root, path):
-            formal_files.append(path)
+    formal_files = [path for path in iter_markdown_files(root) if is_formal_page(root, path)]
 
     pages: list[dict[str, Any]] = []
     for path in formal_files:

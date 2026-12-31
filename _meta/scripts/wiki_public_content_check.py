@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -211,6 +212,47 @@ def read_scan_text(path: Path) -> str | None:
         return None
 
 
+def _iter_scan_files(root: Path, state_dir: str) -> list[tuple[str, Path]]:
+    """Return sorted (relative_posix, path) pairs for the scannable repository surface."""
+    if (root / ".git").exists():
+        output = subprocess.check_output(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=root,
+        )
+        seen: set[str] = set()
+        entries: list[tuple[str, Path]] = []
+        for raw in output.split(b"\x00"):
+            if not raw:
+                continue
+            rel_path = raw.decode("utf-8", errors="surrogateescape")
+            if rel_path in seen:
+                continue
+            seen.add(rel_path)
+            parts = Path(rel_path).parts
+            if not parts or parts[0] == state_dir or SKIP_PARTS.intersection(parts):
+                continue
+            path = root / rel_path
+            if path.is_file():
+                entries.append((Path(rel_path).as_posix(), path))
+        entries.sort(key=lambda item: item[0])
+        return entries
+
+    entries = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        parent = Path(dirpath)
+        at_root = parent == root
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in SKIP_PARTS and not (at_root and d == state_dir)
+        )
+        for fname in filenames:
+            path = parent / fname
+            if path.is_file():
+                entries.append((path.relative_to(root).as_posix(), path))
+    entries.sort(key=lambda item: item[0])
+    return entries
+
+
 def build_report(root: Path) -> dict[str, Any]:
     root = root.expanduser().resolve()
     if not root.is_dir():
@@ -231,11 +273,7 @@ def build_report(root: Path) -> dict[str, Any]:
         add(violations, state_dir, "tracked-runtime-state")
 
     scanned = 0
-    for path in sorted(root.rglob("*")):
-        parts = path.relative_to(root).parts
-        if parts[0] == state_dir or SKIP_PARTS.intersection(parts) or not path.is_file():
-            continue
-        rel = path.relative_to(root).as_posix()
+    for rel, path in _iter_scan_files(root, state_dir):
         scanned += 1
         text = read_scan_text(path)
         if text is None:

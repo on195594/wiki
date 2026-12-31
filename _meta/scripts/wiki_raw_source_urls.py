@@ -8,9 +8,8 @@ import re
 import sys
 from pathlib import Path
 
-from wiki_health_check import is_live_file
 from wiki_markdown import FRONTMATTER, extract_frontmatter, frontmatter_value, parse_sources, source_key
-from wiki_root import resolve_root
+from wiki_root import iter_markdown_files, rel, resolve_root
 
 
 def provenance_urls(text: str) -> list[str]:
@@ -35,8 +34,8 @@ def source_urls(root: Path) -> list[str]:
     raw_dir = root / "raw"
     if not raw_dir.is_dir():
         return []
-    for path in raw_dir.rglob("*.md"):
-        if not is_live_file(root, path):
+    for path in iter_markdown_files(root):
+        if not rel(root, path).startswith("raw/"):
             continue
         urls.update(provenance_urls(path.read_text(encoding="utf-8")))
     return sorted(urls)

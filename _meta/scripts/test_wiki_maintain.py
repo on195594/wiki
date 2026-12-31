@@ -190,7 +190,6 @@ Text
                     patch("wiki_maintain.run_unit_tests", return_value=True),
                     patch("wiki_maintain.check_catalog", return_value=True),
                     patch("wiki_maintain.build_health_report", return_value={"issues": issues, "pass": severity == "P2"}),
-                    patch("wiki_maintain.build_tag_report", return_value={}),
                     patch("wiki_maintain.build_public_content_report", return_value={
                         "pending_candidates": [{"path": "concepts/test.md"}] if severity != "P2" else [],
                         "reviewed_candidates": [{"path": "concepts/reviewed.md"}],
@@ -235,7 +234,6 @@ Text
                     patch("wiki_maintain.run_unit_tests", return_value=True),
                     patch("wiki_maintain.check_catalog", return_value=True),
                     patch("wiki_maintain.build_health_report", return_value={"issues": {"P0": [], "P1": [], "P2": []}, "pass": True}),
-                    patch("wiki_maintain.build_tag_report", return_value={}),
                     patch("wiki_maintain.build_public_content_report", return_value={"violations": [], "pending_candidates": [], "reviewed_candidates": []}),
                     patch("wiki_maintain.check_git_diff", return_value=True),
                     patch("sys.stdout", new_callable=io.StringIO) as out,
@@ -253,7 +251,6 @@ Text
             patch("wiki_maintain.run_unit_tests", return_value=True),
             patch("wiki_maintain.check_catalog", return_value=True),
             patch("wiki_maintain.build_health_report", return_value=clean),
-            patch("wiki_maintain.build_tag_report", return_value={}),
             patch("wiki_maintain.scan_vault_aliases", side_effect=OSError("skipped")),
             patch("wiki_maintain.build_public_content_report", return_value={"violations": [], "pending_candidates": [], "reviewed_candidates": []}),
             patch("sys.stdout", new_callable=io.StringIO),

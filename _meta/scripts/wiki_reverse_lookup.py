@@ -8,9 +8,9 @@ import os
 import sys
 from pathlib import Path
 
-from wiki_health_check import WikilinkResolver, is_formal_page, is_live_file, rel
+from wiki_health_check import WikilinkResolver
 from wiki_markdown import checked_frontmatter, extract_relations, parse_sources, source_key
-from wiki_root import resolve_root
+from wiki_root import is_formal_page, iter_markdown_files, rel, resolve_root
 
 
 def resolve_target(links: WikilinkResolver, current: str, link: str) -> str:
@@ -25,13 +25,7 @@ def markdown_pages(root: Path) -> list[Path]:
     def scan_error(error: OSError) -> None:
         raise error
 
-    pages = []
-    for directory, dirs, files in os.walk(root, onerror=scan_error):
-        dirs[:] = [d for d in dirs if is_live_file(root, Path(directory) / d)]
-        if any((Path(directory) / d).is_symlink() for d in dirs):
-            raise ValueError(f"symlinked Wiki directory is not supported: {directory}")
-        pages.extend(Path(directory) / f for f in files if f.endswith(".md") and is_live_file(root, Path(directory) / f))
-    return sorted(pages)
+    return iter_markdown_files(root, reject_symlinks=True, onerror=scan_error)
 
 
 def lookup(root: Path, *, source: str | None = None, page: str | None = None) -> list:

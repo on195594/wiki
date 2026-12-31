@@ -30,10 +30,17 @@ from wiki_markdown import (
     parse_iso_date as parse_review_by, parse_relations, parse_sources, strip_code,
     sync_chapter_route, sync_topic_header, validate_frontmatter_yaml,
 )
-from wiki_root import resolve_root
+from wiki_root import (
+    CORE_FILES,
+    is_backup_candidate,
+    is_formal_page,
+    is_live_file,
+    rel,
+    resolve_root,
+    scan_live_and_backups,
+)
 from wiki_raw_hashes import MANIFEST as RAW_HASH_MANIFEST, file_sha256, read_manifest
 
-CORE_FILES = {"index.md", "log.md", "SCHEMA.md"}
 TINY_THRESHOLD = 120
 # Calibrated 2026-08-11 against all 5995 formal-page pairs: median 0.055,
 # p99 0.137, max 0.270 (the top pair being two genuinely distinct orchestration
@@ -73,44 +80,6 @@ VOLATILE_MARKER_START = re.compile(r"^>[ \t]*\[!volatile(?:\]|[ \t]|$)", re.I)
 VOLATILE_FIELDS = {"verified_at", "review_by", "source"}
 
 
-def rel(root: Path, path: Path) -> str:
-    return path.relative_to(root).as_posix()
-
-
-def is_live_file(root: Path, path: Path) -> bool:
-    try:
-        parts = path.relative_to(root).parts
-    except ValueError:
-        return False
-    if ".git" in parts or ".pytest_cache" in parts:
-        return False
-    # Root .wiki-state/ is local runtime state, not Wiki content; the public
-    # content check separately reports it if tracked. Checking parts[0] also
-    # rejects the directory itself, so os.walk callers never descend into it.
-    if parts and parts[0] in {"_backups", ".wiki-state"}:
-        return False
-    if ".bak." in path.name:
-        return False
-    return True
-
-
-def is_backup_candidate(root: Path, path: Path) -> bool:
-    try:
-        parts = path.relative_to(root).parts
-    except ValueError:
-        return False
-    return ".bak." in path.name or bool(parts and parts[0] == "_backups")
-
-
-def is_formal_page(root: Path, path: Path) -> bool:
-    r = rel(root, path)
-    return not (
-        r in CORE_FILES
-        or r.startswith("_meta/")
-        or r.startswith("raw/")
-    )
-
-
 def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
@@ -120,14 +89,15 @@ def heading_slug(text: str) -> str:
     return "".join(c for c in text if c in "_-" or unicodedata.category(c)[0] in "LMN")
 
 
-def heading_targets(path: Path) -> tuple[set[str], set[str]]:
+def heading_targets(path: Path, text: str | None = None) -> tuple[set[str], set[str]]:
     """Collect Markdown slugs and Obsidian heading names from common heading syntax."""
-    text = FRONTMATTER.sub("", read_text(path), count=1)
-    text = re.sub(r"<!--.*?-->", "", strip_code(text, strip_inline=False), flags=re.S)
+    source_text = read_text(path) if text is None else text
+    body = FRONTMATTER.sub("", source_text, count=1)
+    body = re.sub(r"<!--.*?-->", "", strip_code(body, strip_inline=False), flags=re.S)
     slugs: set[str] = set()
     names: set[str] = set()
     previous = ""
-    for line in text.splitlines():
+    for line in body.splitlines():
         atx = re.match(r"^ {0,3}#{1,6}[ \t]+(.*)$", line)
         if atx:
             title = re.sub(r"[ \t]+#+[ \t]*$", "", atx[1])
@@ -320,42 +290,14 @@ def git_status(root: Path) -> dict[str, Any]:
     }
 
 
-def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
-    root = root.expanduser().resolve()
-    if not root.exists() or not root.is_dir():
-        raise FileNotFoundError(f"wiki root does not exist or is not a directory: {root}")
-
-    all_files = [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
-    live_md = sorted([p for p in all_files if p.suffix == ".md" and is_live_file(root, p)])
-    backup_candidates = sorted([p for p in all_files if is_backup_candidate(root, p)])
-    raw_files = sorted(p for p in all_files if rel(root, p).startswith("raw/"))
-    raw_md = [p for p in live_md if rel(root, p).startswith("raw/")]
-    formal = [p for p in live_md if is_formal_page(root, p)]
-
-    distribution: dict[str, int] = {}
-    for p in live_md:
-        parts = p.relative_to(root).parts
-        top = parts[0] if len(parts) > 1 else "(root)"
-        distribution[top] = distribution.get(top, 0) + 1
-
-    links = WikilinkResolver(rel(root, p) for p in all_files if is_live_file(root, p))
-    relation_links = WikilinkResolver(rel(root, p) for p in formal)
-
-    issues: dict[str, list[dict[str, Any]]] = {"P0": [], "P1": [], "P2": []}
-    notes: list[str] = []
-    today = today or datetime.now(timezone.utc).date()
-    referenced_raw: set[str] = set()
-    taxonomy = declared_tags(root)
-    if not taxonomy:
-        add_issue(issues, "P1", "unreadable_tag_taxonomy", "SCHEMA.md", "Tag Taxonomy section missing or unparseable; tag registration is not being enforced")
-
+def _check_core_and_log(root: Path, issues: dict[str, list[dict[str, Any]]], texts: dict[Path, str]) -> None:
     for core in sorted(CORE_FILES):
         if not (root / core).exists():
             add_issue(issues, "P0", "missing_core_file", core, f"Missing core file: {core}")
 
     log_path = root / "log.md"
-    if log_path.exists():
-        log_dates = re.findall(r"^## \[(\d{4}-\d{2}-\d{2})\]", read_text(log_path), flags=re.M)
+    if log_path in texts:
+        log_dates = re.findall(r"^## \[(\d{4}-\d{2}-\d{2})\]", texts[log_path], flags=re.M)
         if any(left < right for left, right in zip(log_dates, log_dates[1:])):
             add_issue(issues, "P1", "log_out_of_order", "log.md", "Log entries are not in descending date order")
 
@@ -372,287 +314,290 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                         "Public wiki contains a retired task, review, or personal log artifact",
                     )
 
-    for p in live_md:
-        r = rel(root, p)
-        text = read_text(p)
-        lines = text.splitlines()
-        if any(re.match(r"^\d+\|", line) for line in lines[:20]):
-            add_issue(issues, "P0", "line_prefix_pollution", r, "Line-number prefix pollution near file start")
-        stripped = text.strip()
-        if not stripped:
-            add_issue(issues, "P1", "empty_file", r, "Empty markdown file")
-        elif len(stripped) < TINY_THRESHOLD:
-            add_issue(issues, "P2", "tiny_file", r, f"Tiny file below {TINY_THRESHOLD} non-whitespace characters", chars=len(stripped))
-        if is_formal_page(root, p):
-            if not FORMAL_FILENAME_PATTERN.fullmatch(p.name):
+
+def _check_formal_page(
+    root: Path,
+    r: str,
+    name: str,
+    text: str,
+    taxonomy: set[str],
+    today: date,
+    links: WikilinkResolver,
+    relation_links: WikilinkResolver,
+    referenced_raw: set[str],
+    issues: dict[str, list[dict[str, Any]]],
+) -> None:
+    if not FORMAL_FILENAME_PATTERN.fullmatch(name):
+        add_issue(
+            issues,
+            "P1",
+            "invalid_formal_filename",
+            r,
+            "Formal page filename must use lowercase ASCII letters, digits, and hyphens",
+            filename=name,
+        )
+    body = FRONTMATTER.sub("", text, count=1)
+    if not re.search(r"^#\s+\S", body, flags=re.M):
+        add_issue(issues, "P1", "missing_h1", r, "Formal page missing H1 heading")
+    if not re.search(r"^##\s+Summary\s*$", body, flags=re.M):
+        add_issue(issues, "P2", "missing_summary", r, "Formal page missing ## Summary")
+    frontmatter = extract_frontmatter(text)
+    if not re.match(r"^---[ \t]*\n", text):
+        add_issue(issues, "P1", "missing_frontmatter", r, "Formal page missing YAML frontmatter")
+    elif frontmatter is None:
+        add_issue(issues, "P1", "unterminated_frontmatter", r, "Formal page opens YAML frontmatter without a closing '---' line, so required fields cannot be checked")
+    page_sources: set[str] = set()
+    if frontmatter is not None:
+        yaml_errors = validate_frontmatter_yaml(frontmatter)
+        if yaml_errors:
+            add_issue(
+                issues,
+                "P1",
+                "invalid_frontmatter_yaml",
+                r,
+                "Formal page frontmatter is not valid YAML 1.2 mapping syntax",
+                detail="; ".join(yaml_errors),
+            )
+        values = {field: frontmatter_value(frontmatter, field) for field in REQUIRED_FORMAL_FIELDS}
+        for field, value in values.items():
+            if value is None or (field == "title" and not value):
                 add_issue(
                     issues,
                     "P1",
-                    "invalid_formal_filename",
+                    "missing_frontmatter_field",
                     r,
-                    "Formal page filename must use lowercase ASCII letters, digits, and hyphens",
-                    filename=p.name,
+                    "Formal page missing required frontmatter field",
+                    field=field,
                 )
-            body = FRONTMATTER.sub("", text, count=1)
-            if not re.search(r"^#\s+\S", body, flags=re.M):
-                add_issue(issues, "P1", "missing_h1", r, "Formal page missing H1 heading")
-            if not re.search(r"^##\s+Summary\s*$", body, flags=re.M):
-                add_issue(issues, "P2", "missing_summary", r, "Formal page missing ## Summary")
-            frontmatter = extract_frontmatter(text)
-            if not re.match(r"^---[ \t]*\n", text):
-                add_issue(issues, "P1", "missing_frontmatter", r, "Formal page missing YAML frontmatter")
-            elif frontmatter is None:
-                add_issue(issues, "P1", "unterminated_frontmatter", r, "Formal page opens YAML frontmatter without a closing '---' line, so required fields cannot be checked")
-            page_sources: set[str] = set()
-            if frontmatter is not None:
-                yaml_errors = validate_frontmatter_yaml(frontmatter)
-                if yaml_errors:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "invalid_frontmatter_yaml",
-                        r,
-                        "Formal page frontmatter is not valid YAML 1.2 mapping syntax",
-                        detail="; ".join(yaml_errors),
-                    )
-                values = {field: frontmatter_value(frontmatter, field) for field in REQUIRED_FORMAL_FIELDS}
-                for field, value in values.items():
-                    if value is None or (field == "title" and not value):
-                        add_issue(
-                            issues,
-                            "P1",
-                            "missing_frontmatter_field",
-                            r,
-                            "Formal page missing required frontmatter field",
-                            field=field,
-                        )
-                if values["created"] is not None and parse_review_by(values["created"]) is None:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "malformed_created",
-                        r,
-                        "created is not a YYYY-MM-DD date",
-                        value=values["created"],
-                    )
-                if values["updated"] is not None and parse_review_by(values["updated"]) is None:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "malformed_updated",
-                        r,
-                        "updated is not a YYYY-MM-DD date",
-                        value=values["updated"],
-                    )
-                type_value = values["type"]
-                if type_value is not None and type_value not in ALLOWED_FORMAL_TYPES:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "invalid_formal_type",
-                        r,
-                        "Formal page type is outside the SCHEMA.md enum",
-                        value=type_value,
-                    )
-                elif type_value in ALLOWED_FORMAL_TYPES and "/" in r:
-                    top_dir = Path(r).parts[0]
-                    expected_type = DIRECTORY_FORMAL_TYPES.get(top_dir)
-                    if expected_type is not None and type_value != expected_type:
-                        add_issue(
-                            issues,
-                            "P1",
-                            "formal_type_directory_mismatch",
-                            r,
-                            f"Formal page in '{top_dir}/' must declare type '{expected_type}'",
-                            value=type_value,
-                            expected=expected_type,
-                        )
-                status_value = values["status"]
-                if status_value is not None and status_value not in ALLOWED_FORMAL_STATUSES:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "invalid_formal_status",
-                        r,
-                        "Formal page status is outside the SCHEMA.md enum",
-                        value=status_value,
-                    )
-                tags_value = frontmatter_value(frontmatter, "tags")
-                if tags_value is not None and taxonomy:
-                    for tag in parse_inline_list(tags_value):
-                        if tag not in taxonomy:
-                            add_issue(issues, "P1", "unregistered_tag", r, "Tag is not registered in the SCHEMA.md tag taxonomy", tag=tag)
-                review_by_value = frontmatter_value(frontmatter, "review_by")
-                volatility = frontmatter_value(frontmatter, "volatility")
-                verified_value = frontmatter_value(frontmatter, "verified_at")
-                if volatility is not None and volatility not in {"low", "medium", "high"}:
-                    add_issue(issues, "P1", "invalid_volatility", r, "volatility must be low, medium or high", value=volatility)
-                if verified_value is not None:
-                    verified = parse_review_by(verified_value)
-                    if verified is None:
-                        add_issue(issues, "P1", "malformed_verified_at", r, "verified_at is not a YYYY-MM-DD date", value=verified_value)
-                    elif verified > today:
-                        add_issue(issues, "P1", "future_verified_at", r, "verified_at cannot record a future verification", value=verified_value)
-                    updated = parse_review_by(values["updated"] or "")
-                    if verified and updated and verified > updated:
-                        add_issue(issues, "P2", "verified_after_updated", r, "verified_at is later than updated")
-                    if volatility == "high" and review_by_value is None:
-                        add_issue(issues, "P2", "missing_review_by", r, "High volatility page with verified_at needs review_by")
-                if review_by_value is not None:
-                    review_by = parse_review_by(review_by_value)
-                    if review_by is None:
-                        add_issue(issues, "P1", "malformed_review_by", r, "review_by is not a YYYY-MM-DD date, so the expiry it declares can never fire", value=review_by_value)
-                    elif review_by < today:
-                        add_issue(issues, "P2", "page_due_for_review", r, "review_by date has passed; re-read the page against its current upstream subject", review_by=review_by_value)
-                sources_value = frontmatter_value(frontmatter, "sources")
-                if sources_value is None:
-                    add_issue(issues, "P2", "missing_sources", r, "Formal page missing sources frontmatter")
-                else:
-                    try:
-                        page_sources = set(parse_sources(frontmatter))
-                    except ValueError as exc:
-                        add_issue(issues, "P1", "invalid_sources", r, f"sources cannot be parsed as a list ({exc}); quote items containing commas", value=sources_value)
-                    for source in page_sources:
-                        if "/tmp/" in source or source.startswith("/tmp/"):
-                            add_issue(issues, "P2", "tmp_source", r, "Source uses non-durable /tmp path", source=source)
-                        if not is_allowed_source(source):
-                            add_issue(issues, "P2", "unexpected_source_form", r, "Source does not match SCHEMA.md allowed source forms", source=source)
-                        # In-repo path sources must exist; retired evidence is cited
-                        # as `repository:<commit>...` or a public URL, which stay unchecked.
-                        elif source.startswith(LOCAL_SOURCE_PREFIXES) and not (root / source.split("#", 1)[0]).exists():
-                            add_issue(issues, "P1", "missing_source_target", r, "Source path does not exist in the wiki; cite retired evidence by commit or public URL", source=source)
-                        if source.startswith("raw/"):
-                            referenced_raw.add(source.split("#", 1)[0])
-            for block in volatile_blocks(body):
-                block_number = block["block"]
-                if block["error"]:
-                    add_issue(
-                        issues,
-                        "P1",
-                        "unsupported_volatile_block",
-                        r,
-                        "Local [!volatile] block does not match the supported claim-scoped format",
-                        block=block_number,
-                        detail=block["error"],
-                    )
-                    continue
-                fields = block["fields"]
-                verified = parse_review_by(fields["verified_at"])
-                review_by = parse_review_by(fields["review_by"])
-                if verified is None:
-                    add_issue(issues, "P1", "malformed_volatile_verified_at", r, "Local verified_at is not a YYYY-MM-DD date", block=block_number, value=fields["verified_at"])
-                elif verified > today:
-                    add_issue(issues, "P1", "future_volatile_verified_at", r, "Local verified_at cannot record a future verification", block=block_number, value=fields["verified_at"])
-                if review_by is None:
-                    add_issue(issues, "P1", "malformed_volatile_review_by", r, "Local review_by is not a YYYY-MM-DD date", block=block_number, value=fields["review_by"])
-                elif review_by < today:
-                    add_issue(issues, "P2", "volatile_block_due_for_review", r, "Local review_by date has passed; only this claim scope is due for review", block=block_number, review_by=fields["review_by"])
-                if verified is not None and review_by is not None and verified > review_by:
-                    add_issue(issues, "P1", "invalid_volatile_date_range", r, "Local verified_at must not be later than review_by", block=block_number)
-                if fields["source"] not in page_sources:
-                    add_issue(issues, "P1", "volatile_source_not_declared", r, "Local source must also appear in page frontmatter sources", block=block_number, source=fields["source"])
-            clean_body = strip_code(body)
-            clean_prose = re.sub(r"<!--.*?-->", "", clean_body, flags=re.S)
-            outbound_wikilinks = [
-                m.group(1).split("|", 1)[0].split("#", 1)[0].strip()
-                for m in re.finditer(r"\[\[([^\]]+)\]\]", clean_prose)
-            ]
-            if sum(1 for target in outbound_wikilinks if target) < 2:
+        if values["created"] is not None and parse_review_by(values["created"]) is None:
+            add_issue(
+                issues,
+                "P1",
+                "malformed_created",
+                r,
+                "created is not a YYYY-MM-DD date",
+                value=values["created"],
+            )
+        if values["updated"] is not None and parse_review_by(values["updated"]) is None:
+            add_issue(
+                issues,
+                "P1",
+                "malformed_updated",
+                r,
+                "updated is not a YYYY-MM-DD date",
+                value=values["updated"],
+            )
+        type_value = values["type"]
+        if type_value is not None and type_value not in ALLOWED_FORMAL_TYPES:
+            add_issue(
+                issues,
+                "P1",
+                "invalid_formal_type",
+                r,
+                "Formal page type is outside the SCHEMA.md enum",
+                value=type_value,
+            )
+        elif type_value in ALLOWED_FORMAL_TYPES and "/" in r:
+            top_dir = Path(r).parts[0]
+            expected_type = DIRECTORY_FORMAL_TYPES.get(top_dir)
+            if expected_type is not None and type_value != expected_type:
+                add_issue(
+                    issues,
+                    "P1",
+                    "formal_type_directory_mismatch",
+                    r,
+                    f"Formal page in '{top_dir}/' must declare type '{expected_type}'",
+                    value=type_value,
+                    expected=expected_type,
+                )
+        status_value = values["status"]
+        if status_value is not None and status_value not in ALLOWED_FORMAL_STATUSES:
+            add_issue(
+                issues,
+                "P1",
+                "invalid_formal_status",
+                r,
+                "Formal page status is outside the SCHEMA.md enum",
+                value=status_value,
+            )
+        tags_value = frontmatter_value(frontmatter, "tags")
+        if tags_value is not None:
+            seen_tags: set[str] = set()
+            dup_tags: set[str] = set()
+            for tag in parse_inline_list(tags_value):
+                if tag in seen_tags and tag not in dup_tags:
+                    dup_tags.add(tag)
+                    add_issue(issues, "P2", "duplicate_tag_in_page", r, "Formal page repeats the same tag", tag=tag)
+                seen_tags.add(tag)
+                if taxonomy and tag not in taxonomy:
+                    add_issue(issues, "P1", "unregistered_tag", r, "Tag is not registered in the SCHEMA.md tag taxonomy", tag=tag)
+        review_by_value = frontmatter_value(frontmatter, "review_by")
+        volatility = frontmatter_value(frontmatter, "volatility")
+        verified_value = frontmatter_value(frontmatter, "verified_at")
+        if volatility is not None and volatility not in {"low", "medium", "high"}:
+            add_issue(issues, "P1", "invalid_volatility", r, "volatility must be low, medium or high", value=volatility)
+        if verified_value is not None:
+            verified = parse_review_by(verified_value)
+            if verified is None:
+                add_issue(issues, "P1", "malformed_verified_at", r, "verified_at is not a YYYY-MM-DD date", value=verified_value)
+            elif verified > today:
+                add_issue(issues, "P1", "future_verified_at", r, "verified_at cannot record a future verification", value=verified_value)
+            updated = parse_review_by(values["updated"] or "")
+            if verified and updated and verified > updated:
+                add_issue(issues, "P2", "verified_after_updated", r, "verified_at is later than updated")
+            if volatility == "high" and review_by_value is None:
+                add_issue(issues, "P2", "missing_review_by", r, "High volatility page with verified_at needs review_by")
+        if review_by_value is not None:
+            review_by = parse_review_by(review_by_value)
+            if review_by is None:
+                add_issue(issues, "P1", "malformed_review_by", r, "review_by is not a YYYY-MM-DD date, so the expiry it declares can never fire", value=review_by_value)
+            elif review_by < today:
+                add_issue(issues, "P2", "page_due_for_review", r, "review_by date has passed; re-read the page against its current upstream subject", review_by=review_by_value)
+        sources_value = frontmatter_value(frontmatter, "sources")
+        if sources_value is not None:
+            try:
+                page_sources = set(parse_sources(frontmatter))
+            except ValueError as exc:
+                add_issue(issues, "P1", "invalid_sources", r, f"sources cannot be parsed as a list ({exc}); quote items containing commas", value=sources_value)
+            for source in page_sources:
+                if "/tmp/" in source or source.startswith("/tmp/"):
+                    add_issue(issues, "P2", "tmp_source", r, "Source uses non-durable /tmp path", source=source)
+                if not is_allowed_source(source):
+                    add_issue(issues, "P2", "unexpected_source_form", r, "Source does not match SCHEMA.md allowed source forms", source=source)
+                # In-repo path sources must exist; retired evidence is cited
+                # as `repository:<commit>...` or a public URL, which stay unchecked.
+                elif source.startswith(LOCAL_SOURCE_PREFIXES) and not (root / source.split("#", 1)[0]).exists():
+                    add_issue(issues, "P1", "missing_source_target", r, "Source path does not exist in the wiki; cite retired evidence by commit or public URL", source=source)
+                if source.startswith("raw/"):
+                    referenced_raw.add(source.split("#", 1)[0])
+    for block in volatile_blocks(body):
+        block_number = block["block"]
+        if block["error"]:
+            add_issue(
+                issues,
+                "P1",
+                "unsupported_volatile_block",
+                r,
+                "Local [!volatile] block does not match the supported claim-scoped format",
+                block=block_number,
+                detail=block["error"],
+            )
+            continue
+        fields = block["fields"]
+        verified = parse_review_by(fields["verified_at"])
+        review_by = parse_review_by(fields["review_by"])
+        if verified is None:
+            add_issue(issues, "P1", "malformed_volatile_verified_at", r, "Local verified_at is not a YYYY-MM-DD date", block=block_number, value=fields["verified_at"])
+        elif verified > today:
+            add_issue(issues, "P1", "future_volatile_verified_at", r, "Local verified_at cannot record a future verification", block=block_number, value=fields["verified_at"])
+        if review_by is None:
+            add_issue(issues, "P1", "malformed_volatile_review_by", r, "Local review_by is not a YYYY-MM-DD date", block=block_number, value=fields["review_by"])
+        elif review_by < today:
+            add_issue(issues, "P2", "volatile_block_due_for_review", r, "Local review_by date has passed; only this claim scope is due for review", block=block_number, review_by=fields["review_by"])
+        if verified is not None and review_by is not None and verified > review_by:
+            add_issue(issues, "P1", "invalid_volatile_date_range", r, "Local verified_at must not be later than review_by", block=block_number)
+        if fields["source"] not in page_sources:
+            add_issue(issues, "P1", "volatile_source_not_declared", r, "Local source must also appear in page frontmatter sources", block=block_number, source=fields["source"])
+    clean_body = strip_code(body)
+    clean_prose = re.sub(r"<!--.*?-->", "", clean_body, flags=re.S)
+    outbound_wikilinks = [
+        m.group(1).split("|", 1)[0].split("#", 1)[0].strip()
+        for m in re.finditer(r"\[\[([^\]]+)\]\]", clean_prose)
+    ]
+    if sum(1 for target in outbound_wikilinks if target) < 2:
+        add_issue(
+            issues,
+            "P2",
+            "insufficient_wikilinks",
+            r,
+            "Formal page has fewer than 2 outbound [[wikilinks]]",
+            count=sum(1 for target in outbound_wikilinks if target),
+        )
+    no_fenced = re.sub(r"<!--.*?-->", "", strip_code(body, strip_inline=False), flags=re.S)
+    for code_match in re.finditer(r"(`+)(.+?)\1", no_fenced, flags=re.S):
+        for wl_match in re.finditer(r"\[\[([^\]]+)\]\]", code_match.group(2)):
+            raw_target = wl_match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
+            if raw_target and relation_links.resolve(r, raw_target) is not None:
                 add_issue(
                     issues,
                     "P2",
-                    "insufficient_wikilinks",
+                    "backticked_formal_wikilink",
                     r,
-                    "Formal page has fewer than 2 outbound [[wikilinks]]",
-                    count=sum(1 for target in outbound_wikilinks if target),
+                    "Formal-page [[wikilink]] in prose is wrapped in inline backticks",
+                    target=wl_match.group(1),
                 )
-            no_fenced = re.sub(r"<!--.*?-->", "", strip_code(body, strip_inline=False), flags=re.S)
-            for code_match in re.finditer(r"(`+)(.+?)\1", no_fenced, flags=re.S):
-                for wl_match in re.finditer(r"\[\[([^\]]+)\]\]", code_match.group(2)):
-                    raw_target = wl_match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
-                    if raw_target and relation_links.resolve(r, raw_target) is not None:
-                        add_issue(
-                            issues,
-                            "P2",
-                            "backticked_formal_wikilink",
-                            r,
-                            "Formal-page [[wikilink]] in prose is wrapped in inline backticks",
-                            target=wl_match.group(1),
-                        )
-            declared_relation_targets: set[str] = set()
-            try:
-                if sync_chapter_route(text) != text:
-                    add_issue(issues, "P2", "stale_chapter_route", r, "Chapter route needs synchronization")
-            except ValueError as exc:
-                add_issue(issues, "P2", "manual_chapter_route", r, str(exc))
-            relations, problems = parse_relations(text)
-            for problem in problems:
-                add_issue(issues, "P2" if problem["code"] == "duplicate_relation_key" else "P1", path=r, **problem)
-            for key, targets in relations.items():
-                for target in targets:
-                    resolved_rel = relation_links.resolve(r, target)
-                    if resolved_rel is not None:
-                        declared_relation_targets.add(resolved_rel)
-                    elif links.candidates(r, target):
-                        add_issue(issues, "P2", "invalid_relation_target", r,
-                                  "Relations target must resolve to exactly one formal page", key=key, target=target)
-            related_match = re.search(r"^##[ \t]+Related[ \t]*$", clean_prose, flags=re.M)
-            if related_match:
-                related_body = clean_prose[related_match.end():]
-                next_rel_h = re.search(r"^##\s+", related_body, flags=re.M)
-                if next_rel_h:
-                    related_body = related_body[:next_rel_h.start()]
-                for target in re.findall(r"\[\[([^\]]+)\]\]", related_body):
-                    raw_target = target.split("|", 1)[0].split("#", 1)[0].strip()
-                    resolved_related = relation_links.resolve(r, raw_target)
-                    if resolved_related is not None and resolved_related not in declared_relation_targets:
-                        add_issue(
-                            issues,
-                            "P2",
-                            "related_missing_from_relations",
-                            r,
-                            "Formal page linked in '## Related' must also be declared in '## Relations'",
-                            target=target,
-                        )
+    declared_relation_targets: set[str] = set()
+    try:
+        if sync_chapter_route(text) != text:
+            add_issue(issues, "P2", "stale_chapter_route", r, "Chapter route needs synchronization")
+    except ValueError as exc:
+        add_issue(issues, "P2", "manual_chapter_route", r, str(exc))
+    relations, problems = parse_relations(text)
+    for problem in problems:
+        add_issue(issues, "P2" if problem["code"] == "duplicate_relation_key" else "P1", path=r, **problem)
+    for key, targets in relations.items():
+        for target in targets:
+            resolved_rel = relation_links.resolve(r, target)
+            if resolved_rel is not None:
+                declared_relation_targets.add(resolved_rel)
+            elif links.candidates(r, target):
+                add_issue(issues, "P2", "invalid_relation_target", r,
+                          "Relations target must resolve to exactly one formal page", key=key, target=target)
+    related_match = re.search(r"^##[ \t]+Related[ \t]*$", clean_prose, flags=re.M)
+    if related_match:
+        related_body = clean_prose[related_match.end():]
+        next_rel_h = re.search(r"^##\s+", related_body, flags=re.M)
+        if next_rel_h:
+            related_body = related_body[:next_rel_h.start()]
+        for target in re.findall(r"\[\[([^\]]+)\]\]", related_body):
+            raw_target = target.split("|", 1)[0].split("#", 1)[0].strip()
+            resolved_related = relation_links.resolve(r, raw_target)
+            if resolved_related is not None and resolved_related not in declared_relation_targets:
+                add_issue(
+                    issues,
+                    "P2",
+                    "related_missing_from_relations",
+                    r,
+                    "Formal page linked in '## Related' must also be declared in '## Relations'",
+                    target=target,
+                )
 
-    formal_paths = set(formal)
-    def navigation_text(path: Path) -> str:
-        return re.sub(r"<!--.*?-->", "", strip_code(read_text(path)), flags=re.S)
 
-    # Only the explicitly linked secondary directory counts as index coverage.
-    # Arbitrary administrative pages must not hide an unreachable formal page.
-    index_path = root / "index.md"
-    topic_path = root / "_meta/topic-index.md"
-    navigation_paths = {index_path}
-    if index_path.exists():
-        entry = navigation_text(index_path)
-        if re.search(r"(?<!!)\[[^\]]+\]\((?:\./)?_meta/topic-index\.md(?:#[^)]*)?\)", entry) or any(
-            links.resolve("index.md", match.group(1)) == "_meta/topic-index.md"
-            for match in re.finditer(r"\[\[([^\]]+)\]\]", entry)
-        ):
-            navigation_paths.add(topic_path)
-    inbound: dict[Path, set[Path]] = {p: set() for p in formal}
+def _check_links_and_inbound(
+    root: Path,
+    live_md: list[Path],
+    rel_map: dict[Path, str],
+    formal_paths: set[Path],
+    navigation_paths: set[Path],
+    links: WikilinkResolver,
+    texts: dict[Path, str],
+    nav_texts: dict[Path, str],
+    referenced_raw: set[str],
+    issues: dict[str, list[dict[str, Any]]],
+) -> dict[Path, set[Path]]:
+    inbound: dict[Path, set[Path]] = {p: set() for p in formal_paths}
     anchor_cache: dict[Path, tuple[set[str], set[str]]] = {}
 
-    def check_heading(source: Path, target: Path, fragment: str, link: str, *, wiki: bool) -> None:
+    def check_heading(source: Path, source_rel: str, target: Path, fragment: str, link: str, *, wiki: bool) -> None:
         fragment = unquote(fragment)
         # Raw bodies may retain fragments from the original website, not the Wiki.
-        if rel(root, source).startswith("raw/") or not fragment or target.suffix != ".md" or not target.is_file():
+        if source_rel.startswith("raw/") or not fragment or target.suffix != ".md" or not target.is_file():
             return
         if (wiki and fragment.startswith("^")) or fragment.startswith(":~:"):
             return  # Obsidian block IDs and browser text fragments are not headings.
         if target not in anchor_cache:
-            anchor_cache[target] = heading_targets(target)
+            anchor_cache[target] = heading_targets(target, texts.get(target))
         slugs, names = anchor_cache[target]
         found = " ".join(fragment.casefold().split()) in names if wiki else fragment in slugs
         if not found:
             severity = "P0" if source in navigation_paths else "P1"
-            add_issue(issues, severity, "broken_heading_anchor", rel(root, source),
+            add_issue(issues, severity, "broken_heading_anchor", source_rel,
                       "Heading not found in linked Markdown page", target=link)
 
     for p in live_md:
-        r = rel(root, p)
-        text = navigation_text(p)
+        r = rel_map[p]
+        text = nav_texts[p]
+        is_active_non_log = not r.startswith("raw/") and r != "log.md"
         for match in re.finditer(r"\[\[([^\]]+)\]\]", text):
             link = match.group(1).split("|", 1)[0].strip()
             target, _, fragment = link.partition("#")
@@ -663,10 +608,10 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
             resolved = links.resolve(r, target)
             target_path = root / resolved if resolved else None
             if target_path is not None:
-                check_heading(p, target_path, fragment, link, wiki=True)
+                check_heading(p, r, target_path, fragment, link, wiki=True)
             if target and target_path in formal_paths:
                 inbound[target_path].add(p)
-            if target and resolved and resolved.startswith("raw/") and not r.startswith("raw/") and r != "log.md":
+            if target and resolved and resolved.startswith("raw/") and is_active_non_log:
                 referenced_raw.add(resolved)
         for match in re.finditer(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text):
             url = re.split(r"\s+['\"]", match.group(1).strip(), maxsplit=1)[0]
@@ -681,60 +626,71 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                     severity, code = ("P0", "broken_index_target") if p in navigation_paths else ("P1", "broken_markdown_link")
                     add_issue(issues, severity, code, r, "Broken relative Markdown link", target=url)
                 else:
-                    check_heading(p, candidate, fragment, url, wiki=False)
-                    if not r.startswith("raw/") and r != "log.md":
-                        cand_rel = rel(root, candidate)
+                    check_heading(p, r, candidate, fragment, url, wiki=False)
+                    if is_active_non_log:
+                        cand_rel = rel_map.get(candidate) or rel(root, candidate)
                         if cand_rel.startswith("raw/"):
                             referenced_raw.add(cand_rel)
             if target and candidate in formal_paths:
                 inbound[candidate].add(p)
 
     for target_path, sources in inbound.items():
-        target_rel = rel(root, target_path)
-        frontmatter = extract_frontmatter(read_text(target_path)) or ""
+        target_rel = rel_map[target_path]
+        frontmatter = extract_frontmatter(texts[target_path]) or ""
         if frontmatter_value(frontmatter, "status") == "closed":
             continue
         sources.discard(target_path)
-        semantic_sources = sources & formal_paths
-        if semantic_sources:
+        if sources & formal_paths:
             continue
         if sources & navigation_paths:
             add_issue(issues, "P2", "index_only_inbound", target_rel, "Formal page is linked only from administrative files")
         else:
             add_issue(issues, "P2", "orphan_formal_page", target_rel, "Formal page has no inbound links from another formal page")
 
-    # The linked topic directory is the full page list (SCHEMA.md Conventions);
-    # index.md holds task entries only, so it counts as coverage only when no
-    # topic directory is linked.
-    coverage_path = topic_path if topic_path in navigation_paths else index_path
+    return inbound
+
+
+def _check_index_coverage(
+    root: Path,
+    formal: list[Path],
+    rel_map: dict[Path, str],
+    navigation_paths: set[Path],
+    coverage_path: Path,
+    links: WikilinkResolver,
+    inbound: dict[Path, set[Path]],
+    texts: dict[Path, str],
+    nav_texts: dict[Path, str],
+    issues: dict[str, list[dict[str, Any]]],
+) -> tuple[set[str], int, int]:
+    index_path = root / "index.md"
+    topic_path = root / "_meta/topic-index.md"
     index_links: set[str] = set()
     coverage_links: set[str] = set()
-    if index_path.exists():
+    if index_path in texts:
         for navigation in navigation_paths:
-            if not navigation.exists():
+            if navigation not in nav_texts:
                 continue  # The relative-link check above reports the missing directory.
-            index_text = navigation_text(navigation)
-            for match in re.finditer(r"\[\[([^\]]+)\]\]", index_text):
+            nav_rel = rel_map[navigation]
+            for match in re.finditer(r"\[\[([^\]]+)\]\]", nav_texts[navigation]):
                 target = match.group(1).split("|", 1)[0].split("#", 1)[0].strip()
                 if target:
                     index_links.add(target)
                     if navigation == coverage_path:
                         coverage_links.add(target)
-                    if not links.candidates(rel(root, navigation), target):
-                        add_issue(issues, "P0", "broken_index_target", rel(root, navigation), "Index target does not resolve", target=target)
+                    if not links.candidates(nav_rel, target):
+                        add_issue(issues, "P0", "broken_index_target", nav_rel, "Index target does not resolve", target=target)
     else:
         add_issue(issues, "P0", "missing_index", "index.md", "Missing index.md")
 
     known_unindexed_drafts = 0
     indexed_formal_count = 0
     for p in formal:
-        r = rel(root, p)
+        r = rel_map[p]
         no_ext = r[:-3] if r.endswith(".md") else r
         if p.stem in coverage_links or no_ext in coverage_links or coverage_path in inbound[p]:
             indexed_formal_count += 1
             continue
-        text = read_text(p)
-        status = frontmatter_value(extract_frontmatter(text) or "", "status")
+        status = frontmatter_value(extract_frontmatter(texts[p]) or "", "status")
         if r.startswith("queries/") and status == "closed":
             continue
         if r.startswith("queries/") and status == "draft":
@@ -743,30 +699,39 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         else:
             add_issue(issues, "P1", "unexpected_unindexed_formal_page", r, "Formal page missing from index", status=status)
 
-    if coverage_path == topic_path and topic_path.exists():
-        topic_text = read_text(topic_path)
-        count_match = re.search(r"\bIndexed pages:\s*(\d+)\b", navigation_text(topic_path))
+    if coverage_path == topic_path and topic_path in texts:
+        topic_text = texts[topic_path]
+        count_match = re.search(r"\bIndexed pages:\s*(\d+)\b", nav_texts[topic_path])
         if count_match and int(count_match.group(1)) != indexed_formal_count:
             add_issue(
                 issues,
                 "P1",
                 "topic_index_count_mismatch",
-                rel(root, topic_path),
+                rel_map[topic_path],
                 "Topic index 'Indexed pages' count does not match actual indexed formal pages",
                 declared=int(count_match.group(1)),
                 actual=indexed_formal_count,
             )
-
         elif topic_text != sync_topic_header(topic_text, indexed_formal_count):
-            add_issue(issues, "P2", "stale_topic_date", rel(root, topic_path), "Topic header date differs from updated")
+            add_issue(issues, "P2", "stale_topic_date", rel_map[topic_path], "Topic header date differs from updated")
 
-    non_raw_corpus: list[str] = [
-        read_text(p)
-        for p in live_md
-        if not (r := rel(root, p)).startswith("raw/") and r != "log.md"
+    return index_links, indexed_formal_count, known_unindexed_drafts
+
+
+def _check_raw_sources_and_hashes(
+    root: Path,
+    raw_files: list[Path],
+    live_md: list[Path],
+    rel_map: dict[Path, str],
+    texts: dict[Path, str],
+    referenced_raw: set[str],
+    issues: dict[str, list[dict[str, Any]]],
+) -> None:
+    non_raw_corpus = [
+        texts[p] for p in live_md if not rel_map[p].startswith("raw/") and rel_map[p] != "log.md"
     ]
     for raw in raw_files:
-        r = rel(root, raw)
+        r = rel_map.get(raw) or rel(root, raw)
         if r in referenced_raw:
             continue
         exact_pat = re.compile(r"(?<![A-Za-z0-9_./-])" + re.escape(r) + r"(?![A-Za-z0-9_./-])")
@@ -777,28 +742,109 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         recorded_hashes = read_manifest(root)
     except (OSError, ValueError):
         add_issue(issues, "P1", "unreadable_raw_hash_manifest", RAW_HASH_MANIFEST, "Raw source hash manifest missing or unparseable; raw/ immutability is not being enforced")
-    else:
-        for p in raw_files:
-            r = rel(root, p)
-            recorded = recorded_hashes.get(r)
-            if recorded is None:
-                add_issue(issues, "P2", "unhashed_raw_source", r, f"Raw source has no entry in {RAW_HASH_MANIFEST}; run wiki_raw_hashes.py")
-            elif recorded != file_sha256(p):
-                add_issue(issues, "P1", "raw_source_drift", r, "Raw source content no longer matches its recorded hash; pages citing it may no longer describe what it says")
-        present = {rel(root, p) for p in raw_files}
-        for r in sorted(set(recorded_hashes) - present):
-            add_issue(issues, "P1", "missing_raw_source", r, f"{RAW_HASH_MANIFEST} records a raw file that no longer exists; restore the file or review the removal per the raw manifest runbook")
+        return
+    present: set[str] = set()
+    for p in raw_files:
+        r = rel_map.get(p) or rel(root, p)
+        present.add(r)
+        recorded = recorded_hashes.get(r)
+        if recorded is None:
+            add_issue(issues, "P2", "unhashed_raw_source", r, f"Raw source has no entry in {RAW_HASH_MANIFEST}; run wiki_raw_hashes.py")
+        elif recorded != file_sha256(p):
+            add_issue(issues, "P1", "raw_source_drift", r, "Raw source content no longer matches its recorded hash; pages citing it may no longer describe what it says")
+    for r in sorted(set(recorded_hashes) - present):
+        add_issue(issues, "P1", "missing_raw_source", r, f"{RAW_HASH_MANIFEST} records a raw file that no longer exists; restore the file or review the removal per the raw manifest runbook")
 
+
+def _check_near_duplicates(
+    formal: list[Path],
+    rel_map: dict[Path, str],
+    texts: dict[Path, str],
+    issues: dict[str, list[dict[str, Any]]],
+) -> None:
     # ponytail: O(n^2) over formal pages — 5995 pairs at 110 pages is instant.
     # Around 1000 pages this becomes the slowest check; switch to MinHash/LSH
     # then rather than raising the threshold to hide the cost.
-    formal_tokens = {rel(root, p): content_tokens(read_text(p)) for p in formal}
+    formal_tokens = {rel_map[p]: content_tokens(texts[p]) for p in formal}
     for (left, left_tokens), (right, right_tokens) in itertools.combinations(sorted(formal_tokens.items()), 2):
         if not left_tokens or not right_tokens:
             continue
         similarity = len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
         if similarity > NEAR_DUPLICATE_THRESHOLD:
             add_issue(issues, "P2", "near_duplicate_pages", left, "Formal pages overlap enough to be a re-ingestion of the same subject", other=right, similarity=round(similarity, 3))
+
+
+def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
+    root = root.expanduser().resolve()
+    if not root.exists() or not root.is_dir():
+        raise FileNotFoundError(f"wiki root does not exist or is not a directory: {root}")
+
+    live_files, backup_candidates = scan_live_and_backups(root)
+    rel_map: dict[Path, str] = {p: rel(root, p) for p in live_files}
+    live_md = [p for p in live_files if p.suffix == ".md"]
+    raw_files = [p for p in live_files if rel_map[p].startswith("raw/")]
+    raw_md = [p for p in live_md if rel_map[p].startswith("raw/")]
+    formal = [p for p in live_md if is_formal_page(root, p)]
+    texts: dict[Path, str] = {p: read_text(p) for p in live_md}
+    nav_texts: dict[Path, str] = {
+        p: re.sub(r"<!--.*?-->", "", strip_code(texts[p]), flags=re.S) for p in live_md
+    }
+
+    distribution: dict[str, int] = {}
+    for p in live_md:
+        parts = rel_map[p].split("/")
+        top = parts[0] if len(parts) > 1 else "(root)"
+        distribution[top] = distribution.get(top, 0) + 1
+
+    links = WikilinkResolver(rel_map[p] for p in live_files)
+    relation_links = WikilinkResolver(rel_map[p] for p in formal)
+
+    issues: dict[str, list[dict[str, Any]]] = {"P0": [], "P1": [], "P2": []}
+    notes: list[str] = []
+    today = today or datetime.now(timezone.utc).date()
+    referenced_raw: set[str] = set()
+    taxonomy = declared_tags(root)
+    if not taxonomy:
+        add_issue(issues, "P1", "unreadable_tag_taxonomy", "SCHEMA.md", "Tag Taxonomy section missing or unparseable; tag registration is not being enforced")
+
+    _check_core_and_log(root, issues, texts)
+
+    for p in live_md:
+        r = rel_map[p]
+        text = texts[p]
+        lines = text.splitlines()
+        if any(re.match(r"^\d+\|", line) for line in lines[:20]):
+            add_issue(issues, "P0", "line_prefix_pollution", r, "Line-number prefix pollution near file start")
+        stripped = text.strip()
+        if not stripped:
+            add_issue(issues, "P1", "empty_file", r, "Empty markdown file")
+        elif len(stripped) < TINY_THRESHOLD:
+            add_issue(issues, "P2", "tiny_file", r, f"Tiny file below {TINY_THRESHOLD} non-whitespace characters", chars=len(stripped))
+        if is_formal_page(root, p):
+            _check_formal_page(root, r, p.name, text, taxonomy, today, links, relation_links, referenced_raw, issues)
+
+    # Only the explicitly linked secondary directory counts as index coverage.
+    # Arbitrary administrative pages must not hide an unreachable formal page.
+    index_path = root / "index.md"
+    topic_path = root / "_meta/topic-index.md"
+    navigation_paths = {index_path}
+    if index_path in nav_texts:
+        entry = nav_texts[index_path]
+        if re.search(r"(?<!!)\[[^\]]+\]\((?:\./)?_meta/topic-index\.md(?:#[^)]*)?\)", entry) or any(
+            links.resolve("index.md", match.group(1)) == "_meta/topic-index.md"
+            for match in re.finditer(r"\[\[([^\]]+)\]\]", entry)
+        ):
+            navigation_paths.add(topic_path)
+    coverage_path = topic_path if topic_path in navigation_paths else index_path
+
+    inbound = _check_links_and_inbound(
+        root, live_md, rel_map, set(formal), navigation_paths, links, texts, nav_texts, referenced_raw, issues
+    )
+    index_links, indexed_formal_count, known_unindexed_drafts = _check_index_coverage(
+        root, formal, rel_map, navigation_paths, coverage_path, links, inbound, texts, nav_texts, issues
+    )
+    _check_raw_sources_and_hashes(root, raw_files, live_md, rel_map, texts, referenced_raw, issues)
+    _check_near_duplicates(formal, rel_map, texts, issues)
 
     if backup_candidates:
         add_issue(
@@ -818,7 +864,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
     notes.append(f"Freshness dates are evaluated against the UTC date ({today.isoformat()}); expiry starts the day after review_by.")
     notes.append("Passing a local [!volatile] block check validates only that claim scope, not the whole page.")
 
-    result = {
+    return {
         "root": str(root),
         "counts": {
             "live_markdown": len(live_md),
@@ -834,7 +880,6 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         "notes": notes,
         "pass": not issues["P0"] and not issues["P1"],
     }
-    return result
 
 
 def markdown_report(result: dict[str, Any]) -> str:

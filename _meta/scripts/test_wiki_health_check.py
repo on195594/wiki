@@ -727,6 +727,37 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
                 page.write_text(updated, encoding="utf-8")
                 self.assertNotIn("unreferenced_raw_source", self.issue_codes("P1"))
 
+    def test_duplicate_tag_and_no_redundant_missing_sources(self) -> None:
+        page = self.add_formal("dup-tags", tags="known-tag, known-tag")
+        report = wiki_health_check.build_report(self.root)
+        p2 = [item for item in report["issues"]["P2"] if item["path"] == "concepts/dup-tags.md"]
+        self.assertEqual([(item["code"], item.get("tag")) for item in p2 if item["code"] == "duplicate_tag_in_page"], [
+            ("duplicate_tag_in_page", "known-tag"),
+        ])
+
+        page.write_text(page.read_text(encoding="utf-8").replace("sources: [docs:test]\n", ""), encoding="utf-8")
+        report_no_src = wiki_health_check.build_report(self.root)
+        p1_fields = [item.get("field") for item in report_no_src["issues"]["P1"] if item["code"] == "missing_frontmatter_field"]
+        p2_codes = [item["code"] for item in report_no_src["issues"]["P2"] if item["path"] == "concepts/dup-tags.md"]
+        self.assertIn("sources", p1_fields)
+        self.assertNotIn("missing_sources", p2_codes)
+
+    def test_pycache_skipped_while_hidden_github_stays_in_scope(self) -> None:
+        from wiki_root import iter_markdown_files
+
+        pycache = self.root / "__pycache__" / "cache.md"
+        pycache.parent.mkdir()
+        pycache.write_text("[[missing-in-pycache]]\n", encoding="utf-8")
+        github = self.root / ".github" / "notes.md"
+        github.parent.mkdir()
+        github.write_text("[[missing-in-github]]\n", encoding="utf-8")
+
+        md_rels = {p.relative_to(self.root).as_posix() for p in iter_markdown_files(self.root)}
+        self.assertNotIn("__pycache__/cache.md", md_rels)
+        self.assertIn(".github/notes.md", md_rels)
+        self.assertFalse(wiki_health_check.is_live_file(self.root, pycache))
+        self.assertTrue(wiki_health_check.is_live_file(self.root, github))
+
 
 class WikilinkResolverTests(unittest.TestCase):
     def test_stem_and_path_resolution_contract(self) -> None:

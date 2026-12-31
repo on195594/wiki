@@ -19,7 +19,6 @@ from wiki_catalog import check_catalog, write_catalog
 from wiki_health_check import (
     build_report as build_health_report,
     is_formal_page,
-    is_live_file,
     parse_review_by,
     rel,
     volatile_blocks,
@@ -27,9 +26,8 @@ from wiki_health_check import (
 from wiki_markdown import checked_frontmatter, frontmatter_value, parse_iso_date, sync_chapter_route, sync_topic_header
 from wiki_public_content_check import build_report as build_public_content_report
 from wiki_raw_hashes import sync_manifest
-from wiki_root import resolve_root
+from wiki_root import iter_markdown_files, resolve_root
 from wiki_status_projection import add_horizon_arguments, run_status_projection
-from wiki_tag_audit import build_report as build_tag_report
 
 HOOK_SIGNATURE = "# Wiki pre-commit hook: automated enforcement of catalog, health, tags, privacy, and tests"
 
@@ -69,7 +67,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
     all_ok = True
 
     # 1. Unit tests
-    print("[1/7] Running unit tests...")
+    print("[1/6] Running unit tests...")
     if not run_unit_tests(root):
         print("FAIL: Unit tests failed.", file=sys.stderr)
         all_ok = False
@@ -77,7 +75,7 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         print("PASS: All unit tests passed.")
 
     # 2. Catalog sync check
-    print("[2/7] Checking catalog.json synchronization...")
+    print("[2/6] Checking catalog.json synchronization...")
     try:
         synced = check_catalog(root)
     except ValueError as exc:
@@ -90,8 +88,8 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
             print("FAIL: _meta/catalog.json is missing or out-of-date. Run 'python3 _meta/scripts/wiki_maintain.py --fix' to sync.", file=sys.stderr)
             all_ok = False
 
-    # 3. Health check
-    print("[3/7] Running Wiki health check...")
+    # 3. Health check (also owns tag registration and duplicate-tag checks)
+    print("[3/6] Running Wiki health check...")
     health = build_health_report(root)
     p0 = health["issues"]["P0"]
     p1 = health["issues"]["P1"]
@@ -105,23 +103,8 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
     else:
         print("PASS: Health check passed with 0 issues.")
 
-    # 4. Tag audit
-    print("[4/7] Running tag taxonomy audit...")
-    try:
-        tag_report = build_tag_report(root)
-    except ValueError as exc:
-        print(f"FAIL: Could not run tag audit: {exc}", file=sys.stderr)
-        all_ok = False
-    else:
-        undeclared = tag_report.get("undeclared_instance_count", 0)
-        if undeclared > 0:
-            print(f"FAIL: Tag audit found {undeclared} undeclared tag instances.", file=sys.stderr)
-            all_ok = False
-        else:
-            print("PASS: Tag taxonomy audit passed (0 undeclared tags).")
-
-    # 5. Alias audit
-    print("[5/7] Running formal-page alias audit...")
+    # 4. Alias audit
+    print("[4/6] Running formal-page alias audit...")
     try:
         alias_report = scan_vault_aliases(root)
     except (WikiAuditError, OSError, ValueError) as exc:
@@ -131,8 +114,8 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         print(format_alias_report(alias_report, "text"))
         all_ok = all_ok and alias_report.ok
 
-    # 6. Public content check
-    print("[6/7] Checking public boundary and privacy...")
+    # 5. Public content check
+    print("[5/6] Checking public boundary and privacy...")
     try:
         public_rep = build_public_content_report(root)
     except (OSError, ValueError) as exc:
@@ -152,16 +135,16 @@ def check_all(root: Path, is_staged: bool = False) -> bool:
         if reviewed:
             print(f"INFO: {len(reviewed)} public-content candidates match the reviewed baseline.")
 
-    # 7. Git diff check: unstaged and staged tracked changes (untracked files
+    # 6. Git diff check: unstaged and staged tracked changes (untracked files
     # are invisible to git diff until added).
     if not is_staged:
-        print("[7/7] Checking git whitespace and format...")
+        print("[6/6] Checking git whitespace and format...")
         if not (check_git_diff(root) & check_git_diff(root, staged=True)):
             all_ok = False
         else:
             print("PASS: Git diff format clean.")
     else:
-        print("[7/7] Staged diff whitespace verified.")
+        print("[6/6] Staged diff whitespace verified.")
 
     print("========================================")
     if all_ok:
@@ -260,7 +243,7 @@ def report_freshness(
     today = as_of if as_of is not None else datetime.now(timezone.utc).date()
     horizon = today + timedelta(days=days)
 
-    formal_files = [p for p in sorted(root.rglob("*.md")) if is_live_file(root, p) and is_formal_page(root, p)]
+    formal_files = [p for p in iter_markdown_files(root) if is_formal_page(root, p)]
     items: list[dict[str, Any]] = []
 
     for path in formal_files:

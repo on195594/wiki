@@ -4,6 +4,13 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-31] refactor | 收敛文件遍历、拆分健康检查缓存并去重标签门禁
+
+- 在 `_meta/scripts/wiki_root.py` 统一收口 `CORE_FILES`、`SKIP_DIR_PARTS`、`rel`、`is_live_file`、`is_backup_candidate`、`is_formal_page`、`iter_live_files`、`iter_markdown_files` 与 `scan_live_and_backups`（目录级剪枝 `.git`、`__pycache__`、`.pytest_cache`、根 `.wiki-state`，保留 `.github/` 等隐藏目录在治理范围内），迁移 `wiki_health_check.py`、`wiki_alias_audit.py`、`wiki_catalog.py`、`wiki_tag_audit.py`、`wiki_status_projection.py`、`wiki_reverse_lookup.py`、`wiki_maintain.py` 与 `wiki_raw_source_urls.py`。
+- `wiki_public_content_check.py` 在 Git 仓库内改用 `git ls-files --cached --others --exclude-standard -z` 仅扫描可发布面（本地扫描 374→371，不再误扫被忽略的 `.lycheecache` 与本地客户端配置，强制跟踪的 `.wiki-state` 与 ignored 文件仍阻断）。
+- `wiki_health_check.py` 增加单次读盘与去代码缓存、拆分检查函数、新增 P2 `duplicate_tag_in_page`、移除冗余 P2 `missing_sources`（`build_report` 3.778s→3.396s，counts/notes/issues 不变）。
+- `wiki_maintain.py --check` 与 `.github/workflows/wiki-checks.yml` 移除重复的 `wiki_tag_audit.py` 门禁步骤（保留独立按需统计 CLI），同步更新 runbook 与单测。验证：127 个单测与全量 `--check`（6/6）通过，独立 `wiki_tag_audit.py` 通过（0 未登记标签）。
+
 ## [2026-12-31] fix | 统一维护脚本契约、来源引用匹配与规范页标记
 
 - 将受控 YAML frontmatter 标量/列表解析与日期解析收口到 `_meta/scripts/wiki_markdown.py`，统一处理引号与注释；移除 `wiki_catalog.py` 对 `wiki_alias_audit.py` 的反向依赖及 `wiki_public_content_check.py` 的重复 frontmatter 正则。

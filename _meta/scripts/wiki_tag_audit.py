@@ -16,9 +16,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from wiki_health_check import declared_tags, is_formal_page, is_live_file, rel
+from wiki_health_check import declared_tags
 from wiki_markdown import checked_frontmatter, frontmatter_value, parse_inline_list
-from wiki_root import resolve_root
+from wiki_root import is_formal_page, iter_markdown_files, rel, resolve_root
 
 
 def build_report(root: Path) -> dict[str, Any]:
@@ -37,7 +37,7 @@ def build_report(root: Path) -> dict[str, Any]:
     duplicate_tag_files: list[dict[str, Any]] = []
     tagged_pages = 0
 
-    for path in sorted(p for p in root.rglob("*.md") if is_live_file(root, p)):
+    for path in iter_markdown_files(root):
         if not is_formal_page(root, path):
             continue
         fm = checked_frontmatter(path.read_text(encoding="utf-8"), rel(root, path))

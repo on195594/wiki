@@ -303,6 +303,26 @@ class PublicContentCheckTests(unittest.TestCase):
         self.assertFalse(report["pass"])
         self.assertIn({"path": "raw/fm-only.md", "rule": "private-provenance"}, report["violations"])
 
+    def test_git_repo_skips_gitignored_files_but_scans_untracked_and_forced(self) -> None:
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        author_path = "/home/" + "lin/wiki"
+        self.write(".gitignore", ".lycheecache\n.claude/settings.local.json\n")
+        self.write(".lycheecache", f"{author_path}\n")
+        self.write(".claude/settings.local.json", f'{{"cwd": "{author_path}"}}\n')
+        self.write("concepts/new.md", f"{author_path}\n")
+
+        report = public_check.build_report(self.root)
+        rules = {(item["path"], item["rule"]) for item in report["violations"]}
+        self.assertEqual(rules, {("concepts/new.md", "author-home-path")})
+
+        subprocess.run(["git", "add", "-f", ".lycheecache"], cwd=self.root, check=True)
+        forced = public_check.build_report(self.root)
+        forced_rules = {(item["path"], item["rule"]) for item in forced["violations"]}
+        self.assertEqual(
+            forced_rules,
+            {(".lycheecache", "author-home-path"), ("concepts/new.md", "author-home-path")},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

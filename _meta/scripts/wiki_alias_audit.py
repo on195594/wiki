@@ -46,7 +46,7 @@ from wiki_markdown import (
     validate_frontmatter_yaml,
 )
 from wiki_health_check import WikilinkResolver, declared_tags, is_formal_page, is_live_file
-from wiki_root import resolve_root
+from wiki_root import iter_markdown_files, resolve_root
 
 Severity = Literal["P1", "P2"]
 
@@ -123,20 +123,6 @@ def resolve_wiki_root(
     if not (root / "SCHEMA.md").is_file():
         raise WikiAuditError(f"Wiki root does not contain SCHEMA.md: {root}")
     return root
-
-
-def iter_markdown_files(root: Path) -> list[Path]:
-    paths: list[Path] = []
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(
-            d for d in dirnames if d != "__pycache__" and is_live_file(root, Path(dirpath) / d)
-        )
-        for fname in sorted(filenames):
-            path = Path(dirpath) / fname
-            if fname.endswith(".md") and is_live_file(root, path):
-                paths.append(path)
-    paths.sort(key=lambda p: p.relative_to(root).as_posix())
-    return paths
 
 
 def normalize_alias_key(text: str) -> str:
