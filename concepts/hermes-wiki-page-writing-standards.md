@@ -1,11 +1,12 @@
 ---
 title: Wiki Page Writing Standards
 created: 2026-04-16
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, note]
 sources: [repository:SCHEMA.md, docs:https://diataxis.fr/, https://www.anthropic.com/research/components-of-agent-memory, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb]
 status: stable
+source_policy: normative
 description: 定义 AI Agent wiki 正式页面的命名、frontmatter、结构（含超 15 KB 长页的 Summary 与章节路由）、wikilinks、Relations 和质量检查规则。
 aliases: [page-writing-standards, wiki-writing-standards, agent-wiki-page-writing-standards, Wiki正式页写作规范, 知识页结构与关系声明标准]
 volatility: medium

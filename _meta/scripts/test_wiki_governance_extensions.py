@@ -280,8 +280,27 @@ class TestWikiStatusProjection(unittest.TestCase):
         ]
         report = proj_mod.build_status_projection(snapshots, as_of=date(2026, 12, 1))
         self.assertEqual([(g.path, g.kind) for g in report.prose_gaps], [
+            ("concepts/hermes-wiki-lint-and-health-check-standards.md", "paywall_or_scope_limit"),
             ("concepts/real-evaluation.md", "paywall_or_scope_limit"),
         ])
+
+    def test_strip_code_preserving_lines_tracks_fence_length_and_tabs(self) -> None:
+        md = (
+            "---\n"
+            "title: Fence\n"
+            "status: stable\n"
+            "---\n"
+            "````markdown\n"
+            "```\n"
+            "NOT_RUN inside 4-backtick fence\n"
+            "````\n"
+            "\tNOT_RUN in tab-indented code block\n"
+            "2. NOT_RUN in numbered list item\n"
+        )
+        masked = proj_mod.strip_code_preserving_lines(md)
+        self.assertEqual(masked[6], "")
+        self.assertEqual(masked[8], "")
+        self.assertIn("NOT_RUN", masked[9])
 
     def test_projection_invariants_utc_boundary_cliff_and_read_only_safety(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -294,6 +313,7 @@ class TestWikiStatusProjection(unittest.TestCase):
                 "---\n"
                 "title: Ingestion\n"
                 "status: stable\n"
+                "source_policy: normative\n"
                 "tags: [workflow, governance]\n"
                 "volatility: medium\n"
                 "verified_at: 2026-11-02\n"

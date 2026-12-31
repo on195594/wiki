@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from wiki_markdown import extract_frontmatter
 from wiki_root import resolve_root
 
 SKIP_PARTS = {".git", "__pycache__"}
@@ -125,11 +126,6 @@ def load_review_baseline(root: Path) -> dict[str, dict[str, str]]:
     ):
         raise ValueError(f"Invalid path, rule or SHA-256 digest in {REVIEW_BASELINE}")
     return manifest
-
-
-def frontmatter(text: str) -> str | None:
-    match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
-    return match.group(1) if match else None
 
 
 def provenance_fields(metadata: str) -> str:
@@ -250,7 +246,7 @@ def build_report(root: Path) -> dict[str, Any]:
 
         if AUTHOR_HOME.search(text):
             add(violations, rel, "author-home-path")
-        metadata = frontmatter(text)
+        metadata = extract_frontmatter(text)
         if metadata is not None and PRIVATE_SOURCE.search(provenance_fields(metadata)):
             add(violations, rel, "private-provenance")
         if PRIVATE_ARTIFACT.search(candidate_text):

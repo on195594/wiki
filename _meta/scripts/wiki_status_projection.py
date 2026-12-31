@@ -32,7 +32,15 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
 from wiki_alias_audit import WikiAuditError, iter_markdown_files, resolve_wiki_root
-from wiki_markdown import checked_frontmatter, extract_relations, frontmatter_value, parse_inline_list
+from wiki_markdown import (
+    FRONTMATTER,
+    checked_frontmatter,
+    extract_relations,
+    frontmatter_value,
+    parse_inline_list,
+    parse_iso_date,
+    strip_code,
+)
 from wiki_health_check import WikilinkResolver, is_formal_page, volatile_blocks
 
 DeadlineState = Literal["expired", "approaching"]
@@ -43,19 +51,6 @@ GapKind = Literal[
     "source_discrepancy",
     "paywall_or_scope_limit",
 ]
-
-# Normative governance pages define the vocabulary (`NOT_RUN`, `跨源确认缺失`, etc.);
-# only explicit `[缺口: ...]` / `[冲突: ...]` markers or real paywall notes count on them.
-NORMATIVE_RULE_OWNERS: frozenset[str] = frozenset({
-    "concepts/wiki-ingestion-workflow.md",
-    "concepts/hermes-wiki-page-writing-standards.md",
-    "concepts/hermes-wiki-lint-and-health-check-standards.md",
-    "concepts/hermes-knowledge-freshness-and-claim-evidence.md",
-    "concepts/hermes-retrieval-priority-and-answer-path.md",
-    "concepts/hermes-knowledge-architecture.md",
-    "concepts/hermes-knowledge-base-operating-flow.md",
-    "operations/agent-shared-wiki-index.md",
-})
 
 ISO_DATE_RE: re.Pattern[str] = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PAYWALL_RE = re.compile(r"(?:原文|原刊|全文)[^。\n]{0,20}付费墙限制")
@@ -167,52 +162,19 @@ def _parse_iso_date(raw: str | None, *, context: str) -> date | None:
         return None
     if not ISO_DATE_RE.match(raw):
         raise WikiAuditError(f"Malformed YYYY-MM-DD date {raw!r} in {context}")
-    try:
-        return date.fromisoformat(raw)
-    except ValueError as exc:
-        raise WikiAuditError(f"Invalid calendar date {raw!r} in {context}") from exc
+    parsed = parse_iso_date(raw)
+    if parsed is None:
+        raise WikiAuditError(f"Invalid calendar date {raw!r} in {context}")
+    return parsed
 
 
 def strip_code_preserving_lines(markdown: str) -> list[str]:
-    """Blank out fenced and 4-space indented code blocks while keeping 1-based line indices."""
-    lines = markdown.splitlines()
-    result: list[str] = []
-    fence_marker: str = ""
-    in_frontmatter = bool(lines and lines[0].strip() == "---")
-
-    for idx, line in enumerate(lines):
-        stripped = line.strip()
-        if idx == 0 and in_frontmatter:
-            result.append("")
-            continue
-        if in_frontmatter:
-            result.append("")
-            if stripped == "---":
-                in_frontmatter = False
-            continue
-
-        if fence_marker:
-            if stripped.startswith(fence_marker):
-                fence_marker = ""
-            result.append("")
-            continue
-
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            fence_marker = stripped[:3]
-            result.append("")
-            continue
-
-        # 4-space indented code example outside list items / blockquotes
-        if line.startswith("    ") and not line.lstrip().startswith(("-", "*", ">", "1.")):
-            result.append("")
-            continue
-
-        # Drop inline code spans only to skip lines that are nothing but a code span;
-        # matching still runs on the original line so backticked `NOT_RUN` badges count.
-        cleaned_inline = re.sub(r"`[^`\n]*`", "", line)
-        result.append(cleaned_inline)
-
-    return result
+    """Blank out fenced and indented code blocks while keeping 1-based line indices."""
+    no_fm = FRONTMATTER.sub(lambda m: "\n" * m.group(0).count("\n"), markdown, count=1)
+    visible = strip_code(no_fm, strip_inline=False, keep_lines=True)
+    # Drop inline code spans only to skip lines that are nothing but a code span;
+    # matching still runs on the original line so backticked `NOT_RUN` badges count.
+    return [re.sub(r"`[^`\n]*`", "", line) for line in visible.splitlines()]
 
 
 def parse_formal_snapshot(rel_path: str, markdown: str) -> FormalPageSnapshot:
@@ -376,7 +338,7 @@ def build_status_projection(
             explicit_prefix = stripped.lstrip("-*0123456789. ").startswith(("[缺口:", "[冲突:"))
             for kind, pattern in GAP_PATTERNS:
                 if (
-                    (p.source_policy == "normative" or p.path in NORMATIVE_RULE_OWNERS)
+                    p.source_policy == "normative"
                     and not explicit_prefix
                     and not (kind == "paywall_or_scope_limit" and PAYWALL_RE.search(orig_line))
                 ):
@@ -513,33 +475,33 @@ def format_projection(
     return "\n".join(lines)
 
 
-def add_horizon_arguments(parser: argparse.ArgumentParser) -> None:
+def add_horizon_arguments(parser: argparse.ArgumentParser, *, use_defaults: bool = True) -> None:
     parser.add_argument(
         "--as-of",
-        help="Required UTC reference date in YYYY-MM-DD for the status projection.",
+        help="Reference UTC date in YYYY-MM-DD (required for status projection; optional for --freshness).",
     )
     parser.add_argument(
         "--days",
         type=int,
-        default=30,
+        default=30 if use_defaults else None,
         help="Urgent approaching-deadline horizon in days (default: 30).",
     )
     parser.add_argument(
         "--cliff-days",
         type=int,
-        default=120,
+        default=120 if use_defaults else None,
         help="Wide horizon in days for concentrated Review Cliff warnings (default: 120).",
     )
     parser.add_argument(
         "--cliff-threshold",
         type=int,
-        default=10,
+        default=10 if use_defaults else None,
         help="Minimum formal pages sharing one review_by date to trigger a cliff warning (default: 10).",
     )
     parser.add_argument(
         "--format",
         choices=("text", "markdown", "json"),
-        default="text",
+        default="text" if use_defaults else None,
         help="Output format (default: text).",
     )
 
@@ -549,19 +511,23 @@ def run_status_projection(args: argparse.Namespace) -> int:
         as_of_date = _parse_iso_date(args.as_of, context="--as-of")
         if as_of_date is None:
             raise WikiAuditError("--as-of YYYY-MM-DD is required for the status projection.")
+        days = 30 if args.days is None else args.days
+        cliff_days = 120 if args.cliff_days is None else args.cliff_days
+        cliff_threshold = 10 if args.cliff_threshold is None else args.cliff_threshold
+        fmt = "text" if args.format is None else args.format
         root = resolve_wiki_root(args.root)
         report = project_vault_status(
             root,
             as_of=as_of_date,
-            urgent_horizon_days=args.days,
-            cliff_horizon_days=args.cliff_days,
-            cliff_threshold=args.cliff_threshold,
+            urgent_horizon_days=days,
+            cliff_horizon_days=cliff_days,
+            cliff_threshold=cliff_threshold,
         )
     except (WikiAuditError, OSError, ValueError) as exc:
         print(f"wiki_status_projection error: {exc}", file=sys.stderr)
         return 2
 
-    print(format_projection(report, args.format))
+    print(format_projection(report, fmt))
     # Advisory projection contract: always exit 0 on valid execution.
     return 0
 

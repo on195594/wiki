@@ -7,9 +7,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from wiki_alias_audit import parse_aliases
 from wiki_health_check import is_formal_page, is_live_file, rel
-from wiki_markdown import checked_frontmatter, extract_relations, frontmatter_value, parse_inline_list
+from wiki_markdown import (
+    checked_frontmatter,
+    extract_relations,
+    frontmatter_value,
+    parse_inline_list,
+    parse_yaml_list,
+)
 from wiki_root import resolve_root
 
 DEFAULT_CATALOG_PATH = "_meta/catalog.json"
@@ -31,7 +36,7 @@ def build_catalog(root: Path) -> dict[str, Any]:
 
         tags_val = frontmatter_value(fm, "tags") or ""
         # Same quote-aware parser as the alias audit, so `"Foo, Inc."` stays one alias.
-        alias_tokens, error = parse_aliases(fm)
+        alias_tokens, error = parse_yaml_list(fm, "aliases")
         if error:
             raise ValueError(f"{p_rel}: {error}")
 

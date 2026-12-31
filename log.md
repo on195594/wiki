@@ -4,6 +4,13 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-10-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-31] fix | 统一维护脚本契约、来源引用匹配与规范页标记
+
+- 将受控 YAML frontmatter 标量/列表解析与日期解析收口到 `_meta/scripts/wiki_markdown.py`，统一处理引号与注释；移除 `wiki_catalog.py` 对 `wiki_alias_audit.py` 的反向依赖及 `wiki_public_content_check.py` 的重复 frontmatter 正则。
+- 对齐 `wiki_maintain.py --freshness` 与 `SCHEMA.md` / `wiki_health_check.py` 的 `missing_review_by` 判据（仅 `volatility: high` 且存在 `verified_at` 时提醒）；支持 `--freshness --as-of YYYY-MM-DD` 并拒绝不适用于当前模式的 CLI 参数，同时复用 `wiki_markdown.strip_code` 修复 `wiki_status_projection.py` 的代码剥离差异。
+- `unreferenced_raw_source` 改为精确 `raw/` 路径与无歧义链接匹配，消除短文件名裸词干误匹配。
+- 为 7 篇核心治理页补齐 `source_policy: normative`（不改动 `verified_at` 与 `review_by`），移除 `wiki_status_projection.py` 的硬编码 `NORMATIVE_RULE_OWNERS` 白名单并同步 `_meta/catalog.json`、`SCHEMA.md` 与 runbook。补齐针对性回归测试；`wiki_maintain.py --check` 与前后 JSON 输出对比通过（未变更对外 `--freshness --format json` 协议）。
+
 ## [2026-12-29] update | 双轨投研的项目分工与技术依据
 
 - [协作总纲](concepts/dual-track-investment-research-charter.md)明确 a-share-research 与 a-share-durable 的职责和验收原则；新增[技术对照](comparisons/a-share-research-vs-a-share-durable.md)，分开记录研究入口、提示词、估值、记忆与评价口径。公开版本只支撑相应项目；有限经验不作为可复现实验或收益证据。核对引用版本与算例，目录、健康和公开边界检查通过。

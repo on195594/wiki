@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +24,7 @@ from wiki_health_check import (
     rel,
     volatile_blocks,
 )
-from wiki_markdown import checked_frontmatter, frontmatter_value, sync_chapter_route, sync_topic_header
+from wiki_markdown import checked_frontmatter, frontmatter_value, parse_iso_date, sync_chapter_route, sync_topic_header
 from wiki_public_content_check import build_report as build_public_content_report
 from wiki_raw_hashes import sync_manifest
 from wiki_root import resolve_root
@@ -248,8 +248,16 @@ def fix_all(root: Path) -> bool:
     return True
 
 
-def report_freshness(root: Path, days: int = 30, fmt: str = "text") -> list[dict[str, Any]]:
-    today = datetime.now(timezone.utc).date()
+def report_freshness(
+    root: Path,
+    days: int = 30,
+    fmt: str = "text",
+    *,
+    as_of: date | None = None,
+) -> list[dict[str, Any]]:
+    if days < 0:
+        raise ValueError("days must be >= 0")
+    today = as_of if as_of is not None else datetime.now(timezone.utc).date()
     horizon = today + timedelta(days=days)
 
     formal_files = [p for p in sorted(root.rglob("*.md")) if is_live_file(root, p) and is_formal_page(root, p)]
@@ -260,6 +268,7 @@ def report_freshness(root: Path, days: int = 30, fmt: str = "text") -> list[dict
         fm = checked_frontmatter(text, rel(root, path))
         rev_val = frontmatter_value(fm, "review_by")
         vol_val = frontmatter_value(fm, "volatility")
+        verified_val = frontmatter_value(fm, "verified_at")
         p_rel = rel(root, path)
         review_points = [(rev_val, {})]
         for block in volatile_blocks(text):
@@ -269,7 +278,7 @@ def report_freshness(root: Path, days: int = 30, fmt: str = "text") -> list[dict
                 }))
         for due, scope in review_points:
             rev_date = parse_review_by(due) if due else None
-            if rev_date is None and vol_val == "high" and not scope:
+            if rev_date is None and vol_val == "high" and verified_val is not None and not scope:
                 items.append({
                     "path": p_rel,
                     "status": "missing_review_by",
@@ -388,10 +397,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fix", action="store_true", help="Sync generated navigation, catalog and new raw hashes")
     parser.add_argument("--freshness", action="store_true", help="Scan and report pages expiring soon or overdue")
     parser.add_argument("--status-view", action="store_true", help="Report read-only status and concentrated review deadlines")
-    add_horizon_arguments(parser)
+    add_horizon_arguments(parser, use_defaults=False)
     parser.add_argument("--install-hooks", action="store_true", help="Install Git pre-commit hook")
     parser.add_argument("--force", action="store_true", help="Force overwrite existing hooks when installing")
     args = parser.parse_args(argv)
+
+    def reject_flags(mode: str, disallowed: tuple[tuple[str, Any], ...]) -> None:
+        used = [flag for flag, val in disallowed if val is not None and val is not False]
+        if used:
+            parser.error(f"{', '.join(used)} cannot be used with {mode}")
 
     if args.status_view:
         if any((args.check, args.snapshot_mode, args.staged, args.fix, args.freshness, args.install_hooks, args.force)):
@@ -403,6 +417,24 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--check, --staged, --fix, --freshness and --install-hooks are mutually exclusive")
     if args.snapshot_mode and any((args.staged, args.fix, args.freshness, args.install_hooks)):
         parser.error("--snapshot-mode is only valid with --check")
+
+    horizon_flags = (
+        ("--as-of", args.as_of),
+        ("--days", args.days),
+        ("--cliff-days", args.cliff_days),
+        ("--cliff-threshold", args.cliff_threshold),
+        ("--format", args.format),
+    )
+    if args.freshness:
+        reject_flags("--freshness", (("--cliff-days", args.cliff_days), ("--cliff-threshold", args.cliff_threshold), ("--force", args.force)))
+    elif args.install_hooks:
+        reject_flags("--install-hooks", horizon_flags)
+    elif args.fix:
+        reject_flags("--fix", (*horizon_flags, ("--force", args.force)))
+    elif args.staged:
+        reject_flags("--staged", (*horizon_flags, ("--force", args.force)))
+    else:
+        reject_flags("--check", (*horizon_flags, ("--force", args.force)))
 
     try:
         root = resolve_root(args.root)
@@ -418,7 +450,14 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if success else 1
 
         if args.freshness:
-            report_freshness(root, args.days, args.format)
+            as_of_date: date | None = None
+            if args.as_of is not None:
+                as_of_date = parse_iso_date(args.as_of)
+                if as_of_date is None:
+                    raise ValueError(f"invalid --as-of date (expected YYYY-MM-DD): {args.as_of!r}")
+            days = 30 if args.days is None else args.days
+            fmt = "text" if args.format is None else args.format
+            report_freshness(root, days, fmt, as_of=as_of_date)
             return 0
 
         if args.staged:

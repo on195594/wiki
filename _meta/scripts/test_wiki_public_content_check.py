@@ -297,6 +297,12 @@ class PublicContentCheckTests(unittest.TestCase):
         self.assertEqual(binary_paths, {"assets/non-utf8.bin", "assets/nuls.bin"})
         self.assertTrue(report["pass"])
 
+    def test_frontmatter_only_without_trailing_newline_is_checked(self) -> None:
+        self.write("raw/fm-only.md", "---\nsources: [session:private]\n---")
+        report = public_check.build_report(self.root)
+        self.assertFalse(report["pass"])
+        self.assertIn({"path": "raw/fm-only.md", "rule": "private-provenance"}, report["violations"])
+
 
 if __name__ == "__main__":
     unittest.main()

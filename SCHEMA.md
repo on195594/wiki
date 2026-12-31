@@ -65,7 +65,7 @@ Frontmatter rules:
 - 正式页顶层字段名必须唯一。重复字段会导致不同读者采用不同的状态或日期，健康检查按 P1 报告。
 - 正式页必须包含 `title`、`created`、`updated`、`type`、`tags`、`sources`、`status`；health check 会校验字段存在性以及 `type` / `status` 枚举。
 - `status` 只使用 `draft | stable | active | closed | current`。日期属于 `created`、`updated`、`review_by` 或正文，不编码进 status。
-- `source_policy: normative` is only for wiki rules, standards, operating policies, and self-authored governance pages. It is a documentation marker only; current health-check scripts do not enforce that policy value.
+- `source_policy: normative` is only for wiki rules, standards, operating policies, and self-authored governance pages. It is not enforced by health-check scripts, and `wiki_status_projection.py` uses it to distinguish normative rule pages from prose-gap candidates.
 - 正式页遵守上述枚举；raw、`_meta/` 和根目录文件的历史字段不因此成为新正式页模板，也不构成默认待办。只有实际修改需要时才处理相关兼容问题。
 
 ### Agent-readable knowledge object convention

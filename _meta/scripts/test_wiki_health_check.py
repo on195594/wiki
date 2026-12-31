@@ -658,6 +658,75 @@ class WikiHealthCheckRegressionTests(unittest.TestCase):
         )
         self.assertNotIn("unreferenced_raw_source", self.issue_codes("P1"))
 
+    def test_frontmatter_comments_in_block_and_inline_lists(self) -> None:
+        from wiki_catalog import build_catalog
+        from wiki_markdown import frontmatter_value, parse_inline_list, parse_sources, validate_frontmatter_yaml
+
+        block_page = self.add_formal("commented-block")
+        block_fm = (
+            "title: Commented Block\n"
+            "created: 2026-01-01\n"
+            "updated: 2026-01-01\n"
+            "type: concept\n"
+            "tags:\n"
+            "  # tag comment\n"
+            "  - known-tag\n"
+            "sources:\n"
+            "  # source comment\n"
+            "  - docs:test\n"
+            "status: stable\n"
+        )
+        self.assertEqual(validate_frontmatter_yaml(block_fm), [])
+        self.assertEqual(parse_inline_list(frontmatter_value(block_fm, "tags") or ""), ["known-tag"])
+        self.assertEqual(parse_sources(block_fm), ["docs:test"])
+        block_page.write_text(f"---\n{block_fm}---\n\n# Commented Block\n\n## Summary\n\n" + "context " * 20 + " [[index]] [[SCHEMA]]\n", encoding="utf-8")
+
+        inline_page = self.add_formal("commented-inline")
+        inline_fm = (
+            "title: Commented Inline # title comment\n"
+            "created: 2026-01-01\n"
+            "updated: 2026-01-01\n"
+            "type: concept\n"
+            "tags: [known-tag] # trailing comment\n"
+            "sources: [docs:test] # trailing comment\n"
+            "status: stable\n"
+        )
+        self.assertEqual(validate_frontmatter_yaml(inline_fm), [])
+        self.assertEqual(frontmatter_value(inline_fm, "title"), "Commented Inline")
+        self.assertEqual(parse_inline_list(frontmatter_value(inline_fm, "tags") or ""), ["known-tag"])
+        self.assertEqual(parse_sources(inline_fm), ["docs:test"])
+        inline_page.write_text(f"---\n{inline_fm}---\n\n# Commented Inline\n\n## Summary\n\n" + "context " * 20 + " [[index]] [[SCHEMA]]\n", encoding="utf-8")
+
+        report = wiki_health_check.build_report(self.root)
+        self.assertTrue(report["pass"], report["issues"]["P1"])
+        cat = {p["path"]: p for p in build_catalog(self.root)["pages"]}
+        self.assertEqual(cat["concepts/commented-block.md"]["tags"], ["known-tag"])
+        self.assertEqual(cat["concepts/commented-inline.md"]["tags"], ["known-tag"])
+
+    def test_unreferenced_raw_source_ignores_bare_stem_substring(self) -> None:
+        raw = self.root / "raw" / "articles" / "sub" / "index.md"
+        raw.parent.mkdir(parents=True)
+        raw.write_text("# Captured sub index\n", encoding="utf-8")
+        (self.root / "_meta" / "raw-source-hashes.json").write_text(
+            json.dumps({"raw/articles/sub/index.md": hashlib.sha256(raw.read_bytes()).hexdigest()}),
+            encoding="utf-8",
+        )
+        page = self.add_formal(
+            "mentions-index",
+            body="# Mentions index\n\n## Summary\n\n" + "context " * 20 + " See [[index]] and [[SCHEMA]].\n",
+        )
+        self.assertIn("unreferenced_raw_source", self.issue_codes("P1"))
+
+        original = page.read_text(encoding="utf-8")
+        for updated in (
+            original.replace("sources: [docs:test]", "sources: [raw/articles/sub/index.md]"),
+            original + "\n[[raw/articles/sub/index]]\n",
+            original + "\n[src](../raw/articles/sub/index.md)\n",
+        ):
+            with self.subTest(updated=updated[-40:]):
+                page.write_text(updated, encoding="utf-8")
+                self.assertNotIn("unreferenced_raw_source", self.issue_codes("P1"))
+
 
 class WikilinkResolverTests(unittest.TestCase):
     def test_stem_and_path_resolution_contract(self) -> None:

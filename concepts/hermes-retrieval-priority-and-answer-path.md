@@ -1,11 +1,12 @@
 ---
 title: AI Agent Retrieval Priority and Answer Path
 created: 2026-04-16
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [agent, knowledge-base, workflow, tool, configuration]
 sources: [repository:SCHEMA.md, repository:_meta/scripts/wiki_reverse_lookup.py, repository:_meta/scripts/wiki_catalog.py, concepts/hermes-knowledge-freshness-and-claim-evidence.md, concepts/hermes-knowledge-architecture.md, concepts/hermes-context-layer-operating-rules.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/langchain-agent-memory-openwiki-graphs-2026-10-28.md, raw/articles/langchain-self-correcting-memory-openwiki-2026-08-26.md, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf, https://arxiv.org/html/2403.14403v2, https://arxiv.org/html/2502.14802v2, https://arxiv.org/html/2606.00610v1]
 status: stable
+source_policy: normative
 description: 按问题选择检索路径，用 Freshness Gate 判断核验是否覆盖目标断言，沿来源、替代和冲突关系查证。
 aliases: [retrieval-priority, answer-path, agent-retrieval-priority-and-answer-path, 检索优先级与回答路径, 新鲜度门禁与度阻尼扩展]
 volatility: medium

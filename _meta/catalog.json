@@ -2894,7 +2894,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-31",
       "relations": {
         "related": [
           "hermes-knowledge-freshness-and-claim-evidence",
@@ -2931,7 +2931,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2969,7 +2969,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture",
@@ -3295,7 +3295,7 @@
       "volatility": "medium",
       "review_by": "2027-02-28",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -3371,7 +3371,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "hermes-wiki-page-writing-standards"
@@ -3411,7 +3411,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"
@@ -4680,7 +4680,7 @@
       "volatility": "medium",
       "review_by": "2027-03-02",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-24",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "hermes-knowledge-architecture"

@@ -1,11 +1,12 @@
 ---
 title: Shared Wiki Operating Flow
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-31
 type: concept
 tags: [agent, knowledge-base, workflow, note]
 sources: [repository:SCHEMA.md, concepts/wiki-ingestion-workflow.md, concepts/hermes-knowledge-architecture.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, https://www.anthropic.com/research/components-of-agent-memory]
 status: stable
+source_policy: normative
 description: 定义人类与 AI Agent 共享知识库从摄取、分类、编译、检索到维护的端到端运行流程。
 aliases: [knowledge-base-operating-flow, agent-knowledge-base-operating-flow, 共享知识库端到端运行流程, 知识摄取编译与回写闭环]
 volatility: medium

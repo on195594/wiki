@@ -1,11 +1,12 @@
 ---
 title: Wiki Ingestion Workflow
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-31
 type: concept
 tags: [knowledge-base, workflow, research, automation]
 sources: [repository:SCHEMA.md, concepts/hermes-wiki-page-writing-standards.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, https://www.anthropic.com/research/components-of-agent-memory, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/organizer_system.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/prompts/analyzer_system.md, docs:https://www.cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf, docs:https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/on-the-logic-of-theory-change-partial-meet-contraction-and-revision-functions/7ED837BAD5FB6D9A7C77906D73527F9C, docs:https://www.semanticscholar.org/paper/Propositional-Knowledge-Base-Revision-and-Minimal-Katsuno-Mendelzon/779753587493e4574e29994a0c605bd467ae6732]
 status: stable
+source_policy: normative
 description: 定义外部材料入库流程：审查公开边界与再发布依据，按五类变更、缺失定级、非同口径指标隔离及人类决策优先于模型推论规则编译正式页面并验证。
 aliases: [wiki-ingestion, knowledge-ingestion, Wiki外部材料入库流程, 公开准入审查与编译归档]
 volatility: medium

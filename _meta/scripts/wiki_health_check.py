@@ -26,8 +26,9 @@ from typing import Any
 from urllib.parse import unquote
 
 from wiki_markdown import (
-    FRONTMATTER, extract_frontmatter, frontmatter_value, parse_inline_list, parse_relations,
-    parse_sources, strip_code, sync_chapter_route, sync_topic_header, validate_frontmatter_yaml,
+    FRONTMATTER, extract_frontmatter, frontmatter_value, parse_inline_list,
+    parse_iso_date as parse_review_by, parse_relations, parse_sources, strip_code,
+    sync_chapter_route, sync_topic_header, validate_frontmatter_yaml,
 )
 from wiki_root import resolve_root
 from wiki_raw_hashes import MANIFEST as RAW_HASH_MANIFEST, file_sha256, read_manifest
@@ -173,20 +174,6 @@ def declared_tags(root: Path) -> set[str]:
     if not match:
         return set()
     return set(re.findall(r"^- ([a-z0-9-]+)\s*$", match.group(1), flags=re.M))
-
-
-def parse_review_by(value: str) -> date | None:
-    """Parse a date value, or None if it is not a plain YYYY-MM-DD date.
-
-    The regex is not redundant: `date.fromisoformat` also accepts `20261111`
-    and ISO week forms, and SCHEMA.md declares one written format.
-    """
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()):
-        return None
-    try:
-        return date.fromisoformat(value.strip())
-    except ValueError:
-        return None
 
 
 def volatile_blocks(text: str) -> list[dict[str, Any]]:
@@ -357,6 +344,7 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
     issues: dict[str, list[dict[str, Any]]] = {"P0": [], "P1": [], "P2": []}
     notes: list[str] = []
     today = today or datetime.now(timezone.utc).date()
+    referenced_raw: set[str] = set()
     taxonomy = declared_tags(root)
     if not taxonomy:
         add_issue(issues, "P1", "unreadable_tag_taxonomy", "SCHEMA.md", "Tag Taxonomy section missing or unparseable; tag registration is not being enforced")
@@ -533,6 +521,8 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                         # as `repository:<commit>...` or a public URL, which stay unchecked.
                         elif source.startswith(LOCAL_SOURCE_PREFIXES) and not (root / source.split("#", 1)[0]).exists():
                             add_issue(issues, "P1", "missing_source_target", r, "Source path does not exist in the wiki; cite retired evidence by commit or public URL", source=source)
+                        if source.startswith("raw/"):
+                            referenced_raw.add(source.split("#", 1)[0])
             for block in volatile_blocks(body):
                 block_number = block["block"]
                 if block["error"]:
@@ -676,6 +666,8 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                 check_heading(p, target_path, fragment, link, wiki=True)
             if target and target_path in formal_paths:
                 inbound[target_path].add(p)
+            if target and resolved and resolved.startswith("raw/") and not r.startswith("raw/") and r != "log.md":
+                referenced_raw.add(resolved)
         for match in re.finditer(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text):
             url = re.split(r"\s+['\"]", match.group(1).strip(), maxsplit=1)[0]
             if url.startswith("<") and url.endswith(">"):
@@ -690,6 +682,10 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
                     add_issue(issues, severity, code, r, "Broken relative Markdown link", target=url)
                 else:
                     check_heading(p, candidate, fragment, url, wiki=False)
+                    if not r.startswith("raw/") and r != "log.md":
+                        cand_rel = rel(root, candidate)
+                        if cand_rel.startswith("raw/"):
+                            referenced_raw.add(cand_rel)
             if target and candidate in formal_paths:
                 inbound[candidate].add(p)
 
@@ -764,16 +760,17 @@ def build_report(root: Path, *, today: date | None = None) -> dict[str, Any]:
         elif topic_text != sync_topic_header(topic_text, indexed_formal_count):
             add_issue(issues, "P2", "stale_topic_date", rel(root, topic_path), "Topic header date differs from updated")
 
-    non_raw_corpus: list[tuple[str, str]] = []
-    for p in live_md:
-        r = rel(root, p)
-        if not r.startswith("raw/") and r != "log.md":
-            non_raw_corpus.append((r, read_text(p)))
+    non_raw_corpus: list[str] = [
+        read_text(p)
+        for p in live_md
+        if not (r := rel(root, p)).startswith("raw/") and r != "log.md"
+    ]
     for raw in raw_files:
         r = rel(root, raw)
-        no_ext = r[:-len(raw.suffix)] if raw.suffix else r
-        needles = [raw.name, raw.stem, r, no_ext, f"[[{raw.stem}]]", f"[[{no_ext}]]"]
-        if not any(any(needle in text for needle in needles) for _, text in non_raw_corpus):
+        if r in referenced_raw:
+            continue
+        exact_pat = re.compile(r"(?<![A-Za-z0-9_./-])" + re.escape(r) + r"(?![A-Za-z0-9_./-])")
+        if not any(exact_pat.search(text) for text in non_raw_corpus):
             add_issue(issues, "P1", "unreferenced_raw_source", r, "Raw source file has no active non-log Wiki reference")
 
     try:

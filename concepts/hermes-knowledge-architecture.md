@@ -1,11 +1,12 @@
 ---
 title: Human and AI Agent Shared Knowledge Architecture
 created: 2026-04-16
-updated: 2026-12-24
+updated: 2026-12-31
 type: concept
 tags: [agent, knowledge-base, mcp, workflow, configuration]
 sources: [repository:SCHEMA.md, docs:https://towardsdatascience.com/designing-a-persistent-knowledge-layer-that-refuses-to-guess/, raw/articles/machinelearningmastery-llm-spoc-extraction-2026-09-29.md, https://www.anthropic.com/research/components-of-agent-memory, docs:https://arxiv.org/abs/2504.13171, docs:https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf]
 status: stable
+source_policy: normative
 description: 定义人类与 AI Agent 双一等公民共享知识系统的总体架构、双入口导航、层间边界及 Wiki 与原始搜索的适用范围。
 aliases: [knowledge-architecture, agent-knowledge-architecture, shared-knowledge-architecture, 共享知识架构, 双一等公民]
 volatility: medium

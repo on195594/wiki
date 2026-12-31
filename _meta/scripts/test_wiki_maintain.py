@@ -381,6 +381,70 @@ Text
         self.assertEqual(collision.returncode, 2)
         self.assertIn("ERROR:", collision.stderr)
 
+    def test_freshness_missing_review_by_requires_verified_at(self) -> None:
+        concepts = self.root / "concepts"
+        concepts.mkdir(parents=True)
+        (concepts / "unverified-high.md").write_text(
+            "---\ntitle: Unverified\ncreated: 2026-01-01\nupdated: 2026-01-01\n"
+            "type: concept\ntags: [agent]\nsources: [docs:test]\nstatus: stable\n"
+            "volatility: high\n---\n# Unverified\n",
+            encoding="utf-8",
+        )
+        (concepts / "verified-high.md").write_text(
+            "---\ntitle: Verified\ncreated: 2026-01-01\nupdated: 2026-01-01\n"
+            "type: concept\ntags: [agent]\nsources: [docs:test]\nstatus: stable\n"
+            "volatility: high\nverified_at: 2026-01-01\n---\n# Verified\n",
+            encoding="utf-8",
+        )
+        with patch("sys.stdout", new_callable=io.StringIO):
+            items = report_freshness(self.root, days=30)
+        self.assertEqual(
+            [(it["path"], it["status"]) for it in items],
+            [("concepts/verified-high.md", "missing_review_by")],
+        )
+
+    def test_freshness_as_of_and_mode_disallowed_flags(self) -> None:
+        script = str(SCRIPT_DIR / "wiki_maintain.py")
+        concepts = self.root / "concepts"
+        concepts.mkdir(parents=True)
+        (concepts / "due.md").write_text(
+            "---\ntitle: Due\ncreated: 2026-01-01\nupdated: 2026-01-01\n"
+            "type: concept\ntags: [agent]\nsources: [docs:test]\nstatus: stable\n"
+            "volatility: medium\nreview_by: 2026-06-15\n---\n# Due\n",
+            encoding="utf-8",
+        )
+        res = subprocess.run(
+            [sys.executable, script, "--root", str(self.root), "--freshness", "--as-of", "2026-06-16", "--format", "json"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        payload = json.loads(res.stdout)
+        self.assertEqual(payload["today"], "2026-06-16")
+        self.assertEqual([(it["path"], it["status"], it["days_left"]) for it in payload["items"]], [
+            ("concepts/due.md", "expired", -1),
+        ])
+
+        bad_date = subprocess.run(
+            [sys.executable, script, "--root", str(self.root), "--freshness", "--as-of", "2026-02-30"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad_date.returncode, 2)
+        self.assertIn("invalid --as-of", bad_date.stderr)
+
+        for args in (
+            ["--freshness", "--cliff-days", "60"],
+            ["--check", "--format", "json"],
+            ["--check", "--as-of", "2026-01-01"],
+            ["--fix", "--days", "10"],
+            ["--install-hooks", "--format", "json"],
+        ):
+            with self.subTest(args=args):
+                bad = subprocess.run([sys.executable, script, "--root", str(self.root), *args], capture_output=True, text=True)
+                self.assertEqual(bad.returncode, 2)
+                self.assertIn("cannot be used with", bad.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

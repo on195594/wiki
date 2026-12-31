@@ -1,11 +1,12 @@
 ---
 title: Wiki Lint and Health Check Standards
 created: 2026-04-16
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [agent, knowledge-base, workflow, configuration, debugging]
 sources: [repository:SCHEMA.md, repository:_meta/wiki-health-check-runbook.md, repository:_meta/scripts/wiki_maintain.py, repository:_meta/scripts/wiki_health_check.py, repository:_meta/scripts/wiki_markdown.py, repository:_meta/scripts/wiki_raw_hashes.py, repository:_meta/scripts/wiki_tag_audit.py, repository:_meta/scripts/wiki_alias_audit.py, repository:_meta/scripts/wiki_status_projection.py, repository:_meta/scripts/wiki_catalog.py, repository:_meta/scripts/wiki_public_content_check.py, comparisons/managed-agents-knowledge-wiki-vs-governed-markdown-wiki.md, concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md, docs:https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/utilities.py, https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p172-terry.pdf]
 status: stable
+source_policy: normative
 description: 定义 AI Agent wiki 健康检查的方法与判据：自动门禁与只读顾问投影分工、正式页别名唯一性与逗号切裂校验准则、零构建耦合状态折叠与集中到期洪峰预警，以及严重性原则和通过标准。
 aliases: [wiki-health-check, wiki-lint-standards, agent-wiki-lint-and-health-check-standards, Wiki健康检查与Lint规范, 知识库自动门禁与人工审查标准]
 volatility: medium

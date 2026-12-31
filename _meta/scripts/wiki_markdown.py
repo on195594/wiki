@@ -2,11 +2,31 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import date
 import re
 
 FRONTMATTER = re.compile(r"^---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", re.S)
 ALLOWED_RELATION_KEYS = {"depends_on", "refines", "conflicts_with", "supersedes", "related"}
 RELATION_VALUE_PATTERN = re.compile(r"^(\[\]|\[\[[^\]]+\]\](?:\s*,\s*\[\[[^\]]+\]\])*)$")
+
+
+@dataclass(frozen=True, slots=True)
+class YamlListItem:
+    raw_text: str
+    quoted: bool
+    in_multi_item_flow: bool = False
+
+
+def parse_iso_date(value: str) -> date | None:
+    """Parse a plain YYYY-MM-DD date, rejecting compact and ISO-week forms."""
+    stripped = value.strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", stripped):
+        return None
+    try:
+        return date.fromisoformat(stripped)
+    except ValueError:
+        return None
 
 
 def strip_code(text: str, *, strip_inline: bool = True, keep_lines: bool = False) -> str:
@@ -45,13 +65,148 @@ def extract_frontmatter(text: str) -> str | None:
     return match.group(1) if match else None
 
 
+def _strip_yaml_comment(value: str) -> str:
+    """Strip an unquoted YAML trailing comment without disturbing URL #fragments."""
+    quote = ""
+    escaped = False
+    idx = 0
+    while idx < len(value):
+        ch = value[idx]
+        if escaped:
+            escaped = False
+            idx += 1
+            continue
+        if quote == '"' and ch == "\\":
+            escaped = True
+            idx += 1
+            continue
+        if quote == "'":
+            if ch == "'":
+                if idx + 1 < len(value) and value[idx + 1] == "'":
+                    idx += 2
+                    continue
+                quote = ""
+            idx += 1
+            continue
+        if quote == '"':
+            if ch == '"':
+                quote = ""
+            idx += 1
+            continue
+        if ch in ("'", '"') and (idx == 0 or value[idx - 1] in (" ", "\t", "[", ",")):
+            quote = ch
+            idx += 1
+            continue
+        if ch == "#" and (idx == 0 or value[idx - 1] in (" ", "\t")):
+            return value[:idx].strip()
+        idx += 1
+    return value.strip()
+
+
+def _parse_yaml_scalar_token(raw_item: str) -> tuple[str, bool]:
+    """Parse one trimmed YAML scalar item, returning (unquoted_text, was_quoted)."""
+    if len(raw_item) >= 2 and raw_item[0] == raw_item[-1] and raw_item[0] in ("'", '"'):
+        return unquote_yaml_scalar(raw_item), True
+    return raw_item, False
+
+
+def _parse_flow_sequence(raw_value: str, *, field_name: str) -> tuple[tuple[YamlListItem, ...], str | None]:
+    """Parse inline `[a, "b, Inc.", c]` list without third-party YAML libraries."""
+    val = _strip_yaml_comment(raw_value)
+    if not (val.startswith("[") and val.endswith("]")):
+        return (), f"{field_name} flow value must be enclosed in [...], got: {raw_value!r}"
+    inner = val[1:-1]
+    if not inner.strip():
+        return (), None
+
+    raw_segments: list[str] = []
+    buf: list[str] = []
+    quote = ""
+    escaped = False
+    for ch in inner:
+        if escaped:
+            buf.append(ch)
+            escaped = False
+            continue
+        if quote == '"' and ch == "\\":
+            buf.append(ch)
+            escaped = True
+            continue
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = ""
+            continue
+        if ch in ("'", '"') and all(s.isspace() for s in buf):
+            quote = ch
+            buf.append(ch)
+            continue
+        if ch in ("[", "{"):
+            return (), f"nested collection is not allowed in {field_name}: {raw_value!r}"
+        if ch == ",":
+            raw_segments.append("".join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+
+    if quote:
+        return (), f"unclosed quote in {field_name} flow list: {raw_value!r}"
+    if (last_segment := "".join(buf)).strip():
+        raw_segments.append(last_segment)
+
+    multi = len(raw_segments) > 1
+    tokens: list[YamlListItem] = []
+    for seg in raw_segments:
+        trimmed = seg.strip()
+        if not trimmed:
+            tokens.append(YamlListItem(raw_text="", quoted=False, in_multi_item_flow=multi))
+            continue
+        if trimmed[0] in ("'", '"') and (len(trimmed) < 2 or trimmed[-1] != trimmed[0]):
+            return (), f"mismatched quote in {field_name} item: {trimmed!r}"
+        text, was_quoted = _parse_yaml_scalar_token(trimmed)
+        tokens.append(YamlListItem(raw_text=text, quoted=was_quoted, in_multi_item_flow=multi))
+    return tuple(tokens), None
+
+
+def parse_yaml_list(frontmatter: str, key: str) -> tuple[tuple[YamlListItem, ...], str | None]:
+    """Parse an inline flow sequence or indented block sequence for one frontmatter key."""
+    match = re.search(rf"^{re.escape(key)}:[ \t]*(.*)$", frontmatter, re.M)
+    if not match:
+        return (), None
+    inline = _strip_yaml_comment(match.group(1))
+    if inline:
+        return _parse_flow_sequence(inline, field_name=key)
+    tokens: list[YamlListItem] = []
+    for line in frontmatter[match.end():].splitlines()[1:]:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line.startswith((" ", "\t")):
+            break
+        item = re.fullmatch(r"[ \t]+-[ \t]*(.*)", line)
+        if not item:
+            return (), f"invalid {key} block list"
+        trimmed = _strip_yaml_comment(item.group(1))
+        if trimmed and trimmed[0] in ("'", '"') and (len(trimmed) < 2 or trimmed[-1] != trimmed[0]):
+            return (), f"mismatched quote in {key} item: {trimmed!r}"
+        if trimmed:
+            text, was_quoted = _parse_yaml_scalar_token(trimmed)
+            tokens.append(YamlListItem(raw_text=text, quoted=was_quoted, in_multi_item_flow=False))
+        else:
+            tokens.append(YamlListItem(raw_text="", quoted=False, in_multi_item_flow=False))
+    return tuple(tokens), None
+
+
 def parse_inline_list(value: str) -> list[str]:
-    value = value.strip()
+    value = _strip_yaml_comment(value)
     if not value:
         return []
     if value.startswith("[") and value.endswith("]"):
+        items, error = _parse_flow_sequence(value, field_name="list")
+        if error is None:
+            return [item.raw_text for item in items if item.raw_text]
         return [item.strip().strip("'\"") for item in value.strip("[]").split(",") if item.strip()]
-    return [value.strip().strip("'\"")]
+    return [unquote_yaml_scalar(value)]
 
 
 def unquote_yaml_scalar(value: str) -> str:
@@ -205,16 +360,19 @@ def frontmatter_value(frontmatter: str, key: str) -> str | None:
     match = re.search(rf"^{re.escape(key)}:[ \t]*(.*)$", frontmatter, flags=re.M)
     if not match:
         return None
-    value = match.group(1).strip()
+    value = _strip_yaml_comment(match.group(1))
     if not value:
         items = []
         for line in frontmatter[match.end():].splitlines()[1:]:
-            if not line.strip():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
                 continue
             item = re.fullmatch(r"[ \t]+-[ \t]+(.+)", line)
             if not item:
                 break
-            items.append(item.group(1).strip())
+            item_val = _strip_yaml_comment(item.group(1))
+            if item_val:
+                items.append(item_val)
         if items:
             return "[" + ", ".join(items) + "]"
     return unquote_yaml_scalar(value)
@@ -225,35 +383,23 @@ def parse_sources(frontmatter: str) -> list[str]:
     matches = list(re.finditer(r"^sources:[ \t]*(.*)$", frontmatter, re.M))
     if len(matches) != 1:
         raise ValueError("expected exactly one sources field")
-    match = matches[0]
-    value = match.group(1).strip()
-    if not value:
-        block = re.split(r"^[^ \t\n]", frontmatter[match.end():], maxsplit=1, flags=re.M)[0]
-        lines = [line for line in block.splitlines() if line.strip()]
-        items = [re.fullmatch(r"[ \t]+-[ \t]+(\S.*)", line) for line in lines]
-        if not items or any(item is None for item in items):
-            raise ValueError("invalid sources block list")
-        result = []
-        for item in items:
-            scalar = item[1].strip()
-            if scalar[:1] in {"'", '"'}:
-                if len(scalar) < 2 or scalar[-1] != scalar[0]:
-                    raise ValueError("invalid quoted source item")
-                scalar = scalar[1:-1]
-            if not scalar or any(char in scalar for char in "[]{}\n"):
-                raise ValueError("invalid source item")
-            result.append(scalar)
-        return result
-    elif not (value.startswith("[") and value.endswith("]")):
+    inline = _strip_yaml_comment(matches[0].group(1))
+    if inline and not (inline.startswith("[") and inline.endswith("]")):
         raise ValueError("sources must be a list")
-    value = frontmatter_value(frontmatter, "sources") or ""
-    # Wiki source identifiers are plain strings or quoted strings. Unsupported
-    # YAML constructs fail explicitly rather than silently changing an edge.
-    token = r'''(?:'[^'\n]+'|"[^"\n]+"|[^\s,\[\]{}'"#]+)'''
-    if not re.fullmatch(r"\[\s*(?:" + token + r"(?:\s*,\s*" + token + r")*)?\s*\]", value):
-        raise ValueError("invalid or unsupported source list")
-    items = re.findall(token, value[1:-1])
-    return [item[1:-1] if item[:1] in {"'", '"'} else item for item in items]
+    items, error = parse_yaml_list(frontmatter, "sources")
+    if error:
+        raise ValueError(error)
+    if not inline and not items:
+        raise ValueError("invalid sources block list")
+    result = []
+    for item in items:
+        scalar = item.raw_text
+        if not scalar or any(char in scalar for char in "[]{}\n"):
+            raise ValueError("invalid source item")
+        if inline and not item.quoted and any(char.isspace() or char in "'\"" for char in scalar):
+            raise ValueError("invalid or unsupported source list")
+        result.append(scalar)
+    return result
 
 
 def source_key(value: str) -> str:

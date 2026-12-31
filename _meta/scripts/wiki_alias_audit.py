@@ -37,7 +37,14 @@ import unicodedata
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from wiki_markdown import extract_frontmatter, extract_relations, frontmatter_value, unquote_yaml_scalar, validate_frontmatter_yaml
+from wiki_markdown import (
+    YamlListItem as ParsedAliasToken,
+    extract_frontmatter,
+    extract_relations,
+    frontmatter_value,
+    parse_yaml_list,
+    validate_frontmatter_yaml,
+)
 from wiki_health_check import WikilinkResolver, declared_tags, is_formal_page, is_live_file
 from wiki_root import resolve_root
 
@@ -67,13 +74,6 @@ SPLIT_LEGAL_AND_CITATION_SUFFIXES: frozenset[str] = frozenset({
 
 class WikiAuditError(RuntimeError):
     """Raised when the repository root or SCHEMA.md cannot be resolved."""
-
-
-@dataclass(frozen=True, slots=True)
-class ParsedAliasToken:
-    raw_text: str
-    quoted: bool
-    in_multi_item_flow: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,87 +144,9 @@ def normalize_alias_key(text: str) -> str:
     return text.strip().casefold()
 
 
-def _parse_yaml_scalar_token(raw_item: str) -> tuple[str, bool]:
-    """Parse one trimmed YAML scalar item, returning (unquoted_text, was_quoted)."""
-    if len(raw_item) >= 2 and raw_item[0] == raw_item[-1] and raw_item[0] in ("'", '"'):
-        return unquote_yaml_scalar(raw_item), True
-    return raw_item, False
-
-
-def _parse_flow_list(raw_value: str) -> tuple[tuple[ParsedAliasToken, ...], str | None]:
-    """Parse inline `[a, "b, Inc.", c]` list without third-party YAML libraries."""
-    val = raw_value.strip()
-    if not (val.startswith("[") and val.endswith("]")):
-        return (), f"aliases flow value must be enclosed in [...], got: {raw_value!r}"
-    inner = val[1:-1]
-    if not inner.strip():
-        return (), None
-
-    raw_segments: list[str] = []
-    buf: list[str] = []
-    quote: str = ""
-    escaped = False
-    for ch in inner:
-        if escaped:
-            buf.append(ch)
-            escaped = False
-            continue
-        if quote == '"' and ch == "\\":
-            buf.append(ch)
-            escaped = True
-            continue
-        if quote:
-            buf.append(ch)
-            if ch == quote:
-                quote = ""
-            continue
-        if ch in ("'", '"') and all(s.isspace() for s in buf):
-            quote = ch
-            buf.append(ch)
-            continue
-        if ch in ("[", "{"):
-            return (), f"nested collection is not allowed in aliases: {raw_value!r}"
-        if ch == ",":
-            raw_segments.append("".join(buf))
-            buf = []
-            continue
-        buf.append(ch)
-
-    if quote:
-        return (), f"unclosed quote in aliases flow list: {raw_value!r}"
-    if (last_segment := "".join(buf)).strip():
-        raw_segments.append(last_segment)
-
-    multi = len(raw_segments) > 1
-    tokens: list[ParsedAliasToken] = []
-    for seg in raw_segments:
-        trimmed = seg.strip()
-        if not trimmed:
-            tokens.append(ParsedAliasToken(raw_text="", quoted=False, in_multi_item_flow=multi))
-            continue
-        if trimmed[0] in ("'", '"') and (len(trimmed) < 2 or trimmed[-1] != trimmed[0]):
-            return (), f"mismatched quote in aliases item: {trimmed!r}"
-        text, was_quoted = _parse_yaml_scalar_token(trimmed)
-        tokens.append(ParsedAliasToken(raw_text=text, quoted=was_quoted, in_multi_item_flow=multi))
-    return tuple(tokens), None
-
-
 def parse_aliases(fm: str) -> tuple[tuple[ParsedAliasToken, ...], str | None]:
     """Keep quote and flow-list context for the alias fragment audit."""
-    match = re.search(r"^aliases:[ \t]*(.*)$", fm, re.M)
-    if not match:
-        return (), None
-    if match[1].strip():
-        return _parse_flow_list(match[1])
-    tokens = []
-    for line in fm[match.end():].splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        if not line.startswith((" ", "\t")):
-            break
-        value = line.strip().removeprefix("-").strip()
-        tokens.append(ParsedAliasToken(*_parse_yaml_scalar_token(value)))
-    return tuple(tokens), None
+    return parse_yaml_list(fm, "aliases")
 
 
 def parse_page_alias_record(rel_path: str, markdown: str) -> FormalPageAliasRecord:
