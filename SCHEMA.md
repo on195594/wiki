@@ -271,7 +271,7 @@ Rules:
 - `comparisons/`：横向对比
 - `queries/`：值得沉淀的问题与答案；计划、验收和 closeout 类内容不进入正式页（见下节）
 - `operations/`：健康检查方法、runbook、维护契约和 recurring governance surface；不保存某个作者实例今天的健康状态，也不放一次性项目计划或 raw review artifact
-- `_meta/`：主题目录、维护文档、机器可读目录清单（`_meta/catalog.json`）、公开评测用例（`_meta/retrieval-benchmark.json`、`_meta/retrieval-benchmark-q5-q8.json`、`_meta/retrieval-packing-cases.json`）、公开内容复核基线（`_meta/public-content-reviewed.json`）、外链检查配置（`_meta/lychee.toml`）与素材指纹（`_meta/raw-source-hashes.json`）；模型回答和运行包留在外部临时输出，不作为 Wiki 正文
+- `_meta/`：主题目录、维护文档、机器可读目录清单（`_meta/catalog.json`）、公开评测用例（`_meta/retrieval-benchmark.json`、`_meta/retrieval-benchmark-q5-q8.json`、`_meta/retrieval-packing-cases.json`、`_meta/navigation-ablation-cases.json`）、公开内容复核基线（`_meta/public-content-reviewed.json`）、外链检查配置（`_meta/lychee.toml`）与素材指纹（`_meta/raw-source-hashes.json`）；模型回答和运行包留在外部临时输出，不作为 Wiki 正文
 - `_meta/scripts/`：wiki 只读检查、审计和维护脚本（统一门禁入口为 `_meta/scripts/wiki_maintain.py`）
 
 ## Lifecycle and Review Retention

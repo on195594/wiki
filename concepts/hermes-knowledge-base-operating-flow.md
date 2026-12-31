@@ -64,20 +64,12 @@ memory、skills、历史检索等只在宿主支持且已获授权时使用，�
 - raw 支撑引文和证据回溯，不替代正式页的综合结论
 
 ## Step 4: compile
-把 raw 或对话结论编译成正式页面：
-- `concepts/`：架构、方法论、原理、边界规范
-- `entities/`：保留的实体槽位（纯公网可直接检索的产品与框架文档不在库内重复维护镜像）
-- `comparisons/`：横向对比与取舍
-- `queries/`：值得长期保存的问题与答案
-- `operations/`：适合公开、可复用的操作指南
+把 raw 或对话结论编译成正式页面时，优先并入现有主维护页，避免重复建页；目录分工、必填 frontmatter、链接与元数据同步细则统一见 [Schema 目录与 Frontmatter 规范](../SCHEMA.md#directory-roles)、[[wiki-ingestion-workflow]]、[[hermes-wiki-page-writing-standards]] 与 [维护操作指南](../_meta/wiki-health-check-runbook.md#safe-metadata-synchronization)。
 
-编译时必须同步完成：
-- [Schema 规定的 frontmatter 必填字段](../SCHEMA.md#frontmatter)；可按检索需要添加 `description` 和 `aliases`
-- Summary
-- 至少两个指向其他页面的可点击正文 `[[wikilinks]]`；需要集中表达语义关系时再写 `## Relations`
-- [主题目录](../_meta/topic-index.md)的页面条目与 `Indexed pages` 计数（仅 `queries/` 中 `status: closed` 的历史计划可退出目录，`draft` 页标注草稿）；任务入口变化时同步 `index.md`，导航使用标准相对 Markdown 链接
-- `log.md`（顶部按日期倒序记录 durable delta 与验证结果）
-- `_meta/catalog.json` 与 `_meta/raw-source-hashes.json`（及 `wiki_maintain.py --check` 门禁验证）
+编译闭环保留三条不可省略的边界：
+- 公开边界与来源归属先于落盘，不把私有信息写入正式页或 `raw/`。
+- 正文至少保留 `## Summary` 与两个可点击 `[[wikilinks]]`；涉及集中语义关系时维护 `## Relations`。
+- 同步主题目录、`log.md`、`_meta/catalog.json`（及新增 `raw/` 的哈希清单），并通过 `wiki_maintain.py --check` 门禁。
 
 ## Step 5: retrieve
 回答知识问题时，默认路径是：
@@ -91,19 +83,8 @@ memory、skills、历史检索等只在宿主支持且已获授权时使用，�
 这一步的核心不是“搜到答案”，而是避免重复从零构建答案。
 
 ## Step 6: maintain
-知识库不是写完就完，需要持续维护：
-- 页面写作遵循 [[hermes-wiki-page-writing-standards]]
-- 健康检查遵循 [[hermes-wiki-lint-and-health-check-standards]]
-- 新增页面后同步[主题目录](../_meta/topic-index.md)与 [log.md](../log.md)；只有任务入口变化时才更新 [index.md](../index.md)
-- 稳定流程可作为 skill 候选，稳定事实可作为 memory 候选；只有宿主支持、满足准入且已有相应写入授权时才晋升
-
-## Operational checkpoints
-每次知识相关操作，至少过这 5 个检查点：
-1. 这次输入该进哪一层？
-2. 材料是否适合公开，来源是否已按类型保留或引用？
-3. 是否已有现有页面可更新，避免重复建页？
-4. 正式页面是否已补齐主题目录、日志和链接，任务入口变化是否已同步首页？
-5. 这次结果是否值得下次直接复用？
+知识库维护与门禁遵循 [[hermes-wiki-lint-and-health-check-standards]] 与 [维护操作指南](../_meta/wiki-health-check-runbook.md)（索引、日志与清单同步规则见 [Schema](../SCHEMA.md#lifecycle-and-review-retention)）。
+- 稳定流程可作为 skill 候选，稳定事实可作为 memory 候选；只有宿主支持、满足准入且已有相应写入授权时才晋升。
 
 ## Minimal working path
 最小可运行路径可以记成一句话：

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scope": "Structured development-set inputs for wiki_navigation_ablation.py (H1-H4 natural questions/gold_pages and Q1-Q8/H1-H4 non-blind CLAIM_12 synthesis claims). Q1-Q8 natural questions and gold_pages remain owned by _meta/retrieval-benchmark.json.",
+  "holdout_cases": [
+    {
+      "id": "H1",
+      "question": "在将远程工具协议与多来源技能包接入生产智能体网关时，如何对齐逐请求无状态单 POST 传输、授权响应防混淆条件校验与禁止上游令牌透传三条边界？面对多个技能源合并时的先注册优先去重，如何防范命名空间静默遮蔽与仅验 Schema 不验参数值的默认困惑副手越权？当任务涉及多步工具调用并需过滤大体积中间输出时，又应如何结合前缀缓存命中率权衡沙箱代码编排与逐轮工具调用？",
+      "gold_pages": [
+        "comparisons/agent-tool-and-interoperability-paradigms.md",
+        "concepts/agent-security-architecture-and-prompt-injection-defense.md",
+        "concepts/agent-skill-provider-governance-boundary.md",
+        "concepts/hermes-agent-workflow-layering-and-adoption-order.md",
+        "concepts/mcp-stateless-architecture-and-authorization-boundaries.md"
+      ]
+    },
+    {
+      "id": "H2",
+      "question": "将命令行智能体引入线上生产事故应急响应时，为什么应在信息获取与诊断阶段开放高只读自主度，而在止血执行阶段强制收敛为闭集通用缓解动作、人工枢轴确认与持续流量浸泡验证？面对单窗口数 GB 级日志与指标，如何通过确定性查询下推与观察快照句柄抑制遥测解释幻觉与日志间接注入？跨模型网关与无状态工具服务传播分布式追踪上下文时应遵守哪条字段红线，部署前又为何必须专门注入 HTTP 200 静默截断探针？",
+      "gold_pages": [
+        "comparisons/hermes-vs-google-sre-agentic-incident-response.md",
+        "concepts/agent-autonomy-ladder-for-hermes-workflows.md",
+        "concepts/agent-pre-deploy-regression-and-trace-debugging.md",
+        "concepts/google-sre-gemini-cli-incident-response.md"
+      ]
+    },
+    {
+      "id": "H3",
+      "question": "设计覆盖家庭、财务、职业与个人成长的长期智能体系统时，为什么默认维持单一主协调上下文并以正式知识页和已验证技能作为稳定中间形态，而不是按生活主题拆分多个独立运行时 profile？在借鉴“万物皆文件”组织个人与企业状态时，为什么不能把文件视图与粗粒度 Unix 权限直接等同于外部副作用治理？若客户端支持离线编辑与多端并发同步，应如何组合确认镜像、持久化待提交队列与左折叠变基投影防止乐观脏数据残留，并区分满足半格条件的自动合并与非交换业务动作的中心权威裁决？",
+      "gold_pages": [
+        "concepts/companyos-to-lifeos-filesystem-philosophy.md",
+        "concepts/hermes-lifeos-executable-architecture.md",
+        "concepts/hermes-lifeos-layer-boundary-contract.md",
+        "concepts/local-first-sync-confirmed-mirror-outbox-conflict-policy.md"
+      ]
+    },
+    {
+      "id": "H4",
+      "question": "跨美股、A 股与港欧股评估企业自由现金流并衔接仓位执行时，如何校准不同会计准则（含 2027 年初生效的国际准则现金流分类新规）在利息、股利及承租人租赁本金归属上的错配，并利用供应商反向保理附注与损益费用自然属性拆解排查虚增经营现金流？在将基本面判断转化为实际买单前，如何先隔离家庭流动性安全垫与核心仓绝对百分点再平衡带宽，并核验进攻仓计入新单后的合并在途风险率与总名义敞口边界？",
+      "gold_pages": [
+        "concepts/company-analysis/earnings-quality-and-cash-conversion.md",
+        "concepts/company-analysis/free-cash-flow-and-valuation-basis.md",
+        "concepts/investment-risk-control-framework.md",
+        "concepts/ordinary-investor-investment-system.md",
+        "queries/pre-trade-risk-checklist.md"
+      ]
+    }
+  ],
+  "claims": {
+    "Q1": "隔离静态契约与动态观察：长程程序态经确定性 SKILL.state 维护，大输出与历史膨胀用转储及有界专用模型加工并保留原文回读",
+    "Q2": "显式 ## Relations 与段落来源绑定支撑 locate → expand 导航；现行规范以 supersedes 替代旧计划，严格区分图可达重合度与问答引用一致性",
+    "Q3": "生产评估分层覆盖检索、生成、行为与成本/延迟分位数基线；少样本识别伪重复与方差结构，并用带理由专家反馈校准开放式 Rubric",
+    "Q4": "编码前先收敛可验证契约与类型边界，Python 实现遵守流式/资源/并发与测量优化清单，审查按风险分级收敛并验证断言有效性",
+    "Q5": "先验单 Agent 基线与可分解性，按协调成本与错误相关性选最小拓扑；主代理保目标与证据门裁决，子任务有界交接并结合上下文做模型路由",
+    "Q6": "工具表面保持窄接口与强类型契约：区分资源发现、可用性、候选缩减与逐步选择，避免宽泛同名工具拉低准确率，以行为示例引导调用",
+    "Q7": "经验固化区分不可变轨迹、可回滚候选 Skill 状态机与持久知识：经整合/加权/拒绝后按层路由，任务技能与支持设计元技能分别评估",
+    "Q8": "文档分析将结构保真解析、概率语义判断与确定性计算分层：Markdown/HTML/JSON 按责分工，核对表头/单位/脚注防失真，禁把 LLM 标签当确定性事实",
+    "H1": "区分无状态请求与授权流程；授权码流程核对 PKCE（技术可行时须用 S256）、RFC 8707 resource、服务端受众校验和条件化 iss 校验，禁止令牌透传；多源技能聚合须防 First-Wins 命名空间静默遮蔽与默认困惑副手，以带外 ScopeGate 做逐次参数值授权；多步未缓存大载荷过滤优先用沙箱代码编排而非逐轮 JSON 搬运",
+    "H2": "线上故障响应在取证分析期赋予高只读自主度压缩 T_triage，止血执行期收敛至闭集动作、人工枢轴确认与持续流量浸泡 G_soak；数据面强制查询算子下推 Q_push 与快照句柄抑制遥测幻觉及日志注入 I_log；跨 MCP 追踪通过 params._meta 带外传播且默认 NO_CONTENT，部署前单列 HTTP 200 静默截断探针防编造",
+    "H3": "个人长期智能体架构默认维持单一主协调上下文并以 wiki/skill 承载稳定中间形态，仅在真实运行时状态或权限保护域互斥时拆分 profile；文件树视图不等于外部副作用直接覆写或粗粒度 rwx 治理；离线多端同步分离确认镜像、持久化 Outbox 与左折叠变基乐观视图，非交换工具副作用禁用盲目 LWW/CRDT 而走中心权威确认",
+    "H4": "跨市场自由现金流估值须先统一利息、股利与租赁本金分类（校准 US GAAP、CAS 与 2027 年生效的 IFRS 18 / IAS 7.33A–34A 口径切换及重租赁错配），不重算税盾与营运资本，并结合反向保理披露与费用自然属性拆解核查虚增 CFO；交易执行前先留足流动性安全垫 L 与核心仓绝对百分点再平衡带宽 δ，进攻仓计入新单后须严格满足 OpenRisk < R_open 且总敞口不超 G_max"
+  }
+}
