@@ -4,6 +4,13 @@
 > Format: `## [YYYY-MM-DD] action | subject`
 > Entries older than 2026-12-01, except the 2026-09-20 public-boundary baseline record kept below, were removed from this file to keep it short; they remain in Git history (`git log -p -- log.md`). A separate in-tree log archive is intentionally not used (the health check treats `_meta/log-archive/` as a retired artifact location).
 
+## [2026-12-31] fix | 修复 7 处 404 死链并切换 4 处 TLS/连接失效外链至官方镜像
+
+- **OpenTelemetry GenAI（6 处 404）**：更新 `concepts/agent-pre-deploy-regression-and-trace-debugging.md` 中迁移/删除的 6 条 `open-telemetry/semantic-conventions-genai` 路径至现行官方文件或 PR（`docs/README.md`、`docs/gen-ai/invoke-agent.md`、`docs/gen-ai/non-normative/token-metrics-design.md`、`pull/440`、`docs/mcp/README.md`、`docs/gen-ai/evaluation.md`），不改动 `verified_at`/`review_by` 与 `[!volatile]` 块。
+- **Dunbar 1993（1 处 404）**：将 `concepts/software-engineering-laws/software-engineering-laws-teams.md` 中失效的 UVM PDF 链接切换为 Cambridge Core 官方期刊摘要页（`DOI: 10.1017/S0140525X00032325`），并如实标注为期刊摘要。
+- **TLS/连接异常（4 处）**：Horvitz (1999) 切换至微软研究院官方 HTTPS PDF 镜像；Gunawi et al. (2016) 切换至芝加哥大学 UCARE 实验室官方 HTTPS PDF（`socc16-cos.pdf`）；Plan 9 (1995) 切换至 `9p.io` 官方文档归档；Petrov (2006) 因作者站 TLS 证书过期且无第三方官方 HTTPS 镜像，暂改回作者站可用 HTTP PDF 链接。
+- 涉及的 7 篇正式页均已更新 `updated: 2026-12-31`（未改动 `verified_at` 与 `review_by`）并同步 `_meta/catalog.json`；验证见本次复核输出。
+
 ## [2026-12-31] refactor | 结构化消融数据、收敛治理清单并按季度裁减日志
 
 - 将 `wiki_navigation_ablation.py` 的 Markdown 表格正则抓取迁移至结构化用例文件 `_meta/navigation-ablation-cases.json`（仅存 `H1–H4` 自然语言问句/黄金页及 `CLAIM_12` 断言；`Q1–Q8` 仍由 `_meta/retrieval-benchmark.json` 单点维护，未改动该文件），图边解析复用 `wiki_health_check.WikilinkResolver` 并支持同名词干回退为仓库相对路径，拆分为可读辅助函数。治理文档改动前校验输出与基线字节级一致（`size_input_sha256`、`input_sha256` 及全部指标行零差异），补齐 2 个结构化加载与同名消歧/缺页失败回归测试，并同步 `SCHEMA.md`、`wiki-health-check-runbook.md` 与评测基准页引用。

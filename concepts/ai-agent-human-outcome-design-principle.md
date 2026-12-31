@@ -1,7 +1,7 @@
 ---
 title: AI Agent Human Outcome Design Principle
 created: 2026-06-20
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [agent, product, workflow, decision, governance, debugging]
 sources:
@@ -17,7 +17,7 @@ sources:
   - concepts/ai-task-delegation-patterns-from-local-cloud-hybrid-llms.md
   - docs:https://pubmed.ncbi.nlm.nih.gov/15151155/
   - https://arxiv.org/abs/2605.26128
-  - https://erichorvitz.com/chi99horvitz.pdf
+  - https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/chi99horvitz.pdf
   - https://www.interruptions.net/literature/Iqbal-CHI05-p1489-iqbal.pdf
   - https://interruptions.net/literature/Iqbal-CHI06-p741-iqbal.pdf
   - https://interruptions.net/literature/Mark-CHI08.pdf
@@ -139,7 +139,7 @@ Wobble 是心理健康支持服务。创始人 Jack Murphy 早期曾关闭一个
 | `M_ctx` | **角色上下文交接模式** | 按重发现成本 $C_{\text{rediscover}}$ 与锚定偏差 $\text{Bias}_{\text{anchor}}$ 选择 `fork/packet` 或 `isolated` | 延续已验证诊断的 `fixer` 传有界证据包；独立 `verifier` / 并行 `researcher` 强制 `isolated`（不传父级结论） | 禁止把父级完整历史和预设结论传给独立审查者或反方挑战者（[[ai-assumption-challenger-before-execution]]） |
 | `T_tax` | **端云脱敏与小模型约束税** | 出域前按威胁模型核查直接标识符、作息等准标识符与重识别风险（化名化不等于零信息泄露），且核查小模型硬 Schema 解码是否引发关键字段漏提（Constraint Tax，[arXiv:2605.26128](https://arxiv.org/abs/2605.26128)） | 云端结构化输出使用 Schema 校验并另验业务约束；容量受限端侧提取层可用示例软引导 + 宿主 JSON 解析、Schema/业务校验与有界重试 | 禁止外发私有映射表 $M_{\text{local}}$ 或未满足隐私要求的任务包；无法确认出域安全时本地求解或停止。不得因格式合法而忽略业务截止时间 |
 | `G_human` | **人类信任与前置方向门禁** | 明确区分后台可自动化的技术执行（`Performance`）与必须由人类前置定义或承担伦理/情感责任的边界（`Purpose`） | 在流水线入口前置注入人类情境/7W 方向与低成本中间产物检查点（如故事板/大纲，[[agentic-content-pipeline-design-patterns]]） | 当高信任/高情感负载场景要求人类担责，或基座模型升级使旧补丁规则冗余（$\Delta Q \le \epsilon$）时，禁止盲目全自动对外发布或保留僵化规则 |
-| `U_interrupt` | **主动打断期望效用与双信号门禁** | 满足 Horvitz 干预临界概率 $P(G \mid E) > p^*$ 且同时跨过客观需求与主观可接受度双信号阈值 $p_{\text{accept}, t} \ge \tau(p_{\text{need}, t})$（[Horvitz 1999](https://erichorvitz.com/chi99horvitz.pdf)；[PRISM 2026 v2](https://arxiv.org/html/2602.01532v2)） | 优先在粗粒度子任务边界推送实时提醒（[Iqbal & Bailey 2005](https://www.interruptions.net/literature/Iqbal-CHI05-p1489-iqbal.pdf)），落入双阈值不确定区间时降级为异步简报或非侵入状态提示，并退役已兑现的 `ONCE` 单次意图 | 禁止让大容量生成模型在热路径上高频无界轮询事件流，亦禁止把“未收到用户投诉”直接计为无漏报或阈值校准合格 |
+| `U_interrupt` | **主动打断期望效用与双信号门禁** | 满足 Horvitz 干预临界概率 $P(G \mid E) > p^*$ 且同时跨过客观需求与主观可接受度双信号阈值 $p_{\text{accept}, t} \ge \tau(p_{\text{need}, t})$（[Horvitz 1999](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/chi99horvitz.pdf)；[PRISM 2026 v2](https://arxiv.org/html/2602.01532v2)） | 优先在粗粒度子任务边界推送实时提醒（[Iqbal & Bailey 2005](https://www.interruptions.net/literature/Iqbal-CHI05-p1489-iqbal.pdf)），落入双阈值不确定区间时降级为异步简报或非侵入状态提示，并退役已兑现的 `ONCE` 单次意图 | 禁止让大容量生成模型在热路径上高频无界轮询事件流，亦禁止把“未收到用户投诉”直接计为无漏报或阈值校准合格 |
 
 ## AI Agent mapping
 
@@ -165,7 +165,7 @@ LangChain 的 Sydney Runkle 在 [[langchain-building-proactive-agents-2026-11-17
 
 ### 混合主动决策与注意力打断的经典理论根基
 
-1. **Horvitz 混合主动（Mixed-Initiative）期望效用临界方程**：Eric Horvitz（1999，ACM *CHI '99*，[*Principles of Mixed-Initiative User Interfaces*，公开全文 PDF](https://erichorvitz.com/chi99horvitz.pdf)）将主动辅助建模为目标不确定性 $P(G \mid E)$ 下的决策问题。记目标真实存在时主动介入相对静默的净收益为 $\Delta u_{\text{TP}} = u(A, G) - u(\neg A, G)$，目标不存在时误扰造成的注意力代价为 $\Delta u_{\text{FP}} = u(\neg A, \neg G) - u(A, \neg G)$，则只有当后验概率跨过临界阈值时直接介入才具正期望效用：
+1. **Horvitz 混合主动（Mixed-Initiative）期望效用临界方程**：Eric Horvitz（1999，ACM *CHI '99*，[*Principles of Mixed-Initiative User Interfaces*，公开全文 PDF](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/chi99horvitz.pdf)）将主动辅助建模为目标不确定性 $P(G \mid E)$ 下的决策问题。记目标真实存在时主动介入相对静默的净收益为 $\Delta u_{\text{TP}} = u(A, G) - u(\neg A, G)$，目标不存在时误扰造成的注意力代价为 $\Delta u_{\text{FP}} = u(\neg A, \neg G) - u(A, \neg G)$，则只有当后验概率跨过临界阈值时直接介入才具正期望效用：
    $$P(G \mid E) > p^* = \frac{u(\neg A, \neg G) - u(A, \neg G)}{[u(A, G) - u(\neg A, G)] + [u(\neg A, \neg G) - u(A, \neg G)]}$$
    当引入轻量级对话确认或非侵入摘要 $D$ 时，形成双阈值带 $p^*_{\neg A, D} < p^*_{D, A}$：低于 $p^*_{\neg A, D}$ 保持静默，介于 $(p^*_{\neg A, D}, p^*_{D, A}]$ 降级为低打扰确认或异步简报，高于 $p^*_{D, A}$ 才主动推送高显著性干预。当高频误扰反复侵蚀信任时，即触发 Parasuraman & Riley 所定义的警报弃用（Disuse，见 [[ai-assistance-cognitive-substitution-and-skill-formation]]）。
 2. **子任务边界恢复延迟与速度代偿压力代价**：

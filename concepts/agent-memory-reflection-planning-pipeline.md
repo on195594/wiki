@@ -1,14 +1,14 @@
 ---
 title: Agent Memory–Reflection–Planning Pipeline
 created: 2026-08-15
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [agent, memory, architecture, research]
 sources:
   - raw/papers/arxiv-2304-03442-generative-agents.md
   - https://arxiv.org/html/2304.03442v2
   - https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf
-  - https://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf
+  - http://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf
   - https://arxiv.org/html/2410.10813v1
   - https://arxiv.org/html/2610.30698v1
 status: stable
@@ -51,7 +51,7 @@ $$s(m_i, q) = \alpha_{\text{rec}} \cdot \widehat{\text{Rec}}(m_i) + \alpha_{\tex
 
 [§4.2、图 7](https://arxiv.org/html/2304.03442v2) 将反思触发与检索排序分开。当近期感知事件的重要性之和超过 150 时触发反思。随后用最近 100 条记忆提出候选问题，再按问题检索。新推断附带所引用记忆的指针，引用对象也可能是先前的反思。
 
-**[推论] 新近度与历史频次是不同信号**：$\text{Rec}(m_i)=\gamma^{\Delta t_i}$ 只度量距最后访问的时间，不能单独区分一次近期观察与长期反复调用的条目。ACT-R 的 $B_i=\ln(\sum_{j=1}^{n}t_j^{-d})$ 可作为结合频次与时间的候选评分（[Anderson et al. 2004](https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf)、[Petrov 2006](https://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf)；见 [[hermes-memory-governance-notes]]）。两种公式并不分别限定于短期和长期存储，跨会话晋升也不必强制切换公式；重复访问不等于重复验证，默认注入仍应依据稳定性、跨任务适用性、证据与预算（见 [[agent-experience-consolidation-loops]]）。
+**[推论] 新近度与历史频次是不同信号**：$\text{Rec}(m_i)=\gamma^{\Delta t_i}$ 只度量距最后访问的时间，不能单独区分一次近期观察与长期反复调用的条目。ACT-R 的 $B_i=\ln(\sum_{j=1}^{n}t_j^{-d})$ 可作为结合频次与时间的候选评分（[Anderson et al. 2004](https://zoo.cs.yale.edu/classes/cs671/12f/12f-papers/anderson-act-r.pdf)、[Petrov 2006](http://alexpetrov.com/pub/iccm06/PetrovICCM06.pdf)；见 [[hermes-memory-governance-notes]]）。两种公式并不分别限定于短期和长期存储，跨会话晋升也不必强制切换公式；重复访问不等于重复验证，默认注入仍应依据稳定性、跨任务适用性、证据与预算（见 [[agent-experience-consolidation-loops]]）。
 
 ## What the evidence supports
 

@@ -1,7 +1,7 @@
 ---
 title: Software Engineering Laws — Teams
 created: 2026-08-10
-updated: 2026-12-26
+updated: 2026-12-31
 type: concept
 tags: [research, architecture, decision]
 sources:
@@ -18,7 +18,7 @@ sources:
   - docs:https://www.pearson.com/en-us/subject-catalog/p/Brooks-Mythical-Man-Month-The-Essays-on-Software-Engineering-Anniversary-Edition-2nd-Edition/P200000000149?view=educator
   - https://www.cs.virginia.edu/~evans/greatworks/mythical.pdf
   - https://www.melconway.com/Home/Committees_Paper.html
-  - https://pdodds.w3.uvm.edu/files/papers/others/1993/dunbar1993a.pdf
+  - https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/coevolution-of-neocortical-size-group-size-and-language-in-humans/4290FF4D7362511136B9A15A96E74FEF
   - https://pmc.ncbi.nlm.nih.gov/articles/PMC8103230/
   - https://www.sciencedirect.com/science/article/abs/pii/0306457388900490
 status: stable
@@ -87,7 +87,7 @@ aliases: [se-laws-teams, team-engineering-laws, 软件工程团队与组织法�
 - **估计对象**：Dunbar（1993，§3.1，式 1）用 36 个非人灵长类动物属的数据拟合新皮层相对大小与平均群体规模的关系，外推人类平均群体规模为 147.8 人，报告的 95% 置信区间为 100.2–231.1 人。这是“约 150 人”的由来。
 - **适用与评审问题**：[综合] 成员还能迅速找到负责某项变更的人吗？跨组交接是否频繁卡住？可按实际协作关系调整分组、职责说明和沟通渠道。
 - **误用与限制**：Dunbar 明确说明外推超出了样本范围。Lindenfors 等（2021，表 1）换用不同数据和方法后，均值估计差异大，区间也很宽。这些结果不足以给每个人能维持的关系数设上限，更不能据此规定软件团队在何时拆组。
-- **来源**：[[dunbars-number]] · [汇编条目](https://lawsofsoftwareengineering.com/laws/dunbars-number/) · [Dunbar（1993），§3.1 Group Size in Modern Humans](https://pdodds.w3.uvm.edu/files/papers/others/1993/dunbar1993a.pdf) · [Lindenfors 等（2021），‘Dunbar's number’ deconstructed，结果与表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8103230/)
+- **来源**：[[dunbars-number]] · [汇编条目](https://lawsofsoftwareengineering.com/laws/dunbars-number/) · [Dunbar（1993），期刊摘要（原引 §3.1 Group Size in Modern Humans，DOI: 10.1017/S0140525X00032325）](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/coevolution-of-neocortical-size-group-size-and-language-in-humans/4290FF4D7362511136B9A15A96E74FEF) · [Lindenfors 等（2021），‘Dunbar's number’ deconstructed，结果与表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8103230/)
 
 ### Peter Principle
 

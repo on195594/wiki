@@ -837,7 +837,7 @@
       "volatility": "medium",
       "review_by": "2027-02-07",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "agent-context-engineering"
@@ -931,7 +931,7 @@
       "volatility": "medium",
       "review_by": "2027-04-03",
       "verified_at": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-31",
       "relations": {
         "refines": [
           "production-ai-agent-evaluation-framework"
@@ -1489,7 +1489,7 @@
       "volatility": "medium",
       "review_by": "2027-02-21",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "agentic-programming-system-engineering",
@@ -2254,7 +2254,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-03",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "hermes-knowledge-architecture",
@@ -2640,7 +2640,7 @@
       "volatility": "medium",
       "review_by": "2027-01-17",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "agent-autonomy-ladder-for-hermes-workflows",
@@ -3130,7 +3130,7 @@
       "volatility": "medium",
       "review_by": "2027-02-07",
       "verified_at": "2026-11-02",
-      "updated": "2026-12-01",
+      "updated": "2026-12-31",
       "relations": {
         "depends_on": [
           "hermes-memory-skills-wiki-boundaries",
@@ -4472,7 +4472,7 @@
       "volatility": "low",
       "review_by": null,
       "verified_at": null,
-      "updated": "2026-12-26",
+      "updated": "2026-12-31",
       "relations": {
         "related": [
           "software-engineering-laws-decision-map",

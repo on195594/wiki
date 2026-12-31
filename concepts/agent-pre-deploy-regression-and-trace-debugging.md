@@ -1,7 +1,7 @@
 ---
 title: Agent 部署前结构回归与工具轨迹调试
 created: 2026-11-04
-updated: 2026-12-03
+updated: 2026-12-31
 type: concept
 tags: [agent, mcp, evaluation, validation, debugging, harness, workflow, monitoring]
 sources:
@@ -15,17 +15,17 @@ sources:
   - https://arxiv.org/abs/2510.09023
   - https://opentelemetry.io/docs/specs/semconv/gen-ai/
   - https://github.com/open-telemetry/semantic-conventions-genai
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md
   - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md
   - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/changelog.d/440.breaking.md
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/non-normative/token-metrics-design.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/pull/440
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md
   - https://github.com/open-telemetry/semantic-conventions-genai/issues/309
   - https://github.com/open-telemetry/semantic-conventions-genai/issues/308
   - https://github.com/open-telemetry/semantic-conventions-genai/issues/497
-  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-events.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/evaluation.md
   - https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/
   - https://arxiv.org/abs/2609.20625
   - https://arxiv.org/html/2609.20625v1
@@ -100,14 +100,14 @@ review_by: 2027-04-03
 > 截至 2026 年 11–12 月，`gen_ai.*` 与 `mcp.*` 语义约定整体仍处于 `Development` 状态（仅 `error.type` 与 `exception.*` 为 `Stable`），多代理工具调用归属（[Issue 308](https://github.com/open-telemetry/semantic-conventions-genai/issues/308)）与部分属性稳定性（[Issue 497](https://github.com/open-telemetry/semantic-conventions-genai/issues/497)）仍在演进，接入前须核对最新 schema 变更日志。
 
 1. **核心 Span 层级、2026-11 工具细化与字段重命名避坑**：
-   - 标准操作覆盖客户端推理 [`{gen_ai.operation.name} {gen_ai.request.model}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md)（`chat`、`generate_content`、`text_completion`、`realtime_inference`）、智能体调用 [`invoke_agent {gen_ai.agent.name}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)（`gen_ai.agent.name` 须保持低基数，避免填入瞬态内存 ID）以及工具执行 [`execute_tool {gen_ai.tool.name}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md)（关联 `gen_ai.tool.call.id`；MCP `CallToolResult` 返回 `isError: true` 时置 `error.type="tool_error"`）。2026 年 11 月约定进一步细化了 `Agent as a tool`、`load_skill` 及命令执行退出码 `process.exit.code` 的表达，并配套结构化评估事件 [`gen_ai.evaluation.result`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-events.md) 用于把在线或离线判分回挂至同一条 Trace。
+   - 标准操作覆盖客户端推理 [`{gen_ai.operation.name} {gen_ai.request.model}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md)（`chat`、`generate_content`、`text_completion`、`realtime_inference`）、智能体调用 [`invoke_agent {gen_ai.agent.name}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md)（`gen_ai.agent.name` 须保持低基数，避免填入瞬态内存 ID）以及工具执行 [`execute_tool {gen_ai.tool.name}`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md)（关联 `gen_ai.tool.call.id`；MCP `CallToolResult` 返回 `isError: true` 时置 `error.type="tool_error"`）。2026 年 11 月约定进一步细化了 `Agent as a tool`、`load_skill` 及命令执行退出码 `process.exit.code` 的表达，并配套结构化评估事件 [`gen_ai.evaluation.result`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/evaluation.md) 用于把在线或离线判分回挂至同一条 Trace。
    - **自动化 Schema 漂移校验（`weaver registry live-check`）**：[OpenTelemetry 2026-11 Agent Harness 埋点实践](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/)建议在 CI 中引入 `genai-conformance` 与 `weaver registry live-check`，对运行期真实发出的 OTLP 遥测流直接执行 Schema 合规断言，及时拦截自定义字段拼写漂移或已废弃属性回潮。
-   - **废弃属性对齐**：旧版 `gen_ai.system` 已废弃并替换为 `gen_ai.provider.name`；`prompt_tokens` / `completion_tokens` 替换为 `gen_ai.usage.input_tokens` / `output_tokens`；早期 `cache_creation.input_tokens` 已统一更名为 **`gen_ai.usage.cache_write.input_tokens`**（[PR 440 破坏性变更说明](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/changelog.d/440.breaking.md)），与 `gen_ai.usage.cache_read.input_tokens`（均作为 `input_tokens` 子集）及 `gen_ai.usage.reasoning.output_tokens`（作为 `output_tokens` 子集）配对。
-   - **Token 成本防双计规则**：同一轮推理的 Token 常同时挂载于外层 `invoke_agent` 与内层 `chat` Span；核算成本与缓存命中时（参见 [[production-agent-evaluation-baselines]]），**必须**限定过滤底层推理 `gen_ai.operation.name` 或直接聚合单调计数器 [`gen_ai.client.inference.usage.*`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md)。
+   - **废弃属性对齐**：旧版 `gen_ai.system` 已废弃并替换为 `gen_ai.provider.name`；`prompt_tokens` / `completion_tokens` 替换为 `gen_ai.usage.input_tokens` / `output_tokens`；早期 `cache_creation.input_tokens` 已统一更名为 **`gen_ai.usage.cache_write.input_tokens`**（[PR 440 破坏性变更说明](https://github.com/open-telemetry/semantic-conventions-genai/pull/440)），与 `gen_ai.usage.cache_read.input_tokens`（均作为 `input_tokens` 子集）及 `gen_ai.usage.reasoning.output_tokens`（作为 `output_tokens` 子集）配对。
+   - **Token 成本防双计规则**：同一轮推理的 Token 常同时挂载于外层 `invoke_agent` 与内层 `chat` Span；核算成本与缓存命中时（参见 [[production-agent-evaluation-baselines]]），**必须**限定过滤底层推理 `gen_ai.operation.name` 或直接聚合单调计数器 [`gen_ai.client.inference.usage.*`](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/non-normative/token-metrics-design.md)。
 2. **默认零敏感载荷门禁（`CAPTURE_CONTENT`）**：
-   环境变量 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` 默认取 **`NO_CONTENT`**（非法配置自动回退至此），默认屏蔽 `gen_ai.input.messages`、`gen_ai.output.messages`、`gen_ai.system_instructions`、`gen_ai.tool.call.arguments`、`gen_ai.tool.call.result`、`gen_ai.retrieval.query.text` 等 9 类高敏感载荷，仅采集延迟、Token、模型与状态码等低基数结构化元数据；生产排障如需留存载荷，规范推荐通过外部对象存储异步上传并仅在 Span 上记录**不含签名凭据**的 `gen_ai.*_ref` URI（[gen-ai-spans.md](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md)）。
+   环境变量 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` 默认取 **`NO_CONTENT`**（非法配置自动回退至此），默认屏蔽 `gen_ai.input.messages`、`gen_ai.output.messages`、`gen_ai.system_instructions`、`gen_ai.tool.call.arguments`、`gen_ai.tool.call.result`、`gen_ai.retrieval.query.text` 等 9 类高敏感载荷，仅采集延迟、Token、模型与状态码等低基数结构化元数据；生产排障如需留存载荷，规范推荐通过外部对象存储异步上传并仅在 Span 上记录**不含签名凭据**的 `gen_ai.*_ref` URI（[docs/README.md](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md)）。
 3. **跨 MCP JSON-RPC 的带外追踪红线（SEP-414 与 Issue 309）**：
-   在无状态 Streamable HTTP 或 `stdio` 传输下（协议边界见 [[mcp-stateless-architecture-and-authorization-boundaries]]），单次 HTTP 连接可能复用或重试多条 JSON-RPC 消息。规范要求客户端将未加前缀的 `traceparent`、`tracestate` 与 `baggage` 注入 JSON-RPC 请求的 **`params._meta`** 属性包，服务端提取后作为 Remote Parent 并用 Span Links 关联底层传输 Span；若外层框架已创建 `execute_tool` Span，MCP 层直接附加上下文属性而不重复建 Span（[mcp.md](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md)）。**严禁将 `traceparent` 塞入模型可见的 Tool Call Arguments 字典**：跨 7 个主流 Agent 框架的实测表明，其中 3 个框架会在严格 Schema（`additionalProperties: false`）下直接抛出 `ValidationError` 或静默剥离字段（[Issue 309](https://github.com/open-telemetry/semantic-conventions-genai/issues/309)）。
+   在无状态 Streamable HTTP 或 `stdio` 传输下（协议边界见 [[mcp-stateless-architecture-and-authorization-boundaries]]），单次 HTTP 连接可能复用或重试多条 JSON-RPC 消息。规范要求客户端将未加前缀的 `traceparent`、`tracestate` 与 `baggage` 注入 JSON-RPC 请求的 **`params._meta`** 属性包，服务端提取后作为 Remote Parent 并用 Span Links 关联底层传输 Span；若外层框架已创建 `execute_tool` Span，MCP 层直接附加上下文属性而不重复建 Span（[docs/mcp/README.md](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md)）。**严禁将 `traceparent` 塞入模型可见的 Tool Call Arguments 字典**：跨 7 个主流 Agent 框架的实测表明，其中 3 个框架会在严格 Schema（`additionalProperties: false`）下直接抛出 `ValidationError` 或静默剥离字段（[Issue 309](https://github.com/open-telemetry/semantic-conventions-genai/issues/309)）。
 
 ## 2. 部署前结构回归探针矩阵与混沌故障注入
 
